@@ -19,6 +19,10 @@ mkdir "$public"
 "$python" -m mkdocs build -f mkdocs.yml -d "$public/docs"
 bash .scripts/docgen/generate-docs.sh
 cp -R .onto-docs/. "$public/"
+# The generator writes the pages of an example whose namespace is not on this site
+# (https://example.com/…) under a folder named "https:". Nothing links to it, and GitHub
+# artifacts refuse a colon in a path.
+rm -rf "$public/https:"
 cp -R .site-root/. "$public/"
 cp .site-assets/favicon.svg "$public/favicon.svg"
 
