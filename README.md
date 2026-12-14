@@ -16,7 +16,7 @@ mkdir -p build
 
 The build stages the locked module files and site sources in `build/review/tree`, runs the combined validation, then writes the site to `build/review/public`. The output contains the MkDocs guide, asset documentation, DCAT catalogue, RDF downloads, static files and discovery indexes. Use `build.py prepare` for a scratch tree without running the build. Both commands take a new output directory. Set `--modules-root` before the command to use another directory of module checkouts.
 
-For deployment, the server installs the approved GitHub Release and serves its `public/` with the [nginx resolver](site/.scripts/nginx-meta.conf). See [pull deployment](ops/pull-deploy/README.md) for staging, release approval and rollback.
+For deployment, the server installs the approved GitHub Release and serves its `public/` with the [nginx resolver](site/.scripts/nginx-meta.conf); `/release.json` names the release it serves. See [pull deployment](ops/pull-deploy/README.md) for staging, release approval and rollback.
 
 ## Build a GitHub Actions artifact
 

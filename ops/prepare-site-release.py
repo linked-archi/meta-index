@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -20,6 +21,8 @@ BUILD_WORKFLOW = ".github/workflows/build-site.yml"
 STABLE_TAG = re.compile(r"meta-v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
 COMMIT = re.compile(r"[0-9a-f]{40}")
 RELEASE_METADATA = {"site.lock.json", "module-commits.json"}
+# Written by this script, never by the build: the site serves it at /release.json.
+RELEASE_RECORD = "public/release.json"
 REQUIRED_SITE_FILES = {
     "public/index.html", "public/docs/index.html", "public/catalog.ttl",
     "public/catalog.jsonld", "public/core/ontology.ttl",
@@ -115,22 +118,52 @@ def verify_provenance(source, files, modules):
             or locked_modules.keys() != modules
             or any(not isinstance(sha, str) or not COMMIT.fullmatch(sha) for sha in commits.values())):
         raise ValueError("Site lock and commit list must cover the expected modules")
+    return provenance
 
 
-def package_site(source_path, target_path, modules):
+def release_record(tag, commit, run_id, attempt, provenance):
+    """The release, the Meta Index commit, the build and the module commits, as JSON bytes."""
+    owner = provenance["owner"]
+    record = {
+        "release": tag,
+        "url": f"https://github.com/{REPO}/releases/tag/{tag}",
+        "commit": commit,
+        "build": {
+            "run": run_id,
+            "attempt": attempt,
+            "url": f"https://github.com/{REPO}/actions/runs/{run_id}/attempts/{attempt}",
+        },
+        "modules": {
+            module: {"commit": sha, "url": f"https://github.com/{owner}/{module}/commit/{sha}"}
+            for module, sha in sorted(provenance["modules"].items())
+        },
+    }
+    return (json.dumps(record, indent=2) + "\n").encode("utf-8")
+
+
+def package_site(source_path, target_path, modules, release):
+    """Repackage the artifact as a tar.gz and add the release record. release: tag, commit, run_id, attempt."""
     with zipfile.ZipFile(source_path) as source:
         files = verify_members(source)
-        verify_provenance(source, files, modules)
+        provenance = verify_provenance(source, files, modules)
+        names = {name.rstrip("/") for name in source.namelist()}
+        if any(name == RELEASE_RECORD or name.startswith(RELEASE_RECORD + "/") for name in names):
+            raise ValueError(f"The build must not write {RELEASE_RECORD}")
+        record = release_record(provenance=provenance, **release)
         with tarfile.open(target_path, "w:gz") as target:
             root = tarfile.TarInfo("public")
             root.type = tarfile.DIRTYPE
             root.mode = 0o755
             target.addfile(root)
-            for name, entry in sorted(files.items()):
+            for name in sorted([*files, RELEASE_RECORD]):
                 member = tarfile.TarInfo(name)
-                member.size = entry.file_size
                 member.mode = 0o644
-                with source.open(entry) as content:
+                if name == RELEASE_RECORD:
+                    member.size = len(record)
+                    target.addfile(member, io.BytesIO(record))
+                    continue
+                member.size = files[name].file_size
+                with source.open(files[name]) as content:
                     target.addfile(member, content)
 
 
@@ -171,7 +204,8 @@ def main():
             if sha256(source) != digest:
                 raise ValueError("Downloaded site artifact does not match the GitHub digest")
             archive = Path(work) / f"meta-site-{tag}.tar.gz"
-            package_site(source, archive, modules)
+            package_site(source, archive, modules,
+                         {"tag": tag, "commit": commit, "run_id": run_id, "attempt": attempt})
             args.output.mkdir()
             shutil.copyfile(archive, args.output / archive.name)
             (args.output / "SHA256SUMS.txt").write_text(f"{sha256(archive)}  {archive.name}\n", encoding="utf-8")

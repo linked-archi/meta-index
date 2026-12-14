@@ -6,7 +6,11 @@ GitHub publishes the approved site archive. A dedicated account on the nginx hos
 
 1. With both workflows on `main`, run **Build site artifact** from `main` with exact module commit IDs. Review the successful run and stage its `public/` artifact through preview nginx.
 2. Create a protected `meta-vX.Y.Z` tag at the `meta-index` commit used by the build. Configure a `production` environment to admit release tags and require release approval before publishing.
-3. Run **Publish Meta site release** from that tag with the successful `build_run_id` and `build_attempt`. The release includes the site's archive, its checksum and its signed provenance. The archive carries `public/`, `site.lock.json` and `module-commits.json`.
+3. Run **Publish Meta site release** from that tag with the successful `build_run_id` and `build_attempt`. The release includes the site's archive, its checksum and its signed provenance. The archive carries `public/`, `site.lock.json` and `module-commits.json`. The publish workflow adds `public/release.json`, which names the release, the `meta-index` commit, the build run and each module's commit.
+
+## See which release is served
+
+`https://meta.linked.archi/release.json` names the release the site serves; releases before `meta-v1.0.1` have none. On the host, `readlink /var/lib/meta-pull/current` gives the installed release, and `/var/lib/meta-pull/status.json` the release a rollback returns to (`previous`) and one a rollback left (`held`), which polling does not install again.
 
 ## Set up the host
 
