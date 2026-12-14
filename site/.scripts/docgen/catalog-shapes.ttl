@@ -1,0 +1,105 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix adms:    <http://www.w3.org/ns/adms#> .
+@prefix status:  <http://purl.org/adms/status/> .
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix :        <https://meta.linked.archi/catalog/shapes#> .
+
+# ─────────────────────────────────────────────────────────────────
+# What the generated DCAT catalogue (catalog.ttl) must hold.
+#
+# generate-docs.sh checks the catalogue against these shapes after every run, so a
+# generator change that breaks it fails the run, and the pages job with it. Not
+# published: these describe the generator's output, not a semantic asset.
+# ─────────────────────────────────────────────────────────────────
+
+:CatalogShape
+    a              sh:NodeShape ;
+    sh:targetClass dcat:Catalog ;
+    sh:property    [ sh:path dcterms:title ; sh:minCount 1 ; sh:datatype rdf:langString ] ,
+                   [ sh:path dcterms:modified ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
+                   [ sh:path dcterms:publisher ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+                   [ sh:path dcterms:license ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+                   [ sh:path dcat:themeTaxonomy ; sh:minCount 1 ; sh:class skos:ConceptScheme ] ,
+                   [ sh:path dcat:dataset ; sh:minCount 1 ; sh:class dcat:Dataset ] ;
+.
+
+:DatasetIriShape
+    a              sh:NodeShape ;
+    sh:targetClass dcat:Dataset ;
+    sh:nodeKind    sh:IRI ;
+    sh:pattern     "^https://meta\\.linked\\.archi/[^#]*$" ;
+    sh:message     "A dataset is a document on this site: its IRI has no fragment."@en ;
+.
+
+:MetamodelDatasetShape
+    a              sh:NodeShape ;
+    sh:targetClass dcat:Dataset ;
+    sh:or          (
+        [ sh:not [ sh:path dcterms:conformsTo ; sh:hasValue arch:Metamodel ] ]
+        [ sh:path foaf:primaryTopic ; sh:minCount 1 ; sh:class arch:Metamodel ]
+    ) ;
+    sh:message     "A metamodel manifest's dataset names its arch:Metamodel (foaf:primaryTopic)."@en ;
+.
+
+:DatasetShape
+    a              sh:NodeShape ;
+    sh:targetClass dcat:Dataset ;
+    sh:property    [ sh:path dcterms:title ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ,
+                   [ sh:path dcterms:conformsTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+                   [ sh:path vann:preferredNamespaceUri ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                   [ sh:path dcat:landingPage ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                     sh:pattern "^https://meta\\.linked\\.archi/[^#]*/$" ] ,
+                   [ sh:path dcat:distribution ; sh:minCount 1 ; sh:class dcat:Distribution ] ,
+                   [ sh:path dcat:theme ; sh:maxCount 1 ; sh:class skos:Concept ] ,
+                   [ sh:path dcterms:modified ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
+                   [ sh:path dcterms:license ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+                   [ sh:path adms:status ; sh:maxCount 1 ;
+                     sh:in ( status:Completed status:UnderDevelopment status:Deprecated status:Withdrawn ) ] ;
+    sh:sparql      [
+        a          sh:SPARQLConstraint ;
+        sh:message "A dataset's IRI is its namespace without a trailing '#'."@en ;
+        sh:select  """
+            SELECT $this ?value WHERE {
+                $this <http://purl.org/vocab/vann/preferredNamespaceUri> ?value .
+                FILTER (STR($this) != REPLACE(STR(?value), "#$", ""))
+            }
+        """ ;
+    ] ;
+.
+
+:DistributionShape
+    a              sh:NodeShape ;
+    sh:targetClass dcat:Distribution ;
+    sh:property    [ sh:path dcat:downloadURL ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                     sh:pattern "^https://meta\\.linked\\.archi/[^#]+\\.(ttl|jsonld|owl|nt)$" ;
+                     sh:message "A download URL is a file on this site, with no fragment."@en ] ,
+                   [ sh:path dcat:accessURL ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+                   [ sh:path dcat:mediaType ; sh:minCount 1 ; sh:maxCount 1 ;
+                     sh:in ( <http://www.iana.org/assignments/media-types/text/turtle>
+                             <http://www.iana.org/assignments/media-types/application/ld+json>
+                             <http://www.iana.org/assignments/media-types/application/rdf+xml>
+                             <http://www.iana.org/assignments/media-types/application/n-triples> ) ] ;
+.
+
+:MetamodelShape
+    a                  sh:NodeShape ;
+    sh:targetObjectsOf foaf:primaryTopic ;
+    sh:nodeKind        sh:IRI ;
+    sh:class           arch:Metamodel ;
+    sh:property        [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:datatype rdf:langString ] ;
+.
+
+:ThemeShape
+    a                  sh:NodeShape ;
+    sh:targetObjectsOf dcat:theme ;
+    sh:property        [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:datatype rdf:langString ] ,
+                       [ sh:path skos:notation ; sh:minCount 1 ; sh:maxCount 1 ] ,
+                       [ sh:path skos:inScheme ; sh:hasValue <https://meta.linked.archi/catalog#themes> ] ;
+.

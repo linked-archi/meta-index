@@ -1,0 +1,149 @@
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+
+@prefix togaf:   <https://meta.linked.archi/togaf/onto#> .
+@prefix am:      <https://meta.linked.archi/archimate3/onto#> .
+@prefix am4:     <https://meta.linked.archi/archimate4/onto#> .
+
+<https://meta.linked.archi/crossmappings/togaf-archimate#>
+    a                             owl:Ontology ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/crossmappings/togaf-archimate#" ;
+    vann:preferredNamespacePrefix "togaf-archimate" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                 "Linked.Archi TOGAF to ArchiMate Mappings"@en ;
+    dcterms:description           '''Type-level SKOS mappings from the entity types of the TOGAF Standard, 10th
+Edition Content Metamodel (togaf:) to ArchiMate 3.2 (am:) and ArchiMate 4.0
+(am4:) concepts.
+
+The ArchiMate 3.2 mappings follow the official mapping in the ArchiMate 3.x
+specification:
+  The Open Group, "Mapping of the TOGAF Content Metamodel to ArchiMate"
+  https://pubs.opengroup.org/architecture/archimate3-doc/ch-Mapping-TOGAF-Content-Metamodel.html
+
+The ArchiMate 4.0 mappings extend it with the updated element names of the 4.0
+"Hexagonion" restructuring.'''@en ;
+    dcterms:created               "2026-12-03"^^xsd:date ;
+    dcterms:modified              "2026-12-04"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:replaces              <https://meta.linked.archi/togaf/crossmappings#> ;
+    dcterms:source                <https://pubs.opengroup.org/architecture/archimate3-doc/ch-Mapping-TOGAF-Content-Metamodel.html>,
+                                  <https://pubs.opengroup.org/architecture/archimate4-doc/>,
+                                  <https://pubs.opengroup.org/togaf-standard/architecture-content/content-metamodel.html> ;
+    prov:wasDerivedFrom           <https://pubs.opengroup.org/architecture/archimate3-doc/ch-Mapping-TOGAF-Content-Metamodel.html>,
+                                  <https://pubs.opengroup.org/architecture/archimate4-doc/>,
+                                  <https://pubs.opengroup.org/togaf-standard/architecture-content/content-metamodel.html> ;
+    rdfs:seeAlso                  <https://meta.linked.archi/docs/guide/authoring-crossmappings/> ;
+.
+
+
+# The rows name the entities of the TOGAF Standard, 10th Edition, the namespace the
+# TOGAF manifest lists (togaf:). Its ontology declares no Application Interface,
+# Technology Interface, Platform, Deliverable or Plateau entity, so none of them
+# is mapped here.
+
+#################################################################
+# TOGAF ↔ ArchiMate 3.2
+#################################################################
+#
+# Derived from the official mapping in:
+#   ArchiMate 3.x Specification, Appendix C —
+#   "Mapping of the TOGAF Content Metamodel to ArchiMate"
+#   https://pubs.opengroup.org/architecture/archimate3-doc/ch-Mapping-TOGAF-Content-Metamodel.html
+
+## Motivation
+togaf:Principle              skos:closeMatch    am:Principle .
+togaf:Driver                 skos:closeMatch    am:Driver .
+togaf:Goal                   skos:closeMatch    am:Goal .
+togaf:Objective              skos:closeMatch    am:Outcome .
+togaf:Requirement            skos:closeMatch    am:Requirement .
+togaf:Constraint             skos:closeMatch    am:Constraint .
+
+## Business Architecture
+togaf:OrganizationUnit       skos:closeMatch    am:BusinessActor .
+togaf:Actor                  skos:closeMatch    am:BusinessActor .
+togaf:Role                   skos:closeMatch    am:BusinessRole .
+togaf:BusinessService        skos:closeMatch    am:BusinessService .
+togaf:Function               skos:closeMatch    am:BusinessFunction .
+togaf:Process                skos:closeMatch    am:BusinessProcess .
+togaf:Event                  skos:closeMatch    am:BusinessEvent .
+togaf:Product                skos:closeMatch    am:Product .
+togaf:Contract               skos:closeMatch    am:Contract .
+togaf:Location               skos:closeMatch    am:Location .
+togaf:Capability             skos:closeMatch    am:Capability .
+
+## Data Architecture
+togaf:DataEntity             skos:closeMatch    am:BusinessObject .
+togaf:LogicalDataComponent   skos:closeMatch    am:DataObject .
+togaf:PhysicalDataComponent  skos:closeMatch    am:DataObject .
+
+## Application Architecture
+togaf:LogicalApplicationComponent   skos:closeMatch    am:ApplicationComponent .
+togaf:PhysicalApplicationComponent  skos:closeMatch    am:ApplicationComponent .
+togaf:ApplicationService            skos:closeMatch    am:ApplicationService .
+
+## Technology Architecture
+togaf:LogicalTechnologyComponent    skos:closeMatch    am:Node .
+togaf:PhysicalTechnologyComponent   skos:closeMatch    am:Node .
+togaf:TechnologyService             skos:closeMatch    am:TechnologyService .
+
+## Implementation & Migration
+togaf:WorkPackage            skos:closeMatch    am:WorkPackage .
+togaf:Gap                    skos:closeMatch    am:Gap .
+
+
+#################################################################
+# TOGAF ↔ ArchiMate 4.0
+#################################################################
+#
+# Extended from the official 3.x mapping, updated for ArchiMate 4.0
+# domain-based restructuring. In 4.0, per-layer behavior elements
+# are merged into single cross-domain elements (Process, Function,
+# Event, Service) and Role/Collaboration become Common Domain.
+
+## Motivation
+togaf:Principle              skos:closeMatch    am4:Principle .
+togaf:Driver                 skos:closeMatch    am4:Driver .
+togaf:Goal                   skos:closeMatch    am4:Goal .
+togaf:Objective              skos:closeMatch    am4:Outcome .
+togaf:Requirement            skos:closeMatch    am4:Requirement .
+togaf:Constraint             skos:relatedMatch  am4:Requirement .
+
+## Business Architecture
+togaf:OrganizationUnit       skos:closeMatch    am4:BusinessActor .
+togaf:Actor                  skos:closeMatch    am4:BusinessActor .
+togaf:Role                   skos:closeMatch    am4:Role .
+togaf:BusinessService        skos:closeMatch    am4:Service .
+togaf:Function               skos:closeMatch    am4:Function .
+togaf:Process                skos:closeMatch    am4:Process .
+togaf:Event                  skos:closeMatch    am4:Event .
+togaf:Product                skos:closeMatch    am4:Product .
+togaf:Location               skos:closeMatch    am4:Location .
+togaf:Capability             skos:closeMatch    am4:Capability .
+
+## Data Architecture
+togaf:DataEntity             skos:closeMatch    am4:BusinessObject .
+togaf:LogicalDataComponent   skos:closeMatch    am4:DataObject .
+togaf:PhysicalDataComponent  skos:closeMatch    am4:DataObject .
+
+## Application Architecture
+togaf:LogicalApplicationComponent   skos:closeMatch    am4:ApplicationComponent .
+togaf:PhysicalApplicationComponent  skos:closeMatch    am4:ApplicationComponent .
+togaf:ApplicationService            skos:closeMatch    am4:Service .
+
+## Technology Architecture
+togaf:LogicalTechnologyComponent    skos:closeMatch    am4:Node .
+togaf:PhysicalTechnologyComponent   skos:closeMatch    am4:Node .
+togaf:TechnologyService             skos:closeMatch    am4:Service .
+
+## Implementation & Migration
+togaf:WorkPackage            skos:closeMatch    am4:WorkPackage .

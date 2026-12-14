@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?><svg role="img" aria-label="Before and After Linked.Archi — Architecture Practice Transformation" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 820 341"><svg class="d2-3444607807 d2-svg" width="820" height="341" viewBox="-21 -21 820 341"><rect x="-21.000000" y="-21.000000" width="820.000000" height="341.000000" rx="0.000000" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><title>Before and After Linked.Archi — Architecture Practice Transformation</title><desc>Comparison diagram: without Linked.Archi, research takes days per question, governance is quarterly and manual, documentation is always outdated and AI has no structured context; with architecture formalized as a knowledge graph, SPARQL answers in seconds, SHACL validation runs continuously in CI/CD, deliverable templates describe documents as queries over the model, and the agent skills answer with the evidence attached.</desc><style type="text/css"><![CDATA[
+.d2-3444607807 .text-bold {
+	font-family: "d2-3444607807-font-bold";
+}
+@font-face {
+	font-family: d2-3444607807-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-3444607807 .fill-N1{fill:#0A0F25;}
+		.d2-3444607807 .fill-N2{fill:#676C7E;}
+		.d2-3444607807 .fill-N3{fill:#9499AB;}
+		.d2-3444607807 .fill-N4{fill:#CFD2DD;}
+		.d2-3444607807 .fill-N5{fill:#DEE1EB;}
+		.d2-3444607807 .fill-N6{fill:#EEF1F8;}
+		.d2-3444607807 .fill-N7{fill:#FFFFFF;}
+		.d2-3444607807 .fill-B1{fill:#0D32B2;}
+		.d2-3444607807 .fill-B2{fill:#0D32B2;}
+		.d2-3444607807 .fill-B3{fill:#E3E9FD;}
+		.d2-3444607807 .fill-B4{fill:#E3E9FD;}
+		.d2-3444607807 .fill-B5{fill:#EDF0FD;}
+		.d2-3444607807 .fill-B6{fill:#F7F8FE;}
+		.d2-3444607807 .fill-AA2{fill:#4A6FF3;}
+		.d2-3444607807 .fill-AA4{fill:#EDF0FD;}
+		.d2-3444607807 .fill-AA5{fill:#F7F8FE;}
+		.d2-3444607807 .fill-AB4{fill:#EDF0FD;}
+		.d2-3444607807 .fill-AB5{fill:#F7F8FE;}
+		.d2-3444607807 .stroke-N1{stroke:#0A0F25;}
+		.d2-3444607807 .stroke-N2{stroke:#676C7E;}
+		.d2-3444607807 .stroke-N3{stroke:#9499AB;}
+		.d2-3444607807 .stroke-N4{stroke:#CFD2DD;}
+		.d2-3444607807 .stroke-N5{stroke:#DEE1EB;}
+		.d2-3444607807 .stroke-N6{stroke:#EEF1F8;}
+		.d2-3444607807 .stroke-N7{stroke:#FFFFFF;}
+		.d2-3444607807 .stroke-B1{stroke:#0D32B2;}
+		.d2-3444607807 .stroke-B2{stroke:#0D32B2;}
+		.d2-3444607807 .stroke-B3{stroke:#E3E9FD;}
+		.d2-3444607807 .stroke-B4{stroke:#E3E9FD;}
+		.d2-3444607807 .stroke-B5{stroke:#EDF0FD;}
+		.d2-3444607807 .stroke-B6{stroke:#F7F8FE;}
+		.d2-3444607807 .stroke-AA2{stroke:#4A6FF3;}
+		.d2-3444607807 .stroke-AA4{stroke:#EDF0FD;}
+		.d2-3444607807 .stroke-AA5{stroke:#F7F8FE;}
+		.d2-3444607807 .stroke-AB4{stroke:#EDF0FD;}
+		.d2-3444607807 .stroke-AB5{stroke:#F7F8FE;}
+		.d2-3444607807 .background-color-N1{background-color:#0A0F25;}
+		.d2-3444607807 .background-color-N2{background-color:#676C7E;}
+		.d2-3444607807 .background-color-N3{background-color:#9499AB;}
+		.d2-3444607807 .background-color-N4{background-color:#CFD2DD;}
+		.d2-3444607807 .background-color-N5{background-color:#DEE1EB;}
+		.d2-3444607807 .background-color-N6{background-color:#EEF1F8;}
+		.d2-3444607807 .background-color-N7{background-color:#FFFFFF;}
+		.d2-3444607807 .background-color-B1{background-color:#0D32B2;}
+		.d2-3444607807 .background-color-B2{background-color:#0D32B2;}
+		.d2-3444607807 .background-color-B3{background-color:#E3E9FD;}
+		.d2-3444607807 .background-color-B4{background-color:#E3E9FD;}
+		.d2-3444607807 .background-color-B5{background-color:#EDF0FD;}
+		.d2-3444607807 .background-color-B6{background-color:#F7F8FE;}
+		.d2-3444607807 .background-color-AA2{background-color:#4A6FF3;}
+		.d2-3444607807 .background-color-AA4{background-color:#EDF0FD;}
+		.d2-3444607807 .background-color-AA5{background-color:#F7F8FE;}
+		.d2-3444607807 .background-color-AB4{background-color:#EDF0FD;}
+		.d2-3444607807 .background-color-AB5{background-color:#F7F8FE;}
+		.d2-3444607807 .color-N1{color:#0A0F25;}
+		.d2-3444607807 .color-N2{color:#676C7E;}
+		.d2-3444607807 .color-N3{color:#9499AB;}
+		.d2-3444607807 .color-N4{color:#CFD2DD;}
+		.d2-3444607807 .color-N5{color:#DEE1EB;}
+		.d2-3444607807 .color-N6{color:#EEF1F8;}
+		.d2-3444607807 .color-N7{color:#FFFFFF;}
+		.d2-3444607807 .color-B1{color:#0D32B2;}
+		.d2-3444607807 .color-B2{color:#0D32B2;}
+		.d2-3444607807 .color-B3{color:#E3E9FD;}
+		.d2-3444607807 .color-B4{color:#E3E9FD;}
+		.d2-3444607807 .color-B5{color:#EDF0FD;}
+		.d2-3444607807 .color-B6{color:#F7F8FE;}
+		.d2-3444607807 .color-AA2{color:#4A6FF3;}
+		.d2-3444607807 .color-AA4{color:#EDF0FD;}
+		.d2-3444607807 .color-AA5{color:#F7F8FE;}
+		.d2-3444607807 .color-AB4{color:#EDF0FD;}
+		.d2-3444607807 .color-AB5{color:#F7F8FE;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-darker-d2-3444607807);mix-blend-mode:lighten}.sketch-overlay-B2{fill:url(#streaks-darker-d2-3444607807);mix-blend-mode:lighten}.sketch-overlay-B3{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-B4{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-B5{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-B6{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-AA2{fill:url(#streaks-dark-d2-3444607807);mix-blend-mode:overlay}.sketch-overlay-AA4{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-AA5{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-AB4{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-AB5{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-N1{fill:url(#streaks-darker-d2-3444607807);mix-blend-mode:lighten}.sketch-overlay-N2{fill:url(#streaks-dark-d2-3444607807);mix-blend-mode:overlay}.sketch-overlay-N3{fill:url(#streaks-normal-d2-3444607807);mix-blend-mode:color-burn}.sketch-overlay-N4{fill:url(#streaks-normal-d2-3444607807);mix-blend-mode:color-burn}.sketch-overlay-N5{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-N6{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.sketch-overlay-N7{fill:url(#streaks-bright-d2-3444607807);mix-blend-mode:darken}.light-code{display: block}.dark-code{display: none}]]></style><g class="YmVmb3Jl"><g class="shape" ><rect x="0.000000" y="0.000000" width="279.000000" height="299.000000" rx="8.000000" stroke="#c62828" fill="#fce4ec" style="stroke-width:2;" /></g><text x="139.500000" y="21.000000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">Without</text></g><g class="YXJyb3c="><g class="shape" ><rect x="287.000000" y="0.000000" width="145.000000" height="299.000000" rx="8.000000" stroke="#e0e0e0" fill="#fafafa" style="stroke-width:2;" /></g><text x="359.500000" y="141.000000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px"><tspan x="359.500000" dy="0.000000">→</tspan><tspan x="359.500000" dy="14.333333">formalize as</tspan><tspan x="359.500000" dy="14.333333">knowledge graph</tspan></text></g><g class="YWZ0ZXI="><g class="shape" ><rect x="440.000000" y="0.000000" width="338.000000" height="299.000000" rx="8.000000" stroke="#2e7d32" fill="#e8f5e9" style="stroke-width:2;" /></g><text x="609.000000" y="21.000000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">With Linked.Archi</text></g><g class="YmVmb3JlLkIx"><g class="shape" ><rect x="4.000000" y="31.000000" width="271.000000" height="63.000000" rx="5.000000" stroke="#e0e0e0" fill="#ffffff" style="stroke-width:2;" /></g><text x="139.500000" y="67.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Manual research — days per question</text></g><g class="YmVmb3JlLkIy"><g class="shape" ><rect x="4.000000" y="98.000000" width="271.000000" height="63.000000" rx="5.000000" stroke="#e0e0e0" fill="#ffffff" style="stroke-width:2;" /></g><text x="139.500000" y="134.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Governance — quarterly, manual</text></g><g class="YmVmb3JlLkIz"><g class="shape" ><rect x="4.000000" y="165.000000" width="271.000000" height="63.000000" rx="5.000000" stroke="#e0e0e0" fill="#ffffff" style="stroke-width:2;" /></g><text x="139.500000" y="201.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Documentation — always outdated</text></g><g class="YmVmb3JlLkI0"><g class="shape" ><rect x="4.000000" y="232.000000" width="271.000000" height="63.000000" rx="5.000000" stroke="#e0e0e0" fill="#ffffff" style="stroke-width:2;" /></g><text x="139.500000" y="268.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">AI — no structured context</text></g><g class="YWZ0ZXIuQTE="><g class="shape" ><rect x="444.000000" y="31.000000" width="330.000000" height="63.000000" rx="5.000000" stroke="#e0e0e0" fill="#ffffff" style="stroke-width:2;" /></g><text x="609.000000" y="67.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">SPARQL queries — seconds per question</text></g><g class="YWZ0ZXIuQTI="><g class="shape" ><rect x="444.000000" y="98.000000" width="330.000000" height="63.000000" rx="5.000000" stroke="#e0e0e0" fill="#ffffff" style="stroke-width:2;" /></g><text x="609.000000" y="134.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">SHACL validation — continuous, in CI/CD</text></g><g class="YWZ0ZXIuQTM="><g class="shape" ><rect x="444.000000" y="165.000000" width="330.000000" height="63.000000" rx="5.000000" stroke="#e0e0e0" fill="#ffffff" style="stroke-width:2;" /></g><text x="609.000000" y="201.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Deliverable templates — documents as queries</text></g><g class="YWZ0ZXIuQTQ="><g class="shape" ><rect x="444.000000" y="232.000000" width="330.000000" height="63.000000" rx="5.000000" stroke="#e0e0e0" fill="#ffffff" style="stroke-width:2;" /></g><text x="609.000000" y="268.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Agent skills — answers with evidence</text></g><mask id="d2-3444607807" maskUnits="userSpaceOnUse" x="-21" y="-21" width="820" height="341">
+<rect x="-21" y="-21" width="820" height="341" fill="white"></rect>
+
+</mask></svg></svg>

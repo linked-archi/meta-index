@@ -1,0 +1,105 @@
+        <div class="intro" style="margin-bottom:2rem;line-height:1.6;">
+            <p>Generated documentation for all semantic assets in the Linked.Archi meta repository.</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="assetSearch" placeholder="Search ontologies, taxonomies, shapes…" autocomplete="off">
+        </div>
+
+        <div class="view-toggle" style="margin-bottom:1.5rem;">
+            <button class="active" onclick="showIndexView('cards')">Cards</button>
+            <button onclick="showIndexView('list')">List</button>
+        </div>
+
+        <!-- Card view -->
+        <div id="idx-cards">
+        {{#each sections}}
+        <div class="section">
+            <h2>{{typeLabel}}</h2>
+            <div class="card-grid">
+                {{#each entries}}
+                <div class="card" style="max-height:160px;overflow:hidden;position:relative;transition:max-height 0.3s ease;" onclick="this.style.maxHeight=this.style.maxHeight==='160px'?'none':'160px'">
+                    <h3><a href="{{namespaceUri}}" onclick="event.stopPropagation()">{{title}}</a></h3>
+                    <div class="ns">{{namespaceUri}}</div>
+                    {{#if description}}<div class="desc" style="margin-top:0.3rem;">{{description}}</div>{{/if}}
+                </div>
+                {{/each}}
+            </div>
+        </div>
+        {{/each}}
+        </div>
+
+        <!-- List view -->
+        <div id="idx-list" style="display:none;">
+        {{#each sections}}
+        <div class="section">
+            <h2>{{typeLabel}}</h2>
+            <table class="constraints">
+                <tr><th>Asset</th><th>Description</th><th>IRI</th></tr>
+                {{#each entries}}
+                <tr>
+                    <td><a href="{{namespaceUri}}">{{title}}</a></td>
+                    <td style="font-size:0.82rem;color:#555;">{{description}}</td>
+                    <td style="font-family:monospace;font-size:0.78rem;color:#777;">{{namespaceUri}}</td>
+                </tr>
+                {{/each}}
+            </table>
+        </div>
+        {{/each}}
+        </div>
+
+        <script>
+        function showIndexView(view) {
+            document.getElementById('idx-cards').style.display = view === 'cards' ? 'block' : 'none';
+            document.getElementById('idx-list').style.display = view === 'list' ? 'block' : 'none';
+            document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Client-side search
+        (function() {
+            var searchInput = document.getElementById('assetSearch');
+            if (!searchInput) return;
+
+            searchInput.addEventListener('input', function() {
+                var term = this.value.toLowerCase().trim();
+
+                // Filter cards
+                document.querySelectorAll('#idx-cards .card').forEach(function(card) {
+                    if (!term) {
+                        card.style.display = '';
+                    } else {
+                        var text = card.textContent.toLowerCase();
+                        card.style.display = text.includes(term) ? '' : 'none';
+                    }
+                });
+
+                // Filter table rows (skip header rows)
+                document.querySelectorAll('#idx-list table.constraints tr').forEach(function(row) {
+                    if (row.querySelector('th')) return; // skip header
+                    if (!term) {
+                        row.style.display = '';
+                    } else {
+                        var text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(term) ? '' : 'none';
+                    }
+                });
+
+                // Hide empty sections (card view)
+                document.querySelectorAll('#idx-cards .section').forEach(function(section) {
+                    var cards = section.querySelectorAll('.card');
+                    var anyVisible = false;
+                    cards.forEach(function(c) { if (c.style.display !== 'none') anyVisible = true; });
+                    section.style.display = (cards.length === 0 || anyVisible) ? '' : 'none';
+                });
+
+                // Hide empty sections (list view)
+                document.querySelectorAll('#idx-list .section').forEach(function(section) {
+                    var rows = section.querySelectorAll('table.constraints tr:not(:first-child)');
+                    var anyVisible = false;
+                    rows.forEach(function(r) { if (r.style.display !== 'none') anyVisible = true; });
+                    section.style.display = (rows.length === 0 || anyVisible) ? '' : 'none';
+                });
+            });
+        })();
+        </script>

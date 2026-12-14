@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ArchiMate 3.2 to ArchiMate 4 headline comparison" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7fbff"></stop>
+      <stop offset="0.48" stop-color="#ffffff"></stop>
+      <stop offset="1" stop-color="#dff7f4"></stop>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#2e827d"></stop>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0b2a3a" flood-opacity="0.16"></feDropShadow>
+    </filter>
+    <filter id="smallShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0b2a3a" flood-opacity="0.16"></feDropShadow>
+    </filter>
+    <style>
+      .title { font-family: Inter, Aptos, Segoe UI, Arial, sans-serif; font-weight: 900; letter-spacing: 2px; fill: #082a55; }
+      .title-green { fill: #06513c; }
+      .num { font-family: Inter, Aptos, Segoe UI, Arial, sans-serif; font-weight: 900; fill: #082a55; }
+      .num-green { fill: #06513c; }
+      .label { font-family: Inter, Aptos, Segoe UI, Arial, sans-serif; font-size: 30px; font-weight: 700; fill: #0a2d5a; }
+      .metric { font-family: Inter, Aptos, Segoe UI, Arial, sans-serif; font-size: 22px; font-weight: 800; fill: #12345b; }
+      .bottomWord { font-family: Inter, Aptos, Segoe UI, Arial, sans-serif; font-size: 40px; font-weight: 900; fill: #082a55; }
+      .bottomWord.green { fill: #075941; }
+      .bottomWord.purple { fill: #5e4799; }
+      .domain-label { font-family: Inter, Aptos, Segoe UI, Arial, sans-serif; font-size: 11px; text-anchor: middle; fill: #333; font-weight: 600; }
+      .line { stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .dash { stroke-dasharray: 8 7; }
+      .verticalTagText { font-family: Inter, Aptos, Segoe UI, Arial, sans-serif; font-size: 24px; font-weight: 800; fill: #5A3EA8; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"></rect>
+  <path d="M1180 60C1370 115 1510 270 1550 460" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"></path>
+  <path d="M1130 80C1330 180 1490 340 1540 650" fill="none" stroke="#95d4ce" stroke-width="2" opacity="0.25"></path>
+  <path d="M50 95C220 20 390 40 570 120" fill="none" stroke="#c7ddec" stroke-width="2" opacity="0.35"></path>
+
+  <text x="125" y="115" class="title" font-size="78">ARCHIMATE®</text>
+  <text x="310" y="260" class="num" font-size="132">3.2</text>
+  <text x="910" y="115" class="title title-green" font-size="78">ARCHIMATE®</text>
+  <text x="1125" y="260" class="num num-green" font-size="132">4</text>
+
+  <!-- Left vertical labels -->
+  <g transform="translate(50,310)" color="#082a55">
+    <g transform="translate(0,0)">
+      <path class="line" d="M18 35a24 24 0 1 0 24-24"></path>
+      <path class="line" d="M42 11l12-8M42 11l-2-14M42 11l14 2"></path>
+      <circle cx="18" cy="35" r="8" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+      <text x="70" y="28" class="label">Strategy</text>
+      <text x="70" y="61" class="label">Layer</text>
+    </g>
+    <g transform="translate(0,95)">
+      <circle cx="28" cy="18" r="13" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+      <path class="line" d="M8 65c2-22 10-34 20-34s18 12 20 34"></path>
+      <text x="70" y="28" class="label">Business</text>
+      <text x="70" y="61" class="label">Layer</text>
+    </g>
+    <g transform="translate(0,190)">
+      <rect x="9" y="8" width="38" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"></rect>
+      <path class="line" d="M28 38v18M17 56h22"></path>
+      <text x="70" y="28" class="label">Application</text>
+      <text x="70" y="61" class="label">Layer</text>
+    </g>
+    <g transform="translate(0,285)">
+      <ellipse cx="28" cy="14" rx="20" ry="9" fill="none" stroke="currentColor" stroke-width="2.2"></ellipse>
+      <path class="line" d="M8 14v40c0 5 9 9 20 9s20-4 20-9V14"></path>
+      <text x="70" y="28" class="label">Technology</text>
+      <text x="70" y="61" class="label">Layer</text>
+    </g>
+    <g transform="translate(0,380)" color="#D07A8A">
+      <path class="line" d="M8 18h42M38 6l14 12-14 12M50 49H8M20 37L6 49l14 12"></path>
+      <text x="70" y="28" class="label" fill="#C86B7C">Implementation</text>
+      <text x="70" y="61" class="label" fill="#C86B7C">&amp; Migration Layer</text>
+    </g>
+  </g>
+
+  <!-- Left layered 3.2 diagram -->
+  <g transform="translate(240,300)" filter="url(#softShadow)">
+    <g transform="translate(0,0)">
+      <polygon points="95,0 465,0 430,82 35,82" fill="#FFF2BD" stroke="#F1B500" stroke-width="2"></polygon>
+      <g stroke="#B78200" stroke-width="2" fill="none">
+        <rect x="150" y="26" width="70" height="28" rx="6"></rect>
+        <rect x="300" y="34" width="80" height="28" rx="6"></rect>
+        <path class="dash" d="M220 40H300M340 62v30"></path>
+      </g>
+    </g>
+
+    <g transform="translate(0,95)">
+      <polygon points="95,0 465,0 430,82 35,82" fill="#FFF0A8" stroke="#E5B400" stroke-width="2"></polygon>
+      <g stroke="#A27700" stroke-width="2" fill="none">
+        <rect x="120" y="27" width="70" height="27" rx="6"></rect>
+        <rect x="245" y="32" width="75" height="28" rx="6"></rect>
+        <rect x="380" y="24" width="62" height="28" rx="14"></rect>
+        <path class="dash" d="M190 40H245M320 46H380"></path>
+      </g>
+    </g>
+
+    <g transform="translate(0,190)">
+      <polygon points="95,0 465,0 430,82 35,82" fill="#D6EAFF" stroke="#2D89E5" stroke-width="2"></polygon>
+      <g stroke="#1C5FA7" stroke-width="2" fill="none">
+        <rect x="90" y="30" width="95" height="28" rx="6"></rect>
+        <rect x="240" y="22" width="90" height="34" rx="6"></rect>
+        <rect x="390" y="40" width="60" height="28" rx="6"></rect>
+        <path class="dash" d="M185 44H240M330 39H390"></path>
+      </g>
+    </g>
+
+    <g transform="translate(0,285)">
+      <polygon points="95,0 465,0 430,82 35,82" fill="#DDF2D6" stroke="#4AA564" stroke-width="2"></polygon>
+      <g stroke="#2D743C" stroke-width="2" fill="none">
+        <path d="M100 45l32-18 33 18-33 18zM132 27v36"></path>
+        <rect x="240" y="27" width="70" height="35" rx="8"></rect>
+        <circle cx="365" cy="40" r="17"></circle>
+        <circle cx="430" cy="40" r="17"></circle>
+        <path d="M310 45h38M382 40h31"></path>
+      </g>
+    </g>
+
+    <g transform="translate(0,380)">
+      <polygon points="95,0 465,0 430,82 35,82" fill="#FFE0E0" stroke="#D07A8A" stroke-width="2"></polygon>
+      <g stroke="#B05E71" stroke-width="2" fill="none">
+        <rect x="100" y="30" width="90" height="26" rx="6"></rect>
+        <rect x="260" y="28" width="100" height="30" rx="6"></rect>
+        <rect x="415" y="24" width="65" height="28" rx="6"></rect>
+        <path class="dash" d="M190 43H260M360 43H415"></path>
+      </g>
+    </g>
+  </g>
+
+  <!-- Vertical Motivation layer, styled as a side layer of the 3.2 stack -->
+  <g transform="translate(676,300)" filter="url(#softShadow)">
+    <polygon points="45,0 0,92 0,462 45,360" fill="#CBCBFF" stroke="#7B61C7" stroke-width="2"></polygon>
+
+    <g stroke="#5A3EA8" stroke-width="2" fill="none" opacity="0.85">
+      <circle cx="31" cy="95" r="13"></circle>
+      <circle cx="31" cy="95" r="5"></circle>
+      <path d="M31 75v-10M31 115v10M12 95H4M58 95h8"></path>
+
+      <circle cx="31" cy="220" r="13"></circle>
+      <circle cx="31" cy="220" r="5"></circle>
+      <path d="M31 200v-10M31 240v10M12 220H4M58 220h8"></path>
+
+      <circle cx="31" cy="345" r="13"></circle>
+      <circle cx="31" cy="345" r="5"></circle>
+      <path d="M31 325v-10M31 365v10M12 345H4M58 345h8"></path>
+    </g>
+
+    <text x="33" y="234" text-anchor="middle" class="verticalTagText" transform="rotate(-90 33 234)">Motivation Layer</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M705 410h80v-70l120 130-120 130v-72h-80z" fill="url(#arrowGrad)" opacity="0.82" filter="url(#smallShadow)"></path>
+
+  <!-- Right ArchiMate 4 hexagonion -->
+  <g transform="translate(900,255) scale(0.88)" filter="url(#softShadow)">
+    <polygon points="50,270 175,53 425,53 550,270 425,487 175,487" fill="#FFE0E0" stroke="#333" stroke-width="1.5"></polygon>
+    <polygon points="100,270 200,97 400,97 370,149 230,149 160,270" fill="#FFFFB5" stroke="#333" stroke-width="1.2"></polygon>
+    <text x="285" y="125" class="domain-label">Business</text>
+
+    <polygon points="400,97 500,270 400,443 370,391 440,270 370,149" fill="#AFFFFF" stroke="#333" stroke-width="1.2"></polygon>
+    <text x="450" y="230" class="domain-label" transform="rotate(60, 450, 230)">Application</text>
+
+    <polygon points="400,443 200,443 100,270 160,270 230,391 370,391" fill="#AFFFAF" stroke="#333" stroke-width="1.2"></polygon>
+    <text x="300" y="420" class="domain-label">Technology</text>
+
+    <text x="300" y="480" class="domain-label">Implementation &amp; Migration</text>
+
+    <polygon points="160,270 230,149 370,149 440,270 370,391 230,391" fill="#E5DFD3" stroke="#333" stroke-width="1.5"></polygon>
+    <text x="300" y="385" class="domain-label">Common</text>
+
+    <polygon points="205,270 253,187 347,187 395,270 347,353 253,353" fill="#F5DEAA" stroke="#333" stroke-width="1.5"></polygon>
+    <text x="300" y="347" class="domain-label">Strategy</text>
+
+    <polygon points="245,270 273,222 327,222 355,270 327,318 273,318" fill="#CBCBFF" stroke="#333" stroke-width="1.8"></polygon>
+    <text x="300" y="274" class="domain-label">Motivation</text>
+  </g>
+
+  <!-- Metrics -->
+  <g transform="translate(760,570)">
+    <circle cx="7" cy="47" r="38" fill="#ecf4ff" stroke="#5076a9" stroke-width="2"></circle>
+    <text x="7" y="59" text-anchor="middle" class="num" font-size="42">60</text>
+  </g>
+
+  <g transform="translate(860,570)">
+    <circle cx="47" cy="47" r="38" fill="#effbf6" stroke="#4a9b86" stroke-width="2"></circle>
+    <text x="47" y="59" text-anchor="middle" class="num num-green" font-size="42">42</text>
+    <rect x="-115" y="100" width="190" height="48" rx="12" fill="#f8fffc" stroke="#77b5a6"></rect>
+    <text x="-65" y="130" class="metric" fill="#075941">Elements</text>
+  </g>
+
+  <!-- Bottom words -->
+  <g transform="translate(55,820)">
+    <rect x="0" y="0" width="1490" height="70" rx="22" fill="#ffffff" opacity="0.76" filter="url(#smallShadow)"></rect>
+
+    <g transform="translate(165,10)">
+      <circle cx="25" cy="25" r="25" fill="#0b4d75"></circle>
+      <path d="M13 25l8 9 18-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+      <text x="80" y="39" class="bottomWord">Simpler</text>
+    </g>
+
+    <line x1="520" y1="15" x2="520" y2="55" stroke="#a8b7c4"></line>
+
+    <g transform="translate(610,10)">
+      <circle cx="25" cy="25" r="25" fill="#08704f"></circle>
+      <path d="M25 8c-8 0-10 8-6 13-7-1-11 7-5 12-3 6 4 13 11 8 7 5 14-2 11-8 6-5 2-13-5-12 4-5 2-13-6-13z" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M25 8v34" stroke="#fff" stroke-width="3"></path>
+      <text x="80" y="39" class="bottomWord green">Smarter</text>
+    </g>
+
+    <line x1="960" y1="15" x2="960" y2="55" stroke="#a8b7c4"></line>
+
+    <g transform="translate(1035,10)">
+      <circle cx="25" cy="25" r="25" fill="#6e5bb3"></circle>
+      <path d="M9 18c11 8 21-8 32 0M9 28c11 8 21-8 32 0M9 38c11 8 21-8 32 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"></path>
+      <text x="80" y="39" class="bottomWord purple">Smoother</text>
+    </g>
+  </g>
+</svg>

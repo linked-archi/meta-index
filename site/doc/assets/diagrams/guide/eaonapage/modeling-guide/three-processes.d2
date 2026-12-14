@@ -1,0 +1,12 @@
+# title: The Three EA Processes
+# desc: The three core EA on a Page processes — Strategic Planning, Technology Optimization, and Initiative Delivery — and how they guide and constrain each other.
+
+direction: right
+
+sp: "Strategic Planning\n(Considerations + Visions)" { style.fill: "#4A90D9"; style.font-color: "#ffffff"; style.border-radius: 8; style.font-size: 15 }
+to: "Technology Optimization\n(Standards + Landscapes)" { style.fill: "#7BC67B"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 15 }
+id: "Initiative Delivery\n(Outlines + Designs)" { style.fill: "#E8A838"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 15 }
+
+sp -> to: guides { style.stroke-width: 2 }
+sp -> id: guides { style.stroke-width: 2 }
+to -> id: constrains { style.stroke-width: 2 }

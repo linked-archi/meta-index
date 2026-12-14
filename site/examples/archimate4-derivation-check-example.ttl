@@ -1,0 +1,70 @@
+@prefix am4:      <https://meta.linked.archi/archimate4/onto#> .
+@prefix am4deriv: <https://meta.linked.archi/archimate4/derivation#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix :         <https://meta.linked.archi/examples/archimate4-derivation-check/> .
+
+#################################################################
+# Checking derivations against Appendix B.4
+#
+# Derivations as something other than the derivation rules might
+# record them — a qualified relationship with an
+# am4deriv:derivationCertainty, its premises and the derivation
+# activity that generated it, its rule as the plan — for the
+# validation shape am4deriv:DerivationRestrictions
+# (archimate4-derivation-rules.ttl). Three that B.4 rules out, which
+# it must report, as listed in
+# archimate4-derivation-check-example.expected.tsv, and three it must
+# not: through a junction, a specialization between passive
+# structure, and a realization from Core to Motivation.
+#
+# No owl:Ontology header: this is preset data, not a published asset.
+#################################################################
+
+## Ruled out: between passive structure, only realization or association.
+:contract a am4:BusinessObject . :clause a am4:BusinessObject . :term a am4:BusinessObject .
+:contractClause a am4:Composition ; arch:source :contract ; arch:target :clause .
+:clauseTerm a am4:Composition ; arch:source :clause ; arch:target :term .
+:passiveComposition a am4:Composition ; arch:source :contract ; arch:target :term ;
+    am4deriv:derivationCertainty am4deriv:Valid ; prov:wasDerivedFrom :contractClause , :clauseTerm ;
+    prov:wasGeneratedBy [ a prov:Activity ; prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan am4deriv:DR2 ] ] .
+
+## Ruled out: from Motivation to Core, only association.
+:growth a am4:Goal . :marketShare a am4:Outcome . :sales a am4:Process .
+:growthShare a am4:Realization ; arch:source :growth ; arch:target :marketShare .
+:shareSales a am4:Serving ; arch:source :marketShare ; arch:target :sales .
+:motivationServing a am4:Serving ; arch:source :growth ; arch:target :sales ;
+    am4deriv:derivationCertainty am4deriv:Valid ; prov:wasDerivedFrom :growthShare , :shareSales ;
+    prov:wasGeneratedBy [ a prov:Activity ; prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan am4deriv:DR3 ] ] .
+
+## Ruled out: through an element of a domain neither end is in — Core to Core through Strategy.
+:crm a am4:ApplicationComponent . :selling a am4:Capability . :order a am4:Process .
+:crmSelling a am4:Realization ; arch:source :crm ; arch:target :selling .
+:sellingOrder a am4:Serving ; arch:source :selling ; arch:target :order .
+:throughStrategy a am4:Serving ; arch:source :crm ; arch:target :order ;
+    am4deriv:derivationCertainty am4deriv:Valid ; prov:wasDerivedFrom :crmSelling , :sellingOrder ;
+    prov:wasGeneratedBy [ a prov:Activity ; prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan am4deriv:DR3 ] ] .
+
+## Allowed: through a junction, which is in no domain — Motivation to Motivation.
+:security a am4:Requirement . :both a am4:AndJunction . :trust a am4:Goal .
+:securityBoth a am4:Realization ; arch:source :security ; arch:target :both .
+:bothTrust a am4:Realization ; arch:source :both ; arch:target :trust .
+:throughJunction a am4:Realization ; arch:source :security ; arch:target :trust ;
+    am4deriv:derivationCertainty am4deriv:Valid ; prov:wasDerivedFrom :securityBoth , :bothTrust ;
+    prov:wasGeneratedBy [ a prov:Activity ; prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan am4deriv:DR2 ] ] .
+
+## Allowed: a specialization between passive structure, to which B.4 is not applied.
+:invoice a am4:BusinessObject . :bill a am4:BusinessObject . :document a am4:BusinessObject .
+:invoiceBill a am4:Specialization ; arch:source :invoice ; arch:target :bill .
+:billDocument a am4:Specialization ; arch:source :bill ; arch:target :document .
+:passiveSpecialization a am4:Specialization ; arch:source :invoice ; arch:target :document ;
+    am4deriv:derivationCertainty am4deriv:Valid ; prov:wasDerivedFrom :invoiceBill , :billDocument ;
+    prov:wasGeneratedBy [ a prov:Activity ; prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan am4deriv:DR1 ] ] .
+
+## Allowed: realization from Core to Motivation, through Core.
+:gateway a am4:ApplicationComponent . :filing a am4:Service . :compliance a am4:Requirement .
+:gatewayFiling a am4:Realization ; arch:source :gateway ; arch:target :filing .
+:filingCompliance a am4:Realization ; arch:source :filing ; arch:target :compliance .
+:coreToMotivation a am4:Realization ; arch:source :gateway ; arch:target :compliance ;
+    am4deriv:derivationCertainty am4deriv:Valid ; prov:wasDerivedFrom :gatewayFiling , :filingCompliance ;
+    prov:wasGeneratedBy [ a prov:Activity ; prov:qualifiedAssociation [ a prov:Association ; prov:hadPlan am4deriv:DR2 ] ] .

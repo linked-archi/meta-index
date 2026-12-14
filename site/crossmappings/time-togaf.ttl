@@ -1,0 +1,47 @@
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+
+@prefix timefw:  <https://meta.linked.archi/time-framework/onto#> .
+@prefix togaf:   <https://meta.linked.archi/togaf/onto#> .
+
+<https://meta.linked.archi/crossmappings/time-togaf#>
+    a                             owl:Ontology ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/crossmappings/time-togaf#" ;
+    vann:preferredNamespacePrefix "time-togaf" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                 "Linked.Archi TIME Framework to TOGAF Mappings"@en ;
+    dcterms:description           '''Type-level SKOS mappings from TIME framework concepts (timefw:) to TOGAF
+Content Metamodel entity types (togaf:).
+
+These are editorial correspondences — no official mapping exists between the
+Gartner TIME model and TOGAF.'''@en ;
+    dcterms:created               "2026-12-03"^^xsd:date ;
+    dcterms:modified              "2026-12-03"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:replaces              <https://meta.linked.archi/time-framework/crossmappings#> ;
+    dcterms:source                <https://pubs.opengroup.org/togaf-standard/architecture-content/content-metamodel.html> ;
+    rdfs:seeAlso                  <https://www.leanix.net/en/wiki/apm/gartner-time-model>,
+                                  <https://meta.linked.archi/docs/guide/authoring-crossmappings/> ;
+.
+
+
+#################################################################
+# TIME ↔ TOGAF Content Metamodel
+#################################################################
+#
+# TOGAF's Content Metamodel distinguishes Logical and Physical
+# Application Components. A TIME Application maps to either
+# (depending on modelling level).
+
+timefw:Application           skos:closeMatch    togaf:LogicalApplicationComponent .
+timefw:Application           skos:closeMatch    togaf:PhysicalApplicationComponent .
+timefw:BusinessCapability    skos:closeMatch    togaf:Capability .

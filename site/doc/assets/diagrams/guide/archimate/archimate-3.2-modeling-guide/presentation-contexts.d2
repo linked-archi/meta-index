@@ -1,0 +1,32 @@
+# title: Presentation Contexts — One Model, Many Renderings
+# desc: The same NordFreight model rendered for two audiences: executives see capabilities and goals, tech-ops sees nodes and deployment.
+
+grid-rows: 1
+grid-columns: 2
+grid-gap: 16
+
+Exec: "Executive context" {
+  style.fill: "#fff8e1"
+  style.stroke: "#f9a825"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+
+  e1: "Freight Booking" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  e2: "Operational Efficiency" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+Ops: "Tech-Ops context (same model)" {
+  style.fill: "#e0f2f1"
+  style.stroke: "#00897b"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+
+  o1: "Azure North Europe" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  o2: "AKS Kubernetes" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  o3: "Transport Mgmt System" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+
+  o1 -> o2: "serves" {style.stroke: "#666"; style.font-size: 11}
+  o2 -> o3: "serves" {style.stroke: "#666"; style.font-size: 11}
+}

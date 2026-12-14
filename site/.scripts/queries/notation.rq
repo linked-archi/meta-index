@@ -1,0 +1,23 @@
+# Get visual notation for all elements in a NotationSet.
+# Returns shape, colour, icon, and rendering mode per concept.
+# Source: Palette Construction Conformance Spec, Step 4.
+
+PREFIX arch:     <https://meta.linked.archi/core#>
+PREFIX arch-vis: <https://meta.linked.archi/core-vis#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?class ?label ?shape ?fillColor ?lineColor ?iconSymbol ?renderingMode ?width ?height WHERE {
+    ?vn a arch-vis:VisualNotation ;
+        arch-vis:notationFor ?class ;
+        arch-vis:defaultStyle ?style .
+    ?class skos:prefLabel ?label .
+    ?style arch-vis:shapeType ?shape ;
+           arch-vis:fillColor ?fillColor .
+    OPTIONAL { ?style arch-vis:lineColor ?lineColor }
+    OPTIONAL { ?style arch-vis:iconSymbol ?iconSymbol }
+    OPTIONAL { ?style arch-vis:renderingMode ?renderingMode }
+    OPTIONAL { ?style arch-vis:defaultWidth ?width }
+    OPTIONAL { ?style arch-vis:defaultHeight ?height }
+    FILTER(lang(?label) = "en" || lang(?label) = "")
+}
+ORDER BY ?label

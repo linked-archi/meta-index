@@ -1,0 +1,198 @@
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix ad:       <https://meta.linked.archi/arch-decision#> .
+@prefix ap:       <https://meta.linked.archi/arch-processes#> .
+@prefix refa:     <https://meta.linked.archi/ref-arch#> .
+@prefix am:       <https://meta.linked.archi/archimate3/onto#> .
+@prefix iso25010: <https://meta.linked.archi/iso25010#> .
+@prefix :         <https://model.example.com/combined#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Combined Extension Example — ADD Iteration: Selecting a Resilience Pattern
+##
+## Demonstrates all three extensions working together:
+##   1. A governance PROCESS (ap:) produces...
+##   2. A DECISION (ad:) that selects...
+##   3. A PATTERN with TACTICS (refa:) addressing quality requirements
+##
+## This models one iteration of the Attribute-Driven Design (ADD) method.
+## ═══════════════════════════════════════════════════════════════════════════════
+
+
+## ─── The System Under Design ────────────────────────────────────────────────
+
+:PaymentService a am:ApplicationComponent ;
+    skos:prefLabel "Payment Service"@en ;
+    dcterms:description "Combined extension example demonstrating architecture decisions, processes, and reference architecture patterns working together."@en ;
+    dcterms:creator "Kalin Maldzhanski"^^xsd:string ;
+    skos:definition "Processes credit card and bank transfer payments including authorisation, capture, and refund operations."@en .
+
+:PaymentAPI a am:ApplicationInterface ;
+    skos:prefLabel "Payment REST API"@en .
+
+:PaymentService am:composedOf :PaymentAPI .
+:PaymentService am:qualifiedComposition :qr-PaymentService-composedOf-PaymentAPI .
+:qr-PaymentService-composedOf-PaymentAPI a am:Composition ;
+    arch:source :PaymentService ; arch:target :PaymentAPI ;
+    rdf:reifies <<( :PaymentService am:composedOf :PaymentAPI )>> .
+
+
+## ─── The Governance Process (ap:) ───────────────────────────────────────────
+
+:ADDIteration1 a ap:ArchitectureProcess ;
+    skos:prefLabel "ADD Iteration 1 — Establish Resilience Strategy"@en ;
+    skos:definition """First ADD iteration for the Payment Service. Goal: select a
+    resilience pattern that satisfies the availability and fault tolerance
+    requirements under peak load conditions."""@en ;
+    ap:hasActivity :IdentifyDrivers, :SelectPattern, :RecordDecision ;
+    ap:output :ADR-101 ;
+    rdfs:seeAlso <https://meta.linked.archi/iso42020#ArchitectureElaboration> .
+
+:LeadArchitect a ap:ProcessRole ;
+    skos:prefLabel "Lead Architect"@en ;
+    ap:responsibleFor :ADDIteration1 .
+
+## Activity 1: Identify architectural drivers
+:IdentifyDrivers a ap:ProcessActivity ;
+    skos:prefLabel "Identify Architectural Drivers"@en ;
+    ap:activityOfProcess :ADDIteration1 ;
+    ap:performedBy :LeadArchitect ;
+    ap:precedes :SelectPattern .
+
+## Activity 2: Select pattern and tactics
+:SelectPattern a ap:ProcessActivity ;
+    skos:prefLabel "Select Pattern and Tactics"@en ;
+    ap:activityOfProcess :ADDIteration1 ;
+    ap:follows :IdentifyDrivers ;
+    ap:precedes :RecordDecision .
+
+## Activity 3: Record the decision
+:RecordDecision a ap:ProcessActivity ;
+    skos:prefLabel "Record Architecture Decision"@en ;
+    ap:activityOfProcess :ADDIteration1 ;
+    ap:follows :SelectPattern .
+
+## Process deliverable
+:ResilienceDesignDoc a ap:ProcessDeliverable ;
+    skos:prefLabel "Payment Service Resilience Design"@en ;
+    ap:producedBy :ADDIteration1 ;
+    ap:approvedBy :LeadArchitect .
+
+## Process milestone
+:ResilienceGate a ap:ProcessMilestone ;
+    skos:prefLabel "Resilience Design Gate"@en ;
+    skos:definition "Implementation may not proceed without approved resilience design."@en ;
+    ap:milestoneOfProcess :ADDIteration1 .
+
+
+## ─── The Forces / Drivers (ad:) ─────────────────────────────────────────────
+
+:AvailabilityReq a ad:QualityAttributeRequirement ;
+    skos:prefLabel "Payment Service 99.99% Availability"@en ;
+    ad:onQualityAttribute iso25010:Availability ;
+    ad:qasStimulus "Downstream payment gateway becomes unreachable"@en ;
+    ad:qasEnvironment "Normal operation, peak transaction volume"@en ;
+    ad:qasArtifact :PaymentService ;
+    ad:qasResponse "Service queues transactions and retries when gateway recovers"@en ;
+    ad:qasResponseMeasure "99.99% uptime, zero lost transactions"@en ;
+    ad:hasImportanceMeasure "critical"^^xsd:string .
+
+:FaultToleranceReq a ad:QualityAttributeRequirement ;
+    skos:prefLabel "Graceful Degradation Under Partial Failure"@en ;
+    ad:onQualityAttribute iso25010:FaultTolerance ;
+    ad:qasStimulus "One of three payment gateway providers fails"@en ;
+    ad:qasResponse "Service routes to remaining providers without user impact"@en ;
+    ad:qasResponseMeasure "Failover within 5 seconds, no transaction loss"@en .
+
+:LatencyConstraint a ad:TechnicalConstraint ;
+    skos:prefLabel "Payment Latency SLA"@en ;
+    skos:definition "Payment confirmation must complete within 2 seconds end-to-end."@en .
+
+
+## ─── The Options (ad: + refa:) ──────────────────────────────────────────────
+
+## Option A: Circuit Breaker + Retry (pattern from ref-arch)
+:CircuitBreakerOption a ad:Option ;
+    skos:prefLabel "Option A — Circuit Breaker with Retry"@en ;
+    skos:definition """Wrap payment gateway calls in a circuit breaker with exponential
+    backoff retry. Failed transactions are queued for retry when the circuit closes."""@en ;
+    ad:addressesForce :AvailabilityReq, :FaultToleranceReq ;
+    ad:includesConcept :CircuitBreakerPattern ;
+    ad:addsConcept :RetryQueue, :DeadLetterQueue .
+
+## Option B: Active-Active Multi-Provider
+:MultiProviderOption a ad:Option ;
+    skos:prefLabel "Option B — Active-Active Multi-Provider"@en ;
+    skos:definition """Route transactions across multiple payment providers simultaneously.
+    If one fails, traffic shifts to others automatically."""@en ;
+    ad:addressesForce :AvailabilityReq, :FaultToleranceReq ;
+    ad:addsConcept :ProviderRouter, :HealthChecker ;
+    ad:hasRisk :ProviderInconsistencyRisk .
+
+:ProviderInconsistencyRisk a owl:NamedIndividual ;
+    skos:prefLabel "Risk: inconsistent behavior across payment providers"@en .
+
+
+## ─── Patterns and Tactics (refa:) ───────────────────────────────────────────
+
+:CircuitBreakerPattern a refa:IntegrationPattern ;
+    skos:prefLabel "Circuit Breaker"@en ;
+    refa:realizesTactic :CircuitBreakerTactic ;
+    refa:appliedTactic :RetryTactic .
+
+:CircuitBreakerTactic a refa:Tactic ;
+    skos:prefLabel "Circuit Breaker"@en ;
+    refa:addressedQA iso25010:Availability, iso25010:FaultTolerance ;
+    refa:impactedQA iso25010:TimeBehaviour .
+
+:RetryTactic a refa:Tactic ;
+    skos:prefLabel "Retry with Exponential Backoff"@en ;
+    refa:addressedQA iso25010:FaultTolerance ;
+    refa:appliedWithTactic :CircuitBreakerTactic .
+
+
+## ─── New Elements Introduced by Options ─────────────────────────────────────
+
+:RetryQueue a am:ApplicationComponent ;
+    skos:prefLabel "Payment Retry Queue"@en .
+
+:DeadLetterQueue a am:ApplicationComponent ;
+    skos:prefLabel "Payment Dead Letter Queue"@en .
+
+:ProviderRouter a am:ApplicationComponent ;
+    skos:prefLabel "Payment Provider Router"@en .
+
+:HealthChecker a am:ApplicationComponent ;
+    skos:prefLabel "Provider Health Checker"@en .
+
+
+## ─── The Decision (ad:) — Output of the Process ────────────────────────────
+
+:ADR-101 a ad:Decision ;
+    skos:prefLabel "ADR-101: Use Circuit Breaker pattern for payment resilience"@en ;
+    ad:hasIssue :PaymentResilienceIssue ;
+    ad:hasSelectedOption :CircuitBreakerOption ;
+    ad:hasAlternative :MultiProviderOption ;
+    ad:influencedByForce :AvailabilityReq, :FaultToleranceReq, :LatencyConstraint ;
+    ad:relatedConcept :PaymentService ;
+    ad:justification
+        """Circuit Breaker with retry provides the required fault tolerance with
+        minimal latency overhead (< 50ms). The multi-provider option was rejected
+        because it introduces provider-specific logic and inconsistent settlement
+        behavior. The circuit breaker pattern is well-understood by the team and
+        supported by the existing Istio service mesh (already deployed)."""@en .
+
+:PaymentResilienceIssue a ad:Issue ;
+    skos:prefLabel "Payment gateway failures cause cascading timeouts"@en ;
+    ad:problemStatement
+        """When the primary payment gateway becomes unreachable, the Payment Service
+        blocks on connection timeouts (30s default), exhausting the thread pool and
+        causing all payment processing to halt."""@en ;
+    ad:influencingForce :AvailabilityReq, :FaultToleranceReq, :LatencyConstraint ;
+    ad:hasDecision :ADR-101 .
+

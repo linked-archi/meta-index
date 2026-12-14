@@ -1,0 +1,40 @@
+direction: right
+
+sources: Semantic Assets {
+  Onto: |md
+    **Ontology**
+    (*-onto.ttl)
+    Element classes
+    Relationship classes
+    domainIncludes/rangeIncludes
+  |
+  Tax: |md
+    **Taxonomy**
+    (*-tax.ttl)
+    SKOS ConceptScheme
+    skos:narrower groups
+    Palette tree structure
+  |
+  Notation: |md
+    **Notation**
+    (*-notation.ttl)
+    VisualNotation per concept
+    Style (shape, color, icon)
+    RenderingMode
+  |
+}
+
+palette: Palette {
+  Groups: |md
+    Grouped palette entries
+    (e.g., Business Layer, Application Layer)
+  |
+  Items: |md
+    Draggable items with
+    icon, label, tooltip
+  |
+}
+
+sources.Onto -> palette: 1. Discover types
+sources.Tax -> palette: 2. Group & order
+sources.Notation -> palette: 3. Attach visuals

@@ -1,0 +1,36 @@
+# title: The AI Tool-Building Trap
+# desc: When AI lowers the cost of building bespoke architecture tools, each team builds its own tool with tool-local vocabulary and identity, recreating the silo problem and its integration tax.
+
+direction: right
+
+ai: "AI lowers the cost\nof building a tool" {
+  style.fill: "#fff3e0"
+  style.stroke: "#e65100"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+silos: "Every team builds its own" {
+  style.fill: "#fafafa"
+  style.stroke: "#bdbdbd"
+  style.border-radius: 8
+  grid-rows: 1
+  grid-columns: 3
+  grid-gap: 12
+
+  a: "Team Falcon\nJSON in Postgres\ntype: \"service\"" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  b: "Team Heron\nYAML files\nkind: application" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  c: "Team Ibis\nGraph DB\nlocal node IDs" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+tax: "Integration tax\npairwise connectors · ETL · schema mapping" {
+  style.fill: "#fce4ec"
+  style.stroke: "#c62828"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+ai -> silos: "cheap to build" {style.stroke-width: 2}
+silos -> tax: "no shared vocabulary or identity" {style.stroke-width: 2}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designs — ACME Corp Architecture Catalog</title>
+    <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+    <header>
+        <nav><a href="../">← Catalog Home</a></nav>
+        <div class="type-badge" style="background: var(--color-designs); color: #000">D</div>
+        <h1>Designs</h1>
+        <p class="meta">Changes · IT-focused · Short-lived · Initiative Delivery</p>
+    </header>
+
+    <main>
+        <section class="description">
+            <p>Detailed technical and functional descriptions of specific IT projects actionable for project teams. Communication interfaces between architects and delivery teams.</p>
+        </section>
+
+        <section class="artifacts">
+            <h2>Artifacts</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Artifact</th>
+                        <th>Status</th>
+                        <th>Owner</th>
+                        <th>Project</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Payment Service Solution Design</strong></td>
+                        <td><span class="status status-draft">In Progress</span></td>
+                        <td>Solution Architect (Payments)</td>
+                        <td>Payment Modernization — Phase 1</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="viewpoints">
+            <h2>Relevant Viewpoints</h2>
+            <table>
+                <thead>
+                    <tr><th>Viewpoint</th><th>Purpose</th><th>Key Question</th><th>Completeness</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Solution Design</strong></td>
+                        <td>Designing</td>
+                        <td>"What is the detailed architecture for the implementation team?"</td>
+                        <td><span class="status status-draft">In Progress</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="governance">
+            <h2>Governance</h2>
+            <dl>
+                <dt>Governed by</dt>
+                <dd>Architecture Review Board (ARB)</dd>
+                <dt>Review cadence</dt>
+                <dd>Per project (at design gate, pre-delivery gate)</dd>
+                <dt>Approval process</dt>
+                <dd>Solution Architect drafts → Peer review → ARB sign-off → Delivery handover</dd>
+                <dt>Staleness threshold</dt>
+                <dd>Archived automatically 30 days after project closure</dd>
+                <dt>Lifecycle</dt>
+                <dd>Short-lived — active during project, archived on delivery or cancellation</dd>
+                <dt>Escalation path</dt>
+                <dd>Solution Architect → ARB → Steering Group</dd>
+            </dl>
+        </section>
+
+        <section class="relationships">
+            <h2>Inter-Type Relationships</h2>
+            <ul>
+                <li>Outlines <strong>provide basis</strong> for → Designs</li>
+                <li>Landscapes <strong>provide environment</strong> for → Designs</li>
+                <li>Standards <strong>provide guidelines</strong> for → Designs</li>
+                <li>Visions <strong>guide structure</strong> of → Designs</li>
+                <li>Considerations <strong>influence structure</strong> of → Designs</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../">← Back to Catalog</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,284 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am:       <https://meta.linked.archi/archimate3/onto#> .
+@prefix am4:      <https://meta.linked.archi/archimate4/onto#> .
+@prefix am4mm:    <https://meta.linked.archi/archimate4/metamodel#> .
+@prefix amvp:     <https://meta.linked.archi/archimate3/viewpoints#> .
+@prefix am4vp:    <https://meta.linked.archi/archimate4/viewpoints#> .
+@prefix :         <https://meta.linked.archi/examples/archimate-3.2-vs-4.0#> .
+
+## Model
+
+:model a arch:Model ;
+    arch:modelConformsToMetamodel am4mm:ArchiMate4 .
+
+## Architecture Elements
+
+:ba a am4:BusinessActor ;
+    skos:prefLabel "Business Actor"@en .
+
+:ac a am4:ApplicationComponent ;
+    skos:prefLabel "Application Component"@en .
+
+:process a am4:Process ;
+    skos:prefLabel "Process"@en .
+
+## The 3.2 pattern is drawn in ArchiMate 3.2: in 4.0 one process cannot realize another.
+:ba32 a am:BusinessActor ;
+    skos:prefLabel "Business Actor"@en .
+
+:ac32 a am:ApplicationComponent ;
+    skos:prefLabel "Application Component"@en .
+
+:bp a am:BusinessProcess ;
+    skos:prefLabel "Business Process"@en .
+
+:ap a am:ApplicationProcess ;
+    skos:prefLabel "Application Process"@en .
+
+:hcs a am4:Role ;
+    skos:prefLabel "Human Claims Specialist"@en .
+
+:aca a am4:Role ;
+    skos:prefLabel "AI Claims Assessor"@en .
+
+:cap a am4:Process ;
+    skos:prefLabel "Claims Assessment Process"@en .
+
+:bp-profile a am4:Process ;
+    skos:prefLabel "≪Business≫ Process"@en .
+
+:ap-profile a am4:Process ;
+    skos:prefLabel "≪Application≫ Process"@en .
+
+:p1 a am4:Process ;
+    skos:prefLabel "Process\n(was: Business Process)"@en .
+
+:p2 a am4:Process ;
+    skos:prefLabel "Process\n(was: Application Process)"@en .
+
+## Relationships
+
+## Generic assignment (v4 solution + generic-assignment views)
+:ba am4:assignedTo :process .
+:ac am4:assignedTo :process .
+:hcs am4:assignedTo :cap .
+:aca am4:assignedTo :cap .
+
+## 3.2 duplication
+:ba32 am:assignedTo :bp .
+:ac32 am:assignedTo :ap .
+:ap am:realizes :bp .
+
+## Migration direct
+:ba am4:assignedTo :p1 .
+:ac am4:assignedTo :p2 .
+:p2 am4:specializes :p1 .
+
+## Migration profiles
+:ba am4:assignedTo :bp-profile .
+:ac am4:assignedTo :ap-profile .
+:ap-profile am4:specializes :bp-profile .
+
+## View 1: Generic Assignment
+
+:view-generic-assignment a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "ArchiMate 4 — Generic Role and Assignment"@en ;
+    arch:viewConformsToViewpoint am4vp:ProcessCooperationViewpoint .
+
+:n-ga-hcs a arch-vis:ArchNode ;
+    arch-vis:archElement :hcs ;
+    arch-vis:view :view-generic-assignment ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-ga-aca a arch-vis:ArchNode ;
+    arch-vis:archElement :aca ;
+    arch-vis:view :view-generic-assignment ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "100.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-ga-cap a arch-vis:ArchNode ;
+    arch-vis:archElement :cap ;
+    arch-vis:view :view-generic-assignment ;
+    arch-vis:bounds-x "300.0"^^xsd:double ; arch-vis:bounds-y "55.0"^^xsd:double ;
+    arch-vis:bounds-w "180.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:l-ga-hcs-cap a arch-vis:Link ;
+    arch-vis:source :n-ga-hcs ; arch-vis:target :n-ga-cap ;
+    arch-vis:view :view-generic-assignment ;
+    arch-vis:bendPoint-x 240.0 ; arch-vis:bendPoint-y 35.0 .
+
+:l-ga-aca-cap a arch-vis:Link ;
+    arch-vis:source :n-ga-aca ; arch-vis:target :n-ga-cap ;
+    arch-vis:view :view-generic-assignment ;
+    arch-vis:bendPoint-x 240.0 ; arch-vis:bendPoint-y 140.0 .
+
+## View 2: 3.2 Layer Duplication Problem
+
+:view-v32-duplication a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "ArchiMate 3.2 — Layer Duplication Problem"@en ;
+    arch:viewConformsToViewpoint amvp:ApplicationUsageViewpoint .
+
+:n-32-ba a arch-vis:ArchNode ;
+    arch-vis:archElement :ba32 ;
+    arch-vis:view :view-v32-duplication ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-32-bp a arch-vis:ArchNode ;
+    arch-vis:archElement :bp ;
+    arch-vis:view :view-v32-duplication ;
+    arch-vis:bounds-x "240.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-32-ac a arch-vis:ArchNode ;
+    arch-vis:archElement :ac32 ;
+    arch-vis:view :view-v32-duplication ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "110.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-32-ap a arch-vis:ArchNode ;
+    arch-vis:archElement :ap ;
+    arch-vis:view :view-v32-duplication ;
+    arch-vis:bounds-x "240.0"^^xsd:double ; arch-vis:bounds-y "110.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:l-32-ba-bp a arch-vis:Link ;
+    arch-vis:source :n-32-ba ; arch-vis:target :n-32-bp ;
+    arch-vis:view :view-v32-duplication .
+
+:l-32-ac-ap a arch-vis:Link ;
+    arch-vis:source :n-32-ac ; arch-vis:target :n-32-ap ;
+    arch-vis:view :view-v32-duplication .
+
+:l-32-ap-bp a arch-vis:Link ;
+    arch-vis:source :n-32-ap ; arch-vis:target :n-32-bp ;
+    arch-vis:view :view-v32-duplication .
+
+## View 3: ArchiMate 4 Solution
+
+:view-v4-solution a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "ArchiMate 4 — One Process, Multiple Performers"@en ;
+    arch:viewConformsToViewpoint am4vp:ApplicationUsageViewpoint .
+
+:n-v4-ba a arch-vis:ArchNode ;
+    arch-vis:archElement :ba ;
+    arch-vis:view :view-v4-solution ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "60.0"^^xsd:double .
+
+:n-v4-ac a arch-vis:ArchNode ;
+    arch-vis:archElement :ac ;
+    arch-vis:view :view-v4-solution ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "110.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "60.0"^^xsd:double .
+
+:n-v4-process a arch-vis:ArchNode ;
+    arch-vis:archElement :process ;
+    arch-vis:view :view-v4-solution ;
+    arch-vis:bounds-x "280.0"^^xsd:double ; arch-vis:bounds-y "60.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "60.0"^^xsd:double .
+
+:l-v4-ba-process a arch-vis:Link ;
+    arch-vis:source :n-v4-ba ; arch-vis:target :n-v4-process ;
+    arch-vis:view :view-v4-solution ;
+    arch-vis:bendPoint-x 210.0 ; arch-vis:bendPoint-y 40.0 .
+
+:l-v4-ac-process a arch-vis:Link ;
+    arch-vis:source :n-v4-ac ; arch-vis:target :n-v4-process ;
+    arch-vis:view :view-v4-solution ;
+    arch-vis:bendPoint-x 210.0 ; arch-vis:bendPoint-y 150.0 .
+
+## View 4: Migration Direct Conversion
+
+:view-migration-direct a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "Migration Option 1 — Direct Conversion"@en ;
+    arch:viewConformsToViewpoint am4vp:ApplicationUsageViewpoint .
+
+:n-md-ba a arch-vis:ArchNode ;
+    arch-vis:archElement :ba ;
+    arch-vis:view :view-migration-direct ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-md-ac a arch-vis:ArchNode ;
+    arch-vis:archElement :ac ;
+    arch-vis:view :view-migration-direct ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "110.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-md-p1 a arch-vis:ArchNode ;
+    arch-vis:archElement :p1 ;
+    arch-vis:view :view-migration-direct ;
+    arch-vis:bounds-x "260.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "180.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-md-p2 a arch-vis:ArchNode ;
+    arch-vis:archElement :p2 ;
+    arch-vis:view :view-migration-direct ;
+    arch-vis:bounds-x "260.0"^^xsd:double ; arch-vis:bounds-y "110.0"^^xsd:double ;
+    arch-vis:bounds-w "180.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:l-md-ba-p1 a arch-vis:Link ;
+    arch-vis:source :n-md-ba ; arch-vis:target :n-md-p1 ;
+    arch-vis:view :view-migration-direct .
+
+:l-md-ac-p2 a arch-vis:Link ;
+    arch-vis:source :n-md-ac ; arch-vis:target :n-md-p2 ;
+    arch-vis:view :view-migration-direct .
+
+:l-md-p2-p1 a arch-vis:Link ;
+    arch-vis:source :n-md-p2 ; arch-vis:target :n-md-p1 ;
+    arch-vis:view :view-migration-direct .
+
+## View 5: Migration with Profiles
+
+:view-migration-profiles a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "Migration Option 2 — Conversion with Profiles"@en ;
+    arch:viewConformsToViewpoint am4vp:ApplicationUsageViewpoint .
+
+:n-mp-ba a arch-vis:ArchNode ;
+    arch-vis:archElement :ba ;
+    arch-vis:view :view-migration-profiles ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-mp-ac a arch-vis:ArchNode ;
+    arch-vis:archElement :ac ;
+    arch-vis:view :view-migration-profiles ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "110.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-mp-bp a arch-vis:ArchNode ;
+    arch-vis:archElement :bp-profile ;
+    arch-vis:view :view-migration-profiles ;
+    arch-vis:bounds-x "260.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "170.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-mp-ap a arch-vis:ArchNode ;
+    arch-vis:archElement :ap-profile ;
+    arch-vis:view :view-migration-profiles ;
+    arch-vis:bounds-x "260.0"^^xsd:double ; arch-vis:bounds-y "110.0"^^xsd:double ;
+    arch-vis:bounds-w "170.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:l-mp-ba-bp a arch-vis:Link ;
+    arch-vis:source :n-mp-ba ; arch-vis:target :n-mp-bp ;
+    arch-vis:view :view-migration-profiles .
+
+:l-mp-ac-ap a arch-vis:Link ;
+    arch-vis:source :n-mp-ac ; arch-vis:target :n-mp-ap ;
+    arch-vis:view :view-migration-profiles .
+
+:l-mp-ap-bp a arch-vis:Link ;
+    arch-vis:source :n-mp-ap ; arch-vis:target :n-mp-bp ;
+    arch-vis:view :view-migration-profiles .

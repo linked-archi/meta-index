@@ -1,0 +1,15 @@
+        {{#each schemes}}
+        <div class="section">
+            <h2>{{label}}</h2>
+            {{#if definition}}<p>{{definition}}</p>{{/if}}
+            <div class="card-grid">
+                {{#each concepts}}
+                <div class="card">
+                    <h3>{{label}}</h3>
+                    {{#if definition}}<div class="desc">{{definition}}</div>{{/if}}
+                    {{#if hasNotationSet}}<div class="notation-ref"><span class="prop-label">Notation Set:</span> {{{notationSetLink}}}</div>{{/if}}
+                </div>
+                {{/each}}
+            </div>
+        </div>
+        {{/each}}

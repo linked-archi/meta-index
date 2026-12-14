@@ -1,0 +1,6 @@
+# What am4deriv:DerivationRestrictions (archimate4-derivation-rules.ttl) reports on
+# archimate4-derivation-check-example.ttl: the shape, then the derivation, one per line.
+# The archimate4-derivation-check preset passes when the report is exactly this.
+DerivationRestrictions	motivationServing
+DerivationRestrictions	passiveComposition
+DerivationRestrictions	throughStrategy

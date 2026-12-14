@@ -1,0 +1,12 @@
+# title: Migration Option 2 — Conversion with Profiles (Specialization)
+# desc: Use specialization stereotypes to preserve origin semantics while adopting the new structure. Retains backward traceability without requiring separate element types.
+direction: right
+
+BA: "Business Actor" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+AC: "Application Component" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+BP: "≪Business≫ Process" {style.fill: "#fff8e1"; style.stroke: "#f9a825"; style.border-radius: 5; style.font-size: 13}
+AP: "≪Application≫ Process" {style.fill: "#fff8e1"; style.stroke: "#f9a825"; style.border-radius: 5; style.font-size: 13}
+
+BA -> BP: assignment {style.stroke: "#1565c0"; style.font-size: 12}
+AC -> AP: assignment {style.stroke: "#1565c0"; style.font-size: 12}
+AP -> BP: specialization {style.stroke: "#5e35b1"; style.font-size: 12}

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked.Archi Playground — DSL → TTL → Diagram</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+        header { background: #1565c0; color: white; padding: 8px 16px; display: flex; align-items: center; gap: 12px; }
+        header h1 { font-size: 16px; font-weight: 600; }
+        header .subtitle { font-size: 12px; opacity: 0.8; }
+        .toolbar { background: #f5f5f5; border-bottom: 1px solid #e0e0e0; padding: 6px 16px; display: flex; gap: 8px; align-items: center; }
+        .toolbar button { padding: 4px 12px; border: 1px solid #ccc; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+        .toolbar button:hover { background: #e3f2fd; border-color: #1565c0; }
+        .toolbar button.primary { background: #1565c0; color: white; border-color: #1565c0; }
+        .toolbar button.primary:hover { background: #0d47a1; }
+        .toolbar select { padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; }
+        .status { margin-left: auto; font-size: 11px; color: #666; }
+        .main { flex: 1; display: flex; overflow: hidden; }
+        .pane { flex: 1; display: flex; flex-direction: column; border-right: 1px solid #e0e0e0; min-width: 0; }
+        .pane:last-child { border-right: none; }
+        .pane .label { background: #fafafa; padding: 4px 12px; font-size: 11px; color: #666; border-bottom: 1px solid #e0e0e0; font-weight: 600; }
+        .pane textarea { flex: 1; padding: 12px; font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace; font-size: 12px; border: none; outline: none; resize: none; tab-size: 4; line-height: 1.5; }
+        .pane textarea.readonly { background: #f9f9f9; color: #555; }
+        .pane .svg-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: auto; background: #fafafa; }
+        .pane .svg-container svg { max-width: 100%; max-height: 100%; }
+        .error { background: #fce4ec; color: #c62828; padding: 6px 12px; font-size: 11px; font-family: monospace; display: none; }
+        .error.visible { display: block; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Linked.Archi Playground</h1>
+        <span class="subtitle">DSL → TTL → Diagram</span>
+    </header>
+    <div class="toolbar">
+        <button id="btn-convert" class="primary">▶ DSL → TTL → Render</button>
+        <button id="btn-render-ttl">▶ Render TTL</button>
+        <button id="btn-ref">📖 Reference</button>
+        <select id="examples">
+            <option value="">Load example...</option>
+            <optgroup label="ArchiMate 4">
+                <option value="simple">Simple assignment</option>
+                <option value="multi-performer">Multiple performers</option>
+                <option value="layered">Layered view</option>
+                <option value="motivation">Motivation & strategy</option>
+                <option value="technology">Technology infrastructure</option>
+            </optgroup>
+            <optgroup label="ArchiMate 3">
+                <option value="archimate3-classic">Classic layered model</option>
+            </optgroup>
+            <optgroup label="C4">
+                <option value="c4-system">System context</option>
+            </optgroup>
+            <optgroup label="EDGY">
+                <option value="edgy-enterprise">Enterprise design</option>
+            </optgroup>
+        </select>
+        <span class="status" id="status">Ready</span>
+    </div>
+    <div class="error" id="error"></div>
+    <div id="reference" style="display:none; background:#fff; border-bottom:1px solid #e0e0e0; padding:12px 16px; max-height:160px; overflow-y:auto;">
+        <div style="margin-bottom:8px;">
+            <span style="font-size:11px; font-weight:600; color:#1565c0; text-transform:uppercase; letter-spacing:0.05em;">Element Types</span>
+            <div id="ref-types" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;"></div>
+        </div>
+        <div>
+            <span style="font-size:11px; font-weight:600; color:#00897b; text-transform:uppercase; letter-spacing:0.05em;">Relationships</span>
+            <div id="ref-rels" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;"></div>
+        </div>
+    </div>
+    <div class="main">
+        <div class="pane">
+            <div class="label">DSL</div>
+            <textarea id="dsl-editor" spellcheck="false">@archimate4
+
+# Elements
+BusinessActor "Claims Specialist" as cs
+ApplicationComponent "AI Engine" as ai
+Process "Claims Assessment" as cap
+
+# Relationships
+cs -assignedTo-> cap
+ai -assignedTo-> cap</textarea>
+        </div>
+        <div class="pane">
+            <div class="label">TTL (generated)</div>
+            <textarea id="ttl-editor" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+            <div class="label">Diagram</div>
+            <div class="svg-container" id="preview"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/n3@1.17.2/browser/n3.min.js"></script>
+
+    <script>
+    const SITE_BASE = 'https://meta.linked.archi';
+
+    // Metamodel registry
+    const METAMODELS = {
+        archimate4: {
+            ontoNs: 'https://meta.linked.archi/archimate4/onto#',
+            prefix: 'am4',
+            metamodelIri: 'https://meta.linked.archi/archimate4/metamodel#ArchiMate4',
+            metamodelNs: 'https://meta.linked.archi/archimate4/metamodel#',
+            iconBase: 'archimate4',
+        },
+        archimate3: {
+            ontoNs: 'https://meta.linked.archi/archimate3/onto#',
+            prefix: 'am3',
+            metamodelIri: 'https://meta.linked.archi/archimate3/metamodel#ArchiMate3',
+            metamodelNs: 'https://meta.linked.archi/archimate3/metamodel#',
+            iconBase: 'archimate3',
+        },
+        c4: {
+            ontoNs: 'https://meta.linked.archi/c4/onto#',
+            prefix: 'c4',
+            metamodelIri: 'https://meta.linked.archi/c4/metamodel#C4',
+            metamodelNs: 'https://meta.linked.archi/c4/metamodel#',
+            iconBase: 'c4',
+        },
+        edgy: {
+            ontoNs: 'https://meta.linked.archi/edgy/onto#',
+            prefix: 'edgy',
+            metamodelIri: 'https://meta.linked.archi/edgy/metamodel#EDGY',
+            metamodelNs: 'https://meta.linked.archi/edgy/metamodel#',
+            iconBase: 'edgy',
+        },
+    };
+
+    const REL_STYLES = {
+        assignedTo: { label: 'assignment', stroke: '#333', dash: '', source: 'circle', target: 'closed' },
+        serves: { label: 'serving', stroke: '#333', dash: '', target: 'open' },
+        realizes: { label: 'realization', stroke: '#333', dash: '6,3', target: 'hollow' },
+        composedOf: { label: 'composition', stroke: '#333', dash: '', source: 'filled-diamond' },
+        aggregates: { label: 'aggregation', stroke: '#333', dash: '', source: 'hollow-diamond' },
+        flowsTo: { label: 'flow', stroke: '#333', dash: '6,3', target: 'half' },
+        triggers: { label: 'triggering', stroke: '#333', dash: '', target: 'closed' },
+        accesses: { label: 'access', stroke: '#333', dash: '2,2', target: 'open' },
+        influences: { label: 'influence', stroke: '#333', dash: '6,3', target: 'open' },
+        specializes: { label: 'specialization', stroke: '#333', dash: '', target: 'hollow' },
+        associatedWith: { label: 'association', stroke: '#999', dash: '', target: '' },
+    };
+
+    // --- DSL Parser ---
+    function parseDSL(text) {
+        const lines = text.split('\n');
+        let metamodel = null;
+        const elements = [];
+        const relationships = [];
+
+        for (let line of lines) {
+            line = line.trim();
+            if (!line || line.startsWith('#')) continue;
+
+            // Metamodel declaration
+            if (line.startsWith('@')) {
+                const mm = line.slice(1).trim();
+                if (METAMODELS[mm]) metamodel = mm;
+                continue;
+            }
+
+            // Relationship: alias -relType-> alias
+            const relMatch = line.match(/^(\w+)\s+-(\w+)->\s+(\w+)$/);
+            if (relMatch) {
+                relationships.push({ source: relMatch[1], relType: relMatch[2], target: relMatch[3] });
+                continue;
+            }
+
+            // Element: Type "Label" as alias
+            const elemMatch = line.match(/^(\w+)\s+"([^"]+)"\s+as\s+(\w+)$/);
+            if (elemMatch) {
+                elements.push({ type: elemMatch[1], label: elemMatch[2], alias: elemMatch[3] });
+                continue;
+            }
+        }
+
+        if (!metamodel) throw new Error('No metamodel declared. Add @archimate4 (or @archimate3, @c4, @edgy) as the first line.');
+        if (elements.length === 0) throw new Error('No elements declared.');
+
+        return { metamodel, elements, relationships };
+    }
+
+    // --- Auto-Layout ---
+    function autoLayout(elements, relationships) {
+        const nodeW = 140, nodeH = 55, gapX = 100, gapY = 30, padding = 20;
+
+        // Build adjacency
+        const outgoing = {};
+        const incoming = {};
+        for (const e of elements) { outgoing[e.alias] = []; incoming[e.alias] = []; }
+        for (const r of relationships) {
+            if (outgoing[r.source]) outgoing[r.source].push(r.target);
+            if (incoming[r.target]) incoming[r.target].push(r.source);
+        }
+
+        // BFS layering from sources
+        const sources = elements.filter(e => incoming[e.alias].length === 0).map(e => e.alias);
+        if (sources.length === 0) sources.push(elements[0].alias);
+
+        const layers = {};
+        const visited = new Set();
+        let queue = sources.map(s => ({ alias: s, layer: 0 }));
+        while (queue.length > 0) {
+            const { alias, layer } = queue.shift();
+            if (visited.has(alias)) continue;
+            visited.add(alias);
+            layers[alias] = layer;
+            for (const t of (outgoing[alias] || [])) {
+                if (!visited.has(t)) queue.push({ alias: t, layer: layer + 1 });
+            }
+        }
+        // Assign unvisited to layer 0
+        for (const e of elements) {
+            if (!(e.alias in layers)) layers[e.alias] = 0;
+        }
+
+        // Group by layer
+        const layerGroups = {};
+        for (const [alias, layer] of Object.entries(layers)) {
+            if (!layerGroups[layer]) layerGroups[layer] = [];
+            layerGroups[layer].push(alias);
+        }
+
+        // Compute positions
+        const positions = {};
+        for (const [layer, aliases] of Object.entries(layerGroups)) {
+            const l = parseInt(layer);
+            for (let i = 0; i < aliases.length; i++) {
+                positions[aliases[i]] = {
+                    x: padding + l * (nodeW + gapX),
+                    y: padding + i * (nodeH + gapY),
+                    w: nodeW,
+                    h: nodeH,
+                };
+            }
+        }
+
+        return positions;
+    }
+
+    // --- DSL → TTL Converter ---
+    function dslToTTL(parsed) {
+        const mm = METAMODELS[parsed.metamodel];
+        const positions = autoLayout(parsed.elements, parsed.relationships);
+
+        let ttl = '';
+        ttl += `@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n`;
+        ttl += `@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .\n`;
+        ttl += `@prefix arch:     <https://meta.linked.archi/core#> .\n`;
+        ttl += `@prefix arch-vis: <https://meta.linked.archi/core-vis#> .\n`;
+        ttl += `@prefix ${mm.prefix}:      <${mm.ontoNs}> .\n`;
+        ttl += `@prefix ${mm.prefix}mm:    <${mm.metamodelNs}> .\n`;
+        ttl += `@prefix :         <https://meta.linked.archi/playground#> .\n\n`;
+
+        // Model
+        ttl += `## Model\n`;
+        ttl += `:model a arch:Model ;\n`;
+        ttl += `    arch:modelConformsToMetamodel <${mm.metamodelIri}> ;\n`;
+        ttl += `    arch:contains :view1 .\n\n`;
+
+        // Elements
+        ttl += `## Elements\n`;
+        for (const e of parsed.elements) {
+            ttl += `:${e.alias} a ${mm.prefix}:${e.type} ;\n`;
+            ttl += `    skos:prefLabel "${e.label}"@en .\n\n`;
+        }
+
+        // Relationships
+        if (parsed.relationships.length > 0) {
+            ttl += `## Relationships\n`;
+            for (const r of parsed.relationships) {
+                ttl += `:${r.source} ${mm.prefix}:${r.relType} :${r.target} .\n`;
+            }
+            ttl += '\n';
+        }
+
+        // View
+        ttl += `## View\n`;
+        ttl += `:view1 a arch:Diagram ;\n`;
+        ttl += `    skos:prefLabel "Playground Diagram"@en .\n\n`;
+
+        // Nodes
+        ttl += `## Diagram Nodes\n`;
+        for (const e of parsed.elements) {
+            const p = positions[e.alias];
+            ttl += `:n-${e.alias} a arch-vis:ArchNode ;\n`;
+            ttl += `    arch-vis:archElement :${e.alias} ;\n`;
+            ttl += `    arch-vis:view :view1 ;\n`;
+            ttl += `    arch-vis:bounds-x ${p.x.toFixed(1)} ;\n`;
+            ttl += `    arch-vis:bounds-y ${p.y.toFixed(1)} ;\n`;
+            ttl += `    arch-vis:bounds-w ${p.w.toFixed(1)} ;\n`;
+            ttl += `    arch-vis:bounds-h ${p.h.toFixed(1)} .\n\n`;
+        }
+
+        // Links
+        if (parsed.relationships.length > 0) {
+            ttl += `## Diagram Links\n`;
+            for (let i = 0; i < parsed.relationships.length; i++) {
+                const r = parsed.relationships[i];
+                ttl += `:link-${i} a arch-vis:Link ;\n`;
+                ttl += `    arch-vis:source :n-${r.source} ;\n`;
+                ttl += `    arch-vis:target :n-${r.target} ;\n`;
+                ttl += `    arch-vis:view :view1 .\n\n`;
+            }
+        }
+
+        return ttl;
+    }
+
+    // --- TTL → SVG Renderer (reused from index.html) ---
+    function classToIconName(classUri) {
+        const local = classUri.split('#').pop();
+        let result = '';
+        for (let i = 0; i < local.length; i++) {
+            if (local[i] === local[i].toUpperCase() && i > 0 && local[i] !== local[i].toLowerCase()) result += '-';
+            result += local[i].toLowerCase();
+        }
+        return result;
+    }
+
+    function renderTTL(ttl) {
+        const parser = new N3.Parser();
+        const quads = parser.parse(ttl);
+        const store = new N3.Store(quads);
+
+        const ARCH = 'https://meta.linked.archi/core#';
+        const ARCH_VIS = 'https://meta.linked.archi/core-vis#';
+        const SKOS = 'http://www.w3.org/2004/02/skos/core#';
+        const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+
+        // Detect language from metamodel
+        let langPrefix = 'archimate4';
+        const mms = store.getObjects(null, ARCH + 'modelConformsToMetamodel', null);
+        if (mms.length > 0) {
+            const p = mms[0].value.split('meta.linked.archi/')[1];
+            if (p) langPrefix = p.split('/')[0];
+        }
+
+        const views = store.getSubjects(RDF + 'type', ARCH + 'Diagram', null);
+        if (views.length === 0) throw new Error('No arch:Diagram in TTL');
+        const view = views[0];
+
+        const nodes = {};
+        for (const node of store.getSubjects(RDF + 'type', ARCH_VIS + 'ArchNode', null)) {
+            const nv = store.getObjects(node, ARCH_VIS + 'view', null)[0];
+            if (nv && nv.value !== view.value) continue;
+            const elem = store.getObjects(node, ARCH_VIS + 'archElement', null)[0];
+            if (!elem) continue;
+            const x = parseFloat(store.getObjects(node, ARCH_VIS + 'bounds-x', null)[0]?.value || 0);
+            const y = parseFloat(store.getObjects(node, ARCH_VIS + 'bounds-y', null)[0]?.value || 0);
+            const w = parseFloat(store.getObjects(node, ARCH_VIS + 'bounds-w', null)[0]?.value || 120);
+            const h = parseFloat(store.getObjects(node, ARCH_VIS + 'bounds-h', null)[0]?.value || 55);
+            const types = store.getObjects(elem, RDF + 'type', null);
+            let elemType = null;
+            for (const t of types) { if (t.value.includes('meta.linked.archi') && !t.value.endsWith('NamedIndividual')) { elemType = t.value; break; } }
+            const labels = store.getObjects(elem, SKOS + 'prefLabel', null);
+            const label = labels.length > 0 ? labels[0].value : elem.value.split('#').pop();
+            const iconName = elemType ? classToIconName(elemType) : null;
+            const iconUrl = iconName ? `${SITE_BASE}/${langPrefix}/icons/${iconName}.svg` : null;
+            nodes[node.value] = { elem: elem.value, label, x, y, w, h, iconUrl };
+        }
+
+        const links = [];
+        for (const link of store.getSubjects(RDF + 'type', ARCH_VIS + 'Link', null)) {
+            const lv = store.getObjects(link, ARCH_VIS + 'view', null)[0];
+            if (lv && lv.value !== view.value) continue;
+            const src = store.getObjects(link, ARCH_VIS + 'source', null)[0];
+            const tgt = store.getObjects(link, ARCH_VIS + 'target', null)[0];
+            if (!src || !tgt || !nodes[src.value] || !nodes[tgt.value]) continue;
+            let relType = null;
+            const preds = store.getPredicates(nodes[src.value].elem, nodes[tgt.value].elem, null);
+            for (const p of preds) { const l = p.value.split('#').pop(); if (REL_STYLES[l]) { relType = l; break; } }
+            const bx = store.getObjects(link, ARCH_VIS + 'bendPoint-x', null)[0];
+            const by = store.getObjects(link, ARCH_VIS + 'bendPoint-y', null)[0];
+            links.push({ source: src.value, target: tgt.value, relType, bendX: bx ? parseFloat(bx.value) : null, bendY: by ? parseFloat(by.value) : null });
+        }
+
+        // Render SVG
+        const pad = 20;
+        const maxX = Math.max(...Object.values(nodes).map(n => n.x + n.w)) + pad * 2;
+        const maxY = Math.max(...Object.values(nodes).map(n => n.y + n.h)) + pad * 2;
+        let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${maxX} ${maxY}" width="${maxX}" height="${maxY}">`;
+        svg += `<defs>
+  <marker id="arrow-closed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#333"/></marker>
+  <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polyline points="0 0,8 3,0 6" fill="none" stroke="#333" stroke-width="1"/></marker>
+  <marker id="arrow-hollow" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto"><polygon points="0 0,10 4,0 8" fill="#fff" stroke="#333" stroke-width="1"/></marker>
+  <marker id="arrow-half" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polyline points="0 0,8 3" fill="none" stroke="#333" stroke-width="1.5"/></marker>
+  <marker id="diamond-filled" markerWidth="12" markerHeight="8" refX="0" refY="4" orient="auto"><polygon points="0 4,6 0,12 4,6 8" fill="#333"/></marker>
+  <marker id="circle-source" markerWidth="8" markerHeight="8" refX="0" refY="4" orient="auto"><circle cx="4" cy="4" r="3" fill="#333"/></marker><marker id="diamond-hollow" markerWidth="12" markerHeight="8" refX="0" refY="4" orient="auto"><polygon points="0 4,6 0,12 4,6 8" fill="#fff" stroke="#333" stroke-width="1"/></marker>
+</defs>`;
+        svg += `<rect width="${maxX}" height="${maxY}" fill="#fff"/>`;
+
+        for (const link of links) {
+            const sn = nodes[link.source], tn = nodes[link.target];
+            const sx = sn.x+sn.w/2, sy = sn.y+sn.h/2, tx = tn.x+tn.w/2, ty = tn.y+tn.h/2;
+            const dx = tx-sx, dy = ty-sy, dist = Math.sqrt(dx*dx+dy*dy);
+            if (dist === 0) continue;
+            const ux = dx/dist, uy = dy/dist;
+            const sx_e = sx+ux*(sn.w/2+2), sy_e = sy+uy*(sn.h/2+2);
+            const tx_e = tx-ux*(tn.w/2+2), ty_e = ty-uy*(tn.h/2+2);
+            const style = REL_STYLES[link.relType] || { label: '', stroke: '#333', dash: '' };
+            const da = style.dash ? ` stroke-dasharray="${style.dash}"` : '';
+            let markerEnd = ' marker-end="url(#arrow-closed)"';
+            let markerStart = '';
+            if (style.target === 'open') markerEnd = ' marker-end="url(#arrow-open)"';
+            else if (style.target === 'hollow') markerEnd = ' marker-end="url(#arrow-hollow)"';
+            else if (style.target === 'half') markerEnd = ' marker-end="url(#arrow-half)"';
+            else if (style.target === '') markerEnd = '';
+            if (style.source === 'filled-diamond') markerStart = ' marker-start="url(#diamond-filled)"';
+            else if (style.source === 'hollow-diamond') markerStart = ' marker-start="url(#diamond-hollow)"';
+                else if (style.source === 'circle') markerStart = ' marker-start="url(#circle-source)"';
+            if (link.bendX !== null) {
+                svg += `<polyline points="${sx_e},${sy_e} ${link.bendX},${sy_e} ${link.bendX},${ty_e} ${tx_e},${ty_e}" fill="none" stroke="${style.stroke}" stroke-width="1.2"${da}${markerStart}${markerEnd}"/>`;
+                if (style.label) svg += `<text x="${link.bendX}" y="${(sy_e+ty_e)/2-8}" font-size="9" text-anchor="middle" fill="#555" font-style="italic" font-family="sans-serif">${style.label}</text>`;
+            } else {
+                svg += `<line x1="${sx_e}" y1="${sy_e}" x2="${tx_e}" y2="${ty_e}" stroke="${style.stroke}" stroke-width="1.2"${da}${markerStart}${markerEnd}"/>`;
+                if (style.label) svg += `<text x="${(sx_e+tx_e)/2}" y="${(sy_e+ty_e)/2-5}" font-size="9" text-anchor="middle" fill="#555" font-style="italic" font-family="sans-serif">${style.label}</text>`;
+            }
+        }
+
+        for (const n of Object.values(nodes)) {
+            if (n.iconUrl) svg += `<image x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" href="${n.iconUrl}" preserveAspectRatio="none"/>`;
+            else svg += `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8" fill="#f5f5f5" stroke="#333"/>`;
+            svg += `<text x="${n.x+n.w/2}" y="${n.y+n.h/2+4}" font-size="11" text-anchor="middle" fill="#333" font-family="sans-serif">${n.label}</text>`;
+        }
+        svg += '</svg>';
+        return svg;
+    }
+
+    // --- Main ---
+    function convert() {
+        const dslText = document.getElementById('dsl-editor').value;
+        const ttlEl = document.getElementById('ttl-editor');
+        const previewEl = document.getElementById('preview');
+        const errorEl = document.getElementById('error');
+        const statusEl = document.getElementById('status');
+
+        errorEl.classList.remove('visible');
+        statusEl.textContent = 'Converting...';
+
+        try {
+            const parsed = parseDSL(dslText);
+            const ttl = dslToTTL(parsed);
+            ttlEl.value = ttl;
+
+            statusEl.textContent = 'Rendering...';
+            const svg = renderTTL(ttl);
+            previewEl.innerHTML = svg;
+            statusEl.textContent = `✓ ${parsed.elements.length} elements, ${parsed.relationships.length} relationships`;
+        } catch (e) {
+            errorEl.textContent = e.message;
+            errorEl.classList.add('visible');
+            statusEl.textContent = 'Error';
+        }
+    }
+
+    // Examples
+    const EXAMPLES = {
+        simple: `@archimate4
+
+BusinessActor "Claims Specialist" as cs
+Process "Claims Assessment" as cap
+
+cs -assignedTo-> cap`,
+
+        'multi-performer': `@archimate4
+
+# Multiple performers assigned to one process
+BusinessActor "Claims Specialist" as cs
+ApplicationComponent "AI Engine" as ai
+Process "Claims Assessment" as cap
+
+cs -assignedTo-> cap
+ai -assignedTo-> cap`,
+
+        layered: `@archimate4
+
+# Strategy
+Capability "Shipment Tracking" as tracking
+Capability "Freight Booking" as booking
+
+# Business
+BusinessActor "Freight Ops" as ops
+Process "Booking Process" as bp
+Service "Tracking Service" as ts
+
+# Application
+ApplicationComponent "TMS" as tms
+ApplicationComponent "Portal" as portal
+
+# Relationships
+ops -assignedTo-> bp
+bp -realizes-> booking
+ts -realizes-> tracking
+tms -serves-> bp
+portal -serves-> ts`,
+
+        'c4-system': `@c4
+
+# C4 System Context
+Person "Customer" as customer
+SoftwareSystem "Online Banking" as banking
+SoftwareSystem "Email System" as email
+SoftwareSystem "Core Banking" as core
+
+customer -uses-> banking
+banking -uses-> email
+banking -uses-> core`,
+
+        'edgy-enterprise': `@edgy
+
+# EDGY Enterprise Design
+People "Product Team" as team
+Activity "Design Sprint" as sprint
+Outcome "Market Fit" as fit
+Object "Product Backlog" as backlog
+
+team -links-> sprint
+sprint -links-> fit
+team -links-> backlog
+backlog -flows-> sprint`,
+
+        'archimate3-classic': `@archimate3
+
+# Classic ArchiMate 3.2 layered model
+BusinessActor "Customer" as customer
+BusinessProcess "Order Processing" as orderProc
+BusinessService "Order Service" as orderSvc
+ApplicationComponent "Order System" as orderApp
+ApplicationService "Order API" as orderApi
+Node "Production Server" as server
+
+customer -serves-> orderSvc
+orderProc -realizes-> orderSvc
+orderApp -assignedTo-> orderProc
+orderApp -realizes-> orderApi
+server -assignedTo-> orderApp`,
+
+        'motivation': `@archimate4
+
+# Motivation and strategy
+Stakeholder "CTO" as cto
+Driver "Digital Transformation" as driver
+Goal "Cloud-Native by 2027" as goal
+Requirement "Zero-Downtime Deploys" as req
+Capability "Container Orchestration" as cap
+
+cto -influences-> driver
+driver -influences-> goal
+goal -influences-> req
+req -realizes-> cap`,
+
+        'technology': `@archimate4
+
+# Technology infrastructure
+Node "Azure West Europe" as azure
+SystemSoftware "Kubernetes" as k8s
+Device "IoT Gateway" as iot
+ApplicationComponent "API Gateway" as apigw
+CommunicationNetwork "Service Mesh" as mesh
+
+azure -composedOf-> k8s
+azure -composedOf-> apigw
+apigw -serves-> mesh
+iot -flowsTo-> apigw`,
+    };
+
+    document.getElementById('btn-convert').addEventListener('click', convert);
+    document.getElementById('btn-render-ttl').addEventListener('click', () => {
+        const ttl = document.getElementById('ttl-editor').value;
+        const previewEl = document.getElementById('preview');
+        const errorEl = document.getElementById('error');
+        const statusEl = document.getElementById('status');
+        errorEl.classList.remove('visible');
+        try {
+            const svg = renderTTL(ttl);
+            previewEl.innerHTML = svg;
+            statusEl.textContent = '✓ Rendered from TTL';
+        } catch (e) {
+            errorEl.textContent = e.message;
+            errorEl.classList.add('visible');
+            statusEl.textContent = 'Error';
+        }
+    });
+    document.getElementById('examples').addEventListener('change', (e) => {
+        if (e.target.value && EXAMPLES[e.target.value]) {
+            document.getElementById('dsl-editor').value = EXAMPLES[e.target.value];
+            convert();
+        }
+    });
+
+    // --- Reference panel ---
+    const ELEMENT_TYPES = {
+        archimate4: ['ApplicationComponent', 'ApplicationInterface', 'Artifact', 'Assessment', 'BusinessActor', 'BusinessInterface', 'BusinessObject', 'Capability', 'Collaboration', 'CommunicationNetwork', 'CourseOfAction', 'DataObject', 'Deliverable', 'Device', 'DistributionNetwork', 'Driver', 'Equipment', 'Event', 'Facility', 'Function', 'Goal', 'Grouping', 'Location', 'Material', 'Meaning', 'Node', 'Outcome', 'Path', 'Plateau', 'Principle', 'Process', 'Product', 'Requirement', 'Resource', 'Role', 'Service', 'Stakeholder', 'SystemSoftware', 'TechnologyInterface', 'Value', 'ValueStream', 'WorkPackage'],
+        archimate3: ['ApplicationCollaboration', 'ApplicationComponent', 'ApplicationEvent', 'ApplicationFunction', 'ApplicationInteraction', 'ApplicationInterface', 'ApplicationProcess', 'ApplicationService', 'Artifact', 'Assessment', 'BusinessActor', 'BusinessCollaboration', 'BusinessEvent', 'BusinessFunction', 'BusinessInteraction', 'BusinessInterface', 'BusinessObject', 'BusinessProcess', 'BusinessRole', 'BusinessService', 'Capability', 'CommunicationNetwork', 'Constraint', 'Contract', 'CourseOfAction', 'DataObject', 'Deliverable', 'Device', 'DistributionNetwork', 'Driver', 'Equipment', 'Facility', 'Gap', 'Goal', 'Grouping', 'Location', 'Material', 'Meaning', 'Node', 'Outcome', 'Path', 'Plateau', 'Principle', 'Product', 'Representation', 'Requirement', 'Resource', 'Stakeholder', 'SystemSoftware', 'TechnologyCollaboration', 'TechnologyEvent', 'TechnologyFunction', 'TechnologyInteraction', 'TechnologyInterface', 'TechnologyProcess', 'TechnologyService', 'Value', 'ValueStream', 'WorkPackage'],
+        c4: ['Person', 'SoftwareSystem', 'Container', 'Component'],
+        edgy: ['People', 'Activity', 'Outcome', 'Object'],
+    };
+
+    const REL_TYPES_BY_MM = {
+        archimate4: ['assignedTo', 'serves', 'realizes', 'composedOf', 'aggregates', 'flowsTo', 'triggers', 'accesses', 'influences', 'specializes', 'associatedWith'],
+        archimate3: ['assignedTo', 'serves', 'realizes', 'composedOf', 'aggregates', 'flowsTo', 'triggers', 'accesses', 'influences', 'specializes', 'associatedWith'],
+        c4: ['uses', 'delivers', 'composedOf'],
+        edgy: ['links', 'flows', 'tree'],
+    };
+
+    function updateReference() {
+        const dsl = document.getElementById('dsl-editor').value;
+        const mmMatch = dsl.match(/^@(\w+)/m);
+        const mm = mmMatch ? mmMatch[1] : 'archimate4';
+        const types = ELEMENT_TYPES[mm] || [];
+        const rels = REL_TYPES_BY_MM[mm] || [];
+        const mmInfo = METAMODELS[mm];
+        const metamodelUrl = mmInfo ? mmInfo.metamodelNs.replace('#', '') : '#';
+
+        document.getElementById('ref-types').innerHTML =
+            (mmInfo ? `<a href="${metamodelUrl}" target="_blank" style="font-size:11px; color:#1565c0; margin-right:8px;">📖 Full metamodel</a>` : '') +
+            types.map(t => `<a href="${metamodelUrl}#${t}" target="_blank" style="display:inline-block; padding:2px 8px; background:#e3f2fd; color:#333; border-radius:10px; font-size:11px; font-family:monospace; text-decoration:none;">${t}</a>`).join('');
+        document.getElementById('ref-rels').innerHTML = rels.map(r => `<a href="${metamodelUrl}#${r}" target="_blank" style="display:inline-block; padding:2px 8px; background:#e0f2f1; color:#333; border-radius:10px; font-size:11px; font-family:monospace; text-decoration:none;">-${r}-&gt;</a>`).join('');
+    }
+
+    document.getElementById('btn-ref').addEventListener('click', () => {
+        const ref = document.getElementById('reference');
+        if (ref.style.display === 'none') {
+            ref.style.display = 'block';
+            updateReference();
+        } else {
+            ref.style.display = 'none';
+        }
+    });
+
+    document.getElementById('dsl-editor').addEventListener('input', () => {
+        if (document.getElementById('reference').style.display !== 'none') updateReference();
+    });
+
+    // Load TTL from URL parameter if present
+    const urlParams = new URLSearchParams(window.location.search);
+    const ttlParam = urlParams.get('ttl');
+    if (ttlParam) {
+        let ttlUrl = ttlParam;
+        if (!ttlParam.startsWith('http')) {
+            ttlUrl = new URL(ttlParam, window.location.href).href;
+        }
+        document.getElementById('status').textContent = 'Loading TTL...';
+        fetch(ttlUrl)
+            .then(r => {
+                if (!r.ok) throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+                return r.text();
+            })
+            .then(ttl => {
+                document.getElementById('ttl-editor').value = ttl;
+                document.getElementById('dsl-editor').value = '# Loaded from external TTL\n# Edit the TTL panel directly, then click "Render TTL"';
+                const svg = renderTTL(ttl);
+                document.getElementById('preview').innerHTML = svg;
+                document.getElementById('status').textContent = '✓ Loaded from URL';
+            })
+            .catch(e => {
+                document.getElementById('error').textContent = `Failed to load TTL: ${e.message}`;
+                document.getElementById('error').classList.add('visible');
+                document.getElementById('status').textContent = 'Load failed';
+            });
+    } else {
+        // Auto-convert on load
+        convert();
+    }
+    </script>
+</body>
+</html>

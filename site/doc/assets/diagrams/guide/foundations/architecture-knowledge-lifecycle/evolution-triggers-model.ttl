@@ -1,0 +1,224 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am4:      <https://meta.linked.archi/archimate4/onto#> .
+@prefix am4mm:    <https://meta.linked.archi/archimate4/metamodel#> .
+@prefix am4vp:    <https://meta.linked.archi/archimate4/viewpoints#> .
+@prefix :         <https://meta.linked.archi/playground#> .
+
+## Model
+:model a arch:Model ;
+    arch:modelConformsToMetamodel <https://meta.linked.archi/archimate4/metamodel#ArchiMate4> ;
+    arch-vis:hideRelLabels true .
+
+## Elements
+:t1 a am4:Event ;
+    skos:prefLabel "Technology change"@en .
+
+:t4 a am4:Event ;
+    skos:prefLabel "Regulation change"@en .
+
+:t6 a am4:Event ;
+    skos:prefLabel "Decision review"@en .
+
+:t5 a am4:Event ;
+    skos:prefLabel "Scale change"@en .
+
+:t3 a am4:Event ;
+    skos:prefLabel "Incident learning"@en .
+
+:t2 a am4:Event ;
+    skos:prefLabel "Business pivot"@en .
+
+:a5 a am4:Process ;
+    skos:prefLabel "Deprecate pattern"@en .
+
+:a3 a am4:Process ;
+    skos:prefLabel "Refine principle"@en .
+
+:a1 a am4:Process ;
+    skos:prefLabel "Supersede decision"@en .
+
+:a2 a am4:Process ;
+    skos:prefLabel "Update assessment"@en .
+
+:a4 a am4:Process ;
+    skos:prefLabel "Extend model"@en .
+
+## Relationships
+:t1 am4:triggers :a5 .
+:t1 am4:triggers :a1 .
+:t4 am4:triggers :a3 .
+:t4 am4:triggers :a1 .
+:t6 am4:triggers :a3 .
+:t6 am4:triggers :a1 .
+:t6 am4:triggers :a2 .
+:t5 am4:triggers :a1 .
+:t5 am4:triggers :a2 .
+:t3 am4:triggers :a1 .
+:t3 am4:triggers :a4 .
+:t2 am4:triggers :a2 .
+:t2 am4:triggers :a4 .
+
+## View
+:view1 a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "Evolution Triggers and Actions"@en ;
+    arch:viewConformsToViewpoint am4vp:ProcessCooperationViewpoint .
+
+## Diagram Nodes
+:n-t1 a arch-vis:ArchNode ;
+    arch-vis:archElement :t1 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "20.0"^^xsd:double ;
+    arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-t4 a arch-vis:ArchNode ;
+    arch-vis:archElement :t4 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "20.0"^^xsd:double ;
+    arch-vis:bounds-y "95.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-t6 a arch-vis:ArchNode ;
+    arch-vis:archElement :t6 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "20.0"^^xsd:double ;
+    arch-vis:bounds-y "170.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-t5 a arch-vis:ArchNode ;
+    arch-vis:archElement :t5 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "20.0"^^xsd:double ;
+    arch-vis:bounds-y "245.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-t3 a arch-vis:ArchNode ;
+    arch-vis:archElement :t3 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "20.0"^^xsd:double ;
+    arch-vis:bounds-y "320.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-t2 a arch-vis:ArchNode ;
+    arch-vis:archElement :t2 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "20.0"^^xsd:double ;
+    arch-vis:bounds-y "395.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-a5 a arch-vis:ArchNode ;
+    arch-vis:archElement :a5 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "300.0"^^xsd:double ;
+    arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-a3 a arch-vis:ArchNode ;
+    arch-vis:archElement :a3 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "300.0"^^xsd:double ;
+    arch-vis:bounds-y "95.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-a1 a arch-vis:ArchNode ;
+    arch-vis:archElement :a1 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "300.0"^^xsd:double ;
+    arch-vis:bounds-y "170.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-a2 a arch-vis:ArchNode ;
+    arch-vis:archElement :a2 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "300.0"^^xsd:double ;
+    arch-vis:bounds-y "245.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-a4 a arch-vis:ArchNode ;
+    arch-vis:archElement :a4 ;
+    arch-vis:view :view1 ;
+    arch-vis:bounds-x "300.0"^^xsd:double ;
+    arch-vis:bounds-y "320.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+## Diagram Links
+:link-0 a arch-vis:Link ;
+    arch-vis:source :n-t1 ;
+    arch-vis:target :n-a5 ;
+    arch-vis:view :view1 .
+
+:link-1 a arch-vis:Link ;
+    arch-vis:source :n-t1 ;
+    arch-vis:target :n-a1 ;
+    arch-vis:view :view1 .
+
+:link-2 a arch-vis:Link ;
+    arch-vis:source :n-t4 ;
+    arch-vis:target :n-a3 ;
+    arch-vis:view :view1 .
+
+:link-3 a arch-vis:Link ;
+    arch-vis:source :n-t4 ;
+    arch-vis:target :n-a1 ;
+    arch-vis:view :view1 .
+
+:link-4 a arch-vis:Link ;
+    arch-vis:source :n-t6 ;
+    arch-vis:target :n-a3 ;
+    arch-vis:view :view1 .
+
+:link-5 a arch-vis:Link ;
+    arch-vis:source :n-t6 ;
+    arch-vis:target :n-a1 ;
+    arch-vis:view :view1 .
+
+:link-6 a arch-vis:Link ;
+    arch-vis:source :n-t6 ;
+    arch-vis:target :n-a2 ;
+    arch-vis:view :view1 .
+
+:link-7 a arch-vis:Link ;
+    arch-vis:source :n-t5 ;
+    arch-vis:target :n-a1 ;
+    arch-vis:view :view1 .
+
+:link-8 a arch-vis:Link ;
+    arch-vis:source :n-t5 ;
+    arch-vis:target :n-a2 ;
+    arch-vis:view :view1 .
+
+:link-9 a arch-vis:Link ;
+    arch-vis:source :n-t3 ;
+    arch-vis:target :n-a1 ;
+    arch-vis:view :view1 .
+
+:link-10 a arch-vis:Link ;
+    arch-vis:source :n-t3 ;
+    arch-vis:target :n-a4 ;
+    arch-vis:view :view1 .
+
+:link-11 a arch-vis:Link ;
+    arch-vis:source :n-t2 ;
+    arch-vis:target :n-a2 ;
+    arch-vis:view :view1 .
+
+:link-12 a arch-vis:Link ;
+    arch-vis:source :n-t2 ;
+    arch-vis:target :n-a4 ;
+    arch-vis:view :view1 .

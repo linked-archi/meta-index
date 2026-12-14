@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?><svg role="img" aria-label="W3C Semantic Web Stack — Role Separation in Linked.Archi" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 610 310"><svg class="d2-2405186658 d2-svg" width="610" height="310" viewBox="-21 -21 610 310"><rect x="-21.000000" y="-21.000000" width="610.000000" height="310.000000" rx="0.000000" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><title>W3C Semantic Web Stack — Role Separation in Linked.Archi</title><desc>Diagram showing how Linked.Archi separates concerns across W3C standards: OWL defines vocabulary semantics, SHACL enforces validation constraints, SKOS provides classification taxonomies, and SPARQL enables queries and AI agent access. Each layer has no overlap with the others.</desc><style type="text/css"><![CDATA[
+.d2-2405186658 .text-bold {
+	font-family: "d2-2405186658-font-bold";
+}
+@font-face {
+	font-family: d2-2405186658-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-2405186658 .fill-N1{fill:#0A0F25;}
+		.d2-2405186658 .fill-N2{fill:#676C7E;}
+		.d2-2405186658 .fill-N3{fill:#9499AB;}
+		.d2-2405186658 .fill-N4{fill:#CFD2DD;}
+		.d2-2405186658 .fill-N5{fill:#DEE1EB;}
+		.d2-2405186658 .fill-N6{fill:#EEF1F8;}
+		.d2-2405186658 .fill-N7{fill:#FFFFFF;}
+		.d2-2405186658 .fill-B1{fill:#0D32B2;}
+		.d2-2405186658 .fill-B2{fill:#0D32B2;}
+		.d2-2405186658 .fill-B3{fill:#E3E9FD;}
+		.d2-2405186658 .fill-B4{fill:#E3E9FD;}
+		.d2-2405186658 .fill-B5{fill:#EDF0FD;}
+		.d2-2405186658 .fill-B6{fill:#F7F8FE;}
+		.d2-2405186658 .fill-AA2{fill:#4A6FF3;}
+		.d2-2405186658 .fill-AA4{fill:#EDF0FD;}
+		.d2-2405186658 .fill-AA5{fill:#F7F8FE;}
+		.d2-2405186658 .fill-AB4{fill:#EDF0FD;}
+		.d2-2405186658 .fill-AB5{fill:#F7F8FE;}
+		.d2-2405186658 .stroke-N1{stroke:#0A0F25;}
+		.d2-2405186658 .stroke-N2{stroke:#676C7E;}
+		.d2-2405186658 .stroke-N3{stroke:#9499AB;}
+		.d2-2405186658 .stroke-N4{stroke:#CFD2DD;}
+		.d2-2405186658 .stroke-N5{stroke:#DEE1EB;}
+		.d2-2405186658 .stroke-N6{stroke:#EEF1F8;}
+		.d2-2405186658 .stroke-N7{stroke:#FFFFFF;}
+		.d2-2405186658 .stroke-B1{stroke:#0D32B2;}
+		.d2-2405186658 .stroke-B2{stroke:#0D32B2;}
+		.d2-2405186658 .stroke-B3{stroke:#E3E9FD;}
+		.d2-2405186658 .stroke-B4{stroke:#E3E9FD;}
+		.d2-2405186658 .stroke-B5{stroke:#EDF0FD;}
+		.d2-2405186658 .stroke-B6{stroke:#F7F8FE;}
+		.d2-2405186658 .stroke-AA2{stroke:#4A6FF3;}
+		.d2-2405186658 .stroke-AA4{stroke:#EDF0FD;}
+		.d2-2405186658 .stroke-AA5{stroke:#F7F8FE;}
+		.d2-2405186658 .stroke-AB4{stroke:#EDF0FD;}
+		.d2-2405186658 .stroke-AB5{stroke:#F7F8FE;}
+		.d2-2405186658 .background-color-N1{background-color:#0A0F25;}
+		.d2-2405186658 .background-color-N2{background-color:#676C7E;}
+		.d2-2405186658 .background-color-N3{background-color:#9499AB;}
+		.d2-2405186658 .background-color-N4{background-color:#CFD2DD;}
+		.d2-2405186658 .background-color-N5{background-color:#DEE1EB;}
+		.d2-2405186658 .background-color-N6{background-color:#EEF1F8;}
+		.d2-2405186658 .background-color-N7{background-color:#FFFFFF;}
+		.d2-2405186658 .background-color-B1{background-color:#0D32B2;}
+		.d2-2405186658 .background-color-B2{background-color:#0D32B2;}
+		.d2-2405186658 .background-color-B3{background-color:#E3E9FD;}
+		.d2-2405186658 .background-color-B4{background-color:#E3E9FD;}
+		.d2-2405186658 .background-color-B5{background-color:#EDF0FD;}
+		.d2-2405186658 .background-color-B6{background-color:#F7F8FE;}
+		.d2-2405186658 .background-color-AA2{background-color:#4A6FF3;}
+		.d2-2405186658 .background-color-AA4{background-color:#EDF0FD;}
+		.d2-2405186658 .background-color-AA5{background-color:#F7F8FE;}
+		.d2-2405186658 .background-color-AB4{background-color:#EDF0FD;}
+		.d2-2405186658 .background-color-AB5{background-color:#F7F8FE;}
+		.d2-2405186658 .color-N1{color:#0A0F25;}
+		.d2-2405186658 .color-N2{color:#676C7E;}
+		.d2-2405186658 .color-N3{color:#9499AB;}
+		.d2-2405186658 .color-N4{color:#CFD2DD;}
+		.d2-2405186658 .color-N5{color:#DEE1EB;}
+		.d2-2405186658 .color-N6{color:#EEF1F8;}
+		.d2-2405186658 .color-N7{color:#FFFFFF;}
+		.d2-2405186658 .color-B1{color:#0D32B2;}
+		.d2-2405186658 .color-B2{color:#0D32B2;}
+		.d2-2405186658 .color-B3{color:#E3E9FD;}
+		.d2-2405186658 .color-B4{color:#E3E9FD;}
+		.d2-2405186658 .color-B5{color:#EDF0FD;}
+		.d2-2405186658 .color-B6{color:#F7F8FE;}
+		.d2-2405186658 .color-AA2{color:#4A6FF3;}
+		.d2-2405186658 .color-AA4{color:#EDF0FD;}
+		.d2-2405186658 .color-AA5{color:#F7F8FE;}
+		.d2-2405186658 .color-AB4{color:#EDF0FD;}
+		.d2-2405186658 .color-AB5{color:#F7F8FE;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-darker-d2-2405186658);mix-blend-mode:lighten}.sketch-overlay-B2{fill:url(#streaks-darker-d2-2405186658);mix-blend-mode:lighten}.sketch-overlay-B3{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-B4{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-B5{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-B6{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-AA2{fill:url(#streaks-dark-d2-2405186658);mix-blend-mode:overlay}.sketch-overlay-AA4{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-AA5{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-AB4{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-AB5{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-N1{fill:url(#streaks-darker-d2-2405186658);mix-blend-mode:lighten}.sketch-overlay-N2{fill:url(#streaks-dark-d2-2405186658);mix-blend-mode:overlay}.sketch-overlay-N3{fill:url(#streaks-normal-d2-2405186658);mix-blend-mode:color-burn}.sketch-overlay-N4{fill:url(#streaks-normal-d2-2405186658);mix-blend-mode:color-burn}.sketch-overlay-N5{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-N6{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.sketch-overlay-N7{fill:url(#streaks-bright-d2-2405186658);mix-blend-mode:darken}.light-code{display: block}.dark-code{display: none}]]></style><g class="T1dM"><g class="shape" ><rect x="0.000000" y="0.000000" width="568.000000" height="64.000000" rx="8.000000" stroke="#00897b" fill="#e0f2f1" style="stroke-width:2;" /></g><text x="284.000000" y="37.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:15px">OWL — What things mean (vocabulary, class hierarchies, semantics)</text></g><g class="U0hBQ0w="><g class="shape" ><rect x="0.000000" y="68.000000" width="568.000000" height="64.000000" rx="8.000000" stroke="#1565c0" fill="#e3f2fd" style="stroke-width:2;" /></g><text x="284.000000" y="105.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:15px">SHACL — What things must satisfy (constraints, cardinalities, governance rules)</text></g><g class="U0tPUw=="><g class="shape" ><rect x="0.000000" y="136.000000" width="568.000000" height="64.000000" rx="8.000000" stroke="#f9a825" fill="#fff8e1" style="stroke-width:2;" /></g><text x="284.000000" y="173.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:15px">SKOS — How things are classified (taxonomies, navigation, tool palettes)</text></g><g class="U1BBUlFM"><g class="shape" ><rect x="0.000000" y="204.000000" width="568.000000" height="64.000000" rx="8.000000" stroke="#5e35b1" fill="#ede7f6" style="stroke-width:2;" /></g><text x="284.000000" y="241.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:15px">SPARQL — How to ask questions (queries, analytics, AI agent access)</text></g><mask id="d2-2405186658" maskUnits="userSpaceOnUse" x="-21" y="-21" width="610" height="310">
+<rect x="-21" y="-21" width="610" height="310" fill="white"></rect>
+
+</mask></svg></svg>

@@ -1,0 +1,20 @@
+# Build palette groups from SKOS taxonomy.
+# skos:narrower links taxonomy concepts to OWL classes.
+# Requires both taxonomy and ontology loaded into the same graph.
+# Source: Palette Construction Conformance Spec, Step 3.
+
+PREFIX arch: <https://meta.linked.archi/core#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?group ?groupLabel ?class ?classLabel WHERE {
+    ?group a skos:Concept ;
+           skos:narrower ?class ;
+           skos:prefLabel ?groupLabel .
+    ?class a owl:Class ;
+           skos:prefLabel ?classLabel .
+    FILTER NOT EXISTS { ?class arch:isAbstractClass true }
+    FILTER(lang(?groupLabel) = "en" || lang(?groupLabel) = "")
+    FILTER(lang(?classLabel) = "en" || lang(?classLabel) = "")
+}
+ORDER BY ?groupLabel ?classLabel

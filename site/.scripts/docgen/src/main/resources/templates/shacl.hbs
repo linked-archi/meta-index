@@ -1,0 +1,45 @@
+        <div class="toc">
+            <h2>Contents</h2>
+            <ul>
+                {{#each shapeNames}}
+                <li><a href="#{{anchor}}">{{localName}}</a></li>
+                {{/each}}
+            </ul>
+        </div>
+        {{#each shapes}}
+        <div class="shape-section" id="{{anchor}}">
+            <h3>{{localName}}{{#if targetLink}} &mdash; target: {{{targetLink}}}{{/if}}</h3>
+            {{#if hasProperties}}
+            <table class="constraints">
+                <tr><th>Property</th><th>Constraint</th><th>Value</th><th>Severity</th><th>Message</th></tr>
+                {{#each properties}}
+                <tr>
+                    <td><code>{{path}}</code></td>
+                    <td>{{constraintType}}</td>
+                    <td>{{{constraintValue}}}</td>
+                    <td>{{severity}}</td>
+                    <td>{{message}}</td>
+                </tr>
+                {{/each}}
+            </table>
+            {{/if}}
+            {{#if hasSourceTargetPairs}}
+            <h4>Allowed source &rarr; target combinations</h4>
+            <table class="constraints">
+                <tr><th>Source class</th><th>Allowed target classes</th></tr>
+                {{#each sourceTargetPairs}}
+                <tr>
+                    <td>{{{source}}}</td>
+                    <td>{{{target}}}</td>
+                </tr>
+                {{/each}}
+            </table>
+            {{/if}}
+            {{#each sparqlConstraints}}
+            <details class="sparql-block"{{#if @first}} open{{/if}}>
+                <summary>SPARQL constraint{{#if message}}: {{message}}{{/if}}{{#if severity}} <span class="tag">{{severity}}</span>{{/if}}</summary>
+                <pre>{{query}}</pre>
+            </details>
+            {{/each}}
+        </div>
+        {{/each}}

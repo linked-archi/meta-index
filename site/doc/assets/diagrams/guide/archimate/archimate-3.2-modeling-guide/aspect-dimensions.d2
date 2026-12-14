@@ -1,0 +1,65 @@
+# title: ArchiMate 3.2 Aspects
+# desc: The four aspects of ArchiMate 3.2, in order — Structure (active, internal and external, and passive), Behaviour (internal, external and events), Motivation and Composite — with element types of each.
+
+grid-rows: 1
+grid-columns: 4
+grid-gap: 16
+
+ST: "Structure" {
+  style.fill: "#e3f2fd"
+  style.stroke: "#1565c0"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  grid-columns: 1
+  grid-gap: 10
+
+  s1: "Active, internal\nActor · Role · Collaboration · Component\nNode · Device · System Software\nEquipment · Facility" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s2: "Active, external\nInterface" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s3: "Active\nPath · Communication Network\nDistribution Network" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s4: "Passive\nBusiness Object · Data Object\nArtifact · Material" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s5: "Neither active nor passive\nResource" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+BE: "Behaviour" {
+  style.fill: "#fff8e1"
+  style.stroke: "#f9a825"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  grid-columns: 1
+  grid-gap: 10
+
+  b1: "Internal\nProcess · Function · Interaction\nWork Package" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  b2: "External\nService" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  b3: "Event\nBusiness · Application · Technology\nImplementation Event" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  b4: "Strategic\nCapability · Value Stream\nCourse of Action" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+ME: "Motivation" {
+  style.fill: "#ede7f6"
+  style.stroke: "#5e35b1"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  grid-columns: 1
+  grid-gap: 10
+
+  m1: "Stakeholder · Driver · Assessment" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  m2: "Goal · Outcome · Principle" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  m3: "Requirement · Constraint" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  m4: "Meaning · Value" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+CE: "Composite" {
+  style.fill: "#e0f2f1"
+  style.stroke: "#00897b"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  grid-columns: 1
+  grid-gap: 10
+
+  c1: "Product · Grouping" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  c2: "Location · Plateau" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}

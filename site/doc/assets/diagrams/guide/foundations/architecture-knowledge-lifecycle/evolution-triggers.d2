@@ -1,0 +1,39 @@
+# title: Evolution Triggers and Actions
+# desc: What triggers the evolution of architectural knowledge — technology changes, business pivots, incidents, regulation — and the resulting actions like superseding decisions, updating assessments, and deprecating patterns.
+
+direction: right
+
+triggers: "Evolution Triggers" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 14; bold: true}
+
+  t1: "Technology change" {style.fill: "#ffffff"; style.stroke: "#e65100"; style.border-radius: 5; style.font-size: 13}
+  t4: "Regulation change" {style.fill: "#ffffff"; style.stroke: "#5e35b1"; style.border-radius: 5; style.font-size: 13}
+  t6: "Decision review" {style.fill: "#ffffff"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 13}
+  t5: "Scale change" {style.fill: "#ffffff"; style.stroke: "#00897b"; style.border-radius: 5; style.font-size: 13}
+  t3: "Incident learning" {style.fill: "#ffffff"; style.stroke: "#c62828"; style.border-radius: 5; style.font-size: 13}
+  t2: "Business pivot" {style.fill: "#ffffff"; style.stroke: "#f9a825"; style.border-radius: 5; style.font-size: 13}
+}
+
+actions: "Evolution Actions" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 14; bold: true}
+
+  a5: "Deprecate pattern" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  a3: "Refine principle" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  a1: "Supersede decision" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  a2: "Update assessment" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  a4: "Extend model" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+}
+
+triggers.t1 -> actions.a5: {style.stroke-width: 2; style.stroke: "#e65100"}
+triggers.t1 -> actions.a1: {style.stroke-width: 2; style.stroke: "#e65100"}
+triggers.t4 -> actions.a3: {style.stroke-width: 2; style.stroke: "#5e35b1"}
+triggers.t4 -> actions.a1: {style.stroke-width: 2; style.stroke: "#5e35b1"}
+triggers.t6 -> actions.a3: {style.stroke-width: 2; style.stroke: "#1565c0"}
+triggers.t6 -> actions.a1: {style.stroke-width: 2; style.stroke: "#1565c0"}
+triggers.t6 -> actions.a2: {style.stroke-width: 2; style.stroke: "#1565c0"}
+triggers.t5 -> actions.a1: {style.stroke-width: 2; style.stroke: "#00897b"}
+triggers.t5 -> actions.a2: {style.stroke-width: 2; style.stroke: "#00897b"}
+triggers.t3 -> actions.a1: {style.stroke-width: 2; style.stroke: "#c62828"}
+triggers.t3 -> actions.a4: {style.stroke-width: 2; style.stroke: "#c62828"}
+triggers.t2 -> actions.a2: {style.stroke-width: 2; style.stroke: "#f9a825"}
+triggers.t2 -> actions.a4: {style.stroke-width: 2; style.stroke: "#f9a825"}

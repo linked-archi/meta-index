@@ -1,0 +1,57 @@
+# title: Convert — Validate — Query, Derive & Generate Pipeline
+# desc: The three-stage pipeline: source artifacts are converted into semantic, views and provenance graphs, validated against metamodel and governance rules, then queried and derived, with Markdown, the model questions, SPARQL and the agent skills on the output side.
+
+direction: right
+
+sources: "Source artifacts" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 2
+  grid-columns: 2
+  grid-gap: 8
+
+  am: "ArchiMate XML" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  bs: "Backstage YAML" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  bpmn: "BPMN 2.0 XML" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  c4: "PlantUML / C4" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+convert: "1. Convert" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 3
+  grid-columns: 1
+  grid-gap: 8
+
+  sem: "Semantic graph" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  views: "Views graph" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  prov: "Provenance graph" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+validate: "2. Validate" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 2
+  grid-columns: 1
+  grid-gap: 8
+
+  meta: "Metamodel rules" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  gov: "Governance rules" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+generate: "3. Query, Derive & Generate" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 2
+  grid-columns: 2
+  grid-gap: 8
+
+  md: "Markdown" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  mq: "Model questions" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  sparql: "SPARQL" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  skills: "Agent skills" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+sources -> convert: {style.stroke-width: 2}
+convert -> validate: {style.stroke-width: 2}
+validate -> generate: {style.stroke-width: 2}

@@ -1,0 +1,56 @@
+# title: CSVLOD Artifact Taxonomy
+# desc: The six EA on a Page artifact types arranged as a matrix — Nature (Rules, Structures, Changes) across the columns and Focus (Business-Focused, IT-Focused) down the rows — coloured with Kotusev's business-to-IT gradient.
+
+taxonomy: {
+  label: ""
+  grid-rows: 3
+  grid-columns: 4
+  grid-gap: 10
+  style.fill: "#ffffff"
+  style.stroke: "#e2e8f0"
+  style.border-radius: 8
+
+  corner: "Nature →\nFocus ↓" {
+    style.fill: "#f7fafc"
+    style.font-color: "#000000"
+    style.font-size: 24
+    style.italic: true
+  }
+  hRules: "Rules\n(permanent)" { style.fill: "#f7fafc"; style.font-color: "#000000"; style.font-size: 28 }
+  hStructures: "Structures\n(long-lived)" { style.fill: "#f7fafc"; style.font-color: "#000000"; style.font-size: 28 }
+  hChanges: "Changes\n(short-lived)" { style.fill: "#f7fafc"; style.font-color: "#000000"; style.font-size: 28 }
+
+  lBusiness: "Business-\nFocused" { style.fill: "#f7fafc"; style.font-color: "#000000"; style.font-size: 28 }
+  considerations: "Considerations" {
+    width: 340; height: 340
+    style.fill: "#FF0000"; style.font-color: "#000000"; style.font-size: 36
+    ex: "Principles\nPolicies" { style.fill: "#FF0000"; style.stroke-width: 0; style.font-color: "#000000"; style.font-size: 28 }
+  }
+  visions: "Visions" {
+    width: 340; height: 340
+    style.fill: "#FF5000"; style.font-color: "#000000"; style.font-size: 36
+    ex: "Capability Models\nRoadmaps\nTarget States" { style.fill: "#FF5000"; style.stroke-width: 0; style.font-color: "#000000"; style.font-size: 28 }
+  }
+  outlines: "Outlines" {
+    width: 340; height: 340
+    style.fill: "#FFAA00"; style.font-color: "#000000"; style.font-size: 36
+    ex: "Solution Overviews\nOptions Assessments" { style.fill: "#FFAA00"; style.stroke-width: 0; style.font-color: "#000000"; style.font-size: 28 }
+  }
+
+  lIT: "IT-\nFocused" { style.fill: "#f7fafc"; style.font-color: "#000000"; style.font-size: 28 }
+  standards: "Standards" {
+    width: 340; height: 340
+    style.fill: "#00FF00"; style.font-color: "#000000"; style.font-size: 36
+    ex: "Tech Ref Models\nGuidelines\nPatterns" { style.fill: "#00FF00"; style.stroke-width: 0; style.font-color: "#000000"; style.font-size: 28 }
+  }
+  landscapes: "Landscapes" {
+    width: 340; height: 340
+    style.fill: "#91FF00"; style.font-color: "#000000"; style.font-size: 36
+    ex: "Landscape Diagrams\nInventories\nPortfolios" { style.fill: "#91FF00"; style.stroke-width: 0; style.font-color: "#000000"; style.font-size: 28 }
+  }
+  designs: "Designs" {
+    width: 340; height: 340
+    style.fill: "#FFFF00"; style.font-color: "#000000"; style.font-size: 36
+    ex: "Solution Designs\nPreliminary Designs" { style.fill: "#FFFF00"; style.stroke-width: 0; style.font-color: "#000000"; style.font-size: 28 }
+  }
+}

@@ -1,0 +1,46 @@
+# title: Type-Level vs Instance-Level Unification
+# desc: Type-level unification is automatic via subsumption — instance-level identity requires explicit, reviewed assertions linking specific nodes across sources.
+
+direction: down
+
+type-level: "Type-level (automatic)" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 2
+  grid-columns: 1
+  grid-gap: 12
+
+  canonical: "ex-org:Application" {
+    style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 5; font-size: 14; bold: true}
+  }
+
+  instances: "All instances" {
+    style: {fill: "#ffffff"; border-radius: 5; font-size: 14}
+    grid-rows: 1
+    grid-columns: 2
+    grid-gap: 8
+
+    am: "am4:ApplicationComponent" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+    bs: "bs:Component" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  }
+
+  instances -> canonical: "rdfs:subClassOf" {style.stroke-width: 2}
+}
+
+instance-level: "Instance-level (reviewed)" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 1
+  grid-columns: 1
+  grid-gap: 12
+
+  bs-node: "bs-ex:PaymentProcessor" {
+    style: {fill: "#ffffff"; border-radius: 5; font-size: 14}
+  }
+
+  am-node: "am-ex:PaymentProcessor" {
+    style: {fill: "#ffffff"; border-radius: 5; font-size: 14}
+  }
+
+  bs-node -> am-node: "skos:exactMatch" {style.stroke-width: 2}
+}

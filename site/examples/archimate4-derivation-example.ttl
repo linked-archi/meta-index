@@ -1,0 +1,151 @@
+@prefix am4: <https://meta.linked.archi/archimate4/onto#> .
+@prefix :    <https://meta.linked.archi/examples/archimate4-derivation/> .
+
+#################################################################
+# ArchiMate 4.0 derivation rules reference example
+#
+# The data the `archimate4-derivation` preset runs the derivation
+# rules over (archimate4-derivation-rules.ttl, with
+# .scripts/DeriveRules.java). Each block below is a case of one
+# rule — or of a restriction of Appendix B.4 that stops one — and
+# what it should derive is in archimate4-derivation-example.expected.tsv
+# next to this file. A rule that stops deriving what it should, or
+# starts deriving something new, turns the preset red.
+#
+# The relationships are ones the ArchiMate 4.0 relationship tables
+# permit: the `archimate4` preset validates this model too.
+#
+# The relationships are written as direct triples only: a graph
+# trimmed to them, which the rules give each a resource of its own
+# before they run (:QualifyRelationships), as a model already does.
+# A valid derivation comes with its triple and qualified predicate; a
+# potential one is the resource alone, reifying its triple without
+# asserting it.
+#
+# No owl:Ontology header, following
+# examples/archimate4-viewpoint-example.ttl: this is preset data,
+# not a published asset.
+#################################################################
+
+## DR2: the weaker of two structural relationships in line — the 4.0
+## guide's example (assignment then realization: realization) and
+## Example B-3's chain (assignment, aggregation, realization).
+:portal a am4:ApplicationComponent . :track a am4:Function . :shipTracking a am4:Capability .
+:portal am4:assignedTo :track . :track am4:realizes :shipTracking .
+:finApp a am4:ApplicationComponent . :fin a am4:Function . :pay a am4:Function . :paySvc a am4:Service .
+:finApp am4:assignedTo :fin . :fin am4:aggregates :pay . :pay am4:realizes :paySvc .
+
+## DR3: a structural relationship, then a dependency.
+:node a am4:Node . :hosting a am4:Function . :order a am4:Process .
+:node am4:assignedTo :hosting . :hosting am4:serves :order .
+
+## DR4: a structural relationship, and a dependency into its target.
+:crm a am4:ApplicationComponent . :sell a am4:Function . :auth a am4:Service .
+:crm am4:assignedTo :sell . :auth am4:serves :sell .
+
+## DR5: a structural relationship, then triggering and flow.
+:team a am4:Role . :p1 a am4:Process . :p2 a am4:Process . :p3 a am4:Process .
+:team am4:assignedTo :p1 . :p1 am4:triggers :p2 . :p1 am4:flowsTo :p3 .
+
+## DR1: specialization is transitive.
+:s1 a am4:ApplicationComponent . :s2 a am4:ApplicationComponent . :s3 a am4:ApplicationComponent .
+:s1 am4:specializes :s2 . :s2 am4:specializes :s3 .
+
+## DR2 into the Motivation domain: realization, which B.4 allows from Core to Motivation.
+:gw a am4:ApplicationComponent . :req a am4:Requirement . :out a am4:Outcome .
+:gw am4:realizes :req . :req am4:realizes :out .
+
+## B.4 stops DR2: no derived composition between passive structure elements.
+:bo1 a am4:BusinessObject . :bo2 a am4:BusinessObject . :bo3 a am4:BusinessObject .
+:bo1 am4:composedOf :bo2 . :bo2 am4:composedOf :bo3 .
+
+## PDR1: a specialization may have what its generalization has.
+:webShop a am4:ApplicationComponent . :shop a am4:ApplicationComponent . :checkout a am4:Process .
+:webShop am4:specializes :shop . :shop am4:serves :checkout .
+
+## PDR7: the weaker of two dependency relationships in line — serving, then association.
+:billing a am4:Service . :invoicing a am4:Process . :cashFlow a am4:Goal .
+:billing am4:serves :invoicing . :invoicing am4:associatedWith :cashFlow .
+
+## PDR12: what a grouping aggregates may have the grouping's realization.
+:platform a am4:Grouping . :api a am4:ApplicationComponent . :apiService a am4:Service .
+:platform am4:aggregates :api . :platform am4:realizes :apiService .
+
+## A potential relationship is not a premise. PDR12 above gives api realizes apiService, potential,
+## so DR3 does not combine it with apiService serving orderEntry into a valid api serves orderEntry.
+## DR3 does combine the platform's asserted realization with it: platform serves orderEntry, valid;
+## from which PDR6 gives api serves orderEntry — potential, as it should be.
+:orderEntry a am4:Process .
+:apiService am4:serves :orderEntry .
+
+## A relationship potential first is valid once a valid rule derives it. In the first round PDR12
+## gives lead realizes leadSvc, potential (the grouping aggregates lead and realizes leadSvc); in
+## the second, DR2 derives it along lead's chain — assignment, aggregation, realization — and it
+## is valid. (DR2 also assigns the grouping to lead's functions: aggregation, then assignment.)
+:leads a am4:Grouping . :lead a am4:ApplicationComponent . :leadFn a am4:Function .
+:leadSub a am4:Function . :leadSvc a am4:Service .
+:lead am4:assignedTo :leadFn . :leadFn am4:aggregates :leadSub . :leadSub am4:realizes :leadSvc .
+:leads am4:aggregates :lead . :leads am4:realizes :leadSvc .
+
+## DR6: a structural relationship, and a flow into its target — the flow reaches its source.
+:courierTeam a am4:Role . :pickUp a am4:Process . :booking a am4:Process .
+:courierTeam am4:assignedTo :pickUp . :booking am4:flowsTo :pickUp .
+
+## DR7: triggering, then a structural relationship.
+:intake a am4:Process . :assess a am4:Process . :scoring a am4:Process .
+:intake am4:triggers :assess . :assess am4:composedOf :scoring .
+
+## DR8: triggering is transitive.
+:receive a am4:Process . :pick a am4:Process . :ship a am4:Process .
+:receive am4:triggers :pick . :pick am4:triggers :ship .
+
+## PDR2: what has a relationship to a generalization may have it to its specialization.
+:delivery a am4:Process . :expressDelivery a am4:Process . :courier a am4:Role .
+:expressDelivery am4:specializes :delivery . :courier am4:assignedTo :delivery .
+
+## PDR3: a generalization may have what its specialization has.
+:mobileApp a am4:ApplicationComponent . :clientApp a am4:ApplicationComponent . :fieldWork a am4:Process .
+:mobileApp am4:specializes :clientApp . :mobileApp am4:serves :fieldWork .
+
+## PDR4: what has a relationship to a specialization may have it to its generalization.
+:gpsTracker a am4:ApplicationComponent . :tracker a am4:ApplicationComponent . :fleetPortal a am4:ApplicationComponent .
+:gpsTracker am4:specializes :tracker . :fleetPortal am4:serves :gpsTracker .
+
+## PDR5: a dependency on the source of a structural relationship may reach its target.
+:erp a am4:ApplicationComponent . :erpLedger a am4:ApplicationComponent . :reporting a am4:ApplicationComponent .
+:erp am4:composedOf :erpLedger . :reporting am4:serves :erp .
+
+## PDR8: a flow, then a structural relationship.
+:loading a am4:Process . :dispatch a am4:Process . :dispatchCheck a am4:Process .
+:loading am4:flowsTo :dispatch . :dispatch am4:composedOf :dispatchCheck .
+
+## PDR9: what the source of a structural relationship triggers, its target may trigger.
+:claims a am4:Process . :claimCheck a am4:Process . :payout a am4:Process .
+:claims am4:composedOf :claimCheck . :claims am4:triggers :payout .
+
+## PDR10: flow, potentially transitive.
+:quote a am4:Process . :contracting a am4:Process . :billingRun a am4:Process .
+:quote am4:flowsTo :contracting . :contracting am4:flowsTo :billingRun .
+
+## PDR11: what triggers a part may trigger its whole.
+:escalate a am4:Process . :incident a am4:Process . :incidentStep a am4:Process .
+:escalate am4:triggers :incidentStep . :incident am4:composedOf :incidentStep .
+
+## The relationship tables stop a potential derivation that B.4 lets through. An artifact may
+## specialize a material, which realizes equipment: PDR1 would propose that the artifact realizes
+## the equipment, but the tables permit only association from an artifact to equipment.
+:blueprint a am4:Artifact . :steel a am4:Material . :crane a am4:Equipment .
+:blueprint am4:specializes :steel . :steel am4:realizes :crane .
+
+## … and PDR12's "only if the metamodel allows": the grouping aggregates an application component
+## and is assigned to an artifact, but an application component may not be assigned to an artifact.
+:toolkit a am4:Grouping . :editor a am4:ApplicationComponent . :manual a am4:Artifact .
+:toolkit am4:aggregates :editor . :toolkit am4:assignedTo :manual .
+
+## A junction is in no domain: DR2 derives through one, between two Motivation elements.
+:privacy a am4:Requirement . :both a am4:AndJunction . :customerTrust a am4:Goal .
+:privacy am4:realizes :both . :both am4:realizes :customerTrust .
+
+## B.4 is not applied to specialization: DR1 derives one between business objects.
+:invoice a am4:BusinessObject . :bill a am4:BusinessObject . :document a am4:BusinessObject .
+:invoice am4:specializes :bill . :bill am4:specializes :document .

@@ -1,0 +1,50 @@
+# title: Different Tools, One Shared Substrate
+# desc: Bespoke tools built on different stacks stay interoperable when they type against shared semantic assets, emit RDF with shared IRIs into one knowledge graph, and answer cross-team questions through a single query.
+
+direction: right
+
+assets: "Shared semantic assets\nontology · taxonomy · SHACL" {
+  style.fill: "#fff8e1"
+  style.stroke: "#f9a825"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+tools: "Bespoke tools (any stack)" {
+  style.fill: "#fafafa"
+  style.stroke: "#bdbdbd"
+  style.border-radius: 8
+  grid-rows: 3
+  grid-columns: 1
+  grid-gap: 8
+
+  falcon: "Team Falcon\nReact canvas" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  heron: "Team Heron\nPython CLI" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  ibis: "Team Ibis\nspreadsheet import" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+graph: "Company knowledge graph\nshared IRIs · RDF" {
+  style.fill: "#e0f2f1"
+  style.stroke: "#00897b"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+consumers: "One query answers all" {
+  style.fill: "#e8f5e9"
+  style.stroke: "#2e7d32"
+  style.border-radius: 8
+  grid-rows: 3
+  grid-columns: 1
+  grid-gap: 8
+
+  sparql: "SPARQL federation" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  mcp: "MCP / AI agents" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  docs: "Generated deliverables" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+assets -> tools: "type · constrain" {style.stroke-width: 2}
+tools -> graph: "emit RDF (shared IRIs)" {style.stroke-width: 2}
+graph -> consumers: "no integration built" {style.stroke-width: 2}

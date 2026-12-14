@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standards — ACME Corp Architecture Catalog</title>
+    <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+    <header>
+        <nav><a href="../">← Catalog Home</a></nav>
+        <div class="type-badge" style="background: var(--color-standards)">S</div>
+        <h1>Standards</h1>
+        <p class="meta">Rules · IT-focused · Permanent · Technology Optimization</p>
+    </header>
+
+    <main>
+        <section class="description">
+            <p>Technical standards, patterns, and reference models developed by architects and subject-matter experts. Used to shape the architectures of all IT initiatives and achieve technical consistency.</p>
+        </section>
+
+        <section class="artifacts">
+            <h2>Artifacts</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Artifact</th>
+                        <th>Status</th>
+                        <th>Owner</th>
+                        <th>Last Reviewed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Technology Reference Model</strong></td>
+                        <td><span class="status status-current">Current</span></td>
+                        <td>Enterprise Architect</td>
+                        <td>2026-Q1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Integration Patterns Catalog</strong></td>
+                        <td><span class="status status-current">Current</span></td>
+                        <td>Enterprise Architect</td>
+                        <td>2025-Q4</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="instance-data">
+            <h2>Technology Radar — Current Recommendations</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Technology</th>
+                        <th>Recommendation</th>
+                        <th>Lifecycle</th>
+                        <th>Last Updated</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Kubernetes 1.29</td><td><span class="status status-current">Adopt</span></td><td>Current</td><td>2026-03-15</td></tr>
+                    <tr><td>PostgreSQL 16</td><td><span class="status status-current">Adopt</span></td><td>Current</td><td>2026-02-10</td></tr>
+                    <tr><td>Apache Kafka 3.7</td><td><span class="status status-current">Adopt</span></td><td>Current</td><td>2026-04-01</td></tr>
+                    <tr><td>Redis 7</td><td><span class="status status-current">Adopt</span></td><td>Current</td><td>2026-01-20</td></tr>
+                    <tr><td>Java 21 (LTS)</td><td><span class="status status-current">Adopt</span></td><td>Current</td><td>2026-01-05</td></tr>
+                    <tr><td>Terraform 1.8</td><td><span class="status status-current">Adopt</span></td><td>Current</td><td>2026-02-28</td></tr>
+                    <tr><td>Argo CD 2.11</td><td><span class="status status-current">Adopt</span></td><td>Current</td><td>2026-03-01</td></tr>
+                    <tr><td>Node.js 22</td><td><span class="status status-draft">Trial</span></td><td>Current</td><td>2026-05-01</td></tr>
+                    <tr><td>MongoDB 7</td><td><span class="status status-draft">Trial</span></td><td>Current</td><td>2026-04-20</td></tr>
+                    <tr><td>Oracle Database 19c</td><td><span class="status status-stale">Hold</span></td><td>Current</td><td>2025-11-01</td></tr>
+                    <tr><td>MuleSoft ESB 3.x</td><td><span class="status status-stale">Retire</span></td><td>Phase-out</td><td>2026-01-15</td></tr>
+                    <tr><td>SQL Server 2016</td><td><span class="status status-stale">Retire</span></td><td>Phase-out</td><td>2026-06-01</td></tr>
+                </tbody>
+            </table>
+            <p class="data-source">Source: <a href="../acme-model.ttl"><code>acme-model.ttl</code></a> — queried via Technology Radar template in <a href="../acme-deliverable-templates.ttl"><code>acme-deliverable-templates.ttl</code></a></p>
+        </section>
+
+        <section class="viewpoints">
+            <h2>Relevant Viewpoints</h2>
+            <table>
+                <thead>
+                    <tr><th>Viewpoint</th><th>Purpose</th><th>Key Question</th><th>Completeness</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Technology Radar</strong></td>
+                        <td>Governing, Deciding</td>
+                        <td>"Which technologies should we adopt, trial, hold, or retire?"</td>
+                        <td><span class="status status-current">Complete</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Standards Compliance</strong> (overlay on Landscape)</td>
+                        <td>Governing, Deciding</td>
+                        <td>"Are our systems using approved technologies?"</td>
+                        <td><span class="status status-draft">Minimum Viable</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="governance">
+            <h2>Governance</h2>
+            <dl>
+                <dt>Governed by</dt>
+                <dd>Technology Council</dd>
+                <dt>Review cadence</dt>
+                <dd>Quarterly (March, June, September, December)</dd>
+                <dt>Approval process</dt>
+                <dd>Enterprise Architect drafts → Technology Council votes → published</dd>
+                <dt>Staleness threshold</dt>
+                <dd>Flagged if quarterly review missed</dd>
+                <dt>Lifecycle</dt>
+                <dd>Permanent — versions tracked, updated on technology change</dd>
+                <dt>Escalation path</dt>
+                <dd>Enterprise Architect → Technology Council → Steering Group</dd>
+            </dl>
+        </section>
+
+        <section class="relationships">
+            <h2>Inter-Type Relationships</h2>
+            <ul>
+                <li>Standards <strong>provide guidelines</strong> for → Outlines, Designs</li>
+                <li>Standards <strong>eventually shape</strong> → Landscapes</li>
+                <li>Considerations <strong>influence selection</strong> of → Standards</li>
+                <li>Visions <strong>guide selection</strong> of → Standards</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../">← Back to Catalog</a>
+    </footer>
+</body>
+</html>

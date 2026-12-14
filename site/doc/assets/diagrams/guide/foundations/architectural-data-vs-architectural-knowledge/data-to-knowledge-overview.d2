@@ -1,0 +1,52 @@
+# title: Architectural Data to Knowledge — Overview
+# desc: Diagram showing how architectural data (application inventories, technology catalogs, CMDB entries, model elements, cost spreadsheets) is transformed through semantic assets (SKOS taxonomies, OWL ontologies, SHACL shapes) into actual architectural knowledge (machine-traversable inference, cross-domain impact analysis, automated governance, AI agent reasoning, grounded decision support).
+direction: down
+
+data_side: "Architectural Data / Information\n(what most orgs call 'knowledge')" {
+  style: {
+    fill: "#e3f2fd"
+    stroke: "#1565c0"
+    border-radius: 8
+    font-size: 14
+    bold: true
+  }
+
+  D1: Application inventories {style.fill: "#ffffff"; style.border-radius: 5}
+  D2: Technology catalogs {style.fill: "#ffffff"; style.border-radius: 5}
+  D3: CMDB entries {style.fill: "#ffffff"; style.border-radius: 5}
+  D4: Model elements & relationships {style.fill: "#ffffff"; style.border-radius: 5}
+  D5: Cost spreadsheets {style.fill: "#ffffff"; style.border-radius: 5}
+}
+
+transition: "Semantic Assets\n(what performs the transformation)" {
+  style: {
+    fill: "#fff8e1"
+    stroke: "#f9a825"
+    border-radius: 8
+    font-size: 14
+    bold: true
+  }
+
+  T1: "SKOS Taxonomies\nshared vocabulary" {style.fill: "#ffffff"; style.border-radius: 5}
+  T2: "OWL Ontologies\nformal semantics & inference" {style.fill: "#ffffff"; style.border-radius: 5}
+  T3: "SHACL Shapes\nvalidation & governance rules" {style.fill: "#ffffff"; style.border-radius: 5}
+}
+
+knowledge_side: "Actual Architectural Knowledge" {
+  style: {
+    fill: "#e0f2f1"
+    stroke: "#00897b"
+    border-radius: 8
+    font-size: 14
+    bold: true
+  }
+
+  K1: Machine-traversable inference {style.fill: "#ffffff"; style.border-radius: 5}
+  K2: Cross-domain impact analysis {style.fill: "#ffffff"; style.border-radius: 5}
+  K3: Automated governance {style.fill: "#ffffff"; style.border-radius: 5}
+  K4: AI agent reasoning {style.fill: "#ffffff"; style.border-radius: 5}
+  K5: Grounded decision support {style.fill: "#ffffff"; style.border-radius: 5}
+}
+
+data_side -> transition: apply {style.stroke: "#f9a825"; style.stroke-width: 2; style.font-size: 12}
+transition -> knowledge_side: produces {style.stroke: "#00897b"; style.stroke-width: 2; style.font-size: 12}

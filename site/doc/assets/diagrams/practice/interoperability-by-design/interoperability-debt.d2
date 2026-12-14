@@ -1,0 +1,47 @@
+# title: Interoperability Debt — The Cost of Deferring the Decision
+# desc: Like technical debt, the cost of interoperability compounds over time. On the siloed path the number of point-to-point connectors grows with the square of the number of tools, while on the data-first path each new tool is a near-flat marginal cost against one shared graph.
+
+direction: down
+
+siloed: "Siloed path — debt compounds (connectors ≈ N × (N−1) / 2)" {
+  style.fill: "#fafafa"
+  style.stroke: "#c62828"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  grid-rows: 1
+  grid-columns: 4
+  grid-gap: 12
+
+  s1: "Month 1\n1 tool\n0 connectors" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s2: "Month 6\n3 tools\n3 connectors" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s3: "Year 1\n6 tools\n15 connectors" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s4: "Year 2\n10 tools\n45 connectors" {style.fill: "#fce4ec"; style.stroke: "#c62828"; style.border-radius: 5; style.font-size: 14; style.bold: true}
+}
+
+datafirst: "Data-first path — marginal cost stays flat" {
+  style.fill: "#fafafa"
+  style.stroke: "#2e7d32"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  grid-rows: 1
+  grid-columns: 4
+  grid-gap: 12
+
+  d1: "Month 1\n1 tool\n→ shared graph" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  d2: "Month 6\n3 tools\n→ shared graph" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  d3: "Year 1\n6 tools\n→ shared graph" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  d4: "Year 2\n10 tools\n→ shared graph" {style.fill: "#e8f5e9"; style.stroke: "#2e7d32"; style.border-radius: 5; style.font-size: 14; style.bold: true}
+}
+
+pay: "Cheapest to pay at design time · most expensive to retrofit later" {
+  style.fill: "#fff3e0"
+  style.stroke: "#e65100"
+  style.border-radius: 8
+  style.font-size: 14
+  style.bold: true
+}
+
+siloed -> pay: "debt accrues as interest" {style.stroke-width: 2; style.stroke-dash: 3}
+datafirst -> pay: "debt paid up front" {style.stroke-width: 2}

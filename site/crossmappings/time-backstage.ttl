@@ -1,0 +1,52 @@
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+
+@prefix timefw:  <https://meta.linked.archi/time-framework/onto#> .
+@prefix bs:      <https://meta.linked.archi/backstage/onto#> .
+
+<https://meta.linked.archi/crossmappings/time-backstage#>
+    a                             owl:Ontology ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/crossmappings/time-backstage#" ;
+    vann:preferredNamespacePrefix "time-backstage" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                 "Linked.Archi TIME Framework to Backstage Mappings"@en ;
+    dcterms:description           '''Type-level SKOS mappings from TIME framework concepts (timefw:) to Backstage
+Software Catalog kinds (bs:).
+
+These are editorial correspondences — no official mapping exists between the
+Gartner TIME model and Backstage.
+
+Usage: a single application IRI can be multi-typed as both a timefw:Application
+and a bs:Component. These mappings document which concepts are interchangeable
+for querying purposes.'''@en ;
+    dcterms:created               "2026-12-03"^^xsd:date ;
+    dcterms:modified              "2026-12-03"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:replaces              <https://meta.linked.archi/time-framework/crossmappings#> ;
+    dcterms:source                <https://backstage.io/docs/features/software-catalog/system-model> ;
+    rdfs:seeAlso                  <https://www.leanix.net/en/wiki/apm/gartner-time-model>,
+                                  <https://meta.linked.archi/docs/guide/authoring-crossmappings/> ;
+.
+
+
+#################################################################
+# TIME ↔ Backstage
+#################################################################
+#
+# Backstage models runtime service catalog entries. A TIME Application
+# assessed for portfolio rationalization typically corresponds to a
+# Backstage Component (the deployable unit) or System (the higher-
+# level grouping). closeMatch to Component is the default; System
+# is relatedMatch (coarser granularity).
+
+timefw:Application           skos:closeMatch    bs:Component .
+timefw:Application           skos:relatedMatch  bs:System .

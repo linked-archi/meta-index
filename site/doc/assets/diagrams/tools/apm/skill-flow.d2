@@ -1,0 +1,51 @@
+# title: The Six APM Skills and How They Hand Off
+# desc: How the linked-archi-apm skills compose. Source materializes verified RDF, connect attaches it as one dataset with one identity, profile says what the data calls things, query renders and runs catalogued templates, validate runs SHACL, and analyse plans the steps and bundles the envelopes without executing anything itself.
+
+direction: right
+
+acquire: "1 · Acquire and attach" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 15; bold: true}
+  direction: down
+
+  src: "linked-archi-source\n\nverified bytes —\ndigest, size, parse" {
+    style: {fill: "#ffffff"; stroke: "#1565c0"; border-radius: 5; font-size: 13}
+  }
+
+  conn: "linked-archi-connect\n\none dataset,\none identity" {
+    style: {fill: "#ffffff"; stroke: "#1565c0"; border-radius: 5; font-size: 13}
+  }
+
+  src -> conn: "data[] or\nendpoint" {style.stroke-width: 2}
+}
+
+describe: "2 · Describe" {
+  style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 8; font-size: 15; bold: true}
+
+  prof: "linked-archi-profile\n\nnamespaces, roles,\ngraph layout, capabilities\n— verify probes for drift" {
+    style: {fill: "#ffffff"; stroke: "#5e35b1"; border-radius: 5; font-size: 13}
+  }
+}
+
+answer: "3 · Answer" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 15; bold: true}
+  direction: right
+
+  q: "linked-archi-query\n\n39 templates, read-only lint,\nexecution, result envelope" {
+    style: {fill: "#ffffff"; stroke: "#00897b"; border-radius: 5; font-size: 13}
+  }
+
+  a: "linked-archi-analyse\n\n9 patterns — plans the steps,\nbundles the envelopes,\nexecutes nothing itself" {
+    style: {fill: "#fff8e1"; stroke: "#00897b"; border-radius: 5; font-size: 13}
+  }
+
+  v: "linked-archi-validate\n\nSHACL in-process, coverage\nbeside the verdict" {
+    style: {fill: "#ffffff"; stroke: "#00897b"; border-radius: 5; font-size: 13}
+  }
+
+  q <-> a: "envelopes out,\nplanned commands back" {style.stroke-width: 2}
+}
+
+acquire.conn -> describe.prof: "probes" {style.stroke-width: 2}
+describe.prof -> answer.q: "resolved\nprofile snapshot" {style.stroke-width: 2}
+acquire.conn -> answer.q: "adapter, dataset_id" {style.stroke-width: 2}
+acquire.conn -> answer.v: "same dataset" {style.stroke-width: 2}

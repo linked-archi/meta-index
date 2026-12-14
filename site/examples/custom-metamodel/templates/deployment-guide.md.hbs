@@ -1,0 +1,27 @@
+---
+title: "Deployment Guide"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+---
+
+# Deployment Guide
+
+---
+
+## 1. Kubernetes Clusters
+
+| Cluster | Containers Deployed |
+|---------|-------------------|
+{{#each clusters}}
+| {{this.label}} | {{this.containerCount}} |
+{{/each}}
+
+---
+
+## 2. Container Inventory
+
+| Image | Replicas | Cluster |
+|-------|----------|---------|
+{{#each containers}}
+| {{this.image}} | {{this.replicas}} | {{this.clusterLabel}} |
+{{/each}}

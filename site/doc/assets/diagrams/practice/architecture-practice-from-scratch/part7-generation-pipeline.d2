@@ -1,0 +1,89 @@
+# title: Part 7 — Deliverable Generation Pipeline
+# desc: Generation flow from TTL source through SPARQL extraction and templates to Markdown and multiple output formats (HTML, Confluence, PDF, slides), plus MCP access for AI agents.
+
+direction: right
+
+source: Source of Truth {
+  style.fill: "#E8F4FD"
+
+  model: acme-model.ttl {
+    shape: cylinder
+  }
+  onto: acme-onto.ttl {
+    shape: document
+  }
+  tax: acme-tax.ttl {
+    shape: document
+  }
+}
+
+extract: SPARQL Extraction {
+  shape: hexagon
+  style.fill: "#F0FFF0"
+  label: |md
+    **SPARQL**
+    Queries from
+    deliverable templates
+  |
+}
+
+template: Template Engine {
+  shape: hexagon
+  style.fill: "#FFFFF0"
+  label: |md
+    **Handlebars / Jinja**
+    catalog-home.md.hbs
+    landscapes.md.hbs
+    standards.md.hbs
+  |
+}
+
+markdown: Markdown {
+  shape: document
+  style.fill: "#FFF0F5"
+  label: |md
+    **Generated Markdown**
+    Universal intermediate
+  |
+}
+
+outputs: Output Formats {
+  style.fill: "#F5F0FF"
+
+  html: "HTML (MkDocs)" {
+    shape: page
+  }
+  confluence: "Confluence" {
+    shape: page
+  }
+  pdf: "PDF (Pandoc)" {
+    shape: page
+  }
+  slides: "Slides (Marp)" {
+    shape: page
+  }
+}
+
+mcp: MCP Server {
+  shape: hexagon
+  style.fill: "#FDF5E6"
+  label: |md
+    **MCP**
+    AI agent access
+  |
+}
+
+ai: AI Agent {
+  shape: person
+}
+
+source -> extract: load graph
+extract -> template: tabular results
+template -> markdown: renders
+markdown -> outputs.html: mkdocs build
+markdown -> outputs.confluence: m2c push
+markdown -> outputs.pdf: pandoc
+markdown -> outputs.slides: marp
+
+source -> mcp: SPARQL endpoint
+ai -> mcp: queries

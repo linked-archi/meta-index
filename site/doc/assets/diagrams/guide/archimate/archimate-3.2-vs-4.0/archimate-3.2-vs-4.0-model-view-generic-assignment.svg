@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     role="img" aria-label="ArchiMate 4 — Generic Role and Assignment" viewBox="0 0 520 195" width="520" height="195">
+<title>ArchiMate 4 — Generic Role and Assignment</title>
+<style>
+  .node-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; text-anchor: middle; fill: #333; }
+  .rel-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; text-anchor: middle; fill: #555; font-style: italic; }
+</style>
+<defs>
+  <marker id="arrow-closed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+    <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+  </marker>
+  <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+    <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#333" stroke-width="1"/>
+  </marker>
+  <marker id="arrow-hollow" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+    <polygon points="0 0, 10 4, 0 8" fill="#fff" stroke="#333" stroke-width="1"/>
+  </marker>
+  <marker id="circle-source" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3" fill="#333"/>
+  </marker>
+  <marker id="diamond-hollow" markerWidth="16" markerHeight="10" refX="1" refY="5" orient="auto">
+    <polygon points="1 5, 8 1, 15 5, 8 9" fill="#fff" stroke="#333" stroke-width="1"/>
+  </marker>
+  <marker id="diamond-filled" markerWidth="16" markerHeight="10" refX="1" refY="5" orient="auto">
+    <polygon points="1 5, 8 1, 15 5, 8 9" fill="#333" stroke="#333" stroke-width="1"/>
+  </marker>
+</defs>
+<rect width="520" height="195" fill="#ffffff"/>
+
+<image x="20.0" y="20.0" width="160.0" height="55.0" href="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMzAiIGhlaWdodD0iNjAiCiAgICAgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CgogICAgPHJlY3Qgd2lkdGg9JzEzMC4wcHgnIHN0cm9rZS13aWR0aD0nMS4wJyBmaWxsPScjRTVERkQzJyBzdHJva2U9J3JnYig1MSwgNTEsIDUxKScgbG9vaz0nYWxsSW5PbmUnCiAgICAgICAgICBoZWlnaHQ9JzYwLjBweCcvPgogICAgPGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMTA5LjAsNC4wKSc+CiAgICAgICAgPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMTYuMCIgaWQ9IkxheWVyXzEiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE2MCAxNjAiCiAgICAgICAgICAgICB3aWR0aD0iMTYuMCI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMzYuNjQ2LDEzMS4wNjFjMCwwLTEwNi4zNjksMC0xMTMuMzM0LDAgIGMtOS4yODYsMC0xNi44MTQtMjIuODgyLTE2LjgxNC01MS4xMDhzNy41MjgtNTEuMTA4LDE2LjgxNC01MS4xMDhjNi40NDEsMCwxMTMuMzM0LDAsMTEzLjMzNCwwIgogICAgICAgICAgICAgICAgICBmaWxsPSIjZTVkZmQzIiBsb29rPSJhbGxJbk9uZSIgc3Ryb2tlPSIjMzMzMzMzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS13aWR0aD0iMTAiLz4KICAgICAgICAgICAgPGVsbGlwc2UgY3g9IjEzNi42NDYiIGN5PSI3OS45NTMiIGZpbGw9IiNlNWRmZDMiIGxvb2s9ImFsbEluT25lIiByeD0iMTYuODE0IiByeT0iNTEuMTA4IiBzdHJva2U9IiMzMzMzMzMiCiAgICAgICAgICAgICAgICAgICAgIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogICAgICAgIDwvc3ZnPgogICAgPC9nPgoKPC9zdmc+" preserveAspectRatio="none"/>
+<text x="100.0" y="51.5" class="node-label">Human Claims Specialist</text>
+<image x="20.0" y="100.0" width="160.0" height="55.0" href="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMzAiIGhlaWdodD0iNjAiCiAgICAgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CgogICAgPHJlY3Qgd2lkdGg9JzEzMC4wcHgnIHN0cm9rZS13aWR0aD0nMS4wJyBmaWxsPScjRTVERkQzJyBzdHJva2U9J3JnYig1MSwgNTEsIDUxKScgbG9vaz0nYWxsSW5PbmUnCiAgICAgICAgICBoZWlnaHQ9JzYwLjBweCcvPgogICAgPGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMTA5LjAsNC4wKSc+CiAgICAgICAgPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMTYuMCIgaWQ9IkxheWVyXzEiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE2MCAxNjAiCiAgICAgICAgICAgICB3aWR0aD0iMTYuMCI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMzYuNjQ2LDEzMS4wNjFjMCwwLTEwNi4zNjksMC0xMTMuMzM0LDAgIGMtOS4yODYsMC0xNi44MTQtMjIuODgyLTE2LjgxNC01MS4xMDhzNy41MjgtNTEuMTA4LDE2LjgxNC01MS4xMDhjNi40NDEsMCwxMTMuMzM0LDAsMTEzLjMzNCwwIgogICAgICAgICAgICAgICAgICBmaWxsPSIjZTVkZmQzIiBsb29rPSJhbGxJbk9uZSIgc3Ryb2tlPSIjMzMzMzMzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS13aWR0aD0iMTAiLz4KICAgICAgICAgICAgPGVsbGlwc2UgY3g9IjEzNi42NDYiIGN5PSI3OS45NTMiIGZpbGw9IiNlNWRmZDMiIGxvb2s9ImFsbEluT25lIiByeD0iMTYuODE0IiByeT0iNTEuMTA4IiBzdHJva2U9IiMzMzMzMzMiCiAgICAgICAgICAgICAgICAgICAgIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogICAgICAgIDwvc3ZnPgogICAgPC9nPgoKPC9zdmc+" preserveAspectRatio="none"/>
+<text x="100.0" y="131.5" class="node-label">AI Claims Assessor</text>
+<image x="300.0" y="55.0" width="180.0" height="55.0" href="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMzAiIGhlaWdodD0iNjAiCiAgICAgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CgogICAgPHJlY3Qgcng9JzEwLjAnIHJ5PScxMC4wJyB3aWR0aD0nMTMwLjBweCcgc3Ryb2tlLXdpZHRoPScxLjAnIGZpbGw9JyNFNURGRDMnIHN0cm9rZT0ncmdiKDUxLCA1MSwgNTEpJwogICAgICAgICAgbG9vaz0nYWxsSW5PbmUnIGhlaWdodD0nNjAuMHB4Jy8+CiAgICA8ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxMDkuMCw0LjApJz4KICAgICAgICA8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgaGVpZ2h0PSIxNi4wIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiB3aWR0aD0iMTYuMCI+CiAgICAgICAgICAgIDxwb2x5Z29uIGZpbGw9IiNlNWRmZDMiIGxvb2s9ImJhY2tncm91bmQiCiAgICAgICAgICAgICAgICAgICAgIHBvaW50cz0iODUsMTEzLjgwNSA1LDExMy44MDUgNSw1MS4wNzEgODUsNTEuMDcxIDg1LDEyLjMzMiAxNTIuOTI4LDgyLjMzMSA4NSwxNDguMTg4ICAiLz4KICAgICAgICAgICAgPHBhdGggZD0iTTkwLDI0LjY2NGw1NS44NTYsNTcuNTU5TDkwLDEzNi4zNzZ2LTE3LjU3MnYtMTBIODBIMTBWNTYuMDcyaDcwaDEwdi0xMFYyNC42NjQgTTgwLDB2NDYuMDcySDB2NzIuNzMzaDgwVjE2MGw4MC03Ny41NjIgICBMODAsMEw4MCwweiIKICAgICAgICAgICAgICAgICAgZmlsbD0iIzMzMzMzMyIgbG9vaz0iYm9yZGVyIiBzdHJva2U9Im5vbmUiLz4KICAgICAgICA8L3N2Zz4KICAgIDwvZz4KCjwvc3ZnPg==" preserveAspectRatio="none"/>
+<text x="390.0" y="86.5" class="node-label">Claims Assessment Process</text>
+<polyline points="181.4,51.0 240.0,51.0 240.0,79.0 298.7,79.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#arrow-closed)"/>
+<circle cx="181.4" cy="51.0" r="4" fill="#333"/>
+<text x="240.0" y="57.0" class="rel-label">assignment</text>
+<polyline points="181.0,123.0 240.0,123.0 240.0,87.0 299.1,87.0" fill="none" stroke="#333" stroke-width="1.2" marker-end="url(#arrow-closed)"/>
+<circle cx="181.0" cy="123.0" r="4" fill="#333"/>
+<text x="240.0" y="97.0" class="rel-label">assignment</text>
+</svg>

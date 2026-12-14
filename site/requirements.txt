@@ -1,0 +1,7 @@
+mkdocs-material>=9.5
+mkdocs-glightbox
+# .scripts/build-webmcp.py parses the published Turtle into the WebMCP index
+rdflib==7.5.0
+# .scripts/render-model-diagrams.py reads the doc diagram models, RDF 1.2 Turtle once a relationship reifies
+# its triple, which rdflib cannot parse. CI does not render them; the pin keeps local renders reproducible.
+pyoxigraph==0.5.13

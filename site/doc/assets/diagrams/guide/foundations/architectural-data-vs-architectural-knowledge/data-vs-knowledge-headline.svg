@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="'IBM Plex Sans',sans-serif">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F6FA"/><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F8F7"/></linearGradient>
+  <linearGradient id="bgwarm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DB1C6" stop-opacity="0.06"/><stop offset="0.6" stop-color="#5BC8E8" stop-opacity="0.05"/><stop offset="1" stop-color="#E0A93B" stop-opacity="0.07"/></linearGradient>
+  <linearGradient id="axisGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#AAB4C2"/><stop offset="0.4" stop-color="#5BA3C9"/><stop offset="0.7" stop-color="#2C9BBE"/><stop offset="1" stop-color="#E0A93B"/></linearGradient>
+  <linearGradient id="titleArrow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E839C"/><stop offset="1" stop-color="#1F7E94"/></linearGradient>
+  <radialGradient id="knowGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5BC8E8" stop-opacity="0.20"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="wisGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E0A93B" stop-opacity="0.22"/><stop offset="0.7" stop-color="#8A5FD0" stop-opacity="0.08"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/><feOffset in="b" dy="4" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.16"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arw" markerWidth="10" markerHeight="10" refX="6.5" refY="4" orient="auto"><path d="M1.5,1 L7,4 L1.5,7" fill="none" stroke="#9DB1C6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap');
+    .kicker { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:3.5px; fill:#1F7E94; font-weight:600; text-anchor:middle; }
+    .t { font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:40px; font-weight:800; letter-spacing:-1px; }
+    .sub { font-family:'Sora',sans-serif; font-size:15px; font-weight:600; fill:#4B6178; text-anchor:middle; }
+    .raw { font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:600; fill:#8C97A6; }
+    .edge { font-family:'IBM Plex Mono',monospace; font-size:8.5px; font-weight:600; fill:#1F7E94; text-anchor:middle; }
+    .wmk { font-family:'IBM Plex Mono',monospace; font-size:8px; font-weight:700; fill:#101F2E; }
+    .eng { font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; fill:#101F2E; letter-spacing:0.4px; }
+    .engsub { font-family:'IBM Plex Mono',monospace; font-size:9px; font-weight:500; fill:#6E839C; letter-spacing:1.5px; }
+    .dikw { font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:700; letter-spacing:2.5px; }
+    .dikwsub { font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:500; fill:#6E839C; letter-spacing:1.2px; }
+  </style>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#bgwarm)"/>
+<g>
+<circle cx="562" cy="188" r="1.0" fill="#3FA85C" fill-opacity="0.59"/>
+<circle cx="874" cy="186" r="1.9" fill="#E0A93B" fill-opacity="0.60"/>
+<circle cx="1159" cy="266" r="1.5" fill="#E0A93B" fill-opacity="0.58"/>
+<circle cx="137" cy="213" r="1.8" fill="#E0A93B" fill-opacity="0.44"/>
+<circle cx="585" cy="416" r="1.2" fill="#3FA85C" fill-opacity="0.66"/>
+<circle cx="1143" cy="159" r="1.4" fill="#3FA85C" fill-opacity="0.57"/>
+<circle cx="437" cy="188" r="1.6" fill="#3FA85C" fill-opacity="0.48"/>
+<circle cx="723" cy="236" r="1.9" fill="#D85578" fill-opacity="0.59"/>
+<circle cx="187" cy="217" r="2.0" fill="#3FA85C" fill-opacity="0.41"/>
+<circle cx="917" cy="155" r="1.4" fill="#3FA85C" fill-opacity="0.65"/>
+<circle cx="640" cy="197" r="1.7" fill="#D85578" fill-opacity="0.44"/>
+</g>
+
+<text x="600.0" y="62" class="kicker">LINKED.ARCHI &#183; FOUNDATIONS</text>
+<text x="600" y="108" class="t" text-anchor="middle"><tspan fill="#101F2E">Architectural Data</tspan><tspan fill="#1F7E94" dx="7.16">&#8594; Knowledge</tspan></text>
+<text x="600.0" y="138" class="sub">How semantic assets turn raw facts into machine-traversable knowledge</text>
+
+<circle cx="128" cy="375" r="6" fill="#AAB4C2" stroke="#fff" stroke-width="1.4"/>
+<circle cx="199" cy="400" r="6" fill="#AAB4C2" stroke="#fff" stroke-width="1.4"/>
+<circle cx="115" cy="308" r="6" fill="#AAB4C2" stroke="#fff" stroke-width="1.4"/>
+<circle cx="207" cy="293" r="6" fill="#AAB4C2" stroke="#fff" stroke-width="1.4"/>
+<circle cx="173" cy="306" r="6" fill="#AAB4C2" stroke="#fff" stroke-width="1.4"/>
+<circle cx="134" cy="338" r="6" fill="#AAB4C2" stroke="#fff" stroke-width="1.4"/>
+<circle cx="225" cy="364" r="6" fill="#AAB4C2" stroke="#fff" stroke-width="1.4"/>
+<text x="139" y="378" class="raw">"App-042"</text>
+<text x="218" y="296" class="raw">"Java 11"</text>
+<text x="145" y="341" class="raw">"eu-west-1"</text>
+<line x1="386" y1="314" x2="452" y2="348" stroke="#C3CEDD" stroke-width="1.1"/>
+<line x1="452" y1="314" x2="452" y2="348" stroke="#C3CEDD" stroke-width="1.1"/>
+<line x1="518" y1="314" x2="452" y2="348" stroke="#C3CEDD" stroke-width="1.1"/>
+<rect x="378" y="302" width="16" height="4" rx="1.5" fill="#2C9BBE" fill-opacity="0.5"/>
+<circle cx="386" cy="314" r="6.5" fill="#2C9BBE" stroke="#fff" stroke-width="1.5"/>
+<rect x="444" y="302" width="16" height="4" rx="1.5" fill="#8A5FD0" fill-opacity="0.5"/>
+<circle cx="452" cy="314" r="6.5" fill="#8A5FD0" stroke="#fff" stroke-width="1.5"/>
+<rect x="510" y="302" width="16" height="4" rx="1.5" fill="#3FA85C" fill-opacity="0.5"/>
+<circle cx="518" cy="314" r="6.5" fill="#3FA85C" stroke="#fff" stroke-width="1.5"/>
+<rect x="378" y="370" width="16" height="4" rx="1.5" fill="#E0A93B" fill-opacity="0.5"/>
+<circle cx="386" cy="382" r="6.5" fill="#E0A93B" stroke="#fff" stroke-width="1.5"/>
+<rect x="444" y="370" width="16" height="4" rx="1.5" fill="#D85578" fill-opacity="0.5"/>
+<circle cx="452" cy="382" r="6.5" fill="#D85578" stroke="#fff" stroke-width="1.5"/>
+<rect x="510" y="370" width="16" height="4" rx="1.5" fill="#4576C8" fill-opacity="0.5"/>
+<circle cx="518" cy="382" r="6.5" fill="#4576C8" stroke="#fff" stroke-width="1.5"/>
+<rect x="444" y="336" width="16" height="4" rx="1.5" fill="#1F7E94" fill-opacity="0.5"/>
+<circle cx="452" cy="348" r="6.5" fill="#1F7E94" stroke="#fff" stroke-width="1.5"/>
+<ellipse cx="740" cy="348" rx="98" ry="92" fill="url(#knowGlow)"/>
+<line x1="748" y1="290" x2="678" y2="308" stroke="#1F7E94" stroke-width="1.5" stroke-opacity="0.6"/>
+<line x1="678" y1="308" x2="740" y2="356" stroke="#1F7E94" stroke-width="1.5" stroke-opacity="0.6"/>
+<line x1="740" y1="356" x2="800" y2="302" stroke="#1F7E94" stroke-width="1.5" stroke-opacity="0.6"/>
+<line x1="800" y1="302" x2="818" y2="376" stroke="#1F7E94" stroke-width="1.5" stroke-opacity="0.6"/>
+<line x1="818" y1="376" x2="740" y2="356" stroke="#1F7E94" stroke-width="1.5" stroke-opacity="0.6"/>
+<line x1="740" y1="356" x2="668" y2="382" stroke="#1F7E94" stroke-width="1.5" stroke-opacity="0.6"/>
+<line x1="668" y1="382" x2="678" y2="308" stroke="#1F7E94" stroke-width="1.5" stroke-opacity="0.6"/>
+<text x="709" y="327" class="edge">am:realizes</text>
+<circle cx="678" cy="308" r="9" fill="#2C9BBE" fill-opacity="0.18"/>
+<circle cx="678" cy="308" r="6.5" fill="#2C9BBE" stroke="#fff" stroke-width="1.6"/>
+<circle cx="800" cy="302" r="9" fill="#8A5FD0" fill-opacity="0.18"/>
+<circle cx="800" cy="302" r="6.5" fill="#8A5FD0" stroke="#fff" stroke-width="1.6"/>
+<circle cx="818" cy="376" r="9" fill="#3FA85C" fill-opacity="0.18"/>
+<circle cx="818" cy="376" r="6.5" fill="#3FA85C" stroke="#fff" stroke-width="1.6"/>
+<circle cx="740" cy="356" r="9" fill="#E0A93B" fill-opacity="0.18"/>
+<circle cx="740" cy="356" r="6.5" fill="#E0A93B" stroke="#fff" stroke-width="1.6"/>
+<circle cx="668" cy="382" r="9" fill="#D85578" fill-opacity="0.18"/>
+<circle cx="668" cy="382" r="6.5" fill="#D85578" stroke="#fff" stroke-width="1.6"/>
+<circle cx="748" cy="290" r="9" fill="#4576C8" fill-opacity="0.18"/>
+<circle cx="748" cy="290" r="6.5" fill="#4576C8" stroke="#fff" stroke-width="1.6"/>
+<ellipse cx="1028" cy="348" rx="100" ry="94" fill="url(#wisGlow)"/>
+<line x1="970" y1="392" x2="994" y2="354" stroke="#1F7E94" stroke-width="1.4" stroke-opacity="0.5"/>
+<line x1="994" y1="354" x2="1058" y2="350" stroke="#1F7E94" stroke-width="1.4" stroke-opacity="0.5"/>
+<line x1="1058" y1="350" x2="1032" y2="406" stroke="#1F7E94" stroke-width="1.4" stroke-opacity="0.5"/>
+<line x1="1032" y1="406" x2="1090" y2="388" stroke="#1F7E94" stroke-width="1.4" stroke-opacity="0.5"/>
+<line x1="1090" y1="388" x2="1058" y2="350" stroke="#1F7E94" stroke-width="1.4" stroke-opacity="0.5"/>
+<circle cx="970" cy="392" r="5.5" fill="#2C9BBE" stroke="#fff" stroke-width="1.4"/>
+<circle cx="1032" cy="406" r="5.5" fill="#2C9BBE" stroke="#fff" stroke-width="1.4"/>
+<circle cx="1090" cy="388" r="5.5" fill="#2C9BBE" stroke="#fff" stroke-width="1.4"/>
+<circle cx="1058" cy="350" r="5.5" fill="#2C9BBE" stroke="#fff" stroke-width="1.4"/>
+<circle cx="994" cy="354" r="5.5" fill="#2C9BBE" stroke="#fff" stroke-width="1.4"/>
+<line x1="998" y1="302" x2="994" y2="354" stroke="#8A5FD0" stroke-width="1.4" stroke-opacity="0.6" stroke-dasharray="3 3"/>
+<line x1="1064" y1="308" x2="1090" y2="388" stroke="#E0A93B" stroke-width="1.4" stroke-opacity="0.6" stroke-dasharray="3 3"/>
+<path d="M 998 290 L 1009 302 L 998 314 L 987 302 Z" fill="#8A5FD0" fill-opacity="0.20" stroke="#8A5FD0" stroke-width="1.7"/>
+<path d="M 1064 296 L 1075 308 L 1064 320 L 1053 308 Z" fill="#E0A93B" fill-opacity="0.20" stroke="#E0A93B" stroke-width="1.7"/>
+<text x="998" y="306" text-anchor="middle" class="wmk">why</text>
+<text x="1064" y="312" text-anchor="middle" class="wmk">rule</text>
+
+<line x1="216" y1="348" x2="404" y2="348" stroke="#9DB1C6" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="224.0" y="218" width="176" height="46" rx="10" fill="#ffffff" stroke="#1F7E94" stroke-opacity="0.5" stroke-width="1.3" filter="url(#soft)"/>
+<text x="312" y="237" text-anchor="middle" class="eng">SKOS · OWL types</text>
+<text x="312" y="252" text-anchor="middle" class="engsub">classify &#183; type</text>
+<line x1="312" y1="264" x2="312" y2="339" stroke="#1F7E94" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="2 3"/>
+<line x1="500" y1="348" x2="688" y2="348" stroke="#9DB1C6" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="508.0" y="218" width="176" height="46" rx="10" fill="#ffffff" stroke="#1F7E94" stroke-opacity="0.5" stroke-width="1.3" filter="url(#soft)"/>
+<text x="596" y="237" text-anchor="middle" class="eng">OWL ontology · SHACL</text>
+<text x="596" y="252" text-anchor="middle" class="engsub">connect &#183; infer</text>
+<line x1="596" y1="264" x2="596" y2="339" stroke="#1F7E94" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="2 3"/>
+<line x1="788" y1="348" x2="976" y2="348" stroke="#9DB1C6" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="796.0" y="218" width="176" height="46" rx="10" fill="#ffffff" stroke="#1F7E94" stroke-opacity="0.5" stroke-width="1.3" filter="url(#soft)"/>
+<text x="884" y="237" text-anchor="middle" class="eng">decisions · governance</text>
+<text x="884" y="252" text-anchor="middle" class="engsub">rationale &#183; rules</text>
+<line x1="884" y1="264" x2="884" y2="339" stroke="#1F7E94" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="2 3"/>
+
+<line x1="128" y1="512" x2="1068" y2="512" stroke="url(#axisGrad)" stroke-width="3"/>
+<circle cx="168" cy="512" r="5" fill="#AAB4C2" stroke="#fff" stroke-width="1.6"/>
+<line x1="168" y1="444" x2="168" y2="506" stroke="#AAB4C2" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text x="168" y="536" text-anchor="middle" class="dikw" fill="#8693A4">DATA</text>
+<text x="168" y="552" text-anchor="middle" class="dikwsub">what exists</text>
+<circle cx="452" cy="512" r="5" fill="#5BA3C9" stroke="#fff" stroke-width="1.6"/>
+<line x1="452" y1="444" x2="452" y2="506" stroke="#5BA3C9" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text x="452" y="536" text-anchor="middle" class="dikw" fill="#5BA3C9">INFORMATION</text>
+<text x="452" y="552" text-anchor="middle" class="dikwsub">typed · classified</text>
+<circle cx="740" cy="512" r="5" fill="#2C9BBE" stroke="#fff" stroke-width="1.6"/>
+<line x1="740" y1="444" x2="740" y2="506" stroke="#2C9BBE" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text x="740" y="536" text-anchor="middle" class="dikw" fill="#2C9BBE">KNOWLEDGE</text>
+<text x="740" y="552" text-anchor="middle" class="dikwsub">inferred · reasoned</text>
+<circle cx="1028" cy="512" r="5" fill="#E0A93B" stroke="#fff" stroke-width="1.6"/>
+<line x1="1028" y1="444" x2="1028" y2="506" stroke="#E0A93B" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text x="1028" y="536" text-anchor="middle" class="dikw" fill="#E0A93B">WISDOM</text>
+<text x="1028" y="552" text-anchor="middle" class="dikwsub">principles · decisions</text>
+</svg>

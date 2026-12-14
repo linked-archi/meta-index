@@ -1,0 +1,101 @@
+# SAP inventory and layer assertions; zero result rows means conformance.
+# Source: https://help.sap.com/docs/leanix/ea/meta-model (checked 2026-11-16).
+# Extension is additionally documented in application-modeling-guidelines.
+PREFIX lmm: <https://meta.linked.archi/leanix/onto#>
+PREFIX tax: <https://meta.linked.archi/leanix/tax#>
+PREFIX vis: <https://meta.linked.archi/core-vis#>
+PREFIX arch: <https://meta.linked.archi/core#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT ?problem ?term WHERE {
+  {
+    VALUES (?term ?parent ?layer ?availability) {
+      (lmm:Application lmm:FactSheet tax:ApplicationDataLayer tax:DefaultFactSheetTypes)
+      (lmm:BusinessCapability lmm:FactSheet tax:BusinessLayer tax:DefaultFactSheetTypes)
+      (lmm:BusinessContext lmm:FactSheet tax:BusinessLayer tax:DefaultFactSheetTypes)
+      (lmm:Contract lmm:FactSheet tax:ApplicationDataLayer tax:OptionalFactSheetTypes)
+      (lmm:DataObject lmm:FactSheet tax:ApplicationDataLayer tax:DefaultFactSheetTypes)
+      (lmm:DataProduct lmm:FactSheet tax:ApplicationDataLayer tax:OptionalFactSheetTypes)
+      (lmm:ITComponent lmm:FactSheet tax:TechnicalLayer tax:DefaultFactSheetTypes)
+      (lmm:Initiative lmm:FactSheet tax:StrategyTransformationLayer tax:DefaultFactSheetTypes)
+      (lmm:Interface lmm:FactSheet tax:ApplicationDataLayer tax:DefaultFactSheetTypes)
+      (lmm:Objective lmm:FactSheet tax:StrategyTransformationLayer tax:DefaultFactSheetTypes)
+      (lmm:Organization lmm:FactSheet tax:BusinessLayer tax:DefaultFactSheetTypes)
+      (lmm:Platform lmm:FactSheet tax:StrategyTransformationLayer tax:DefaultFactSheetTypes)
+      (lmm:Provider lmm:FactSheet tax:TechnicalLayer tax:DefaultFactSheetTypes)
+      (lmm:System lmm:FactSheet tax:TechnicalLayer tax:OptionalFactSheetTypes)
+      (lmm:TechCategory lmm:FactSheet tax:TechnicalLayer tax:DefaultFactSheetTypes)
+      (lmm:BusinessApplication lmm:Application tax:ApplicationDataLayer tax:DefaultFactSheetSubtypes)
+      (lmm:AIAgent lmm:Application tax:ApplicationDataLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Microservice lmm:Application tax:ApplicationDataLayer tax:OptionalFactSheetSubtypes)
+      (lmm:Extension lmm:Application tax:ApplicationDataLayer tax:OptionalFactSheetSubtypes)
+      (lmm:Product lmm:BusinessContext tax:BusinessLayer tax:DefaultFactSheetSubtypes)
+      (lmm:CustomerJourney lmm:BusinessContext tax:BusinessLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Process lmm:BusinessContext tax:BusinessLayer tax:DefaultFactSheetSubtypes)
+      (lmm:ValueStream lmm:BusinessContext tax:BusinessLayer tax:DefaultFactSheetSubtypes)
+      (lmm:ESGCapability lmm:BusinessContext tax:BusinessLayer tax:OptionalFactSheetSubtypes)
+      (lmm:SaaS lmm:ITComponent tax:TechnicalLayer tax:DefaultFactSheetSubtypes)
+      (lmm:PaaS lmm:ITComponent tax:TechnicalLayer tax:DefaultFactSheetSubtypes)
+      (lmm:IaaS lmm:ITComponent tax:TechnicalLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Software lmm:ITComponent tax:TechnicalLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Hardware lmm:ITComponent tax:TechnicalLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Service lmm:ITComponent tax:TechnicalLayer tax:DefaultFactSheetSubtypes)
+      (lmm:AIModel lmm:ITComponent tax:TechnicalLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Idea lmm:Initiative tax:StrategyTransformationLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Program lmm:Initiative tax:StrategyTransformationLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Project lmm:Initiative tax:StrategyTransformationLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Epic lmm:Initiative tax:StrategyTransformationLayer tax:DefaultFactSheetSubtypes)
+      (lmm:LogicalInterface lmm:Interface tax:ApplicationDataLayer tax:DefaultFactSheetSubtypes)
+      (lmm:API lmm:Interface tax:ApplicationDataLayer tax:DefaultFactSheetSubtypes)
+      (lmm:MCPServer lmm:Interface tax:ApplicationDataLayer tax:DefaultFactSheetSubtypes)
+      (lmm:BusinessUnit lmm:Organization tax:BusinessLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Customer lmm:Organization tax:BusinessLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Region lmm:Organization tax:BusinessLayer tax:DefaultFactSheetSubtypes)
+      (lmm:LegalEntity lmm:Organization tax:BusinessLayer tax:DefaultFactSheetSubtypes)
+      (lmm:Team lmm:Organization tax:BusinessLayer tax:DefaultFactSheetSubtypes)
+    }
+    FILTER NOT EXISTS {
+      ?term a owl:Class ; rdfs:subClassOf ?parent .
+      ?concept a skos:Concept ; rdfs:seeAlso ?term ; skos:broader+ ?layer .
+      ?layer skos:narrower ?term .
+      ?availability skos:member ?concept .
+      ?notation a vis:VisualNotation ; vis:notationFor ?term ; vis:defaultStyle ?style .
+    }
+    BIND("Missing class, parent, layer, availability or notation" AS ?problem)
+  }
+  UNION {
+    VALUES (?term ?predicate ?qualified) {
+      (lmm:Affects lmm:affects lmm:qualifiedAffects)
+      (lmm:BelongsTo lmm:belongsTo lmm:qualifiedBelongsTo)
+      (lmm:Consumes lmm:consumes lmm:qualifiedConsumes)
+      (lmm:Crud lmm:crud lmm:qualifiedCrud)
+      (lmm:DerivesFrom lmm:derivesFrom lmm:qualifiedDerivesFrom)
+      (lmm:FactSheetHierarchy lmm:parentOf lmm:qualifiedFactSheetHierarchy)
+      (lmm:Implements lmm:implements lmm:qualifiedImplements)
+      (lmm:Improves lmm:improves lmm:qualifiedImproves)
+      (lmm:IsAssociatedWith lmm:isAssociatedWith lmm:qualifiedIsAssociatedWith)
+      (lmm:IsAttachedTo lmm:isAttachedTo lmm:qualifiedIsAttachedTo)
+      (lmm:Offers lmm:offers lmm:qualifiedOffers)
+      (lmm:Owns lmm:owns lmm:qualifiedOwns)
+      (lmm:Powers lmm:powers lmm:qualifiedPowers)
+      (lmm:Produces lmm:produces lmm:qualifiedProduces)
+      (lmm:Provides lmm:provides lmm:qualifiedProvides)
+      (lmm:Realizes lmm:realizes lmm:qualifiedRealizes)
+      (lmm:Runs lmm:runs lmm:qualifiedRuns)
+      (lmm:RunsOn lmm:runsOn lmm:qualifiedRunsOn)
+      (lmm:Supports lmm:supports lmm:qualifiedSupports)
+      (lmm:Transfers lmm:transfers lmm:qualifiedTransfers)
+      (lmm:Uses lmm:uses lmm:qualifiedUses)
+    }
+    FILTER NOT EXISTS {
+      ?term a owl:Class ; rdfs:subClassOf arch:QualifiedRelationship ; arch:unqualifiedForm ?predicate .
+      ?predicate a owl:ObjectProperty .
+      ?qualified a owl:ObjectProperty ; rdfs:range ?term ; arch:unqualifiedForm ?predicate .
+      ?concept a skos:Concept ; rdfs:seeAlso ?term ; skos:broader tax:RelationshipType .
+    }
+    BIND("Incomplete relationship declaration or taxonomy entry" AS ?problem)
+  }
+}
+ORDER BY ?problem ?term

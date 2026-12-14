@@ -1,0 +1,232 @@
+site_name: Linked.Archi — Semantic Assets Documentation
+site_url: https://meta.linked.archi/docs/
+site_description: Documentation for the Linked.Archi ontologies, metamodels, and semantic architecture framework.
+site_author: Kalin Maldzhanski
+
+repo_url: https://meta.linked.archi/
+repo_name: ← Ontology Index
+
+docs_dir: doc
+
+# Working notes kept beside the pages they concern, never published.
+# Gitignore syntax: matches a `_drafts/` folder at any depth under `doc/`.
+exclude_docs: |
+  _drafts/
+
+watch:
+  - doc
+  - modelingLanguages
+  - core
+  - frameworks
+  - extensions
+  - examples
+  - .site-assets
+
+theme:
+  name: material
+  custom_dir: doc/overrides
+  logo: https://meta.linked.archi/favicon.svg
+  favicon: https://meta.linked.archi/favicon.svg
+  icon:
+    repo: material/graph-outline
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - "← Ontology Index": https://meta.linked.archi/
+
+  - Guide:
+    - Overview: guide/index.md
+    - What is Linked.Archi?: guide/what-is-linked-archi.md
+    - Architecture & Approach: guide/architecture-and-approach.md
+    - Foundations:
+      - Semantic Building Blocks: guide/foundations/semantic-building-blocks.md
+      - Architectural Data vs Knowledge: guide/foundations/architectural-data-vs-architectural-knowledge.md
+      - Architecture Knowledge Lifecycle: guide/foundations/architecture-knowledge-lifecycle.md
+      - "Distributed by Nature": guide/foundations/distributed-by-nature.md
+    - Quick Start: guide/quick-start.md
+    - How Linked.Archi Bridges the Gap: guide/how-linked-archi-bridges-the-gap.md
+    - Ontology-Guided Conversational Analysis: guide/ontology-guided-conversational-analysis.md
+    - Enterprise Architecture Knowledge Pipeline: guide/enterprise-architecture-knowledge-pipeline.md
+    - Modeling Languages: guide/modeling-languages-guide.md
+    - Extensions: guide/extensions-guide.md
+    - Processes:
+      - "Modeling Guide": guide/processes/modeling-guide.md
+    - Frameworks: guide/frameworks-guide.md
+    - Relationship Modeling: guide/relationship-modeling-guide.md
+    - Domain & Range Guide: guide/domain-range-guide.md
+    - Authoring Cross-Language Mappings: guide/authoring-crossmappings.md
+    - Ontology Reference: guide/ontology-reference.md
+    - Visual Notation Guide: guide/visual-notation-guide.md
+    - Names, Labels and Pictures per Audience: guide/names-and-labels-per-audience.md
+    - Design Decisions: guide/design-decisions.md
+    - IRI Minting: guide/iri-minting.md
+    - Validation: guide/validation.md
+    - Standards Alignment: guide/standards-alignment.md
+    - Architecture as Code: guide/semantic-architecture-as-code.md
+    - Deliverable Templates: guide/deliverable-templates.md
+    - Generator Spec: guide/deliverable-generator-spec.md
+    - Use Cases: guide/use-cases.md
+    - ArchiMate:
+      - "4.0 Primer & Modeling Guide": guide/archimate/archimate-4.0-modeling-guide.md
+      - "3.2 Primer & Modeling Guide": guide/archimate/archimate-3.2-modeling-guide.md
+      - "3.2 vs 4.0": guide/archimate/archimate-3.2-vs-4.0.md
+      - Design Decisions: guide/archimate/design-decisions.md
+    - BPMN:
+      - Deep Dive: guide/bpmn/bpmn-deep-dive.md
+    - UML:
+      - Deep Dive: guide/uml/uml-ontology-deep-dive.md
+      - Design Decisions: guide/uml/design-decisions.md
+    - UAF:
+      - Deep Dive: guide/uaf/uaf-deep-dive.md
+    - EDGY:
+      - "Primer & Modeling Guide": guide/edgy/modeling-guide.md
+    - TOGAF:
+      - "Primer & Modeling Guide": guide/togaf/modeling-guide.md
+    - Backstage:
+      - "Primer & Modeling Guide": guide/backstage/modeling-guide.md
+    - Zachman:
+      - "Primer & Modeling Guide": guide/zachman/modeling-guide.md
+    - EA on a Page:
+      - "Primer & Modeling Guide": guide/eaonapage/modeling-guide.md
+    - TIME:
+      - "Primer & Modeling Guide": guide/time/modeling-guide.md
+
+  - Practice:
+    - Overview: practice/README.md
+    - Architecture Practice from Scratch:
+      - Introduction: practice/architecture-practice-from-scratch/index.md
+      - "Part 1 — Stakeholder Discovery": practice/architecture-practice-from-scratch/part1-stakeholder-discovery.md
+      - "Part 2 — Viewpoint Structuring": practice/architecture-practice-from-scratch/part2-viewpoint-structuring.md
+      - "Part 3 — Metamodel Conceptualized": practice/architecture-practice-from-scratch/part3-metamodel-conceptualized.md
+      - "Part 4 — Governance & Lifecycle": practice/architecture-practice-from-scratch/part4-governance-and-lifecycle.md
+      - "Part 5 — Formal Metamodel Definition": practice/architecture-practice-from-scratch/part5-formal-metamodel-definition.md
+      - "Part 6 — Formal Governance & Validation": practice/architecture-practice-from-scratch/part6-formal-governance-and-validation.md
+      - "Part 7 — Tool Integration": practice/architecture-practice-from-scratch/part7-tool-integration.md
+      - "ACME Corp — Worked Example ↗": demos/acme-corp/index.html
+    - Combining Notations:
+      - C4 and ArchiMate:
+        - Reading Guide: practice/c4-and-archimate-reading-guide.md
+        - 1. Diagramming Approach Meets Modeling Language: practice/c4-vs-archimate-two-positions.md
+        - 2. Practitioner's Guide: practice/c4-structurizr-and-archimate.md
+        - 3. Application Layer vs C4 Containers: practice/archimate-application-layer-vs-c4-containers.md
+      - C4/Structurizr vs UML: practice/c4-structurizr-vs-uml.md
+      - Backstage as C4 Complement or Replacement: practice/backstage-as-c4-complement-or-replacement.md
+      - Deployment Modeling: practice/deployment-modeling-archimate-technology-vs-c4-backstage.md
+      - ArchiMate in Structurizr DSL and Beyond: practice/archimate-in-structurizr-dsl-and-beyond.md
+    - Methods & Tooling:
+      - EA Frameworks Compared: practice/ea-frameworks-compared.md
+      - Zachman vs EA on a Page: practice/zachman-vs-eaonapage.md
+      - Classifying Business and Application Architecture with CSVLOD: practice/business-application-architecture-csvlod.md
+      - ATAM Evaluation in Practice: practice/atam-evaluation-in-practice.md
+      - ADD Design in Practice: practice/add-design-in-practice.md
+      - Build Your Own Metamodel: practice/build-your-own-metamodel.md
+      - Build Your Own Modeling Tool: practice/build-your-own-modeling-tool.md
+      - Interoperability by Design: practice/interoperability-by-design.md
+      - Cloud Platform Walkthrough: practice/cloud-platform-walkthrough.md
+      - "Knowledge on Another Level — OKF and Linked.Archi": practice/okf-open-knowledge-format.md
+    - Domain Extensions:
+      - AI Ethics & Governance: practice/ai-governance-practice-guide.md
+      - Financial Architecture: practice/financial-architecture-practice-guide.md
+      - EA-as-a-Service: practice/ea-service-practice-guide.md
+      - ML-Enabled Systems: practice/ml-enabled-systems-practice-guide.md
+      - Gartner 2025 Extensions: practice/gartner2025-extensions.md
+    - Industry Alignment:
+      - Gartner 2025 — EA Diagnosis: practice/gartner2025-ea-diagnosis.md
+      - Enterprise Ontologies Are Mandatory: practice/enterprise-ontologies-mandatory.md
+
+    - Related Work:
+      - ArchiMEO Enterprise Ontology: practice/related-work/archimeo-enterprise-ontology.md
+      - Upper Ontologies: practice/related-work/related-work-upper-ontologies.md
+      - "GIST — Enterprise Upper Ontology": practice/related-work/related-work-gist.md
+      - ArchiMate:
+        - Overview: practice/related-work/archimate/index.md
+        - Mendoza ArchiMate Ontology: practice/related-work/archimate/mendoza-archimate-ontology.md
+        - bp4mc2 archimate2rdf: practice/related-work/archimate/bp4mc2-archimate2rdf.md
+        - Figay ArchiMate OWL: practice/related-work/archimate/figay-archimate-owl.md
+
+  - Tools:
+    - tools/index.md
+    - la-gram: tools/la-gram.md
+    - Converters: tools/converters.md
+    - "Agent Skills (APM)": tools/apm.md
+    - "All tools and packages": https://tools.linked.archi/
+
+  - Demos:
+    - TIME Framework Matrix: demos/time-framework-demo.html
+    - "Playground — DSL → TTL → Diagram": demos/playground.html
+    - "Playground — TTL Editor": demos/playground-ttl.html
+    - "ACME Corp — Artifact Catalog": demos/acme-corp/index.html
+
+  - Trademarks: TRADEMARKS.md
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - attr_list
+  - def_list
+  - tables
+  - footnotes
+  - md_in_html
+
+plugins:
+  - search
+  - glightbox:
+      touchNavigation: true
+      loop: false
+      effect: zoom
+      slide_effect: slide
+      width: "100%"
+      height: auto
+      zoomable: true
+      draggable: true
+      auto_caption: false
+      caption_position: bottom
+
+extra:
+  analytics:
+    provider: goatcounter
+    # Self-hosted GoatCounter endpoint — update these after deploying GoatCounter
+    endpoint: "https://stats.linked.archi/count"
+    src: "https://stats.linked.archi/count.js"
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/linked-archi/meta-index
+    - icon: fontawesome/solid/globe
+      link: https://linked.archi
+
+extra_css:
+  - assets/stylesheets/extra.css

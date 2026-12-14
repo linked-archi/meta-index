@@ -1,0 +1,45 @@
+# title: The Problem — Enterprise Architecture Information Silos
+# desc: Diagram illustrating how answering cross-cutting architecture questions today requires manual research across siloed tools (Archi, Backstage, Confluence, Excel) and tacit knowledge in architects' heads, taking days of work when the architect is available.
+
+Q: "Which capabilities are at risk\nif we decommission Platform Y?" {
+  style: {
+    fill: "#fff3e0"
+    stroke: "#e65100"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+}
+
+silos: "Today: Information Silos" {
+  style: {
+    fill: "#fce4ec"
+    stroke: "#c62828"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+
+  grid-rows: 2
+  grid-columns: 3
+  grid-gap: 8
+
+  T1: "Archi\nArchiMate model" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  T2: "Backstage\nService catalogue" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  T3: "Confluence\nDecisions & rationale" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  T4: "Excel\nPortfolio assessment" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  T5: "Architect's head\nContext & tacit knowledge" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  T6: "Terraform / Cloud\nInfrastructure state" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+A: "Answer — days of manual research\n(if the architect is available)" {
+  style: {
+    fill: "#fafafa"
+    stroke: "#bdbdbd"
+    border-radius: 8
+    font-size: 14
+  }
+}
+
+Q -> silos: "requires searching across" {style.stroke: "#e65100"; style.stroke-width: 2; style.font-size: 12}
+silos -> A: "manual correlation" {style.stroke: "#c62828"; style.stroke-width: 2; style.font-size: 12}

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?><svg role="img" aria-label="Sharing — Audiences and Formats" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 774 300"><svg class="d2-2050248679 d2-svg" width="774" height="300" viewBox="-9 -9 774 300"><rect x="-9.000000" y="-9.000000" width="774.000000" height="300.000000" rx="0.000000" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><title>Sharing — Audiences and Formats</title><desc>How a single knowledge graph serves each stakeholder in their preferred format — executives get capability maps and dashboards, architects SPARQL and the model questions, developers Markdown and ADRs, compliance SHACL reports from CI and PROV-O audit trails, and AI agents the agent skills, which answer with the evidence attached.</desc><style type="text/css"><![CDATA[
+.d2-2050248679 .text-bold {
+	font-family: "d2-2050248679-font-bold";
+}
+@font-face {
+	font-family: d2-2050248679-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-2050248679 .fill-N1{fill:#0A0F25;}
+		.d2-2050248679 .fill-N2{fill:#676C7E;}
+		.d2-2050248679 .fill-N3{fill:#9499AB;}
+		.d2-2050248679 .fill-N4{fill:#CFD2DD;}
+		.d2-2050248679 .fill-N5{fill:#DEE1EB;}
+		.d2-2050248679 .fill-N6{fill:#EEF1F8;}
+		.d2-2050248679 .fill-N7{fill:#FFFFFF;}
+		.d2-2050248679 .fill-B1{fill:#0D32B2;}
+		.d2-2050248679 .fill-B2{fill:#0D32B2;}
+		.d2-2050248679 .fill-B3{fill:#E3E9FD;}
+		.d2-2050248679 .fill-B4{fill:#E3E9FD;}
+		.d2-2050248679 .fill-B5{fill:#EDF0FD;}
+		.d2-2050248679 .fill-B6{fill:#F7F8FE;}
+		.d2-2050248679 .fill-AA2{fill:#4A6FF3;}
+		.d2-2050248679 .fill-AA4{fill:#EDF0FD;}
+		.d2-2050248679 .fill-AA5{fill:#F7F8FE;}
+		.d2-2050248679 .fill-AB4{fill:#EDF0FD;}
+		.d2-2050248679 .fill-AB5{fill:#F7F8FE;}
+		.d2-2050248679 .stroke-N1{stroke:#0A0F25;}
+		.d2-2050248679 .stroke-N2{stroke:#676C7E;}
+		.d2-2050248679 .stroke-N3{stroke:#9499AB;}
+		.d2-2050248679 .stroke-N4{stroke:#CFD2DD;}
+		.d2-2050248679 .stroke-N5{stroke:#DEE1EB;}
+		.d2-2050248679 .stroke-N6{stroke:#EEF1F8;}
+		.d2-2050248679 .stroke-N7{stroke:#FFFFFF;}
+		.d2-2050248679 .stroke-B1{stroke:#0D32B2;}
+		.d2-2050248679 .stroke-B2{stroke:#0D32B2;}
+		.d2-2050248679 .stroke-B3{stroke:#E3E9FD;}
+		.d2-2050248679 .stroke-B4{stroke:#E3E9FD;}
+		.d2-2050248679 .stroke-B5{stroke:#EDF0FD;}
+		.d2-2050248679 .stroke-B6{stroke:#F7F8FE;}
+		.d2-2050248679 .stroke-AA2{stroke:#4A6FF3;}
+		.d2-2050248679 .stroke-AA4{stroke:#EDF0FD;}
+		.d2-2050248679 .stroke-AA5{stroke:#F7F8FE;}
+		.d2-2050248679 .stroke-AB4{stroke:#EDF0FD;}
+		.d2-2050248679 .stroke-AB5{stroke:#F7F8FE;}
+		.d2-2050248679 .background-color-N1{background-color:#0A0F25;}
+		.d2-2050248679 .background-color-N2{background-color:#676C7E;}
+		.d2-2050248679 .background-color-N3{background-color:#9499AB;}
+		.d2-2050248679 .background-color-N4{background-color:#CFD2DD;}
+		.d2-2050248679 .background-color-N5{background-color:#DEE1EB;}
+		.d2-2050248679 .background-color-N6{background-color:#EEF1F8;}
+		.d2-2050248679 .background-color-N7{background-color:#FFFFFF;}
+		.d2-2050248679 .background-color-B1{background-color:#0D32B2;}
+		.d2-2050248679 .background-color-B2{background-color:#0D32B2;}
+		.d2-2050248679 .background-color-B3{background-color:#E3E9FD;}
+		.d2-2050248679 .background-color-B4{background-color:#E3E9FD;}
+		.d2-2050248679 .background-color-B5{background-color:#EDF0FD;}
+		.d2-2050248679 .background-color-B6{background-color:#F7F8FE;}
+		.d2-2050248679 .background-color-AA2{background-color:#4A6FF3;}
+		.d2-2050248679 .background-color-AA4{background-color:#EDF0FD;}
+		.d2-2050248679 .background-color-AA5{background-color:#F7F8FE;}
+		.d2-2050248679 .background-color-AB4{background-color:#EDF0FD;}
+		.d2-2050248679 .background-color-AB5{background-color:#F7F8FE;}
+		.d2-2050248679 .color-N1{color:#0A0F25;}
+		.d2-2050248679 .color-N2{color:#676C7E;}
+		.d2-2050248679 .color-N3{color:#9499AB;}
+		.d2-2050248679 .color-N4{color:#CFD2DD;}
+		.d2-2050248679 .color-N5{color:#DEE1EB;}
+		.d2-2050248679 .color-N6{color:#EEF1F8;}
+		.d2-2050248679 .color-N7{color:#FFFFFF;}
+		.d2-2050248679 .color-B1{color:#0D32B2;}
+		.d2-2050248679 .color-B2{color:#0D32B2;}
+		.d2-2050248679 .color-B3{color:#E3E9FD;}
+		.d2-2050248679 .color-B4{color:#E3E9FD;}
+		.d2-2050248679 .color-B5{color:#EDF0FD;}
+		.d2-2050248679 .color-B6{color:#F7F8FE;}
+		.d2-2050248679 .color-AA2{color:#4A6FF3;}
+		.d2-2050248679 .color-AA4{color:#EDF0FD;}
+		.d2-2050248679 .color-AA5{color:#F7F8FE;}
+		.d2-2050248679 .color-AB4{color:#EDF0FD;}
+		.d2-2050248679 .color-AB5{color:#F7F8FE;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-darker-d2-2050248679);mix-blend-mode:lighten}.sketch-overlay-B2{fill:url(#streaks-darker-d2-2050248679);mix-blend-mode:lighten}.sketch-overlay-B3{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-B4{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-B5{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-B6{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-AA2{fill:url(#streaks-dark-d2-2050248679);mix-blend-mode:overlay}.sketch-overlay-AA4{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-AA5{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-AB4{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-AB5{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-N1{fill:url(#streaks-darker-d2-2050248679);mix-blend-mode:lighten}.sketch-overlay-N2{fill:url(#streaks-dark-d2-2050248679);mix-blend-mode:overlay}.sketch-overlay-N3{fill:url(#streaks-normal-d2-2050248679);mix-blend-mode:color-burn}.sketch-overlay-N4{fill:url(#streaks-normal-d2-2050248679);mix-blend-mode:color-burn}.sketch-overlay-N5{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-N6{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.sketch-overlay-N7{fill:url(#streaks-bright-d2-2050248679);mix-blend-mode:darken}.light-code{display: block}.dark-code{display: none}]]></style><g class="a2c="><g class="shape" ><rect x="211.000000" y="12.000000" width="333.000000" height="66.000000" rx="8.000000" stroke="#00897b" fill="#e0f2f1" style="stroke-width:2;" /></g><text x="377.500000" y="50.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">Knowledge Graph · Single source of truth</text></g><g class="YXVkaWVuY2Vz"><g class="shape" ><rect x="12.000000" y="148.000000" width="732.000000" height="122.000000" rx="8.000000" stroke="#bdbdbd" fill="#fafafa" style="stroke-width:2;" /></g><text x="378.000000" y="168.000000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:15px">Stakeholder Views</text></g><g class="YXVkaWVuY2VzLmcx"><g class="shape" ><rect x="20.000000" y="177.000000" width="131.000000" height="85.000000" rx="5.000000" stroke="#1565c0" fill="#e3f2fd" style="stroke-width:2;" /></g><text x="85.500000" y="211.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:12px"><tspan x="85.500000" dy="0.000000">Executives</tspan><tspan x="85.500000" dy="13.333333">Capability maps</tspan><tspan x="85.500000" dy="13.333333">Dashboards</tspan></text></g><g class="YXVkaWVuY2VzLmcy"><g class="shape" ><rect x="159.000000" y="177.000000" width="133.000000" height="85.000000" rx="5.000000" stroke="#f9a825" fill="#fff8e1" style="stroke-width:2;" /></g><text x="225.500000" y="211.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:12px"><tspan x="225.500000" dy="0.000000">Architects</tspan><tspan x="225.500000" dy="13.333333">SPARQL</tspan><tspan x="225.500000" dy="13.333333">Model questions</tspan></text></g><g class="YXVkaWVuY2VzLmcz"><g class="shape" ><rect x="300.000000" y="177.000000" width="106.000000" height="85.000000" rx="5.000000" stroke="#2e7d32" fill="#e8f5e9" style="stroke-width:2;" /></g><text x="353.000000" y="211.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:12px"><tspan x="353.000000" dy="0.000000">Developers</tspan><tspan x="353.000000" dy="13.333333">Markdown</tspan><tspan x="353.000000" dy="13.333333">ADRs</tspan></text></g><g class="YXVkaWVuY2VzLmc0"><g class="shape" ><rect x="414.000000" y="177.000000" width="147.000000" height="85.000000" rx="5.000000" stroke="#5e35b1" fill="#ede7f6" style="stroke-width:2;" /></g><text x="487.500000" y="211.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:12px"><tspan x="487.500000" dy="0.000000">Compliance</tspan><tspan x="487.500000" dy="13.333333">SHACL reports in CI</tspan><tspan x="487.500000" dy="13.333333">PROV-O audit trails</tspan></text></g><g class="YXVkaWVuY2VzLmc1"><g class="shape" ><rect x="569.000000" y="177.000000" width="167.000000" height="85.000000" rx="5.000000" stroke="#e65100" fill="#fff3e0" style="stroke-width:2;" /></g><text x="652.500000" y="211.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:12px"><tspan x="652.500000" dy="0.000000">AI Agents</tspan><tspan x="652.500000" dy="13.333333">Agent skills</tspan><tspan x="652.500000" dy="13.333333">Answers with evidence</tspan></text></g><g class="KGtnIC0mZ3Q7IGF1ZGllbmNlcylbMF0="><marker id="mk-d2-2050248679-3488378134" markerWidth="10.000000" markerHeight="12.000000" refX="7.000000" refY="6.000000" viewBox="0.000000 0.000000 10.000000 12.000000" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0.000000,0.000000 10.000000,6.000000 0.000000,12.000000" fill="#0D32B2" class="connection fill-B1" stroke-width="2" /> </marker><path d="M 378.000000 80.000000 L 378.000000 144.000000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-2050248679-3488378134)" mask="url(#d2-2050248679)" /></g><mask id="d2-2050248679" maskUnits="userSpaceOnUse" x="-9" y="-9" width="774" height="300">
+<rect x="-9" y="-9" width="774" height="300" fill="white"></rect>
+
+</mask></svg></svg>

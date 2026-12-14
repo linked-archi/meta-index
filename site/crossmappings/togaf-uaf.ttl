@@ -1,0 +1,78 @@
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+
+@prefix togaf:   <https://meta.linked.archi/togaf/onto#> .
+@prefix uaf:     <https://meta.linked.archi/uaf/onto#> .
+
+<https://meta.linked.archi/crossmappings/togaf-uaf#>
+    a                             owl:Ontology ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/crossmappings/togaf-uaf#" ;
+    vann:preferredNamespacePrefix "togaf-uaf" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                 "Linked.Archi TOGAF to UAF Mappings"@en ;
+    dcterms:description           '''Type-level SKOS mappings between the entity types of the TOGAF Standard,
+10th Edition Content Metamodel (togaf:) and UAF 1.2 concepts (uaf:).
+
+These mappings are editorial: no Open Group or OMG document maps TOGAF to UAF.
+They express semantic proximity based on the concept definitions in the two
+frameworks, and all of them are skos:relatedMatch.'''@en ;
+    dcterms:created               "2026-12-03"^^xsd:date ;
+    dcterms:modified              "2026-12-04"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:replaces              <https://meta.linked.archi/togaf/crossmappings#>,
+                                  <https://meta.linked.archi/uaf/crossmappings#> ;
+    dcterms:source                <https://pubs.opengroup.org/togaf-standard/architecture-content/content-metamodel.html>,
+                                  <https://www.omg.org/spec/UAF/1.2/> ;
+    rdfs:seeAlso                  <https://meta.linked.archi/docs/guide/authoring-crossmappings/> ;
+.
+
+
+# The rows name the entities of the TOGAF Standard, 10th Edition, the namespace the
+# TOGAF manifest lists (togaf:). Its ontology declares no Application Interface
+# or Vision entity, so neither is mapped here.
+
+#################################################################
+# TOGAF ↔ UAF 1.2
+#################################################################
+#
+# Editorial mappings — no official OMG or Open Group document
+# formally maps TOGAF to UAF. These express semantic proximity
+# based on concept definitions in both frameworks.
+#
+# Constraint–Standard and Role–Responsibility were stated only in the
+# UAF-side document before the two sides were merged into this one.
+
+## Motivation & Strategy
+togaf:Capability             skos:relatedMatch  uaf:Capability .
+togaf:Goal                   skos:relatedMatch  uaf:EnterpriseGoal .
+togaf:Objective              skos:relatedMatch  uaf:EnterpriseObjective .
+togaf:Driver                 skos:relatedMatch  uaf:Driver .
+togaf:Constraint             skos:relatedMatch  uaf:OperationalConstraint .
+togaf:Constraint             skos:relatedMatch  uaf:Standard .
+togaf:Requirement            skos:relatedMatch  uaf:Standard .
+
+## Business Architecture → Operational
+togaf:Process                skos:relatedMatch  uaf:OperationalActivity .
+togaf:BusinessService        skos:relatedMatch  uaf:Service .
+togaf:Function               skos:relatedMatch  uaf:ServiceFunction .
+
+## Structure
+togaf:OrganizationUnit       skos:relatedMatch  uaf:Organization .
+togaf:Actor                  skos:relatedMatch  uaf:Person .
+togaf:Role                   skos:relatedMatch  uaf:Post .
+togaf:Role                   skos:relatedMatch  uaf:Responsibility .
+
+## Application/Technology → Resources
+togaf:PhysicalApplicationComponent  skos:relatedMatch  uaf:ResourcePerformer .
+
+## Implementation
+togaf:WorkPackage            skos:relatedMatch  uaf:Project .

@@ -1,0 +1,12 @@
+        <div class="search-box">
+            <input type="text" id="tree-search" placeholder="Search concepts..." oninput="filterTree(this.value)">
+        </div>
+        <div class="view-toggle">
+            <button class="active" onclick="showView('tree')">Interactive Tree</button>
+            <button onclick="showView('list')">Static List</button>
+        </div>
+        <div id="tree-container"></div>
+        <div class="static-list" id="static-list">
+            {{{staticListHtml}}}
+        </div>
+        <div class="tooltip" id="tooltip" style="display:none;"></div>

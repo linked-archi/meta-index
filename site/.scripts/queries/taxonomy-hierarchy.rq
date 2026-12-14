@@ -1,0 +1,14 @@
+# Walk the taxonomy hierarchy via skos:broader.
+# Shows parent-child relationships between SKOS concepts.
+
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?child ?childLabel ?parent ?parentLabel WHERE {
+    ?child a skos:Concept ;
+           skos:broader ?parent ;
+           skos:prefLabel ?childLabel .
+    ?parent skos:prefLabel ?parentLabel .
+    FILTER(lang(?childLabel) = "en" || lang(?childLabel) = "")
+    FILTER(lang(?parentLabel) = "en" || lang(?parentLabel) = "")
+}
+ORDER BY ?parentLabel ?childLabel

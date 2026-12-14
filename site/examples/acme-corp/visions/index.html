@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visions — ACME Corp Architecture Catalog</title>
+    <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+    <header>
+        <nav><a href="../">← Catalog Home</a></nav>
+        <div class="type-badge" style="background: var(--color-visions)">V</div>
+        <h1>Visions</h1>
+        <p class="meta">Structures · Business-focused · Long-lived · Strategic Planning</p>
+    </header>
+
+    <main>
+        <section class="description">
+            <p>High-level descriptions of what IT should deliver to the organization in the long run. Developed collaboratively by business executives and architects to guide IT investments and identify new initiatives.</p>
+        </section>
+
+        <section class="artifacts">
+            <h2>Artifacts</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Artifact</th>
+                        <th>Status</th>
+                        <th>Owner</th>
+                        <th>Last Reviewed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Enterprise Capability Map</strong></td>
+                        <td><span class="status status-current">Current</span></td>
+                        <td>Enterprise Architect</td>
+                        <td>2026-Q1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Digital Transformation Roadmap</strong></td>
+                        <td><span class="status status-current">Current</span></td>
+                        <td>CTO</td>
+                        <td>2025-Q4</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="instance-data">
+            <h2>Capability Heat Map — Current Assessment</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Capability</th>
+                        <th>Current Maturity</th>
+                        <th>Target</th>
+                        <th>Gap?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Payment Processing</td><td>Level 3 — Defined</td><td>Level 4</td><td>Yes — <em>No real-time payment capability</em></td></tr>
+                    <tr><td>Customer Onboarding</td><td>Level 2 — Managed</td><td>Level 4</td><td>Yes — <em>High onboarding friction</em></td></tr>
+                    <tr><td>Order Fulfilment</td><td>Level 3 — Defined</td><td>Level 4</td><td>—</td></tr>
+                    <tr><td>Fraud Management</td><td>Level 4 — Quantitatively Managed</td><td>Level 5</td><td>—</td></tr>
+                    <tr><td>Data Analytics</td><td>Level 2 — Managed</td><td>Level 4</td><td>Yes — <em>Data silos across business units</em></td></tr>
+                    <tr><td>Identity &amp; Access Management</td><td>Level 4 — Quantitatively Managed</td><td>Level 4</td><td>— (at target)</td></tr>
+                    <tr><td>Supply Chain Management</td><td>Level 2 — Managed</td><td>Level 3</td><td>—</td></tr>
+                    <tr><td>Financial Management</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>Talent Management</td><td>—</td><td>—</td><td>—</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="instance-data">
+            <h2>Strategic Initiatives</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Initiative</th>
+                        <th>Closes Gap</th>
+                        <th>Started</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Payment Modernization Programme</td><td>No real-time payment capability</td><td>2025-07-01</td></tr>
+                    <tr><td>Customer Onboarding Revamp</td><td>High onboarding friction</td><td>2026-03-01</td></tr>
+                    <tr><td>Enterprise Data Platform Initiative</td><td>Data silos across business units</td><td>2026-06-01</td></tr>
+                </tbody>
+            </table>
+            <p class="data-source">Source: <a href="../acme-model.ttl"><code>acme-model.ttl</code></a> — queried via Capability Heat Map template in <a href="../acme-deliverable-templates.ttl"><code>acme-deliverable-templates.ttl</code></a></p>
+        </section>
+
+        <section class="viewpoints">
+            <h2>Relevant Viewpoints</h2>
+            <table>
+                <thead>
+                    <tr><th>Viewpoint</th><th>Purpose</th><th>Key Question</th><th>Completeness</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Capability Heat Map</strong></td>
+                        <td>Deciding, Informing</td>
+                        <td>"Where are the strategic capability gaps that need investment?"</td>
+                        <td><span class="status status-current">Complete</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="governance">
+            <h2>Governance</h2>
+            <dl>
+                <dt>Governed by</dt>
+                <dd>Architecture Steering Group</dd>
+                <dt>Review cadence</dt>
+                <dd>Annually (January, post-strategy cycle)</dd>
+                <dt>Approval process</dt>
+                <dd>Enterprise Architect drafts → CTO + Business Unit Heads approve</dd>
+                <dt>Staleness threshold</dt>
+                <dd>Flagged if annual review missed or strategy pivot occurs</dd>
+                <dt>Lifecycle</dt>
+                <dd>Long-lived — updated annually or on strategic pivot</dd>
+                <dt>Escalation path</dt>
+                <dd>Enterprise Architect → Steering Group → CTO</dd>
+            </dl>
+        </section>
+
+        <section class="relationships">
+            <h2>Inter-Type Relationships</h2>
+            <ul>
+                <li>Visions <strong>initiate new</strong> → Outlines</li>
+                <li>Visions <strong>guide structure</strong> of → Designs</li>
+                <li>Visions <strong>guide evolution</strong> of → Landscapes</li>
+                <li>Visions <strong>guide selection</strong> of → Standards</li>
+                <li>Considerations <strong>influence creation</strong> of → Visions</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../">← Back to Catalog</a>
+    </footer>
+</body>
+</html>

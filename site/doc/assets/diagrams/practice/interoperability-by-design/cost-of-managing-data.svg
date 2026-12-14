@@ -1,0 +1,53 @@
+<svg role="img" aria-label="The cost of managing and using the data over time" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" font-family="Helvetica, Arial, sans-serif">
+  <title>The Cost of Managing and Using the Data</title>
+  <desc>A cost-over-time chart. As tools, per-tool functionality, and data overlap grow, the siloed path's cost and complexity of managing and using data rise steeply and compound, while the data-first path stays flat because every tool contributes to one shared graph. The widening gap between the two curves is the accumulated interoperability debt.</desc>
+
+  <rect x="0" y="0" width="820" height="480" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="30" y="40" font-size="20" font-weight="bold" fill="#212121">The Cost of Managing and Using the Data</text>
+  <text x="30" y="62" font-size="13" fill="#616161">Accumulated cost and complexity as tools, functionality, and data overlap grow over time.</text>
+
+  <!-- Debt gap fill (siloed area) -->
+  <path d="M110,384 C 220,378 250,360 330,344 C 440,322 480,300 550,245 C 630,182 700,140 770,90 L770,400 L110,400 Z" fill="#c62828" fill-opacity="0.10"/>
+  <!-- Data-first area (drawn on top, leaving only the gap band red) -->
+  <path d="M110,388 C 230,386 250,383 330,381 C 440,379 480,377 550,375 C 640,372 700,369 770,366 L770,400 L110,400 Z" fill="#2e7d32" fill-opacity="0.16"/>
+
+  <!-- Axes -->
+  <line x1="110" y1="90" x2="110" y2="400" stroke="#bdbdbd" stroke-width="1.5"/>
+  <line x1="110" y1="400" x2="770" y2="400" stroke="#bdbdbd" stroke-width="1.5"/>
+
+  <!-- Y axis label -->
+  <text x="70" y="245" font-size="13" font-weight="bold" fill="#424242" transform="rotate(-90 70 245)" text-anchor="middle">Cost &amp; complexity of using the data &#8594;</text>
+  <!-- X axis label -->
+  <text x="440" y="452" font-size="13" font-weight="bold" fill="#424242" text-anchor="middle">Tools, functionality &amp; data overlap grow &#8594;</text>
+
+  <!-- X ticks -->
+  <text x="110" y="420" font-size="12" fill="#616161" text-anchor="middle">Month 1</text>
+  <text x="330" y="420" font-size="12" fill="#616161" text-anchor="middle">Month 6</text>
+  <text x="550" y="420" font-size="12" fill="#616161" text-anchor="middle">Year 1</text>
+  <text x="770" y="420" font-size="12" fill="#616161" text-anchor="middle">Year 2</text>
+
+  <!-- Siloed curve -->
+  <path d="M110,384 C 220,378 250,360 330,344 C 440,322 480,300 550,245 C 630,182 700,140 770,90" fill="none" stroke="#c62828" stroke-width="3"/>
+  <!-- Data-first curve -->
+  <path d="M110,388 C 230,386 250,383 330,381 C 440,379 480,377 550,375 C 640,372 700,369 770,366" fill="none" stroke="#2e7d32" stroke-width="3"/>
+
+  <!-- Debt gap indicator -->
+  <line x1="712" y1="118" x2="712" y2="368" stroke="#e65100" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="700" y="250" font-size="12" font-weight="bold" fill="#e65100" text-anchor="end">interoperability</text>
+  <text x="700" y="266" font-size="12" font-weight="bold" fill="#e65100" text-anchor="end">debt</text>
+
+  <!-- Siloed annotation -->
+  <text x="360" y="188" font-size="12" fill="#c62828">integrate &#183; reconcile &#183; unify &#183; validate</text>
+  <text x="360" y="205" font-size="12" fill="#c62828" font-weight="bold">which tool is the source of truth?</text>
+
+  <!-- Data-first annotation -->
+  <text x="360" y="366" font-size="12" fill="#2e7d32" font-weight="bold">one shared graph &#183; flat marginal cost</text>
+
+  <!-- Legend -->
+  <rect x="130" y="95" width="14" height="14" fill="#c62828" fill-opacity="0.5" stroke="#c62828"/>
+  <text x="150" y="107" font-size="12" fill="#424242">Siloed tools</text>
+  <rect x="240" y="95" width="14" height="14" fill="#2e7d32" fill-opacity="0.5" stroke="#2e7d32"/>
+  <text x="260" y="107" font-size="12" fill="#424242">Data-first (shared graph)</text>
+</svg>

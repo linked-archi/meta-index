@@ -1,0 +1,10 @@
+# title: ArchiMate 4 — Generic Role and Assignment
+# desc: In ArchiMate 4, multiple performers (human and AI) can be assigned to one process without layer duplication. No forced layer choice, no artificial realization relationships.
+direction: right
+
+HCS: "Human Claims Specialist" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+ACA: "AI Claims Assessor" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+CAP: "Claims Assessment Process" {style.fill: "#e0f2f1"; style.stroke: "#00897b"; style.border-radius: 5; style.font-size: 14; style.bold: true}
+
+HCS -> CAP: assignment {style.stroke: "#1565c0"; style.font-size: 12}
+ACA -> CAP: assignment {style.stroke: "#1565c0"; style.font-size: 12}

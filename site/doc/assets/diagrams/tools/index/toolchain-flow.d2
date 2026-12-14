@@ -1,0 +1,115 @@
+# title: Linked.Archi Toolchain — Sources to Answers
+# desc: The end-to-end flow. Collectors gather distributed inputs, converters lift each source notation into RDF against the ontologies of its semantic set, the per-model named graphs are combined in one RDF dataset without being flattened, and SPARQL, SHACL and the APM agent skills read that dataset.
+
+direction: right
+
+sources: "1. Sources" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 3
+  grid-columns: 2
+  grid-gap: 8
+
+  am: "ArchiMate\nExchange XML" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  bpmn: "BPMN 2.0 XML" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  uml: "PlantUML\ndiagrams" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  c4: "Structurizr\nworkspace JSON" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  bs: "Backstage\ncatalog-info.yaml" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  lx: "LeanIX\nfact sheet export" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+}
+
+collect: "2. Collect\n(distributed inputs)" {
+  style: {fill: "#fff3e0"; stroke: "#e65100"; border-radius: 8; font-size: 15; bold: true}
+
+  grid-rows: 2
+  grid-columns: 1
+  grid-gap: 8
+
+  bspull: "backstage-pull" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  lxpull: "leanix-pull" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  note: "gathers inputs,\nemits no RDF" {style.fill: "#fafafa"; style.border-radius: 5; style.font-size: 11; style.italic: true}
+}
+
+sets: "Semantic sets\n(meta.linked.archi)" {
+  style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 8; font-size: 15; bold: true}
+
+  grid-rows: 2
+  grid-columns: 2
+  grid-gap: 8
+
+  core: "arch: core\nontology" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  onto: "Notation\nontologies" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  tax: "SKOS\ntaxonomies" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  shapes: "SHACL shapes\n& rules" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  manifest: "arch:Metamodel\nmanifests" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+}
+
+convert: "3. Convert" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 2
+  grid-columns: 1
+  grid-gap: 8
+
+  cli: "Six converters\none CLI each" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  map: "Type mappings\n(YAML, not code)" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+}
+
+emit: "4. Per-model named graphs" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 15; bold: true}
+
+  grid-rows: 4
+  grid-columns: 1
+  grid-gap: 6
+
+  sem: "…/graph/semantic\nlifted facts" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  mod: "…/graph/model\ncurated structure" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  views: "…/graph/views\ngeometry" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  prov: "…/graph/provenance\nlineage" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+merge: "5. Combine — one RDF dataset,\ngraphs stay separate" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 15; bold: true}
+
+  grid-rows: 3
+  grid-columns: 1
+  grid-gap: 6
+
+  union: "Model graphs, unchanged\nunion is a view, not a rewrite" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  recon: "graph/reconciliation\nauthored skos:exactMatch" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  derived: "graph/derived\nrule output" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+consume: "6. Query, validate, analyse" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 15; bold: true}
+
+  grid-rows: 3
+  grid-columns: 1
+  grid-gap: 6
+
+  sparql: "SPARQL\nendpoint or local store" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  shacl: "SHACL\nconformance + coverage" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  apm: "linked-archi-apm\nagent skills" {style.fill: "#e0f2f1"; style.stroke: "#00897b"; style.border-radius: 5; style.font-size: 12; style.bold: true}
+}
+
+answer: "Answer with evidence" {
+  style: {fill: "#ffffff"; stroke: "#2e7d32"; border-radius: 8; font-size: 14; bold: true}
+
+  grid-rows: 3
+  grid-columns: 1
+  grid-gap: 6
+
+  q: "the query that ran" {style.fill: "#fafafa"; style.border-radius: 5; style.font-size: 12}
+  d: "dataset + profile version" {style.fill: "#fafafa"; style.border-radius: 5; style.font-size: 12}
+  r: "refusal when unsupported" {style.fill: "#fafafa"; style.border-radius: 5; style.font-size: 12}
+}
+
+sources -> collect: "Backstage & LeanIX\nare collected" {style.stroke-width: 2; style.stroke-dash: 3}
+collect -> convert: "collected files" {style.stroke-width: 2}
+sources -> convert: "the other four\nare read directly" {style.stroke-width: 2}
+sets -> convert: "aligns to" {style.stroke-width: 2; style.stroke: "#5e35b1"}
+convert -> emit: "one run,\nmany outputs" {style.stroke-width: 2}
+emit -> merge: "load" {style.stroke-width: 2}
+sets -> merge: "shapes & rules" {style.stroke-width: 2; style.stroke: "#5e35b1"; style.stroke-dash: 3}
+merge -> consume: "read-only" {style.stroke-width: 2}
+consume -> answer: {style.stroke-width: 2}

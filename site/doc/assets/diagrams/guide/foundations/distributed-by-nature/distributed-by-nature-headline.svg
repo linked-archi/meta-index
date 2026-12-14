@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="'IBM Plex Sans',sans-serif">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#F5F7FB"/><stop offset="1" stop-color="#EEF1F7"/></linearGradient>
+  <radialGradient id="bggrad" cx="50%" cy="56%" r="55%"><stop offset="0" stop-color="#5BC8E8" stop-opacity="0.10"/><stop offset="0.6" stop-color="#B98CF0" stop-opacity="0.05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="kgfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23829A"/><stop offset="0.45" stop-color="#155060"/><stop offset="1" stop-color="#0B2730"/></linearGradient>
+  <radialGradient id="kgglow" cx="52%" cy="72%" r="62%"><stop offset="0" stop-color="#3FB7C9" stop-opacity="0.18"/><stop offset="1" stop-color="#0B2730" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/><feOffset in="b" dy="5" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.15"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arw" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="9" refY="6.5" orient="auto"><path d="M3,2 L10.5,6.5 L3,11" fill="none" stroke="#8597AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap');
+    .kicker { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:3.5px; fill:#1F7E94; font-weight:600; text-anchor:middle; }
+    .t { font-family:'Sora',sans-serif; font-size:40px; font-weight:800; letter-spacing:-1px; }
+    .sub { font-family:'Sora',sans-serif; font-size:14.5px; font-weight:600; fill:#4B6178; text-anchor:middle; }
+    .zone { font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; fill:#6E839C; letter-spacing:2px; text-anchor:middle; }
+    .zsub { font-family:'IBM Plex Mono',monospace; font-size:8.5px; font-weight:500; fill:#9AA8B8; letter-spacing:0.4px; text-anchor:middle; font-style:italic; }
+    .chname { font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:700; fill:#101F2E; }
+    .chrole { font-family:'IBM Plex Mono',monospace; font-size:8px; font-weight:500; fill:#6E839C; letter-spacing:0.2px; }
+    .cttl { font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:700; fill:#1F7E94; letter-spacing:1.5px; }
+    .ctnum { font-family:'Sora',sans-serif; font-size:11px; font-weight:800; fill:#ffffff; }
+    .ctlbl { font-family:'IBM Plex Sans',sans-serif; font-size:12px; font-weight:700; fill:#101F2E; }
+    .ctsub { font-family:'IBM Plex Mono',monospace; font-size:8.5px; font-weight:500; fill:#6E839C; letter-spacing:0.3px; }
+    .kgt { font-family:'Sora',sans-serif; font-size:19px; font-weight:800; letter-spacing:-0.5px; fill:#ffffff; }
+    .kgsub { font-family:'IBM Plex Sans',sans-serif; font-size:11px; font-weight:600; fill:#A9D8E0; }
+    .kgq { font-family:'IBM Plex Mono',monospace; font-size:9px; font-weight:600; fill:#Bfe3ea; letter-spacing:0.4px; font-style:italic; }
+    .flbl { font-family:'IBM Plex Mono',monospace; font-size:9px; font-weight:700; fill:#1F7E94; letter-spacing:1px; text-anchor:middle; }
+  </style>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#bggrad)"/>
+
+<text x="600.0" y="60" class="kicker">LINKED.ARCHI &#183; FOUNDATIONS</text>
+<text x="368" y="106" class="t" text-anchor="start"><tspan fill="#101F2E">Distributed </tspan><tspan fill="#1F7E94">by Nature</tspan></text>
+<text x="600.0" y="136" class="sub">The integration point is the data model — not the tool</text>
+
+<text x="177" y="190" class="zone">DISTRIBUTED TOOLS</text>
+<text x="177" y="204" class="zsub">each team · its own notation · isolated silos</text>
+<text x="470" y="190" class="zone">SHARED CONTRACT</text>
+<text x="905" y="190" class="zone">ONE QUERYABLE GRAPH</text>
+
+<line x1="173" y1="256" x2="378" y2="344" stroke="#C5D0DD" stroke-width="1.3" stroke-opacity="0.75"/><line x1="323" y1="256" x2="378" y2="344" stroke="#C5D0DD" stroke-width="1.3" stroke-opacity="0.75"/><line x1="173" y1="300" x2="378" y2="344" stroke="#C5D0DD" stroke-width="1.3" stroke-opacity="0.75"/><line x1="323" y1="300" x2="378" y2="344" stroke="#C5D0DD" stroke-width="1.3" stroke-opacity="0.75"/><line x1="173" y1="344" x2="378" y2="344" stroke="#C5D0DD" stroke-width="1.3" stroke-opacity="0.75"/><line x1="323" y1="344" x2="378" y2="344" stroke="#C5D0DD" stroke-width="1.3" stroke-opacity="0.75"/><line x1="173" y1="388" x2="378" y2="344" stroke="#C5D0DD" stroke-width="1.3" stroke-opacity="0.75"/><line x1="323" y1="388" x2="378" y2="344" stroke="#C5D0DD" stroke-width="1.3" stroke-opacity="0.75"/><line x1="323" y1="432" x2="378" y2="344" stroke="#C5D0DD" stroke-width="1.3" stroke-opacity="0.75"/>
+<line x1="558" y1="344" x2="670" y2="344" stroke="#9DB0C4" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arw)"/>
+<text x="614" y="334" class="flbl">federated</text>
+
+<rect x="31" y="237" width="142" height="38" rx="9" fill="#ffffff" stroke="#2C9BBE" stroke-opacity="0.45" stroke-width="1.3" filter="url(#soft)"/>
+<rect x="31" y="237" width="5" height="38" rx="2.5" fill="#2C9BBE"/>
+<text x="46" y="254" class="chname">ArchiMate</text>
+<text x="46" y="267" class="chrole">enterprise architect</text><rect x="181" y="237" width="142" height="38" rx="9" fill="#ffffff" stroke="#4576C8" stroke-opacity="0.45" stroke-width="1.3" filter="url(#soft)"/>
+<rect x="181" y="237" width="5" height="38" rx="2.5" fill="#4576C8"/>
+<text x="196" y="254" class="chname">C4 · Structurizr</text>
+<text x="196" y="267" class="chrole">solution architect</text><rect x="31" y="281" width="142" height="38" rx="9" fill="#ffffff" stroke="#3FA85C" stroke-opacity="0.45" stroke-width="1.3" filter="url(#soft)"/>
+<rect x="31" y="281" width="5" height="38" rx="2.5" fill="#3FA85C"/>
+<text x="46" y="298" class="chname">UML</text>
+<text x="46" y="311" class="chrole">software design</text><rect x="181" y="281" width="142" height="38" rx="9" fill="#ffffff" stroke="#8A5FD0" stroke-opacity="0.45" stroke-width="1.3" filter="url(#soft)"/>
+<rect x="181" y="281" width="5" height="38" rx="2.5" fill="#8A5FD0"/>
+<text x="196" y="298" class="chname">BPMN</text>
+<text x="196" y="311" class="chrole">business analyst</text><rect x="31" y="325" width="142" height="38" rx="9" fill="#ffffff" stroke="#E0883B" stroke-opacity="0.45" stroke-width="1.3" filter="url(#soft)"/>
+<rect x="31" y="325" width="5" height="38" rx="2.5" fill="#E0883B"/>
+<text x="46" y="342" class="chname">EDGY</text>
+<text x="46" y="355" class="chrole">enterprise design</text><rect x="181" y="325" width="142" height="38" rx="9" fill="#ffffff" stroke="#E0A93B" stroke-opacity="0.45" stroke-width="1.3" filter="url(#soft)"/>
+<rect x="181" y="325" width="5" height="38" rx="2.5" fill="#E0A93B"/>
+<text x="196" y="342" class="chname">Backstage</text>
+<text x="196" y="355" class="chrole">developer catalog</text><rect x="31" y="369" width="142" height="38" rx="9" fill="#ffffff" stroke="#D85578" stroke-opacity="0.45" stroke-width="1.3" filter="url(#soft)"/>
+<rect x="31" y="369" width="5" height="38" rx="2.5" fill="#D85578"/>
+<text x="46" y="386" class="chname">LeanIX</text>
+<text x="46" y="399" class="chrole">PMO · CIO portfolio</text><rect x="181" y="369" width="142" height="38" rx="9" fill="#ffffff" stroke="#2FA89A" stroke-opacity="0.45" stroke-width="1.3" filter="url(#soft)"/>
+<rect x="181" y="369" width="5" height="38" rx="2.5" fill="#2FA89A"/>
+<text x="196" y="386" class="chname">Terraform · K8s</text>
+<text x="196" y="399" class="chrole">platform engineer</text><rect x="31" y="413" width="292" height="38" rx="9" fill="#ffffff" stroke="#6E839C" stroke-opacity="0.45" stroke-width="1.3" filter="url(#soft)"/>
+<rect x="31" y="413" width="5" height="38" rx="2.5" fill="#6E839C"/>
+<text x="46" y="430" class="chname">Confluence · SharePoint</text>
+<text x="46" y="443" class="chrole">decisions · reference architectures · quality attributes</text>
+<rect x="382" y="236" width="176" height="216" rx="14" fill="#FBFCFE" stroke="#1F7E94" stroke-opacity="0.55" stroke-width="1.6" filter="url(#soft)"/>
+<text x="470" y="264" text-anchor="middle" class="cttl">THE CONTRACT</text>
+<circle cx="406" cy="298" r="11" fill="#1F7E94"/>
+<text x="406" y="302" text-anchor="middle" class="ctnum">1</text>
+<text x="424" y="296" class="ctlbl">Shared IRIs</text>
+<text x="424" y="310" class="ctsub">global join key</text>
+<circle cx="406" cy="348" r="11" fill="#1F7E94"/>
+<text x="406" y="352" text-anchor="middle" class="ctnum">2</text>
+<text x="424" y="346" class="ctlbl">Shared Ontology</text>
+<text x="424" y="360" class="ctsub">common vocabulary</text>
+<circle cx="406" cy="398" r="11" fill="#1F7E94"/>
+<text x="406" y="402" text-anchor="middle" class="ctnum">3</text>
+<text x="424" y="396" class="ctlbl">Shared Shapes</text>
+<text x="424" y="410" class="ctsub">SHACL validation</text>
+<rect x="670" y="236" width="470" height="216" rx="16" fill="url(#kgfill)" filter="url(#soft)"/>
+<rect x="670" y="236" width="470" height="216" rx="16" fill="url(#kgglow)"/>
+<text x="694" y="270" class="kgt">Architecture Knowledge Graph</text>
+<text x="694" y="290" class="kgsub">the integration point — not the tool</text>
+<line x1="887.7" y1="374.5" x2="1054.3" y2="364.8" stroke="#00baa3" stroke-width="2.7" stroke-opacity="0.7"/><line x1="887.7" y1="374.5" x2="844.1" y2="418.1" stroke="#d55342" stroke-width="2.5" stroke-opacity="0.7"/><line x1="887.7" y1="374.5" x2="885.9" y2="334.6" stroke="#00baa3" stroke-width="2.6" stroke-opacity="0.7"/><line x1="792.1" y1="400.8" x2="736.0" y2="409.0" stroke="#00baa3" stroke-width="2.3" stroke-opacity="0.7"/><line x1="792.1" y1="400.8" x2="806.6" y2="345.2" stroke="#d55342" stroke-width="2.6" stroke-opacity="0.7"/><line x1="792.1" y1="400.8" x2="844.1" y2="418.1" stroke="#efc945" stroke-width="1.9" stroke-opacity="0.7"/><line x1="757.3" y1="346.8" x2="806.6" y2="345.2" stroke="#00baa3" stroke-width="1.9" stroke-opacity="0.7"/><line x1="757.3" y1="346.8" x2="747.3" y2="315.8" stroke="#efc945" stroke-width="2.6" stroke-opacity="0.7"/><line x1="757.3" y1="346.8" x2="727.0" y2="364.2" stroke="#00baa3" stroke-width="2.4" stroke-opacity="0.7"/><line x1="953.9" y1="378.3" x2="947.1" y2="331.0" stroke="#d55342" stroke-width="2.6" stroke-opacity="0.7"/><line x1="953.9" y1="378.3" x2="1054.3" y2="364.8" stroke="#efc945" stroke-width="1.8" stroke-opacity="0.7"/><line x1="953.9" y1="378.3" x2="844.1" y2="418.1" stroke="#00baa3" stroke-width="1.8" stroke-opacity="0.7"/><line x1="953.9" y1="378.3" x2="1004.3" y2="349.5" stroke="#00baa3" stroke-width="2.2" stroke-opacity="0.7"/><line x1="947.1" y1="331.0" x2="885.9" y2="334.6" stroke="#d55342" stroke-width="1.9" stroke-opacity="0.7"/><line x1="947.1" y1="331.0" x2="1004.3" y2="349.5" stroke="#efc945" stroke-width="2.1" stroke-opacity="0.7"/><line x1="736.0" y1="409.0" x2="727.0" y2="364.2" stroke="#d55342" stroke-width="2.5" stroke-opacity="0.7"/><line x1="1086.1" y1="421.5" x2="1054.3" y2="364.8" stroke="#efc945" stroke-width="2.2" stroke-opacity="0.7"/><line x1="1086.1" y1="421.5" x2="1083.4" y2="314.1" stroke="#efc945" stroke-width="1.9" stroke-opacity="0.7"/><line x1="806.6" y1="345.2" x2="1054.3" y2="364.8" stroke="#efc945" stroke-width="2.7" stroke-opacity="0.7"/><line x1="747.3" y1="315.8" x2="727.0" y2="364.2" stroke="#00baa3" stroke-width="1.9" stroke-opacity="0.7"/><line x1="1054.3" y1="364.8" x2="1083.4" y2="314.1" stroke="#efc945" stroke-width="2.4" stroke-opacity="0.7"/><line x1="1054.3" y1="364.8" x2="1004.3" y2="349.5" stroke="#efc945" stroke-width="2.3" stroke-opacity="0.7"/><line x1="1083.4" y1="314.1" x2="1004.3" y2="349.5" stroke="#d55342" stroke-width="1.9" stroke-opacity="0.7"/><circle cx="887.7" cy="374.5" r="6.6" fill="#d55342"/><circle cx="792.1" cy="400.8" r="6.4" fill="none" stroke="#d55342" stroke-width="2.4"/><circle cx="757.3" cy="346.8" r="6.7" fill="none" stroke="#00baa3" stroke-width="2.4"/><circle cx="953.9" cy="378.3" r="6.1" fill="none" stroke="#d55342" stroke-width="2.4"/><circle cx="947.1" cy="331.0" r="4.5" fill="none" stroke="#00baa3" stroke-width="2.4"/><circle cx="736.0" cy="409.0" r="5.6" fill="#efc945"/><circle cx="1086.1" cy="421.5" r="5.2" fill="none" stroke="#00baa3" stroke-width="2.4"/><circle cx="806.6" cy="345.2" r="4.6" fill="none" stroke="#00baa3" stroke-width="2.4"/><circle cx="747.3" cy="315.8" r="4.9" fill="#efc945"/><circle cx="1054.3" cy="364.8" r="4.5" fill="#efc945"/><circle cx="844.1" cy="418.1" r="6.2" fill="#00baa3"/><circle cx="727.0" cy="364.2" r="5.8" fill="#d55342"/><circle cx="885.9" cy="334.6" r="5.4" fill="none" stroke="#efc945" stroke-width="2.4"/><circle cx="1083.4" cy="314.1" r="6.7" fill="#efc945"/><circle cx="1004.3" cy="349.5" r="4.5" fill="#d55342"/>
+<text x="905" y="440" text-anchor="middle" class="kgq">one SPARQL / MCP query across every source</text>
+</svg>

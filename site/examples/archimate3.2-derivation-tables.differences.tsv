@@ -1,0 +1,40 @@
+# What the relationship tables of ArchiMate 3.2 (Appendix B.5) print as derived that the derivation
+# rules do not derive from the relationships the tables print as direct — one element of each type,
+# between different types, without Grouping and Location: most of the tables' relationships to and from
+# them are allowed by Appendix B.6 (a grouping may be the source or target of any relationship), not
+# derived. The tables' case is the specification's.
+# .scripts/check-archimate-derivation-tables.sh 3.2 passes when the difference is exactly this, and
+# nothing the rules derive is outside the tables.
+
+# Derived through a potential relationship. The tables chain over potential relationships; the rules
+# do not take one as a premise: it is for the modeller to confirm (B.3), and once asserted it is a
+# premise like any other. Business event serves business service: an application component realizes a
+# business event, PDR6 would take that with the component's potential serving of a business service.
+ApplicationEvent serves ApplicationInterface
+ApplicationEvent serves ApplicationService
+ApplicationEvent serves BusinessEvent
+ApplicationEvent serves BusinessInterface
+ApplicationEvent serves BusinessService
+ApplicationEvent serves TechnologyEvent
+ApplicationEvent serves TechnologyInterface
+ApplicationEvent serves TechnologyService
+BusinessEvent serves ApplicationEvent
+BusinessEvent serves ApplicationInterface
+BusinessEvent serves ApplicationService
+BusinessEvent serves BusinessInterface
+BusinessEvent serves BusinessService
+BusinessEvent serves TechnologyEvent
+BusinessEvent serves TechnologyInterface
+BusinessEvent serves TechnologyService
+TechnologyEvent serves ApplicationEvent
+TechnologyEvent serves ApplicationInterface
+TechnologyEvent serves ApplicationService
+TechnologyEvent serves BusinessEvent
+TechnologyEvent serves BusinessInterface
+TechnologyEvent serves BusinessService
+TechnologyEvent serves TechnologyInterface
+TechnologyEvent serves TechnologyService
+
+# Needs two elements of one type, which a model of one element per type cannot have: a node composed
+# of a facility assigned to another node, which aggregates a facility (DR2, twice), as in 4.0.
+Node assignedTo Facility

@@ -1,0 +1,13 @@
+<!-- GoatCounter — cookie-free, privacy-respecting analytics -->
+{% if config.extra.analytics and config.extra.analytics.provider == "goatcounter" %}
+<script>
+  // Only load in production (meta.linked.archi)
+  if (location.hostname === 'meta.linked.archi') {
+    var s = document.createElement('script');
+    s.async = true;
+    s.dataset.goatcounter = '{{ config.extra.analytics.endpoint }}';
+    s.src = '{{ config.extra.analytics.src }}';
+    document.head.appendChild(s);
+  }
+</script>
+{% endif %}

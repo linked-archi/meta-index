@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viewpoint Catalog — ACME Corp Architecture Catalog</title>
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .vp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .vp-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: inherit;
+        }
+        .vp-card h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+        .vp-card .purpose {
+            font-size: 0.8rem;
+            color: var(--color-muted);
+            margin-bottom: 0.5rem;
+        }
+        .vp-card .question {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--color-text);
+        }
+        .vp-card .tags { margin-top: 0.5rem; display: flex; gap: 0.3rem; flex-wrap: wrap; }
+        .vp-card .tag {
+            font-size: 0.7rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 3px;
+            background: #edf2f7;
+            color: var(--color-muted);
+        }
+        .dep-table { margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav><a href="../">← Catalog Home</a></nav>
+        <h1>Viewpoint Catalog</h1>
+        <p class="meta">5 viewpoints across 3 EA processes</p>
+    </header>
+
+    <main>
+        <section class="description">
+            <p>Each viewpoint frames a specific set of stakeholder concerns. Viewpoints are classified by their primary purpose and the EA process they support.</p>
+        </section>
+
+        <section>
+            <h2>Strategic Planning</h2>
+            <div class="vp-grid">
+                <div class="vp-card">
+                    <h3>Capability Heat Map</h3>
+                    <div class="purpose">Purpose: Deciding, Informing</div>
+                    <div class="question">"Where are the strategic capability gaps that need investment?"</div>
+                    <div class="tags">
+                        <span class="tag">CTO</span>
+                        <span class="tag">Enterprise Architect</span>
+                        <span class="tag">Business Unit Heads</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technology Optimization</h2>
+            <div class="vp-grid">
+                <div class="vp-card">
+                    <h3>Technology Radar</h3>
+                    <div class="purpose">Purpose: Governing, Deciding</div>
+                    <div class="question">"Which technologies should we adopt, trial, hold, or retire?"</div>
+                    <div class="tags">
+                        <span class="tag">Enterprise Architect</span>
+                        <span class="tag">CTO</span>
+                    </div>
+                </div>
+                <div class="vp-card">
+                    <h3>Application Landscape</h3>
+                    <div class="purpose">Purpose: Informing, Deciding</div>
+                    <div class="question">"What applications do we have, who owns them, and how do they connect?"</div>
+                    <div class="tags">
+                        <span class="tag">Enterprise Architect</span>
+                        <span class="tag">Portfolio Manager</span>
+                        <span class="tag">CTO</span>
+                    </div>
+                </div>
+                <div class="vp-card">
+                    <h3>Data Flow Map</h3>
+                    <div class="purpose">Purpose: Informing, Governing</div>
+                    <div class="question">"Where does personal data flow, and is each flow justified?"</div>
+                    <div class="tags">
+                        <span class="tag">DPO</span>
+                        <span class="tag">Enterprise Architect</span>
+                        <span class="tag">Compliance</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Initiative Delivery</h2>
+            <div class="vp-grid">
+                <div class="vp-card">
+                    <h3>Solution Overview</h3>
+                    <div class="purpose">Purpose: Deciding</div>
+                    <div class="question">"How does this proposed initiative fit into the existing landscape?"</div>
+                    <div class="tags">
+                        <span class="tag">Solution Architect</span>
+                        <span class="tag">Enterprise Architect</span>
+                        <span class="tag">Business Sponsor</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Cross-Viewpoint Dependencies</h2>
+            <table class="dep-table">
+                <thead>
+                    <tr>
+                        <th>Viewpoint</th>
+                        <th>Depends On</th>
+                        <th>Shared Concepts</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Application Landscape</td>
+                        <td>Technology Radar</td>
+                        <td>Technology Component (compliance status)</td>
+                    </tr>
+                    <tr>
+                        <td>Capability Heat Map</td>
+                        <td>Application Landscape</td>
+                        <td>Application Component (supporting capability)</td>
+                    </tr>
+                    <tr>
+                        <td>Data Flow Map</td>
+                        <td>Application Landscape</td>
+                        <td>Application Component (flow endpoints)</td>
+                    </tr>
+                    <tr>
+                        <td>Solution Overview</td>
+                        <td>Application Landscape</td>
+                        <td>Application Component (integration context)</td>
+                    </tr>
+                    <tr>
+                        <td>Solution Overview</td>
+                        <td>Technology Radar</td>
+                        <td>Technology Component (allowed technologies)</td>
+                    </tr>
+                    <tr>
+                        <td>Solution Overview</td>
+                        <td>Capability Heat Map</td>
+                        <td>Business Capability (justification)</td>
+                    </tr>
+                    <tr>
+                        <td>Solution Overview</td>
+                        <td>Data Flow Map</td>
+                        <td>Data Object (compliance check)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Shared Concepts (Metamodel Backbone)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Used By</th>
+                        <th>Viewpoint Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Application Component</strong></td>
+                        <td>Landscape, Solution Overview, Data Flow Map, Capability Heat Map</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Technology Component</strong></td>
+                        <td>Technology Radar, Application Landscape, Solution Overview</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Business Capability</strong></td>
+                        <td>Capability Heat Map, Solution Overview</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Data Object</strong></td>
+                        <td>Data Flow Map, Solution Overview</td>
+                        <td>2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../">← Back to Catalog</a>
+    </footer>
+</body>
+</html>

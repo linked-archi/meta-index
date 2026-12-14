@@ -1,0 +1,26 @@
+# Bootstrap query: discover all resources declared on the metamodel manifest.
+# This is the entry point for a tool — load the metamodel TTL, run this query,
+# then fetch and load the returned resources.
+# Source: Build Your Own Modeling Tool, Component 1 (Metamodel Loader).
+
+PREFIX arch: <https://meta.linked.archi/core#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?metamodel ?label ?property ?value WHERE {
+    ?metamodel a arch:Metamodel ;
+               skos:prefLabel ?label .
+    ?metamodel ?property ?value .
+    VALUES ?property {
+        arch:modelConcepts
+        arch:formalRules
+        arch:architectureViewpoints
+        arch:conceptClassification
+        arch:hasDeliverableTemplate
+        arch:referenceData
+        arch:presentationContextScheme
+        arch:notationSet
+        arch:derivationRules
+        arch:referenceModels
+        arch:architectureViewpointsRestrictions
+    }
+}

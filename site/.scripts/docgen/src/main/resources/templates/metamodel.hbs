@@ -1,0 +1,77 @@
+        {{#if description}}
+        <div class="section"><p>{{description}}</p></div>
+        {{/if}}
+
+        {{#if framework}}
+        <div class="section">
+            <h2>Based on Framework</h2>
+            <div class="card">
+                <h3>{{framework.label}}</h3>
+                {{#if framework.definition}}<div class="desc">{{framework.definition}}</div>{{/if}}
+            </div>
+        </div>
+        {{/if}}
+
+        <div class="section">
+            <h2>Constituent Resources</h2>
+            <div class="view-toggle">
+                <button class="active" onclick="showResView('cards')">Cards</button>
+                <button onclick="showResView('list')">List</button>
+            </div>
+
+            <!-- Card view -->
+            <div id="res-cards" class="card-grid">
+                {{#each resources}}
+                <div class="card">
+                    <div class="category">{{category}}</div>
+                    <h3>{{{link}}}</h3>
+                    {{#if description}}<div class="desc">{{description}}</div>{{/if}}
+                    <div class="ns">{{uri}}</div>
+                </div>
+                {{/each}}
+            </div>
+
+            <!-- List view -->
+            <table id="res-list" class="constraints" style="display:none;">
+                <tr><th>Type</th><th>Resource</th><th>Description</th><th>URI</th></tr>
+                {{#each resources}}
+                <tr>
+                    <td><span class="tag">{{category}}</span></td>
+                    <td>{{{link}}}</td>
+                    <td>{{description}}</td>
+                    <td style="font-family:monospace;font-size:0.78rem;color:#777;">{{uri}}</td>
+                </tr>
+                {{/each}}
+            </table>
+        </div>
+
+        <script>
+        function showResView(view) {
+            document.getElementById('res-cards').style.display = view === 'cards' ? 'grid' : 'none';
+            document.getElementById('res-list').style.display = view === 'list' ? 'table' : 'none';
+            document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        </script>
+
+        {{#if stakeholders}}
+        <div class="section">
+            <h2>Stakeholders</h2>
+            <div class="card-grid">
+                {{#each stakeholders}}
+                <div class="card"><h3>{{this}}</h3></div>
+                {{/each}}
+            </div>
+        </div>
+        {{/if}}
+
+        {{#if concerns}}
+        <div class="section">
+            <h2>Concerns</h2>
+            <div class="card-grid">
+                {{#each concerns}}
+                <div class="card"><h3>{{this}}</h3></div>
+                {{/each}}
+            </div>
+        </div>
+        {{/if}}

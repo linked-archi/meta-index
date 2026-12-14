@@ -1,0 +1,11 @@
+# Exact endpoint-shape violations expected for invalid-pairs.ttl.
+FactSheetHierarchyEndpointsShape	CrossTypeHierarchy
+OwnsEndpointsShape	OrganizationIsNotTeam
+SupportsEndpointsShape	OverbroadApplicationSupport
+RunsOnEndpointsShape	ReversedAgentHosting
+PowersEndpointsShape	ReversedExtensionPower
+SupportsEndpointsShape	ReversedMicroserviceSupport
+OffersEndpointsShape	ReversedOffers
+OwnsEndpointsShape	TeamCannotOwnBusinessApplication
+RunsOnEndpointsShape	WrongAgentHost
+SupportsEndpointsShape	WrongProviderSupport

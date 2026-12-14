@@ -1,0 +1,111 @@
+# title: ArchiMate 4 Elements by Aspect
+# desc: The aspect hierarchy from the ArchiMate 4 taxonomy: Element divides into Behaviour, Structure, Motivation, and Composite. Behaviour further divides into Internal Behaviour, Event, and Service. Structure divides into Active Structure and Passive Structure.
+
+ElementByAspect: "Element" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 8
+  style.font-size: 14
+  style.bold: true
+}
+
+BE: "Behaviour" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+  style.bold: true
+}
+
+ST: "Structure" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+  style.bold: true
+}
+
+ME: "Motivation" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+  style.bold: true
+}
+
+CE: "Composite" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+  style.bold: true
+}
+
+IB: "Internal Behaviour" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+}
+
+EV: "Event" {
+  style.fill: "#e0e0e0"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+}
+
+SV: "Service" {
+  style.fill: "#e0e0e0"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+}
+
+SB: "Strategy Behaviour" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+}
+
+ASE: "Active Structure" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+}
+
+IASE: "Internal Active Structure" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+}
+
+EASE: "External Active Structure" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+}
+
+PSE: "Passive Structure" {
+  style.fill: "#ffffff"
+  style.stroke: "#333"
+  style.border-radius: 6
+  style.font-size: 13
+}
+
+ElementByAspect -> BE: {style.stroke: "#666"}
+ElementByAspect -> ST: {style.stroke: "#666"}
+ElementByAspect -> ME: {style.stroke: "#666"}
+ElementByAspect -> CE: {style.stroke: "#666"}
+BE -> IB: {style.stroke: "#666"}
+BE -> EV: {style.stroke: "#666"}
+BE -> SV: {style.stroke: "#666"}
+BE -> SB: {style.stroke: "#666"}
+ST -> ASE: {style.stroke: "#666"}
+ST -> PSE: {style.stroke: "#666"}
+ASE -> IASE: {style.stroke: "#666"}
+ASE -> EASE: {style.stroke: "#666"}

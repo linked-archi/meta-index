@@ -1,0 +1,48 @@
+# title: Who Operates the Pipeline — Architecture Enablement in Action
+# desc: The architecture enablement team operates the repository, generation pipeline, validation, and MCP server; architects consume generated docs and query access while governance bodies receive compliance reports.
+
+direction: right
+
+enablement: "Architecture Enablement Team\n(iso42020:ArchitectureEnablement)" {
+  style.fill: "#e8f5e9"
+  style.stroke: "#2e7d32"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+platform: "Architecture Platform — operated" {
+  style.fill: "#e0f2f1"
+  style.stroke: "#00897b"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  grid-rows: 2
+  grid-columns: 2
+  grid-gap: 12
+
+  repo: "Repository\nTTL source of truth" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  pipeline: "Generation Pipeline\nSPARQL · templates" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  validation: "Validation\nSHACL · CI/CD" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  mcp: "MCP Server\nAI access" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+architects: "Architect Community" {
+  style.fill: "#e3f2fd"
+  style.stroke: "#1565c0"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+governance: "Governance Bodies" {
+  style.fill: "#ede7f6"
+  style.stroke: "#5e35b1"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+enablement -> platform: "operates · maintains" {style.stroke-width: 2}
+platform -> architects: "generated docs · query access" {style.stroke-width: 2}
+platform -> governance: "compliance reports" {style.stroke-width: 2}

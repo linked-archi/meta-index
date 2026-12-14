@@ -1,0 +1,81 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix am4mm:   <https://meta.linked.archi/archimate4/metamodel#> .
+@prefix acme:    <https://example.com/acme/onto#> .
+@prefix acmetax: <https://example.com/acme/tax#> .
+@prefix acmevp:  <https://example.com/acme/viewpoints#> .
+@prefix :        <https://example.com/acme/metamodel#> .
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Metamodel Manifest
+##
+## Entry point for tools. Ties together the ACME Corp ontology, taxonomy,
+## and viewpoints into a single discoverable resource.
+## ═══════════════════════════════════════════════════════════════════════════════
+
+<https://example.com/acme/metamodel#>
+    a                             owl:Ontology ;
+    owl:imports                   <https://meta.linked.archi/core#> ;
+    vann:preferredNamespaceUri    "https://example.com/acme/metamodel#" ;
+    vann:preferredNamespacePrefix "acmemm" ;
+    dcterms:title                 "ACME Corp Architecture Metamodel"@en ;
+    dcterms:description           '''Metamodel manifest for ACME Corp. Extends ArchiMate 4.0 with
+governance, compliance, and portfolio management concepts. Defines 5 viewpoints
+across 3 EA processes.'''@en ;
+    dcterms:created               "2026-06-16"^^xsd:date ;
+    dcterms:modified              "2026-06-16"^^xsd:date ;
+    owl:versionInfo               "0.1.0"@en ;
+.
+
+:AcmeFramework
+    a               arch:Framework ;
+    skos:prefLabel  "ACME Corp Architecture Framework"@en ;
+    skos:definition '''ACME Corp's architecture practice — a two-tier governed practice
+using ArchiMate 4.0 as the base modeling language with custom extensions for
+technology governance, compliance, and portfolio management.'''@en ;
+.
+
+:AcmeMetamodel
+    a                             arch:Metamodel ;
+    skos:prefLabel                "ACME Corp Metamodel"@en ;
+    dcterms:description           '''The complete ACME Corp metamodel, extending ArchiMate 4.0 with
+8 custom element types, 11 custom relationships, 4 controlled vocabularies,
+and 5 viewpoints.'''@en ;
+
+    ## Foundation — extends ArchiMate 4.0
+    arch:basedOnFramework         :AcmeFramework ;
+
+    ## Model concepts — custom element and relationship types
+    ## File: acme-onto.ttl
+    arch:modelConcepts            <https://example.com/acme/onto#> ;
+
+    ## Concept classification — controlled vocabularies
+    ## File: acme-tax.ttl
+    arch:conceptClassification    <https://example.com/acme/tax#> ;
+
+    ## Viewpoints
+    ## File: acme-viewpoints.ttl
+    arch:architectureViewpoints   <https://example.com/acme/viewpoints#> ;
+
+    ## Viewpoint library
+    arch:viewpointLibrary         acmevp:ViewpointCatalog ;
+
+    ## Formal rules — SHACL shapes for validation
+    ## File: acme-shapes.ttl
+    arch:formalRules              <https://example.com/acme/shapes#> ;
+
+    ## Deliverable templates — catalog page generators
+    ## File: acme-deliverable-templates.ttl
+    arch:hasDeliverableTemplate   <https://example.com/acme/deliverable-templates#ArtifactCatalogHome>,
+                                  <https://example.com/acme/deliverable-templates#ApplicationLandscapePage>,
+                                  <https://example.com/acme/deliverable-templates#TechnologyRadarPage>,
+                                  <https://example.com/acme/deliverable-templates#CapabilityHeatMapPage>,
+                                  <https://example.com/acme/deliverable-templates#DataFlowMapPage> ;
+.

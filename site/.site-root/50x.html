@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>5xx · linked.archi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* brand palette (from linked.archi logo) */
+    --la-teal:      #00BAA3;
+    --la-red:       #D55342;
+    --la-yellow:    #EFC945;
+
+    /* dark terminal palette */
+    --bg:           #0c0d0e;
+    --bg-card:      #14161a;
+    --bg-card-up:   #1a1d22;
+    --border:       #262a30;
+    --border-hot:   #3a4048;
+
+    --fg:           #d4cfc1;       /* warm phosphor white */
+    --fg-bright:    #ece6d4;
+    --fg-mute:      #7d7869;
+    --fg-dim:       #4a463c;
+
+    /* semantic */
+    --ok:           var(--la-teal);
+    --warn:         var(--la-yellow);
+    --err:          var(--la-red);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+  }
+
+  body {
+    font-family: "JetBrains Mono", "Menlo", monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    padding: 24px 28px 48px;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(213,83,66,0.08), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(0,186,163,0.04), transparent 70%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.03 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* very subtle horizontal scanlines */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(255,255,255,0.012) 3px,
+      transparent 4px
+    );
+    z-index: 1;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---------- terminal frame ---------- */
+  .term {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.4),
+      0 20px 60px rgba(0,0,0,.4),
+      inset 0 0 80px rgba(213,83,66,0.03);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    background: linear-gradient(to bottom, var(--bg-card-up), var(--bg-card));
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .lights { display: flex; gap: 6px; flex-shrink: 0; }
+  .lights span {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--fg-dim);
+    border: 1px solid rgba(0,0,0,.4);
+  }
+  .lights .red    { background: var(--err); box-shadow: 0 0 6px rgba(213,83,66,0.4); }
+  .lights .yel    { background: var(--warn); opacity: .6; }
+  .lights .grn    { background: var(--ok); opacity: .4; }
+
+  .topbar .brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: inherit;
+    margin-left: 8px;
+  }
+  .topbar .brand svg { width: 22px; height: 22px; display: block; }
+  .topbar .brand .name {
+    font-family: "Fraunces", serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--fg-bright);
+    letter-spacing: -0.01em;
+  }
+  .topbar .brand .name .dot { color: var(--err); }
+
+  .topbar .session {
+    flex-grow: 1;
+    color: var(--fg-mute);
+    text-align: center;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+  }
+  .topbar .session .who { color: var(--ok); }
+  .topbar .session .at { color: var(--fg-mute); }
+  .topbar .session .host { color: var(--warn); }
+
+  .topbar .stat {
+    font-weight: 700;
+    color: var(--err);
+    flex-shrink: 0;
+    letter-spacing: 0.06em;
+    font-size: 11.5px;
+  }
+  .topbar .stat::before {
+    content: "●";
+    display: inline-block;
+    margin-right: 6px;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  /* ---------- terminal body ---------- */
+  .term-body { padding: 36px 40px 32px; }
+  @media (max-width: 700px) {
+    .term-body { padding: 24px 18px 24px; }
+    body { padding: 12px 12px 32px; font-size: 13px; }
+    .topbar { padding: 12px 14px; gap: 10px; }
+    .topbar .session { display: none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero { margin-bottom: 44px; }
+  .hero .prompt {
+    color: var(--ok);
+    margin-bottom: 18px;
+    font-size: 12.5px;
+    opacity: 0;
+    animation: fadeIn .5s ease-out .2s forwards;
+  }
+  .hero .prompt .caret { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+  .hero h1 {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: clamp(96px, 18vw, 200px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--err);
+    text-shadow:
+      0 0 18px rgba(213,83,66,0.35),
+      0 0 60px rgba(213,83,66,0.15);
+    margin-bottom: 14px;
+    opacity: 0;
+    animation: fadeIn .6s ease-out .35s forwards, hum 4s ease-in-out 1s infinite;
+    user-select: none;
+  }
+  .hero h1 .d1 { display: inline-block; animation: jitter1 7s steps(1) infinite; }
+  .hero h1 .d2 { display: inline-block; animation: jitter2 11s steps(1) infinite; }
+  .hero h1 .d3 { display: inline-block; animation: jitter3 5s steps(1) infinite; }
+  @keyframes jitter1 {
+    0%, 96%, 100% { transform: translate(0,0); }
+    97% { transform: translate(-1px, 0); }
+    98% { transform: translate(2px, -1px); opacity: .85; }
+    99% { transform: translate(0, 0); }
+  }
+  @keyframes jitter2 {
+    0%, 92%, 100% { transform: translate(0,0); opacity: 1; }
+    93% { transform: translate(0, 1px); opacity: .7; }
+    94% { transform: translate(-2px, 0); }
+    95% { transform: translate(0, 0); opacity: 1; }
+  }
+  @keyframes jitter3 {
+    0%, 88%, 100% { transform: translate(0,0); }
+    90% { transform: translate(1px, 0); opacity: .9; }
+    92% { transform: translate(0, 0); opacity: 1; }
+  }
+  @keyframes hum {
+    0%, 100% { text-shadow: 0 0 18px rgba(213,83,66,0.35), 0 0 60px rgba(213,83,66,0.15); }
+    50%      { text-shadow: 0 0 22px rgba(213,83,66,0.5),  0 0 80px rgba(213,83,66,0.22); }
+  }
+
+  .hero .codename {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 26px;
+    color: var(--fg-bright);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeIn .6s ease-out .55s forwards;
+  }
+  .hero .codename .name { color: var(--err); font-style: italic; }
+
+  .hero .lede {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--fg);
+    max-width: 620px;
+    opacity: 0;
+    animation: fadeIn .6s ease-out .75s forwards;
+  }
+  .hero .lede .em { color: var(--warn); }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ---------- section ---------- */
+  .section { margin-bottom: 40px; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .section-head .marker { color: var(--ok); font-size: 11px; letter-spacing: 0.08em; font-weight: 700; }
+  .section-head .title { color: var(--fg-bright); font-size: 13px; letter-spacing: 0.04em; }
+  .section-head .title .key { color: var(--warn); }
+  .section-head .meta { margin-left: auto; color: var(--fg-mute); font-size: 11px; letter-spacing: 0.04em; }
+
+  /* ---------- log stream ---------- */
+  .log {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--fg);
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .log .line { opacity: 0; animation: logLine .35s ease-out forwards; }
+  @keyframes logLine { to { opacity: 1; } }
+  .log .ts    { color: var(--fg-dim); }
+  .log .lv-i  { color: var(--ok); }
+  .log .lv-w  { color: var(--warn); }
+  .log .lv-e  { color: var(--err); font-weight: 700; }
+  .log .lv-f  { color: var(--err); font-weight: 700; }
+  .log .src   { color: var(--fg-mute); }
+  .log .msg   { color: var(--fg); }
+  .log .iri   { color: var(--err); }
+  .log .num   { color: var(--warn); }
+  .log .ok    { color: var(--ok); }
+  .log .caret { color: var(--ok); animation: blink 1.1s steps(1) infinite; }
+
+  /* ---------- two-col: stack trace + diagram ---------- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+  @media (max-width: 800px) {
+    .two-col { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  .trace-box {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .trace-box .frame {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+  }
+  .trace-box .idx { color: var(--fg-dim); }
+  .trace-box .frame:last-child { border-bottom: none; }
+  .trace-box .frame .at {
+    color: var(--fg-mute);
+    font-size: 11.5px;
+    margin-top: 2px;
+  }
+  .trace-box .frame .at .iri { color: var(--err); }
+  .trace-box .frame .why {
+    color: var(--fg);
+  }
+  .trace-box .frame .why .pred { color: var(--ok); }
+  .trace-box .frame .why .iri  { color: var(--err); }
+  .trace-box .frame .why em { color: var(--warn); font-style: italic; font-family: "Fraunces", serif; font-size: 12.5px; }
+
+  /* ArchiMate / system diagram */
+  .diagram {
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.25);
+    border-radius: 3px;
+    padding: 18px 16px 12px;
+    position: relative;
+  }
+  .diagram::before {
+    content: "fig. 1 — system state";
+    position: absolute;
+    top: -8px; left: 14px;
+    background: var(--bg-card);
+    color: var(--fg-mute);
+    font-size: 10.5px;
+    padding: 0 8px;
+    letter-spacing: 0.06em;
+  }
+  .diagram svg { display: block; width: 100%; height: auto; }
+  .diagram .caption {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--fg-mute);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* ---------- code blocks ---------- */
+  pre.code {
+    background: rgba(0,0,0,0.35);
+    color: var(--fg);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    padding: 18px 22px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    position: relative;
+  }
+  pre.code .filename {
+    position: absolute;
+    top: -8px; left: 14px;
+    background: var(--bg-card);
+    color: var(--fg-mute);
+    font-size: 10.5px;
+    padding: 0 8px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  pre.code .k     { color: var(--warn); }
+  pre.code .i     { color: var(--err); }
+  pre.code .s     { color: var(--ok); }
+  pre.code .c     { color: var(--fg-dim); font-style: italic; }
+  pre.code .p     { color: var(--fg-bright); }
+  pre.code .punct { color: var(--fg-mute); }
+  pre.code .n     { color: var(--warn); }
+
+  .trace-result {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-left: 2px solid var(--err);
+    background: rgba(213,83,66,0.06);
+    font-size: 12px;
+    color: var(--fg);
+    line-height: 1.5;
+  }
+  .trace-result .lbl { color: var(--err); font-weight: 700; letter-spacing: 0.05em; }
+  .trace-result em { color: var(--fg-mute); font-style: italic; font-family: "Fraunces", serif; font-size: 13px; }
+
+  /* ---------- footer bar ---------- */
+  .statusbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px;
+    background: linear-gradient(to top, var(--bg-card-up), var(--bg-card));
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--fg-mute);
+    flex-wrap: wrap;
+  }
+  .statusbar .left, .statusbar .right { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .statusbar .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+  }
+  .statusbar .pill.ok { color: var(--ok); border-color: rgba(0,186,163,0.4); }
+  .statusbar .pill.warn { color: var(--warn); border-color: rgba(239,201,69,0.4); }
+  .statusbar .pill.err { color: var(--err); border-color: rgba(213,83,66,0.4); }
+  .statusbar .pill::before {
+    content: "●";
+    color: currentColor;
+  }
+  .statusbar a.home {
+    color: var(--fg-bright);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--fg-mute);
+    padding-bottom: 1px;
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 13px;
+  }
+  .statusbar a.home:hover { color: var(--ok); border-color: var(--ok); }
+
+  /* ---------- footnote ---------- */
+  .footnote {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--fg-mute);
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .footnote .reboot {
+    color: var(--warn);
+    font-family: "JetBrains Mono", monospace;
+    font-style: normal;
+    font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="term">
+
+    <!-- TOP BAR (terminal chrome) -->
+    <div class="topbar">
+      <div class="lights" aria-hidden="true">
+        <span class="red"></span>
+        <span class="yel"></span>
+        <span class="grn"></span>
+      </div>
+      <a class="brand" href="/" aria-label="linked.archi home">
+        <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="linked.archi">
+          <line x1="131" y1="22"  x2="31"  y2="224" stroke="#00BAA3" stroke-width="13" stroke-linecap="round"/>
+          <line x1="31"  y1="224" x2="95"  y2="224" stroke="#00BAA3" stroke-width="13" stroke-linecap="round"/>
+          <line x1="160" y1="91"  x2="95"  y2="224" stroke="#D55342" stroke-width="13" stroke-linecap="round"/>
+          <line x1="160" y1="91"  x2="237" y2="224" stroke="#D55342" stroke-width="13" stroke-linecap="round"/>
+          <line x1="150" y1="224" x2="237" y2="224" stroke="#EFC945" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="131" cy="22"  r="18" fill="#00BAA3"/>
+          <circle cx="160" cy="91"  r="18" fill="#D55342"/>
+          <circle cx="237" cy="224" r="18" fill="#EFC945"/>
+          <circle cx="31"  cy="224" r="11" fill="none" stroke="#00BAA3" stroke-width="6"/>
+          <circle cx="95"  cy="224" r="11" fill="none" stroke="#D55342" stroke-width="6"/>
+          <circle cx="150" cy="224" r="11" fill="none" stroke="#EFC945" stroke-width="6"/>
+        </svg>
+        <span class="name">linked<span class="dot">.</span>archi</span>
+      </a>
+      <div class="session">
+        <span class="who">ssh you</span><span class="at">@</span><span class="host">reasoner-01.meta.linked.archi</span>
+      </div>
+      <div class="stat" id="status-pill">HTTP 503 · DEGRADED</div>
+    </div>
+
+    <!-- BODY -->
+    <div class="term-body">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="prompt">$ curl -sSL https://meta.linked.archi/<span id="req-path">archimate4/derivation</span><span class="caret">_</span></div>
+
+        <h1 id="big-code" aria-label="503">
+          <span class="d1">5</span><span class="d2">0</span><span class="d3">3</span>
+        </h1>
+
+        <div class="codename">
+          <span class="name" id="codename">Service Unavailable</span>
+          <span style="color:var(--fg-mute)">· the reasoner is busy reasoning</span>
+        </div>
+
+        <p class="lede" id="lede">
+          The OWL reasoner is computing the closure of a graph that, by all
+          available evidence, <span class="em">grew while it was being closed</span>.
+          We've left it alone with a fresh coffee and the rest of the night.
+        </p>
+      </section>
+
+      <!-- LIVE LOG -->
+      <section class="section">
+        <div class="section-head">
+          <span class="marker">§ 01</span>
+          <span class="title"><span class="key">tail -f</span> /var/log/reasoner.log</span>
+          <span class="meta">streaming · last update <span id="last-update">just now</span></span>
+        </div>
+
+<pre class="log" id="log-stream"><span class="line" style="animation-delay:.10s"><span class="ts">[t+00.000s]</span> <span class="lv-i">INFO </span> <span class="src">reasoner    </span> <span class="msg">listening on :7878; 47,283 triples loaded; <span class="ok">ready</span></span></span>
+<span class="line" style="animation-delay:.30s"><span class="ts">[t+00.012s]</span> <span class="lv-i">INFO </span> <span class="src">http        </span> <span class="msg">GET <span class="iri">/archimate4/derivation</span> from 89.156.x.x</span></span>
+<span class="line" style="animation-delay:.50s"><span class="ts">[t+00.029s]</span> <span class="lv-i">INFO </span> <span class="src">parser      </span> <span class="msg">parsed request, building query plan</span></span>
+<span class="line" style="animation-delay:.70s"><span class="ts">[t+00.041s]</span> <span class="lv-i">INFO </span> <span class="src">planner     </span> <span class="msg">selected: cartesian × hash-join × owl:sameAs-closure</span></span>
+<span class="line" style="animation-delay:.90s"><span class="ts">[t+00.043s]</span> <span class="lv-i">INFO </span> <span class="src">reasoner    </span> <span class="msg">closing graph under OWL-RL...</span></span>
+<span class="line" style="animation-delay:1.10s"><span class="ts">[t+01.241s]</span> <span class="lv-w">WARN </span> <span class="src">reasoner    </span> <span class="msg">closure size = <span class="num">1,247,901</span> triples</span></span>
+<span class="line" style="animation-delay:1.30s"><span class="ts">[t+03.880s]</span> <span class="lv-w">WARN </span> <span class="src">reasoner    </span> <span class="msg">closure size = <span class="num">5,019,612</span> triples · still rising</span></span>
+<span class="line" style="animation-delay:1.50s"><span class="ts">[t+08.872s]</span> <span class="lv-w">WARN </span> <span class="src">reasoner    </span> <span class="msg">closure size = <span class="num">14,002,883</span> triples</span></span>
+<span class="line" style="animation-delay:1.70s"><span class="ts">[t+12.501s]</span> <span class="lv-w">WARN </span> <span class="src">reasoner    </span> <span class="msg">detected owl:sameAs cycle of length <span class="num">7</span>; expanding</span></span>
+<span class="line" style="animation-delay:1.90s"><span class="ts">[t+18.220s]</span> <span class="lv-w">WARN </span> <span class="src">reasoner    </span> <span class="msg">closure size = <span class="num">68,441,109</span> triples; heap @ 92%</span></span>
+<span class="line" style="animation-delay:2.10s"><span class="ts">[t+24.001s]</span> <span class="lv-e">ERROR</span> <span class="src">reasoner    </span> <span class="msg">closure size approximated as <span class="num">∞</span></span></span>
+<span class="line" style="animation-delay:2.30s"><span class="ts">[t+29.998s]</span> <span class="lv-e">ERROR</span> <span class="src">supervisor  </span> <span class="msg">SIGINT — exceeded inference deadline (30s)</span></span>
+<span class="line" style="animation-delay:2.50s"><span class="ts">[t+30.001s]</span> <span class="lv-f">FATAL</span> <span class="src">reasoner    </span> <span class="msg">this is not how OWL-RL was supposed to behave</span></span>
+<span class="line" style="animation-delay:2.70s"><span class="ts">[t+30.014s]</span> <span class="lv-i">INFO </span> <span class="src">supervisor  </span> <span class="msg">returning <span class="iri" id="log-code">503</span> to client; will retry in 30s</span></span>
+<span class="line" style="animation-delay:2.90s"><span class="ts">[t+<span id="live-ts">30.847</span>s]</span> <span class="lv-i">INFO </span> <span class="src">supervisor  </span> <span class="msg">waiting<span class="caret">_</span></span></span></pre>
+      </section>
+
+      <!-- STACK TRACE + DIAGRAM -->
+      <section class="section">
+        <div class="section-head">
+          <span class="marker">§ 02</span>
+          <span class="title"><span class="key">prov:</span>wasGeneratedBy &nbsp;— cause chain</span>
+        </div>
+
+        <div class="two-col">
+          <div class="trace-box">
+            <div class="frame">
+              <span class="idx">#0</span>
+              <div>
+                <div class="why">
+                  <span class="iri">:Http503</span>
+                  <span class="pred">prov:wasGeneratedBy</span>
+                  <span class="iri">:ReasonerTimeout</span>
+                </div>
+                <div class="at">at <span class="iri">reasoner-01:7878</span> · 30.001s deadline</div>
+              </div>
+            </div>
+            <div class="frame">
+              <span class="idx">#1</span>
+              <div>
+                <div class="why">
+                  <span class="iri">:ReasonerTimeout</span>
+                  <span class="pred">prov:wasGeneratedBy</span>
+                  <span class="iri">:UnboundedClosure</span>
+                </div>
+                <div class="at">in <span class="iri">owl-rl/closure.rs:482</span></div>
+              </div>
+            </div>
+            <div class="frame">
+              <span class="idx">#2</span>
+              <div>
+                <div class="why">
+                  <span class="iri">:UnboundedClosure</span>
+                  <span class="pred">prov:wasGeneratedBy</span>
+                  <span class="iri">:SameAsLoop</span>
+                </div>
+                <div class="at"><em>"each thing is, in some sense, every other thing"</em></div>
+              </div>
+            </div>
+            <div class="frame">
+              <span class="idx">#3</span>
+              <div>
+                <div class="why">
+                  <span class="iri">:SameAsLoop</span>
+                  <span class="pred">prov:wasGeneratedBy</span>
+                  <span class="iri">:HelpfulContributor</span>
+                </div>
+                <div class="at">in commit <span class="iri">a1f2c4e</span> · <em>"asserted owl:sameAs between two superclasses, for symmetry"</em></div>
+              </div>
+            </div>
+            <div class="frame">
+              <span class="idx">#4</span>
+              <div>
+                <div class="why">
+                  <span class="iri">:HelpfulContributor</span>
+                  <span class="pred">prov:wasGeneratedBy</span>
+                  <span class="iri">:OpenSource</span>
+                </div>
+                <div class="at"><em>(stack trace truncated)</em></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram">
+            <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="flow-ok" viewBox="0 0 10 10" refX="10" refY="5"
+                        markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#00BAA3"/>
+                </marker>
+                <marker id="flow-warn" viewBox="0 0 10 10" refX="10" refY="5"
+                        markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#EFC945"/>
+                </marker>
+                <marker id="flow-err" viewBox="0 0 10 10" refX="10" refY="5"
+                        markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#D55342"/>
+                </marker>
+                <radialGradient id="hot">
+                  <stop offset="0%" stop-color="#D55342" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#D55342" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <style>
+                .box {
+                  fill: #1a1d22;
+                  stroke: #00BAA3;
+                  stroke-width: 1.4;
+                }
+                .box.warn { stroke: #EFC945; }
+                .box.err  { stroke: #D55342; stroke-width: 1.8; }
+                .lbl    { font-family: "JetBrains Mono", monospace; font-size: 9.5px; fill: #d4cfc1; }
+                .lbl.sub  { fill: #7d7869; }
+                .lbl.ok   { fill: #00BAA3; }
+                .lbl.warn { fill: #EFC945; }
+                .lbl.err  { fill: #D55342; font-style: italic; }
+                .flow   { stroke: #00BAA3; stroke-width: 1.2; fill: none; }
+                .flow.warn  { stroke: #EFC945; stroke-dasharray: 4 3; }
+                .flow.err   { stroke: #D55342; stroke-dasharray: 5 3; }
+                .hot-pulse { animation: hotpulse 1.8s ease-in-out infinite; transform-origin: center; }
+              </style>
+
+              <!-- heat halo behind reasoner -->
+              <circle cx="80" cy="225" r="55" fill="url(#hot)" class="hot-pulse"/>
+
+              <!-- Client -->
+              <g>
+                <rect class="box" x="20" y="20" width="120" height="40" rx="2"/>
+                <text class="lbl" x="30" y="36">Client</text>
+                <text class="lbl sub" x="30" y="50">foaf:Agent</text>
+              </g>
+
+              <!-- arrow GET -->
+              <path class="flow" d="M 80 64 L 80 95" marker-end="url(#flow-ok)"/>
+              <text class="lbl sub" x="86" y="84">GET</text>
+
+              <!-- HTTP layer -->
+              <g>
+                <rect class="box" x="20" y="99" width="120" height="40" rx="2"/>
+                <text class="lbl" x="30" y="115">HTTP frontend</text>
+                <text class="lbl sub" x="30" y="129">:nginx · ok</text>
+              </g>
+
+              <!-- arrow dispatch -->
+              <path class="flow warn" d="M 80 143 L 80 174" marker-end="url(#flow-warn)"/>
+              <text class="lbl sub" x="86" y="163">dispatch</text>
+
+              <!-- SPARQL engine -->
+              <g>
+                <rect class="box warn" x="20" y="178" width="120" height="40" rx="2"/>
+                <text class="lbl" x="30" y="194">SPARQL engine</text>
+                <text class="lbl warn" x="30" y="208">queued · 1 task</text>
+              </g>
+
+              <!-- arrow infer -->
+              <path class="flow err" d="M 80 222 L 80 253" marker-end="url(#flow-err)"/>
+              <text class="lbl err" x="86" y="242">infer (∞)</text>
+
+              <!-- Reasoner (failing) -->
+              <g>
+                <rect class="box err" x="20" y="257" width="120" height="40" rx="2">
+                  <animate attributeName="stroke-opacity" values="1;0.4;1" dur="1.4s" repeatCount="indefinite"/>
+                </rect>
+                <text class="lbl err" x="30" y="273">OWL-RL reasoner</text>
+                <text class="lbl err" x="30" y="287">closure: ∞ triples</text>
+              </g>
+
+              <!-- side: legend -->
+              <g transform="translate(180 30)">
+                <text class="lbl sub" x="0" y="0" font-weight="700">LEGEND</text>
+
+                <rect class="box" x="0" y="14" width="34" height="14"/>
+                <text class="lbl ok" x="42" y="25">healthy</text>
+
+                <rect class="box warn" x="0" y="36" width="34" height="14"/>
+                <text class="lbl warn" x="42" y="47">degraded</text>
+
+                <rect class="box err" x="0" y="58" width="34" height="14"/>
+                <text class="lbl err" x="42" y="69">on fire</text>
+
+                <line class="flow" x1="0" y1="92" x2="34" y2="92" marker-end="url(#flow-ok)"/>
+                <text class="lbl sub" x="42" y="96">request</text>
+                <line class="flow err" x1="0" y1="112" x2="34" y2="112" marker-end="url(#flow-err)"/>
+                <text class="lbl sub" x="42" y="116">stalled</text>
+              </g>
+            </svg>
+            <div class="caption">
+              The request reached the reasoner. The reasoner is reasoning.
+              It is unlikely to be done soon.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPARQL -->
+      <section class="section">
+        <div class="section-head">
+          <span class="marker">§ 03</span>
+          <span class="title"><span class="key">SPARQL</span> · query that started this</span>
+        </div>
+
+<pre class="code"><span class="filename">last-query.sparql</span><span class="k">PREFIX</span> <span class="i">am:</span>   &lt;<span class="i">https://meta.linked.archi/archimate4/onto#</span>&gt;
+<span class="k">PREFIX</span> <span class="i">arch:</span> &lt;<span class="i">https://meta.linked.archi/core#</span>&gt;
+
+<span class="c"># derive every relationship from every other relationship,</span>
+<span class="c"># transitively, under owl:sameAs equivalence.</span>
+<span class="c"># this seemed reasonable at the time.</span>
+
+<span class="k">SELECT</span> <span class="i">?src</span> <span class="i">?via</span> <span class="i">?dst</span>
+<span class="k">WHERE</span> <span class="punct">{</span>
+  <span class="i">?src</span> <span class="i">arch:relatesTo</span><span class="punct">+</span> <span class="i">?dst</span> <span class="punct">.</span>
+  <span class="i">?via</span> <span class="i">owl:sameAs</span><span class="punct">*</span> <span class="i">?dst</span> <span class="punct">.</span>
+  <span class="k">FILTER</span> <span class="punct">(</span><span class="i">?src</span> <span class="punct">!=</span> <span class="i">?dst</span><span class="punct">)</span>
+<span class="punct">}</span></pre>
+
+        <div class="trace-result">
+          <span class="lbl">→ TIMEOUT</span> &nbsp; after 30.000s · partial result discarded · <em>the inference engine is still thinking; we are not.</em>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- STATUS BAR (footer) -->
+    <div class="statusbar">
+      <div class="left">
+        <span class="pill err" id="pill-status">HTTP 503</span>
+        <span class="pill warn">reasoner: degraded</span>
+        <span class="pill ok">sparql: ok</span>
+        <span class="pill ok">parser: ok</span>
+      </div>
+      <div class="right">
+        <a class="home" href="/">retry the request &nbsp;↻</a>
+        <span>uptime <span id="uptime">00:00:00</span></span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnote">
+    The reasoner will keep reasoning. We will keep returning <span class="reboot" id="foot-code">503</span>.
+    Eventually, one of us will give up first.
+  </div>
+</div>
+
+<script>
+  // ?code= switches messaging (500, 502, 503, 504). default 503.
+  const codes = {
+    500: { name: "Internal Server Error",
+           tagline: "the reasoner has reasoned itself into a corner",
+           lede:    "An exception escaped the inference engine. It was not handled, in the sense that no one knew what to do with it. We are looking into it." },
+    502: { name: "Bad Gateway",
+           tagline: "an upstream graph returned unexpected MIME",
+           lede:    "We asked an upstream triple-store for some data. It gave us, with great confidence, an HTML error page describing why it could not give us data." },
+    503: { name: "Service Unavailable",
+           tagline: "the reasoner is busy reasoning",
+           lede:    "The OWL reasoner is computing the closure of a graph that, by all available evidence, grew while it was being closed. We've left it alone with a fresh coffee and the rest of the night." },
+    504: { name: "Gateway Timeout",
+           tagline: "inference exceeded the human attention span",
+           lede:    "The inference engine is still working on it. Past a certain elapsed time we stop counting and tell you to come back later. That time has arrived." }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  let code = parseInt(params.get('code'), 10);
+  if (!(code in codes)) code = 503;
+  const info = codes[code];
+
+  // Update big number
+  const big = document.getElementById('big-code');
+  const digits = String(code).split('');
+  big.innerHTML = `<span class="d1">${digits[0]}</span><span class="d2">${digits[1]}</span><span class="d3">${digits[2]}</span>`;
+  big.setAttribute('aria-label', String(code));
+
+  // Update text
+  document.title = code + ' · linked.archi';
+  document.getElementById('codename').textContent = info.name;
+  document.getElementById('lede').innerHTML =
+    info.lede.replace(/\b(reasoner|inference engine|triple-store|coffee|HTML error page|closure|exception)\b/i,
+                      m => `<span class="em">${m}</span>`);
+  document.getElementById('status-pill').textContent = `HTTP ${code} · ${
+    code === 503 ? 'DEGRADED' : code === 504 ? 'TIMEOUT' : code === 502 ? 'BAD GATEWAY' : 'INTERNAL'
+  }`;
+  document.getElementById('pill-status').textContent = `HTTP ${code}`;
+  document.getElementById('foot-code').textContent = code;
+  document.getElementById('log-code').textContent = code;
+
+  // Live timestamp counter for the log
+  const startTs = 30.847;
+  const liveTsEl = document.getElementById('live-ts');
+  const startTime = Date.now();
+  let lastUpdate = document.getElementById('last-update');
+  let uptimeEl = document.getElementById('uptime');
+
+  function tick() {
+    const elapsed = (Date.now() - startTime) / 1000;
+    const t = startTs + elapsed;
+    liveTsEl.textContent = t.toFixed(3);
+
+    // human "last update"
+    if (elapsed < 5) lastUpdate.textContent = "just now";
+    else if (elapsed < 60) lastUpdate.textContent = Math.floor(elapsed) + "s ago";
+    else lastUpdate.textContent = Math.floor(elapsed / 60) + "m ago";
+
+    // uptime since page load
+    const u = Math.floor(elapsed);
+    const hh = String(Math.floor(u/3600)).padStart(2, '0');
+    const mm = String(Math.floor((u%3600)/60)).padStart(2, '0');
+    const ss = String(u%60).padStart(2, '0');
+    uptimeEl.textContent = `${hh}:${mm}:${ss}`;
+  }
+  setInterval(tick, 87);
+  tick();
+</script>
+</body>
+</html>

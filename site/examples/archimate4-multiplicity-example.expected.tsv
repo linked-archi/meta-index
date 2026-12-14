@@ -1,0 +1,14 @@
+# What the core's and ArchiMate 4.0's multiplicity shapes report on
+# archimate4-multiplicity-example.ttl: the shape, then the relationship it reports, one
+# result per line. The archimate4-multiplicity preset passes when the report is exactly this.
+#
+# The core's (core-shapes.ttl): the notation, the order of n..m, one value per end.
+MultiplicityShape	NotNotation
+MultiplicityShape	NotString
+MultiplicityShape	Reversed
+MultiplicityShape	TwoValues
+MultiplicityShape	TwoNames
+# ArchiMate 4.0's (archimate4-element-shapes.ttl): n positive, m greater than n, no junction.
+MultiplicityShape	Zero
+MultiplicityShape	Equal
+MultiplicityShape	AtJunction

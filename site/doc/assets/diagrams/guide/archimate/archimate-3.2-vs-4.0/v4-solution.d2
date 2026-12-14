@@ -1,0 +1,10 @@
+# title: ArchiMate 4 — One Process, Multiple Performers
+# desc: ArchiMate 4 eliminates duplication. One process element, multiple performers assigned. The model stays stable as automation evolves — change assignments, not structure.
+direction: right
+
+BA: "Business Actor" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+AC: "Application Component" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+P: "Process" {style.fill: "#e8f5e9"; style.stroke: "#2e7d32"; style.border-radius: 5; style.font-size: 14; style.bold: true}
+
+BA -> P: assignment {style.stroke: "#1565c0"; style.font-size: 12}
+AC -> P: assignment {style.stroke: "#1565c0"; style.font-size: 12}

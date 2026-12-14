@@ -1,0 +1,16 @@
+# Discover all relationship types with domain/range connectivity rules.
+# Source: Palette Construction Conformance Spec, Step 2.
+
+PREFIX arch: <https://meta.linked.archi/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?class ?label ?predicate ?sourceDomain ?targetRange WHERE {
+    ?class rdfs:subClassOf arch:QualifiedRelationship ;
+           skos:prefLabel ?label ;
+           arch:unqualifiedForm ?predicate .
+    OPTIONAL { ?predicate arch:domainIncludes ?sourceDomain }
+    OPTIONAL { ?predicate arch:rangeIncludes ?targetRange }
+    FILTER(lang(?label) = "en" || lang(?label) = "")
+}
+ORDER BY ?label

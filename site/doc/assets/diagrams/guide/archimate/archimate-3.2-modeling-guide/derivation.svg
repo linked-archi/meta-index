@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     role="img" aria-label="NordFreight — Derivation Example (3.2)" viewBox="0 0 600 190" width="600" height="190">
+<title>NordFreight — Derivation Example (3.2)</title>
+<style>
+  .node-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; text-anchor: middle; fill: #333; }
+  .rel-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; text-anchor: middle; fill: #555; font-style: italic; }
+</style>
+<defs>
+  <marker id="arrow-closed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+    <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+  </marker>
+  <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+    <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#333" stroke-width="1"/>
+  </marker>
+  <marker id="arrow-hollow" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+    <polygon points="0 0, 10 4, 0 8" fill="#fff" stroke="#333" stroke-width="1"/>
+  </marker>
+  <marker id="circle-source" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3" fill="#333"/>
+  </marker>
+  <marker id="diamond-hollow" markerWidth="16" markerHeight="10" refX="1" refY="5" orient="auto">
+    <polygon points="1 5, 8 1, 15 5, 8 9" fill="#fff" stroke="#333" stroke-width="1"/>
+  </marker>
+  <marker id="diamond-filled" markerWidth="16" markerHeight="10" refX="1" refY="5" orient="auto">
+    <polygon points="1 5, 8 1, 15 5, 8 9" fill="#333" stroke="#333" stroke-width="1"/>
+  </marker>
+</defs>
+<rect width="600" height="190" fill="#ffffff"/>
+
+<image x="20.0" y="100.0" width="160.0" height="50.0" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI2MCI+CgogICAgPHJlY3QgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTMwLjBweCIgc3Ryb2tlLXdpZHRoPSIxLjAiIGZpbGw9InJnYigxNzUsIDI1NSwgMjU1KSIKICAgICAgICAgIHN0cm9rZT0icmdiKDUxLCA1MSwgNTEpIiBsb29rPSJhbGxJbk9uZSIgaGVpZ2h0PSI2MC4wcHgiLz4KICAgIDxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA5LjAsNC4wKSI+CiAgICAgICAgPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMTYuMCIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCIgd2lkdGg9IjE2LjAiPgogICAgICAgICAgICA8cmVjdCBmaWxsPSIjYWZmZmZmIiBoZWlnaHQ9Ijg4Ljk4OCIgbG9vaz0iYmFja2dyb3VuZCIgd2lkdGg9IjEzMC40MzciIHg9IjI0LjU2MyIgeT0iMzUuNDU5Ii8+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0xNTAsNDAuNDU5djc4Ljk4OEgyOS41NjRWNDAuNDU5SDE1MCBNMTYwLDMwLjQ1OUgxOS41NjR2OTguOTg4SDE2MFYzMC40NTlMMTYwLDMwLjQ1OXoiCiAgICAgICAgICAgICAgICAgIGZpbGw9IiMzMzMzMzMiIGxvb2s9ImJvcmRlciIgc3Ryb2tlPSJub25lIi8+CiAgICAgICAgICAgIDxyZWN0IGZpbGw9IiNhZmZmZmYiIGhlaWdodD0iMTUuNjg0IiBsb29rPSJiYWNrZ3JvdW5kIiB3aWR0aD0iMzcuNzg4IiB4PSI1IiB5PSI1My4xMiIvPgogICAgICAgICAgICA8cGF0aCBkPSJNMzcuNzg4LDU4LjEydjUuNjg0SDEwVjU4LjEySDM3Ljc4OCBNNDcuNzg4LDQ4LjEySDB2MjUuNjg0aDQ3Ljc4OFY0OC4xMkw0Ny43ODgsNDguMTJ6IgogICAgICAgICAgICAgICAgICBmaWxsPSIjMzMzMzMzIiBsb29rPSJib3JkZXIiIHN0cm9rZT0ibm9uZSIvPgogICAgICAgICAgICA8cmVjdCBmaWxsPSIjYWZmZmZmIiBoZWlnaHQ9IjE1LjY4NCIgbG9vaz0iYmFja2dyb3VuZCIgd2lkdGg9IjM3Ljc4OCIgeD0iNSIgeT0iOTEuMTAzIi8+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0zNy43ODgsOTYuMTAydjUuNjg0SDEwdi01LjY4NEgzNy43ODggTTQ3Ljc4OCw4Ni4xMDJIMHYyNS42ODRoNDcuNzg4Vjg2LjEwMkw0Ny43ODgsODYuMTAyeiIKICAgICAgICAgICAgICAgICAgZmlsbD0iIzMzMzMzMyIgbG9vaz0iYm9yZGVyIiBzdHJva2U9Im5vbmUiLz4KICAgICAgICA8L3N2Zz4KICAgIDwvZz4KPC9zdmc+" preserveAspectRatio="none"/>
+<text x="100.0" y="129.0" class="node-label">Transport Mgmt System</text>
+<image x="220.0" y="20.0" width="140.0" height="50.0" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI2MCI+CgogICAgPHJlY3Qgcng9JzEwLjAnIHJ5PScxMC4wJyB3aWR0aD0nMTMwLjBweCcgc3Ryb2tlLXdpZHRoPScxLjAnIGZpbGw9J3JnYigxNzUsIDI1NSwgMjU1KScgc3Ryb2tlPSdyZ2IoNTEsIDUxLCA1MSknCiAgICAgICAgICBsb29rPSdhbGxJbk9uZScgaGVpZ2h0PSc2MC4wcHgnLz4KICAgIDxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDEwOS4wLDQuMCknPgogICAgICAgIDxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBoZWlnaHQ9IjE2LjAiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE2MCAxNjAiIHdpZHRoPSIxNi4wIj4KICAgICAgICAgICAgPHBvbHlnb24gZmlsbD0iI2FmZmZmZiIgbG9vaz0iYmFja2dyb3VuZCIKICAgICAgICAgICAgICAgICAgICAgcG9pbnRzPSI3OS43MjMsMTA1LjQ1MyA1LjI1LDE1MS4zMDcgNS4yNSw1MS41NTMgODAsNS42ODQgMTU0Ljc1LDUxLjU1MyAxNTQuNzUsMTUxLjMzOCAgIi8+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik04MCwxMS41NTFsNjkuNzUsNDIuODAxdjg4LjA2N2wtNjQuODAxLTM5LjYzMWwtNS4yMzUtMy4yMDJsLTUuMjI1LDMuMjE3TDEwLjI1LDE0Mi4zNTZWNTQuMzUyTDgwLDExLjU1MSBNODAtMC4xODIgICBMMC4yNSw0OC43NTV2MTExLjUwMWw3OS40ODEtNDguOTM4bDgwLjAxOCw0OC45MzhWNDguNzU1TDgwLTAuMTgyTDgwLTAuMTgyeiIKICAgICAgICAgICAgICAgICAgZmlsbD0iIzMzMzMzMyIgbG9vaz0iYm9yZGVyIiBzdHJva2U9Im5vbmUiLz4KICAgICAgICA8L3N2Zz4KICAgIDwvZz4KCjwvc3ZnPg==" preserveAspectRatio="none"/>
+<text x="290.0" y="49.0" class="node-label">Tracking Function</text>
+<image x="420.0" y="100.0" width="140.0" height="50.0" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI2MCI+CgogICAgPHJlY3Qgcng9JzEwLjAnIHJ5PScxMC4wJyB3aWR0aD0nMTMwLjBweCcgc3Ryb2tlLXdpZHRoPScxLjAnIGZpbGw9J3JnYigyNTUsIDI1NSwgMTc1KScgc3Ryb2tlPSdyZ2IoNTEsIDUxLCA1MSknCiAgICAgICAgICBsb29rPSdhbGxJbk9uZScgaGVpZ2h0PSc2MC4wcHgnLz4KICAgIDxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDEwOS4wLDQuMCknPgogICAgICAgIDxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBoZWlnaHQ9IjE2LjAiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE2MCAxNjAiIHdpZHRoPSIxNi4wIj4KICAgICAgICAgICAgPHBhdGggZD0iTTU2LjE3OSwxMzEuMjE2QzI3Ljk1OSwxMzEuMjE2LDUsMTA4LjI1Nyw1LDgwLjAzN3MyMi45NTktNTEuMTc5LDUxLjE3OS01MS4xNzloNDcuNjQzICAgYzI4LjIyLDAsNTEuMTc5LDIyLjk1OSw1MS4xNzksNTEuMTc5cy0yMi45NTksNTEuMTc5LTUxLjE3OSw1MS4xNzlINTYuMTc5eiIKICAgICAgICAgICAgICAgICAgZmlsbD0iI2ZmZmZhZiIgbG9vaz0iYmFja2dyb3VuZCIvPgogICAgICAgICAgICA8cGF0aCBkPSJNMTAzLjgyMiwzMy44NTljMjUuNDYzLDAsNDYuMTc4LDIwLjcxNiw0Ni4xNzgsNDYuMTc4cy0yMC43MTYsNDYuMTc4LTQ2LjE3OCw0Ni4xNzhINTYuMTc4ICAgQzMwLjcxNiwxMjYuMjE2LDEwLDEwNS41LDEwLDgwLjAzN3MyMC43MTYtNDYuMTc4LDQ2LjE3OC00Ni4xNzhIMTAzLjgyMiBNMTAzLjgyMiwyMy44NTlINTYuMTc4QzI1LjE1MiwyMy44NTksMCw0OS4wMTEsMCw4MC4wMzcgICBzMjUuMTUyLDU2LjE3OCw1Ni4xNzgsNTYuMTc4aDQ3LjY0M2MzMS4wMjcsMCw1Ni4xNzgtMjUuMTUyLDU2LjE3OC01Ni4xNzhTMTM0Ljg0OCwyMy44NTksMTAzLjgyMiwyMy44NTlMMTAzLjgyMiwyMy44NTl6IgogICAgICAgICAgICAgICAgICBmaWxsPSIjMzMzMzMzIiBsb29rPSJib3JkZXIiIHN0cm9rZT0ibm9uZSIvPgogICAgICAgIDwvc3ZnPgogICAgPC9nPgoKPC9zdmc+" preserveAspectRatio="none"/>
+<text x="490.0" y="129.0" class="node-label">Tracking Service</text>
+<line x1="175.6" y1="114.5" x2="223.6" y2="55.5" stroke="#333" stroke-width="1.2" marker-end="url(#arrow-closed)"/>
+<circle cx="175.6" cy="114.5" r="4" fill="#333"/>
+<text x="199.6" y="80.0" class="rel-label">assignment</text>
+<line x1="356.9" y1="55.0" x2="423.1" y2="115.0" stroke="#333" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#arrow-hollow)"/>
+<text x="390.0" y="80.0" class="rel-label">realization</text>
+<line x1="182.0" y1="125.0" x2="418.0" y2="125.0" stroke="#c62828" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#arrow-hollow)"/>
+<text x="300.0" y="120.0" class="rel-label">realization</text>
+</svg>

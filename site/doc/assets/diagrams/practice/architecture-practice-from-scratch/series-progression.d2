@@ -1,0 +1,55 @@
+# title: Architecture Practice Build Progression
+# desc: Seven-step progression for building an architecture practice from stakeholder discovery to tool integration, grouped into Business, Conceptual, Formal, and Implementation levels.
+
+direction: right
+
+business: "Business Level" {
+  style.fill: "#E8F4FD"
+  p1: "1. Stakeholder\nDiscovery" {
+    style.fill: "#4A90D9"
+    style.font-color: "#fff"
+  }
+  p2: "2. Viewpoint\nStructuring" {
+    style.fill: "#4A90D9"
+    style.font-color: "#fff"
+  }
+  p1 -> p2
+}
+
+conceptual: "Conceptual Design" {
+  style.fill: "#E8F8E8"
+  p3: "3. Metamodel\nConceptualized" {
+    style.fill: "#7BC67B"
+    style.font-color: "#000"
+  }
+  p4: "4. Governance &\nLifecycle" {
+    style.fill: "#7BC67B"
+    style.font-color: "#000"
+  }
+  p3 -> p4
+}
+
+formal: "Formal Definition" {
+  style.fill: "#FDF3E8"
+  p5: "5. Formal\nMetamodel" {
+    style.fill: "#E8A838"
+    style.font-color: "#000"
+  }
+  p6: "6. Formal\nGovernance" {
+    style.fill: "#E8A838"
+    style.font-color: "#000"
+  }
+  p5 -> p6
+}
+
+implementation: "Implementation" {
+  style.fill: "#FDE8E8"
+  p7: "7. Tool\nIntegration" {
+    style.fill: "#D94A4A"
+    style.font-color: "#fff"
+  }
+}
+
+business.p2 -> conceptual.p3
+conceptual.p4 -> formal.p5
+formal.p6 -> implementation.p7

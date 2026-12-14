@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The enforced boundary between reading and writing — the agent queries and reports, the human authors, and only conversion changes the graph" viewBox="0 0 1200 640" width="1200" height="640">
+<title>The wall between reading and writing</title>
+<desc>Above the boundary the agent asks catalogued templates, validates with SHACL and reports or refuses, but update, insert, delete and load are rejected before any backend is touched. Below it a human authors the change: a fact in the source model, a reviewed identity link in the reconciliation graph, a governance shape in project-rules.ttl, or a decision record in the arch-decision vocabulary. Each re-enters the knowledge graph only through conversion and CI validation, which is what keeps provenance intact across the loop.</desc>
+<defs>
+  <linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#F5F7FB"/><stop offset="1" stop-color="#EEF1F7"/></linearGradient>
+  <radialGradient id="wglow" cx="50%" cy="48%" r="58%"><stop offset="0" stop-color="#5BC8E8" stop-opacity="0.10"/><stop offset="0.6" stop-color="#B98CF0" stop-opacity="0.04"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23829A"/><stop offset="0.45" stop-color="#155060"/><stop offset="1" stop-color="#0B2730"/></linearGradient>
+  <radialGradient id="wkgglow" cx="50%" cy="70%" r="62%"><stop offset="0" stop-color="#3FB7C9" stop-opacity="0.22"/><stop offset="1" stop-color="#0B2730" stop-opacity="0"/></radialGradient>
+  <filter id="wsoft" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/><feOffset in="b" dy="4" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.13"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="war" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1F7E94"/></marker>
+  <style>
+    .k  { font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; letter-spacing:3.4px; fill:#1F7E94; font-weight:600; text-anchor:middle; }
+    .h1 { font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:33px; font-weight:800; letter-spacing:-0.4px; text-anchor:middle; }
+    .sub{ font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13.5px; font-weight:600; fill:#4B6178; text-anchor:middle; }
+    .zl { font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5px; font-weight:700; fill:#6E839C; letter-spacing:2px; }
+    .ct { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:12.5px; font-weight:700; fill:#101F2E; }
+    .cd { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:10px; font-weight:600; fill:#6E839C; }
+    .at { font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:11px; font-weight:700; fill:#101F2E; }
+    .af { font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:8.5px; font-weight:600; fill:#6B43AD; letter-spacing:0.2px; }
+    .wall{ font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:10px; font-weight:700; letter-spacing:2.2px; fill:#B3401F; text-anchor:middle; }
+    .walln{ font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:10.5px; font-weight:600; fill:#8597AC; text-anchor:middle; }
+    .kgt{ font-family:'Sora','IBM Plex Sans',system-ui,sans-serif; font-size:14px; font-weight:800; fill:#ffffff; text-anchor:middle; letter-spacing:-0.2px; }
+    .kgs{ font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:9.5px; font-weight:600; fill:#A9D8E0; text-anchor:middle; }
+    .via{ font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9px; font-weight:700; fill:#1F7E94; letter-spacing:1.4px; }
+  </style>
+</defs>
+
+<rect width="1200" height="640" fill="url(#wbg)"/>
+<rect width="1200" height="640" fill="url(#wglow)"/>
+
+<text class="k" x="600" y="44">LINKED.ARCHI &#183; THE RETURN EDGE</text>
+<text class="h1" x="600" y="86"><tspan fill="#101F2E">Reading Is Free.</tspan><tspan dx="11" fill="#1F7E94">Writing Is Authored.</tspan></text>
+<text class="sub" x="600" y="112">Findings cross the boundary as reviewed artifacts, never as a write to the store</text>
+
+<!-- ============ reading side ============ -->
+<text class="zl" x="60" y="152">READING SIDE &#183; THE AGENT</text>
+
+<g filter="url(#wsoft)">
+  <rect x="60" y="166" width="356" height="86" rx="13" fill="#F2F9FB" stroke="#9ED4E0" stroke-width="1.2"/>
+</g>
+<text class="ct" x="84" y="196">Ask a catalogued template</text>
+<text class="cd" x="84" y="216">rendered against a verified profile, never composed</text>
+<text class="cd" x="84" y="234">from scratch</text>
+
+<g filter="url(#wsoft)">
+  <rect x="436" y="166" width="356" height="86" rx="13" fill="#F2F9FB" stroke="#9ED4E0" stroke-width="1.2"/>
+</g>
+<text class="ct" x="460" y="196">Validate with SHACL</text>
+<text class="cd" x="460" y="216">in-process, with target-class coverage reported</text>
+<text class="cd" x="460" y="234">beside the verdict</text>
+
+<g filter="url(#wsoft)">
+  <rect x="812" y="166" width="328" height="86" rx="13" fill="#F2F9FB" stroke="#9ED4E0" stroke-width="1.2"/>
+</g>
+<text class="ct" x="836" y="196">Report, cite, or refuse</text>
+<text class="cd" x="836" y="216">an unknown stays an unknown — it is</text>
+<text class="cd" x="836" y="234">never repaired on the way out</text>
+
+<!-- ============ the wall ============ -->
+<line x1="60" y1="296" x2="1140" y2="296" stroke="#D98E74" stroke-width="2" stroke-dasharray="9 6"/>
+<rect x="330" y="278" width="540" height="36" rx="18" fill="#FDF2ED" stroke="#D98E74" stroke-width="1.3"/>
+<text class="wall" x="600" y="301">READ-ONLY, ENFORCED &#183; UPDATE / INSERT / DELETE / LOAD REJECTED</text>
+<text class="walln" x="600" y="338">Rejected before any backend is touched, including queries arriving through an analysis plan</text>
+
+<!-- ============ authoring side ============ -->
+<text class="zl" x="60" y="382">AUTHORING SIDE &#183; THE HUMAN</text>
+
+<g filter="url(#wsoft)">
+  <rect x="60" y="396" width="255" height="118" rx="13" fill="#FFFFFF" stroke="#C9AFEE" stroke-width="1.2"/>
+</g>
+<rect x="60" y="396" width="5" height="118" rx="2.5" fill="#8A5FD0"/>
+<text class="at" x="84" y="424">source model</text>
+<text class="cd" x="84" y="446">author the fact in the tool</text>
+<text class="cd" x="84" y="463">that owns it</text>
+<text class="af" x="84" y="494">re-convert &#8594; diff is reviewable</text>
+
+<g filter="url(#wsoft)">
+  <rect x="335" y="396" width="255" height="118" rx="13" fill="#FFFFFF" stroke="#C9AFEE" stroke-width="1.2"/>
+</g>
+<rect x="335" y="396" width="5" height="118" rx="2.5" fill="#8A5FD0"/>
+<text class="at" x="359" y="424">graph/reconciliation</text>
+<text class="cd" x="359" y="446">a reviewed identity link,</text>
+<text class="cd" x="359" y="463">in its own graph</text>
+<text class="af" x="359" y="494">revocable without touching source</text>
+
+<g filter="url(#wsoft)">
+  <rect x="610" y="396" width="255" height="118" rx="13" fill="#FFFFFF" stroke="#C9AFEE" stroke-width="1.2"/>
+</g>
+<rect x="610" y="396" width="5" height="118" rx="2.5" fill="#8A5FD0"/>
+<text class="at" x="634" y="424">project-rules.ttl</text>
+<text class="cd" x="634" y="446">a finding promoted to a</text>
+<text class="cd" x="634" y="463">governance shape</text>
+<text class="af" x="634" y="494">CI enforces it from now on</text>
+
+<g filter="url(#wsoft)">
+  <rect x="885" y="396" width="255" height="118" rx="13" fill="#FFFFFF" stroke="#C9AFEE" stroke-width="1.2"/>
+</g>
+<rect x="885" y="396" width="5" height="118" rx="2.5" fill="#8A5FD0"/>
+<text class="at" x="909" y="424">ad:Decision</text>
+<text class="cd" x="909" y="446">the reasoning, recorded as</text>
+<text class="cd" x="909" y="463">model content</text>
+<text class="af" x="909" y="494">queryable, not filed away</text>
+
+<!-- ============ back into the graph ============ -->
+<line x1="600" y1="522" x2="600" y2="556" stroke="#1F7E94" stroke-width="1.8" marker-end="url(#war)"/>
+<text class="via" x="616" y="544">CONVERSION + CI</text>
+
+<g filter="url(#wsoft)">
+  <rect x="420" y="560" width="360" height="58" rx="18" fill="url(#wkg)"/>
+  <rect x="420" y="560" width="360" height="58" rx="18" fill="url(#wkgglow)"/>
+</g>
+<text class="kgt" x="600" y="587">Knowledge Graph</text>
+<text class="kgs" x="600" y="604">changed only by conversion, never in place</text>
+</svg>

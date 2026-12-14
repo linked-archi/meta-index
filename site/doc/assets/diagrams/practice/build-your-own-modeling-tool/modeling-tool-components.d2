@@ -1,0 +1,30 @@
+# title: Modelling Tool Components
+# desc: The building blocks of a custom modelling tool driven by Linked.Archi semantic assets — metamodel loader, palette builder, canvas editor, validation, and deliverable generation.
+
+direction: down
+
+tool: Modelling Tool {
+  row1: {
+    direction: right
+    ML: 1. Metamodel\nLoader
+    PB: 2. Palette\nBuilder
+    CE: 3. Canvas / Editor\n(elements + edges)
+    ML -> PB -> CE
+  }
+
+  row2: {
+    direction: right
+    SV: 4. SHACL\nValidator
+    VF: 5. Viewpoint\nFilter
+    DG: 6. Document\nGenerator
+  }
+
+  AI: 7. AI Agent Access (MCP)
+  RDF: RDF Store (Oxigraph / Comunica / rdflib) {
+    style.fill: "#f5f5f5"
+  }
+
+  row1.ML -> row2.SV: {style.stroke-dash: 3}
+  row1.CE -> row2.SV: {style.stroke-dash: 3}
+  row1.CE -> row2.VF: {style.stroke-dash: 3}
+}

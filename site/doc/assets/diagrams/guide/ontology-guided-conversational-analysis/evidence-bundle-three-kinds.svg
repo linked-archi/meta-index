@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three kinds of statement, kept apart — asserted, inferred and unknown separated instead of blended into one confident paragraph" viewBox="0 0 1200 680" width="1200" height="680">
+<title>Three kinds of statement, kept apart</title>
+<desc>An impact assessment written as one confident paragraph blends three different kinds of statement into a single voice: what the graph asserts, what was inferred from it, and what the dataset cannot say. An evidence bundle keeps them in separate sections — the asserted rows with their citation, the inferred conclusion with the stop rule that bounds it, and the unknown reported as a gap in the dataset rather than a finding about the organization. The split mirrors the graph layout: asserted facts live in the semantic graph, rule output in the derived graph, and unknowns are simply absent.</desc>
+<defs>
+  <linearGradient id="ebbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#F5F7FB"/><stop offset="1" stop-color="#EEF1F7"/></linearGradient>
+  <radialGradient id="ebglow" cx="58%" cy="45%" r="58%"><stop offset="0" stop-color="#5BC8E8" stop-opacity="0.10"/><stop offset="0.6" stop-color="#B98CF0" stop-opacity="0.04"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <filter id="ebsoft" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/><feOffset in="b" dy="4" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.13"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="ebarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9DB0C4"/></marker>
+  <style>
+    .k  { font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; letter-spacing:3.4px; fill:#1F7E94; font-weight:600; text-anchor:middle; }
+    .h1 { font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:34px; font-weight:800; letter-spacing:-0.4px; text-anchor:middle; }
+    .sub{ font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13.5px; font-weight:600; fill:#4B6178; text-anchor:middle; }
+    .z  { font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5px; font-weight:700; fill:#6E839C; letter-spacing:2px; text-anchor:middle; }
+    .para{ font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:11.5px; font-weight:600; fill:#4B6178; }
+    .qq { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:10px; font-weight:600; fill:#8597AC; }
+    .mini{ font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:8.5px; font-weight:700; fill:#9DB0C4; letter-spacing:1.6px; }
+    .pt { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:12.5px; font-weight:700; fill:#101F2E; }
+    .pr { font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9px; font-weight:600; }
+    .pd { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:10px; font-weight:600; fill:#6E839C; }
+    .pf { font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:8.5px; font-weight:600; letter-spacing:0.3px; }
+    .chip{ font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:8.5px; font-weight:700; letter-spacing:1.4px; text-anchor:middle; }
+    .band{ font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:8.5px; font-weight:700; letter-spacing:1.2px; fill:#101F2E; }
+    .bandv{ font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:8px; font-weight:600; fill:#6E839C; letter-spacing:0.2px; }
+  </style>
+</defs>
+
+<rect width="1200" height="680" fill="url(#ebbg)"/>
+<rect width="1200" height="680" fill="url(#ebglow)"/>
+
+<text class="k" x="600" y="44">LINKED.ARCHI &#183; EVIDENCE BUNDLE</text>
+<text class="h1" x="600" y="86"><tspan fill="#101F2E">Three Kinds of Statement,</tspan><tspan dx="11" fill="#1F7E94">Kept Apart</tspan></text>
+<text class="sub" x="600" y="112">An assessment that blends them into one voice cannot be checked by anyone</text>
+
+<!-- ============ left: one paragraph ============ -->
+<text class="z" x="225" y="158">ONE CONFIDENT PARAGRAPH</text>
+<g filter="url(#ebsoft)">
+  <rect x="60" y="172" width="330" height="422" rx="14" fill="#FFFFFF" stroke="#D7E2EC" stroke-width="1.2" stroke-dasharray="5 4"/>
+</g>
+<text class="para" x="84" y="216">Retiring Mainframe-B affects three</text>
+<text class="para" x="84" y="235">application components, so the Claims</text>
+<text class="para" x="84" y="254">capability is at risk. Two of the three</text>
+<text class="para" x="84" y="273">have no recorded owner.</text>
+
+<line x1="84" y1="300" x2="366" y2="300" stroke="#E2EAF2" stroke-width="1"/>
+<text class="mini" x="84" y="322">WHAT A READER CANNOT ASK</text>
+<text class="qq" x="84" y="346">which clause came from the graph?</text>
+<text class="qq" x="84" y="366">which one is a conclusion drawn for me?</text>
+<text class="qq" x="84" y="386">which is simply not recorded anywhere?</text>
+
+<line x1="84" y1="414" x2="366" y2="414" stroke="#E2EAF2" stroke-width="1"/>
+<text class="qq" x="84" y="436">One voice, one confidence, nothing in it</text>
+<text class="qq" x="84" y="454">re-runnable six months from now.</text>
+
+<text class="mini" x="84" y="486">TO CHECK IT LATER</text>
+<text class="qq" x="84" y="510">find whoever wrote it, re-derive the</text>
+<text class="qq" x="84" y="528">traversal by hand, and hope the model</text>
+<text class="qq" x="84" y="546">has not moved since.</text>
+
+<rect x="84" y="566" width="132" height="26" rx="13" fill="#F4F6F9" stroke="#C4D0DE" stroke-width="1"/>
+<text class="chip" x="150" y="583" fill="#6E839C">UNAUDITABLE</text>
+
+<line x1="404" y1="380" x2="490" y2="380" stroke="#9DB0C4" stroke-width="1.6" marker-end="url(#ebarrow)"/>
+
+<!-- ============ right: three sections ============ -->
+<text class="z" x="820" y="158">THREE SECTIONS, THREE CLAIMS TO CHECK</text>
+
+<!-- asserted -->
+<g filter="url(#ebsoft)">
+  <rect x="500" y="172" width="640" height="132" rx="13" fill="#F2F9FB" stroke="#9ED4E0" stroke-width="1.2"/>
+</g>
+<rect x="500" y="172" width="5" height="132" rx="2.5" fill="#1F7E94"/>
+<rect x="524" y="190" width="92" height="22" rx="11" fill="#E2F1F5" stroke="#1F7E94" stroke-width="1"/>
+<text class="chip" x="570" y="205" fill="#14606F">ASSERTED</text>
+<text class="pt" x="630" y="206">Three components access :OrdersData</text>
+<text class="pr" x="524" y="238" fill="#2E6B7E" xml:space="preserve">acme:billing-api   acme:claims-mgmt   acme:portal-web</text>
+<text class="pd" x="524" y="258">Qualified am:Access relationships, read from graph/semantic</text>
+<line x1="524" y1="272" x2="1116" y2="272" stroke="#D5E7EC" stroke-width="1"/>
+<text class="pf" x="524" y="290" fill="#1F7E94">core/accessed-by | query 4ae81572f06e | 3 row(s) &#8212; re-runnable as it stands</text>
+
+<!-- inferred -->
+<g filter="url(#ebsoft)">
+  <rect x="500" y="318" width="640" height="132" rx="13" fill="#F6F2FD" stroke="#D8C8F2" stroke-width="1.2"/>
+</g>
+<rect x="500" y="318" width="5" height="132" rx="2.5" fill="#8A5FD0"/>
+<rect x="524" y="336" width="92" height="22" rx="11" fill="#EFE6FB" stroke="#8A5FD0" stroke-width="1"/>
+<text class="chip" x="570" y="351" fill="#6B43AD">INFERRED</text>
+<text class="pt" x="630" y="352">So the Claims capability is exposed</text>
+<text class="pr" x="524" y="384" fill="#6B43AD">accesses &#8594; serves &#8594; realizes &#183; two hops, both present</text>
+<text class="pd" x="524" y="404">A conclusion the analysis drew, asserted by no model</text>
+<line x1="524" y1="418" x2="1116" y2="418" stroke="#E3D8F5" stroke-width="1"/>
+<text class="pf" x="524" y="436" fill="#6B43AD">STOP RULE | reachability established is not criticality established</text>
+
+<!-- unknown -->
+<g filter="url(#ebsoft)">
+  <rect x="500" y="464" width="640" height="132" rx="13" fill="#FDF7EC" stroke="#EBD9B4" stroke-width="1.2"/>
+</g>
+<rect x="500" y="464" width="5" height="132" rx="2.5" fill="#E0A93B"/>
+<rect x="524" y="482" width="92" height="22" rx="11" fill="#F7EEDA" stroke="#E0A93B" stroke-width="1"/>
+<text class="chip" x="570" y="497" fill="#9A6F16">UNKNOWN</text>
+<text class="pt" x="630" y="498">Ownership for two of the three</text>
+<text class="pr" x="524" y="530" fill="#9A6F16">no ownership predicate exists in this notation at all</text>
+<text class="pd" x="524" y="550">Absent from the dataset, not absent from the organization</text>
+<line x1="524" y1="564" x2="1116" y2="564" stroke="#EEE0C2" stroke-width="1"/>
+<text class="pf" x="524" y="582" fill="#9A6F16">REPORTED, NOT COUNTED | a gap to close, not a violation to raise</text>
+
+<!-- ============ bottom band: the split mirrors the graph ============ -->
+<g filter="url(#ebsoft)">
+  <rect x="60" y="616" width="1080" height="52" rx="13" fill="#F7FBFC" stroke="#E2EAF2" stroke-width="1.1"/>
+</g>
+<text class="mini" x="84" y="647" fill="#6E839C">THE SPLIT MIRRORS THE GRAPH</text>
+
+<rect x="392" y="634" width="9" height="9" rx="2" fill="#1F7E94"/>
+<text class="band" x="409" y="636">ASSERTED</text>
+<text class="bandv" x="409" y="652">{base}graph/semantic</text>
+
+<rect x="620" y="634" width="9" height="9" rx="2" fill="#8A5FD0"/>
+<text class="band" x="637" y="636">INFERRED</text>
+<text class="bandv" x="637" y="652">{base}graph/derived, or bundle only</text>
+
+<rect x="880" y="634" width="9" height="9" rx="2" fill="#E0A93B"/>
+<text class="band" x="897" y="636">UNKNOWN</text>
+<text class="bandv" x="897" y="652">no triple to point at</text>
+</svg>

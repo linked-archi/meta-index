@@ -1,0 +1,33 @@
+# title: AI Grounding Problem — Data Only vs Knowledge Graph
+# desc: Comparison showing what AI agents can do with architectural data alone (list apps, identify owners, report technology stacks) versus what they can do with a knowledge graph (recommend decommissioning decisions, validate design compliance against principles, suggest migration paths with risk assessment and timelines).
+direction: right
+
+with_data: "AI + Data Only" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}
+
+  Q1: "What apps exist?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  A1: "List of 400 apps" {style.fill: "#e3f2fd"; style.border-radius: 5; style.font-size: 12}
+  Q2: "Who owns App X?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  A2: "Team Payments" {style.fill: "#e3f2fd"; style.border-radius: 5; style.font-size: 12}
+  Q3: "What tech does it use?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  A3: "Java 11, AWS" {style.fill: "#e3f2fd"; style.border-radius: 5; style.font-size: 12}
+
+  Q1 -> A1: {style.stroke: "#1565c0"}
+  Q2 -> A2: {style.stroke: "#1565c0"}
+  Q3 -> A3: {style.stroke: "#1565c0"}
+}
+
+with_knowledge: "AI + Knowledge Graph" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}
+
+  Q4: "Should we decommission X?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  A4: "No — single provider\nfor 3 critical capabilities" {style.fill: "#e0f2f1"; style.border-radius: 5; style.font-size: 12}
+  Q5: "Does this design comply?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  A5: "Violates Principle P-007:\ncross-domain must be async" {style.fill: "#e0f2f1"; style.border-radius: 5; style.font-size: 12}
+  Q6: "What's the migration path?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  A6: "Option B preferred —\nlower risk, 6mo timeline" {style.fill: "#e0f2f1"; style.border-radius: 5; style.font-size: 12}
+
+  Q4 -> A4: {style.stroke: "#00897b"}
+  Q5 -> A5: {style.stroke: "#00897b"}
+  Q6 -> A6: {style.stroke: "#00897b"}
+}

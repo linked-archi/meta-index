@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Linked.Archi: scattered architecture models turned into one knowledge graph" viewBox="0 0 1200 630" width="1200" height="630">
+<title>Linked.Archi: scattered architecture models turned into one knowledge graph</title>
+<desc>The Linked.Archi mark and name, over scattered architecture models turned into one knowledge graph. On the left, models lie scattered across six tools: ArchiMate, BPMN, PlantUML, Structurizr / C4, Backstage and LeanIX. They are converted to RDF with their native types kept. On the right they form one knowledge graph with a named graph per model, in which nodes from every source connect, described with RDF, OWL, SKOS and SHACL and queried together with SPARQL.</desc>
+<defs>
+  <linearGradient id="wlbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#F5F7FB"/><stop offset="1" stop-color="#EEF1F7"/></linearGradient>
+  <radialGradient id="wlglow" cx="50%" cy="45%" r="56%"><stop offset="0" stop-color="#5BC8E8" stop-opacity="0.11"/><stop offset="0.6" stop-color="#B98CF0" stop-opacity="0.05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wldeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23829A"/><stop offset="0.45" stop-color="#155060"/><stop offset="1" stop-color="#0B2730"/></linearGradient>
+  <radialGradient id="wldeepglow" cx="50%" cy="70%" r="62%"><stop offset="0" stop-color="#3FB7C9" stop-opacity="0.22"/><stop offset="1" stop-color="#0B2730" stop-opacity="0"/></radialGradient>
+  <filter id="wlsoft" x="-30%" y="-30%" width="160%" height="170%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/>
+    <feOffset in="b" dy="4" result="o"/>
+    <feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.13"/></feComponentTransfer>
+    <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <marker id="wlar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1F7E94"/></marker>
+
+  <!-- The Linked.Archi mark, geometry from core/la-logo-var1-col.svg, unwound into user units -->
+  <g id="lamark">
+    <path d="M 25.72 7.04 L 5.59 41.97" fill="none" stroke="#00baa3" stroke-width="2.5"/>
+    <path d="M 19.12 41.99 L 31.60 20.64" fill="none" stroke="#d55342" stroke-width="2.5"/>
+    <path d="M 35.63 20.29 L 47.71 41.85" fill="none" stroke="#d55342" stroke-width="1.7"/>
+    <path d="M 45.93 44.94 L 35.04 45.06" fill="none" stroke="#efc945" stroke-width="1.7"/>
+    <path d="M 7.35 45.00 L 13.86 45.00" fill="none" stroke="#00baa3" stroke-width="1.7"/>
+    <circle cx="3.85" cy="45.00" r="3.5" fill="none" stroke="#00baa3" stroke-width="0.7"/>
+    <circle cx="17.36" cy="45.01" r="3.5" fill="none" stroke="#d55342" stroke-width="0.7"/>
+    <circle cx="31.54" cy="45.10" r="3.5" fill="none" stroke="#efc945" stroke-width="0.7"/>
+    <circle cx="27.47" cy="4.00" r="3.5" fill="#00baa3" stroke="#00baa3" stroke-width="1"/>
+    <circle cx="33.37" cy="17.61" r="3.5" fill="#d55342" stroke="#d55342" stroke-width="1"/>
+    <circle cx="49.43" cy="44.90" r="3.5" fill="#efc945" stroke="#efc945" stroke-width="1"/>
+  </g>
+
+  <style>
+    .k   { font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; letter-spacing:3.6px; fill:#1F7E94; font-weight:600; text-anchor:middle; }
+    .t   { font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:37px; font-weight:800; letter-spacing:-0.4px; text-anchor:middle; }
+    .sub { font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:14.5px; font-weight:600; fill:#4B6178; text-anchor:middle; }
+    .zone{ font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9.5px; font-weight:700; fill:#6E839C; letter-spacing:2px; text-anchor:middle; }
+    .ct  { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13px; font-weight:700; fill:#101F2E; }
+    .cd  { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:10px; font-weight:600; fill:#6E839C; }
+    .lbl { font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; font-weight:700; fill:#1F7E94; letter-spacing:2px; text-anchor:middle; }
+    .lbls{ font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:10px; font-weight:600; fill:#6E839C; text-anchor:middle; }
+    .kgt { font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:16px; font-weight:800; fill:#FFFFFF; letter-spacing:-0.3px; }
+    .kgs { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:10px; font-weight:600; fill:#A9D8E0; }
+    .std { font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9px; font-weight:700; fill:#7FC5D6; letter-spacing:1.6px; text-anchor:middle; }
+    .mark{ font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; font-weight:700; fill:#6E839C; letter-spacing:2.4px; text-anchor:middle; }
+  </style>
+</defs>
+
+<rect width="1200" height="630" fill="url(#wlbg)"/>
+<rect width="1200" height="630" fill="url(#wlglow)"/>
+
+<!-- brand mark, kicker, title -->
+<g filter="url(#wlsoft)">
+  <use href="#lamark" transform="translate(563.9 24) scale(1.35)"/>
+</g>
+<text class="k" x="600" y="122">OPEN SOURCE &#183; ARCHITECTURE KNOWLEDGE MANAGEMENT</text>
+<text class="t" x="600" y="174"><tspan fill="#101F2E">Linked</tspan><tspan fill="#1F7E94">.Archi</tspan></text>
+<text class="sub" x="600" y="204">Scattered architecture models from many tools, turned into one knowledge graph</text>
+
+<text class="zone" x="262" y="260">SCATTERED MODELS</text>
+<text class="zone" x="930" y="260">ONE KNOWLEDGE GRAPH</text>
+
+<!-- scattered models: one card per tool, loose and unconnected -->
+<g transform="rotate(-4 148 305)">
+  <g filter="url(#wlsoft)"><rect x="64" y="282" width="168" height="46" rx="12" fill="#FFFFFF" stroke="#2C9BBE" stroke-opacity="0.45" stroke-width="1.2"/></g>
+  <circle cx="82" cy="305" r="4.5" fill="#2C9BBE"/>
+  <text class="ct" x="96" y="303">ArchiMate</text>
+  <text class="cd" x="96" y="317">enterprise architecture</text>
+</g>
+<g transform="rotate(3 376 325)">
+  <g filter="url(#wlsoft)"><rect x="292" y="302" width="168" height="46" rx="12" fill="#FFFFFF" stroke="#8A5FD0" stroke-opacity="0.45" stroke-width="1.2"/></g>
+  <circle cx="310" cy="325" r="4.5" fill="#8A5FD0"/>
+  <text class="ct" x="324" y="323">BPMN</text>
+  <text class="cd" x="324" y="337">business processes</text>
+</g>
+<g transform="rotate(2.5 178 389)">
+  <g filter="url(#wlsoft)"><rect x="94" y="366" width="168" height="46" rx="12" fill="#FFFFFF" stroke="#3FA85C" stroke-opacity="0.45" stroke-width="1.2"/></g>
+  <circle cx="112" cy="389" r="4.5" fill="#3FA85C"/>
+  <text class="ct" x="126" y="387">PlantUML</text>
+  <text class="cd" x="126" y="401">UML diagrams</text>
+</g>
+<g transform="rotate(-3 366 415)">
+  <g filter="url(#wlsoft)"><rect x="282" y="392" width="168" height="46" rx="12" fill="#FFFFFF" stroke="#4576C8" stroke-opacity="0.45" stroke-width="1.2"/></g>
+  <circle cx="300" cy="415" r="4.5" fill="#4576C8"/>
+  <text class="ct" x="314" y="413">Structurizr / C4</text>
+  <text class="cd" x="314" y="427">software architecture</text>
+</g>
+<g transform="rotate(-2 150 475)">
+  <g filter="url(#wlsoft)"><rect x="66" y="452" width="168" height="46" rx="12" fill="#FFFFFF" stroke="#E0A93B" stroke-opacity="0.5" stroke-width="1.2"/></g>
+  <circle cx="84" cy="475" r="4.5" fill="#E0A93B"/>
+  <text class="ct" x="98" y="473">Backstage</text>
+  <text class="cd" x="98" y="487">service catalogue</text>
+</g>
+<g transform="rotate(3.5 372 505)">
+  <g filter="url(#wlsoft)"><rect x="288" y="482" width="168" height="46" rx="12" fill="#FFFFFF" stroke="#D55342" stroke-opacity="0.45" stroke-width="1.2"/></g>
+  <circle cx="306" cy="505" r="4.5" fill="#D55342"/>
+  <text class="ct" x="320" y="503">LeanIX</text>
+  <text class="cd" x="320" y="517">application portfolio</text>
+</g>
+
+<!-- conversion: the primary path into the graph -->
+<line x1="486" y1="410" x2="710" y2="410" stroke="#1F7E94" stroke-width="2" marker-end="url(#wlar)"/>
+<text class="lbl" x="598" y="398">CONVERT TO RDF</text>
+<text class="lbls" x="598" y="430">native types kept</text>
+
+<!-- one knowledge graph -->
+<g filter="url(#wlsoft)">
+  <rect x="720" y="272" width="420" height="292" rx="16" fill="url(#wldeep)"/>
+  <rect x="720" y="272" width="420" height="292" rx="16" fill="url(#wldeepglow)"/>
+</g>
+<text class="kgt" x="744" y="304">Kept apart, queried together</text>
+<text class="kgs" x="744" y="321">a named graph per model &#183; checked as one</text>
+
+<!-- edges within one source, in its colour -->
+<g stroke-width="1.7" stroke-opacity="0.7" fill="none">
+  <line x1="774" y1="374" x2="820" y2="352" stroke="#2C9BBE"/>
+  <line x1="820" y1="352" x2="834" y2="410" stroke="#2C9BBE"/>
+  <line x1="774" y1="374" x2="834" y2="410" stroke="#2C9BBE"/>
+  <line x1="774" y1="464" x2="818" y2="502" stroke="#3FA85C"/>
+  <line x1="910" y1="350" x2="960" y2="376" stroke="#8A5FD0"/>
+  <line x1="914" y1="506" x2="956" y2="462" stroke="#D55342"/>
+  <line x1="1030" y1="354" x2="1080" y2="384" stroke="#4576C8"/>
+  <line x1="1080" y1="384" x2="1038" y2="424" stroke="#4576C8"/>
+  <line x1="1030" y1="354" x2="1038" y2="424" stroke="#4576C8"/>
+  <line x1="1014" y1="484" x2="1078" y2="502" stroke="#E0A93B"/>
+</g>
+<!-- edges across sources: what one graph adds -->
+<g stroke="#FFFFFF" stroke-width="1.9" stroke-opacity="0.8" fill="none">
+  <line x1="820" y1="352" x2="910" y2="350"/>
+  <line x1="834" y1="410" x2="774" y2="464"/>
+  <line x1="834" y1="410" x2="896" y2="434"/>
+  <line x1="896" y1="434" x2="960" y2="376"/>
+  <line x1="896" y1="434" x2="956" y2="462"/>
+  <line x1="956" y1="462" x2="1014" y2="484"/>
+  <line x1="1014" y1="484" x2="1038" y2="424"/>
+  <line x1="960" y1="376" x2="1030" y2="354"/>
+  <line x1="1080" y1="384" x2="1088" y2="446"/>
+  <line x1="1088" y1="446" x2="1078" y2="502"/>
+  <line x1="818" y1="502" x2="914" y2="506"/>
+</g>
+<!-- nodes, coloured by the source they came from -->
+<g stroke="#FFFFFF" stroke-width="1.4">
+  <circle cx="834" cy="410" r="11" fill="#FFFFFF" fill-opacity="0.16" stroke="none"/>
+  <circle cx="956" cy="462" r="11" fill="#FFFFFF" fill-opacity="0.16" stroke="none"/>
+  <circle cx="1014" cy="484" r="11" fill="#FFFFFF" fill-opacity="0.16" stroke="none"/>
+  <circle cx="774" cy="374" r="5.5" fill="#2C9BBE"/>
+  <circle cx="820" cy="352" r="5.5" fill="#2C9BBE"/>
+  <circle cx="834" cy="410" r="7" fill="#2C9BBE"/>
+  <circle cx="774" cy="464" r="5.5" fill="#3FA85C"/>
+  <circle cx="818" cy="502" r="5.5" fill="#3FA85C"/>
+  <circle cx="910" cy="350" r="5.5" fill="#8A5FD0"/>
+  <circle cx="960" cy="376" r="5.5" fill="#8A5FD0"/>
+  <circle cx="914" cy="506" r="5.5" fill="#D55342"/>
+  <circle cx="956" cy="462" r="7" fill="#D55342"/>
+  <circle cx="1030" cy="354" r="5.5" fill="#4576C8"/>
+  <circle cx="1080" cy="384" r="5.5" fill="#4576C8"/>
+  <circle cx="1038" cy="424" r="5.5" fill="#4576C8"/>
+  <circle cx="1014" cy="484" r="7" fill="#E0A93B"/>
+  <circle cx="1078" cy="502" r="5.5" fill="#E0A93B"/>
+  <circle cx="896" cy="434" r="5.5" fill="#2C9BBE"/>
+  <circle cx="1088" cy="446" r="5.5" fill="#E0A93B"/>
+</g>
+<text class="std" x="930" y="546">RDF &#183; OWL &#183; SKOS &#183; SHACL &#183; SPARQL</text>
+
+<text class="mark" x="600" y="606">META.LINKED.ARCHI</text>
+</svg>

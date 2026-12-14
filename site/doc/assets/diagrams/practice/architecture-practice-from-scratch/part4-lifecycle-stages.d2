@@ -1,0 +1,55 @@
+# title: Part 4 — Artifact Lifecycle Stages
+# desc: Artifact lifecycle state machine from Draft through Review, Approved, and Current to Superseded and Retired, including maintenance triggers and end states.
+
+direction: right
+
+draft: "Draft" {
+  style.fill: "#FEFCBF"
+  style.font-size: 13
+}
+
+review: "Under Review" {
+  style.fill: "#FED7AA"
+  style.font-size: 13
+}
+
+approved: "Approved" {
+  style.fill: "#C6F6D5"
+  style.font-size: 13
+}
+
+current: "Current" {
+  style.fill: "#9AE6B4"
+  style.font-size: 14
+  style.bold: true
+}
+
+needs_review: "Needs Review" {
+  style.fill: "#FED7D7"
+  style.font-size: 13
+}
+
+superseded: "Superseded" {
+  style.fill: "#E2E8F0"
+  style.font-size: 13
+}
+
+retired: "Retired" {
+  style.fill: "#CBD5E0"
+  style.font-size: 13
+}
+
+# Forward flow
+draft -> review: "Submit\n(min. viable met)" {style.font-size: 10}
+review -> approved: "Governance\nsign-off" {style.font-size: 10}
+approved -> current: "Publish" {style.font-size: 10}
+
+# Maintenance triggers
+current -> needs_review: "Review date\nreached or\nevent trigger" {style.font-size: 10; style.stroke: "#D94A4A"; style.stroke-dash: 3}
+needs_review -> current: "Reviewed,\nstill valid" {style.font-size: 10; style.stroke: "#38A169"}
+
+# End states
+current -> superseded: "New version\napproved" {style.font-size: 10; style.stroke: "#718096"}
+current -> retired: "No longer\napplicable" {style.font-size: 10; style.stroke: "#718096"}
+needs_review -> retired: "Obsolete" {style.font-size: 10; style.stroke: "#718096"}
+superseded -> retired: "History\nno longer\nneeded" {style.font-size: 10; style.stroke: "#718096"; style.stroke-dash: 5}

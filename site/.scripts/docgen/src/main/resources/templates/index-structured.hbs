@@ -1,0 +1,298 @@
+        <style>
+            /* Override container for index page — wider to fit sidebar */
+            .container { max-width: 1200px; display: flex; gap: 2rem; }
+            /* Sidebar nav */
+            .sidebar-nav { width: 220px; flex-shrink: 0; position: sticky; top: 1rem; align-self: flex-start; max-height: calc(100vh - 2rem); overflow-y: auto; }
+            .sidebar-nav ul { list-style: none; padding: 0; margin: 0; }
+            .sidebar-nav li { margin-bottom: 0.15rem; }
+            .sidebar-nav a { display: block; padding: 0.3rem 0.6rem; font-size: 0.85rem; color: #555; text-decoration: none; border-radius: 4px; border-left: 3px solid transparent; }
+            .sidebar-nav a:hover { background: #f0f0f0; color: #0d47a1; }
+            .sidebar-nav a.active { background: #e3f2fd; color: #0d47a1; border-left-color: #0d47a1; font-weight: 600; }
+            .sidebar-nav .nav-section { font-weight: 600; font-size: 0.88rem; color: #333; padding: 0.4rem 0.6rem; margin-top: 0.5rem; }
+            .sidebar-nav .nav-sub { padding-left: 1.2rem; font-size: 0.8rem; }
+            .main-content { flex: 1; min-width: 0; }
+            @media (max-width: 800px) {
+                .container { flex-direction: column; }
+                .sidebar-nav { width: 100%; position: static; max-height: none; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+                .sidebar-nav .nav-sub { padding-left: 0; }
+            }
+        </style>
+
+        <!-- Sidebar navigation -->
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <ul>
+                {{#each sections}}
+                <li>
+                    <a href="#section-{{@index}}" class="nav-section" data-section="section-{{@index}}">{{title}}</a>
+                    {{#if subsections}}
+                    <ul>
+                        {{#each subsections}}
+                        <li><a href="#sub-{{@../index}}-{{@index}}" class="nav-sub" data-section="sub-{{@../index}}-{{@index}}">{{title}}</a></li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </li>
+                {{/each}}
+                {{#if otherAssets}}
+                <li><a href="#section-other" class="nav-section" data-section="section-other">Other</a></li>
+                {{/if}}
+            </ul>
+        </nav>
+
+        <!-- Main content -->
+        <div class="main-content">
+
+        {{#if configDescription}}
+        <div class="intro" style="margin-bottom:1.5rem;line-height:1.6;">
+            <p>{{configDescription}}</p>
+        </div>
+        {{/if}}
+
+        <div class="search-box">
+            <input type="text" id="assetSearch" placeholder="Search ontologies, taxonomies, shapes…" autocomplete="off">
+        </div>
+
+        <div class="view-toggle" style="margin-bottom:1.5rem;">
+            <button class="active" onclick="showIndexView('cards')">Cards</button>
+            <button onclick="showIndexView('list')">List</button>
+        </div>
+
+        <!-- Card view -->
+        <div id="idx-cards">
+        {{#each sections}}
+        <div class="section" id="section-{{@index}}">
+            <h2>{{title}}</h2>
+            {{#if description}}<p style="color:#555;margin-bottom:1rem;">{{description}}</p>{{/if}}
+
+            {{#if assets}}
+            <div class="card-grid">
+                {{#each assets}}
+                {{#if found}}
+                <div class="card{{#if featured}} card-featured{{/if}}" style="{{#if featured}}grid-column:1/-1;border-left:4px solid #0d47a1;{{/if}}max-height:160px;overflow:hidden;transition:max-height 0.3s ease;" onclick="this.style.maxHeight=this.style.maxHeight==='160px'?'none':'160px'">
+                    {{#if typeBadge}}<span class="tag" style="float:right;">{{typeBadge}}</span>{{/if}}
+                    <h3><a href="{{namespace}}" onclick="event.stopPropagation()">{{assetTitle}}</a></h3>
+                    <div class="ns">{{namespace}}</div>
+                    {{#if assetDescription}}<div class="desc" style="margin-top:0.3rem;">{{assetDescription}}</div>{{/if}}
+                    {{#if version}}<span class="header-badge" style="background:#e3f2fd;color:#0d47a1;font-size:0.72rem;">v{{version}}</span>{{/if}}
+                </div>
+                {{else}}
+                <div class="card" style="opacity:0.5;">
+                    <h3 style="color:#999;">{{namespace}}</h3>
+                    <div class="ns" style="color:#ccc;">Not yet generated</div>
+                </div>
+                {{/if}}
+                {{/each}}
+            </div>
+            {{/if}}
+
+            {{#if subsections}}
+            {{#each subsections}}
+            <details class="subsection" id="sub-{{@../index}}-{{@index}}" {{#if @first}}open{{/if}}>
+                <summary style="cursor:pointer;font-size:1rem;font-weight:600;color:#333;padding:0.6rem 0;">
+                    {{title}}
+                    {{#if suite}}<a href="{{suite}}" onclick="event.stopPropagation()" style="font-size:0.82rem;font-weight:normal;margin-left:0.5rem;">Metamodel →</a>{{/if}}
+                </summary>
+                <div class="card-grid" style="margin-top:0.5rem;">
+                    {{#each assets}}
+                    {{#if found}}
+                    <div class="card{{#if featured}} card-featured{{/if}}" style="{{#if featured}}grid-column:1/-1;border-left:4px solid #0d47a1;{{/if}}max-height:160px;overflow:hidden;transition:max-height 0.3s ease;" onclick="this.style.maxHeight=this.style.maxHeight==='160px'?'none':'160px'">
+                        {{#if typeBadge}}<span class="tag" style="float:right;">{{typeBadge}}</span>{{/if}}
+                        <h3><a href="{{namespace}}" onclick="event.stopPropagation()">{{assetTitle}}</a></h3>
+                        <div class="ns">{{namespace}}</div>
+                        {{#if assetDescription}}<div class="desc" style="margin-top:0.3rem;">{{assetDescription}}</div>{{/if}}
+                        {{#if version}}<span class="header-badge" style="background:#e3f2fd;color:#0d47a1;font-size:0.72rem;">v{{version}}</span>{{/if}}
+                    </div>
+                    {{else}}
+                    <div class="card" style="opacity:0.5;">
+                        <h3 style="color:#999;">{{namespace}}</h3>
+                        <div class="ns" style="color:#ccc;">Not yet generated</div>
+                    </div>
+                    {{/if}}
+                    {{/each}}
+                </div>
+            </details>
+            {{/each}}
+            {{/if}}
+        </div>
+        {{/each}}
+
+        {{#if otherAssets}}
+        <div class="section" id="section-other">
+            <h2>Other</h2>
+            <p style="color:#555;margin-bottom:1rem;">Assets not listed in the index configuration</p>
+            <div class="card-grid">
+                {{#each otherAssets}}
+                <div class="card" style="max-height:160px;overflow:hidden;transition:max-height 0.3s ease;" onclick="this.style.maxHeight=this.style.maxHeight==='160px'?'none':'160px'">
+                    {{#if typeBadge}}<span class="tag" style="float:right;">{{typeBadge}}</span>{{/if}}
+                    <h3><a href="{{namespace}}" onclick="event.stopPropagation()">{{assetTitle}}</a></h3>
+                    <div class="ns">{{namespace}}</div>
+                    {{#if assetDescription}}<div class="desc" style="margin-top:0.3rem;">{{assetDescription}}</div>{{/if}}
+                </div>
+                {{/each}}
+            </div>
+        </div>
+        {{/if}}
+        </div>
+
+        <!-- List view -->
+        <div id="idx-list" style="display:none;">
+        {{#each sections}}
+        <div class="section">
+            <h2>{{title}}</h2>
+            {{#if assets}}
+            <table class="constraints">
+                <tr><th>Asset</th><th>Type</th><th>Description</th><th>IRI</th></tr>
+                {{#each assets}}
+                <tr{{#unless found}} style="opacity:0.5;"{{/unless}}>
+                    <td>{{#if found}}<a href="{{namespace}}">{{assetTitle}}</a>{{else}}{{namespace}}{{/if}}</td>
+                    <td>{{typeBadge}}</td>
+                    <td style="font-size:0.82rem;color:#555;">{{assetDescription}}</td>
+                    <td style="font-family:monospace;font-size:0.78rem;color:#777;">{{namespace}}</td>
+                </tr>
+                {{/each}}
+            </table>
+            {{/if}}
+            {{#if subsections}}
+            {{#each subsections}}
+            <h3 style="margin-top:0.8rem;">{{title}}</h3>
+            <table class="constraints">
+                <tr><th>Asset</th><th>Type</th><th>Description</th><th>IRI</th></tr>
+                {{#each assets}}
+                <tr{{#unless found}} style="opacity:0.5;"{{/unless}}>
+                    <td>{{#if found}}<a href="{{namespace}}">{{assetTitle}}</a>{{else}}{{namespace}}{{/if}}</td>
+                    <td>{{typeBadge}}</td>
+                    <td style="font-size:0.82rem;color:#555;">{{assetDescription}}</td>
+                    <td style="font-family:monospace;font-size:0.78rem;color:#777;">{{namespace}}</td>
+                </tr>
+                {{/each}}
+            </table>
+            {{/each}}
+            {{/if}}
+        </div>
+        {{/each}}
+
+        {{#if otherAssets}}
+        <div class="section">
+            <h2>Other</h2>
+            <table class="constraints">
+                <tr><th>Asset</th><th>Type</th><th>Description</th><th>IRI</th></tr>
+                {{#each otherAssets}}
+                <tr>
+                    <td><a href="{{namespace}}">{{assetTitle}}</a></td>
+                    <td>{{typeBadge}}</td>
+                    <td style="font-size:0.82rem;color:#555;">{{assetDescription}}</td>
+                    <td style="font-family:monospace;font-size:0.78rem;color:#777;">{{namespace}}</td>
+                </tr>
+                {{/each}}
+            </table>
+        </div>
+        {{/if}}
+        </div>
+
+        </div><!-- /main-content -->
+
+        <script>
+        // View toggle
+        function showIndexView(view) {
+            document.getElementById('idx-cards').style.display = view === 'cards' ? 'block' : 'none';
+            document.getElementById('idx-list').style.display = view === 'list' ? 'block' : 'none';
+            document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Auto-open subsection when navigating via anchor
+        if (location.hash) {
+            const el = document.querySelector(location.hash);
+            if (el && el.tagName === 'DETAILS') el.open = true;
+        }
+
+        // Scroll-spy: highlight the sidebar link for the currently visible section
+        const navLinks = document.querySelectorAll('.sidebar-nav a[data-section]');
+        const sections = [];
+        navLinks.forEach(link => {
+            const target = document.getElementById(link.dataset.section);
+            if (target) sections.push({ link, target });
+        });
+
+        function updateActiveNav() {
+            let current = null;
+            const scrollY = window.scrollY + 120; // offset for header
+            for (const { link, target } of sections) {
+                if (target.offsetTop <= scrollY) current = link;
+            }
+            navLinks.forEach(l => l.classList.remove('active'));
+            if (current) current.classList.add('active');
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        // Smooth scroll + open details on nav click
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const target = document.getElementById(link.dataset.section);
+                if (target) {
+                    if (target.tagName === 'DETAILS') target.open = true;
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Client-side search
+        (function() {
+            var searchInput = document.getElementById('assetSearch');
+            if (!searchInput) return;
+
+            searchInput.addEventListener('input', function() {
+                var term = this.value.toLowerCase().trim();
+
+                // Filter cards in both top-level and subsection grids
+                document.querySelectorAll('#idx-cards .card').forEach(function(card) {
+                    if (!term) {
+                        card.style.display = '';
+                    } else {
+                        var text = card.textContent.toLowerCase();
+                        card.style.display = text.includes(term) ? '' : 'none';
+                    }
+                });
+
+                // Filter table rows (skip header rows)
+                document.querySelectorAll('#idx-list table.constraints tr').forEach(function(row) {
+                    if (row.querySelector('th')) return;
+                    if (!term) {
+                        row.style.display = '';
+                    } else {
+                        var text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(term) ? '' : 'none';
+                    }
+                });
+
+                // Show/hide subsections based on whether they have visible cards
+                document.querySelectorAll('#idx-cards details.subsection').forEach(function(details) {
+                    var cards = details.querySelectorAll('.card');
+                    var anyVisible = false;
+                    cards.forEach(function(c) { if (c.style.display !== 'none') anyVisible = true; });
+                    details.style.display = (cards.length === 0 || anyVisible) ? '' : 'none';
+                    // Auto-open subsections with matches when searching
+                    if (term && anyVisible) details.open = true;
+                });
+
+                // Hide empty sections (card view)
+                document.querySelectorAll('#idx-cards .section').forEach(function(section) {
+                    var cards = section.querySelectorAll('.card');
+                    var anyVisible = false;
+                    cards.forEach(function(c) { if (c.style.display !== 'none') anyVisible = true; });
+                    section.style.display = (cards.length === 0 || anyVisible) ? '' : 'none';
+                });
+
+                // Hide empty sections (list view)
+                document.querySelectorAll('#idx-list .section').forEach(function(section) {
+                    var rows = section.querySelectorAll('table.constraints tr:not(:first-child)');
+                    var anyVisible = false;
+                    rows.forEach(function(r) { if (r.style.display !== 'none') anyVisible = true; });
+                    section.style.display = (rows.length === 0 || anyVisible) ? '' : 'none';
+                });
+            });
+        })();
+        </script>

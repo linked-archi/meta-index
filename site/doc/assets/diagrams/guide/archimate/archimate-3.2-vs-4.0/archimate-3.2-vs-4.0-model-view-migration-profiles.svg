@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     role="img" aria-label="Migration Option 2 — Conversion with Profiles" viewBox="0 0 470 205" width="470" height="205">
+<title>Migration Option 2 — Conversion with Profiles</title>
+<style>
+  .node-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; text-anchor: middle; fill: #333; }
+  .rel-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; text-anchor: middle; fill: #555; font-style: italic; }
+</style>
+<defs>
+  <marker id="arrow-closed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+    <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+  </marker>
+  <marker id="arrow-open" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+    <polyline points="0 0, 8 3, 0 6" fill="none" stroke="#333" stroke-width="1"/>
+  </marker>
+  <marker id="arrow-hollow" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto">
+    <polygon points="0 0, 10 4, 0 8" fill="#fff" stroke="#333" stroke-width="1"/>
+  </marker>
+  <marker id="circle-source" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+    <circle cx="4" cy="4" r="3" fill="#333"/>
+  </marker>
+  <marker id="diamond-hollow" markerWidth="16" markerHeight="10" refX="1" refY="5" orient="auto">
+    <polygon points="1 5, 8 1, 15 5, 8 9" fill="#fff" stroke="#333" stroke-width="1"/>
+  </marker>
+  <marker id="diamond-filled" markerWidth="16" markerHeight="10" refX="1" refY="5" orient="auto">
+    <polygon points="1 5, 8 1, 15 5, 8 9" fill="#333" stroke="#333" stroke-width="1"/>
+  </marker>
+</defs>
+<rect width="470" height="205" fill="#ffffff"/>
+
+<image x="20.0" y="20.0" width="140.0" height="55.0" href="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMzAiIGhlaWdodD0iNjAiCiAgICAgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CiAgICA8cmVjdCB3aWR0aD0nMTMwLjBweCcgc3Ryb2tlLXdpZHRoPScxLjAnIGZpbGw9JyNGRkZGQjUnIHN0cm9rZT0ncmdiKDUxLCA1MSwgNTEpJyBsb29rPSdhbGxJbk9uZScKICAgICAgICAgIGhlaWdodD0nNjAuMHB4Jy8+CiAgICA8ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxMDkuMCw0LjApJz4KICAgICAgICA8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgaGVpZ2h0PSIxNi4wIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiB3aWR0aD0iMTYuMCI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik04MCw2MC41Yy0xNS4zMDIsMC0yNy43NS0xMi40NDktMjcuNzUtMjcuNzVTNjQuNjk4LDUsODAsNXMyNy43NSwxMi40NDksMjcuNzUsMjcuNzUgICAgIFM5NS4zMDIsNjAuNSw4MCw2MC41eiIKICAgICAgICAgICAgICAgICAgZmlsbD0iI2ZmZmZhZiIgbG9vaz0iYmFja2dyb3VuZCIvPgogICAgICAgICAgICA8cGF0aCBkPSJNODAsMTBjMTIuNTQ0LDAsMjIuNzUsMTAuMjA2LDIyLjc1LDIyLjc1UzkyLjU0NCw1NS41LDgwLDU1LjVTNTcuMjUsNDUuMjk0LDU3LjI1LDMyLjc1UzY3LjQ1NiwxMCw4MCwxMCBNODAsMCAgICAgQzYxLjkxMywwLDQ3LjI1LDE0LjY2Myw0Ny4yNSwzMi43NVM2MS45MTMsNjUuNSw4MCw2NS41czMyLjc1LTE0LjY2MywzMi43NS0zMi43NVM5OC4wODcsMCw4MCwwTDgwLDB6IgogICAgICAgICAgICAgICAgICBmaWxsPSIjMzMzMzMzIiBsb29rPSJib3JkZXIiIHN0cm9rZT0ibm9uZSIvPgogICAgICAgICAgICA8bGluZSBmaWxsPSJub25lIiBsb29rPSJib3JkZXIiIHN0cm9rZT0iIzMzMzMzMyIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2Utd2lkdGg9IjEwIiB4MT0iODAiIHgyPSI4MCIKICAgICAgICAgICAgICAgICAgeTE9IjU5Ljc1IiB5Mj0iMTEzLjc5Ii8+CiAgICAgICAgICAgIDxsaW5lIGZpbGw9Im5vbmUiIGxvb2s9ImJvcmRlciIgc3Ryb2tlPSIjMzMzMzMzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS13aWR0aD0iMTAiIHgxPSIzOC4wNjkiCiAgICAgICAgICAgICAgICAgIHgyPSIxMjEuOTMxIiB5MT0iODAuMDM3IiB5Mj0iODAuMDM3Ii8+CiAgICAgICAgICAgIDxsaW5lIGZpbGw9Im5vbmUiIGxvb2s9ImJvcmRlciIgc3Ryb2tlPSIjMzMzMzMzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS13aWR0aD0iMTAiIHgxPSI4MC4wMDUiCiAgICAgICAgICAgICAgICAgIHgyPSI1My4wNTYiIHkxPSIxMDkuNDI0IiB5Mj0iMTYzIi8+CiAgICAgICAgICAgIDxsaW5lIGZpbGw9Im5vbmUiIGxvb2s9ImJvcmRlciIgc3Ryb2tlPSIjMzMzMzMzIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS13aWR0aD0iMTAiIHgxPSI3OS44MTUiCiAgICAgICAgICAgICAgICAgIHgyPSIxMDYuNzY1IiB5MT0iMTA5LjQyNCIgeTI9IjE2MyIvPgogICAgICAgIDwvc3ZnPgogICAgPC9nPgoKPC9zdmc+" preserveAspectRatio="none"/>
+<text x="90.0" y="51.5" class="node-label">Business Actor</text>
+<image x="20.0" y="110.0" width="140.0" height="55.0" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI2MCI+CgogICAgPHJlY3QgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTMwLjBweCIgc3Ryb2tlLXdpZHRoPSIxLjAiIGZpbGw9IiNBRkZGRkYiCiAgICAgICAgICBzdHJva2U9InJnYig1MSwgNTEsIDUxKSIgbG9vaz0iYWxsSW5PbmUiIGhlaWdodD0iNjAuMHB4Ii8+CiAgICA8ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwOS4wLDQuMCkiPgogICAgICAgIDxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBoZWlnaHQ9IjE2LjAiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDE2MCAxNjAiIHdpZHRoPSIxNi4wIj4KICAgICAgICAgICAgPHJlY3QgZmlsbD0iI2FmZmZmZiIgaGVpZ2h0PSI4OC45ODgiIGxvb2s9ImJhY2tncm91bmQiIHdpZHRoPSIxMzAuNDM3IiB4PSIyNC41NjMiIHk9IjM1LjQ1OSIvPgogICAgICAgICAgICA8cGF0aCBkPSJNMTUwLDQwLjQ1OXY3OC45ODhIMjkuNTY0VjQwLjQ1OUgxNTAgTTE2MCwzMC40NTlIMTkuNTY0djk4Ljk4OEgxNjBWMzAuNDU5TDE2MCwzMC40NTl6IgogICAgICAgICAgICAgICAgICBmaWxsPSIjMzMzMzMzIiBsb29rPSJib3JkZXIiIHN0cm9rZT0ibm9uZSIvPgogICAgICAgICAgICA8cmVjdCBmaWxsPSIjYWZmZmZmIiBoZWlnaHQ9IjE1LjY4NCIgbG9vaz0iYmFja2dyb3VuZCIgd2lkdGg9IjM3Ljc4OCIgeD0iNSIgeT0iNTMuMTIiLz4KICAgICAgICAgICAgPHBhdGggZD0iTTM3Ljc4OCw1OC4xMnY1LjY4NEgxMFY1OC4xMkgzNy43ODggTTQ3Ljc4OCw0OC4xMkgwdjI1LjY4NGg0Ny43ODhWNDguMTJMNDcuNzg4LDQ4LjEyeiIKICAgICAgICAgICAgICAgICAgZmlsbD0iIzMzMzMzMyIgbG9vaz0iYm9yZGVyIiBzdHJva2U9Im5vbmUiLz4KICAgICAgICAgICAgPHJlY3QgZmlsbD0iI2FmZmZmZiIgaGVpZ2h0PSIxNS42ODQiIGxvb2s9ImJhY2tncm91bmQiIHdpZHRoPSIzNy43ODgiIHg9IjUiIHk9IjkxLjEwMyIvPgogICAgICAgICAgICA8cGF0aCBkPSJNMzcuNzg4LDk2LjEwMnY1LjY4NEgxMHYtNS42ODRIMzcuNzg4IE00Ny43ODgsODYuMTAySDB2MjUuNjg0aDQ3Ljc4OFY4Ni4xMDJMNDcuNzg4LDg2LjEwMnoiCiAgICAgICAgICAgICAgICAgIGZpbGw9IiMzMzMzMzMiIGxvb2s9ImJvcmRlciIgc3Ryb2tlPSJub25lIi8+CiAgICAgICAgPC9zdmc+CiAgICA8L2c+Cjwvc3ZnPg==" preserveAspectRatio="none"/>
+<text x="90.0" y="141.5" class="node-label">Application Component</text>
+<image x="260.0" y="20.0" width="170.0" height="55.0" href="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMzAiIGhlaWdodD0iNjAiCiAgICAgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CgogICAgPHJlY3Qgcng9JzEwLjAnIHJ5PScxMC4wJyB3aWR0aD0nMTMwLjBweCcgc3Ryb2tlLXdpZHRoPScxLjAnIGZpbGw9JyNFNURGRDMnIHN0cm9rZT0ncmdiKDUxLCA1MSwgNTEpJwogICAgICAgICAgbG9vaz0nYWxsSW5PbmUnIGhlaWdodD0nNjAuMHB4Jy8+CiAgICA8ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxMDkuMCw0LjApJz4KICAgICAgICA8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgaGVpZ2h0PSIxNi4wIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiB3aWR0aD0iMTYuMCI+CiAgICAgICAgICAgIDxwb2x5Z29uIGZpbGw9IiNlNWRmZDMiIGxvb2s9ImJhY2tncm91bmQiCiAgICAgICAgICAgICAgICAgICAgIHBvaW50cz0iODUsMTEzLjgwNSA1LDExMy44MDUgNSw1MS4wNzEgODUsNTEuMDcxIDg1LDEyLjMzMiAxNTIuOTI4LDgyLjMzMSA4NSwxNDguMTg4ICAiLz4KICAgICAgICAgICAgPHBhdGggZD0iTTkwLDI0LjY2NGw1NS44NTYsNTcuNTU5TDkwLDEzNi4zNzZ2LTE3LjU3MnYtMTBIODBIMTBWNTYuMDcyaDcwaDEwdi0xMFYyNC42NjQgTTgwLDB2NDYuMDcySDB2NzIuNzMzaDgwVjE2MGw4MC03Ny41NjIgICBMODAsMEw4MCwweiIKICAgICAgICAgICAgICAgICAgZmlsbD0iIzMzMzMzMyIgbG9vaz0iYm9yZGVyIiBzdHJva2U9Im5vbmUiLz4KICAgICAgICA8L3N2Zz4KICAgIDwvZz4KCjwvc3ZnPg==" preserveAspectRatio="none"/>
+<text x="345.0" y="51.5" class="node-label">≪Business≫ Process</text>
+<image x="260.0" y="110.0" width="170.0" height="55.0" href="data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSIxMzAiIGhlaWdodD0iNjAiCiAgICAgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CgogICAgPHJlY3Qgcng9JzEwLjAnIHJ5PScxMC4wJyB3aWR0aD0nMTMwLjBweCcgc3Ryb2tlLXdpZHRoPScxLjAnIGZpbGw9JyNFNURGRDMnIHN0cm9rZT0ncmdiKDUxLCA1MSwgNTEpJwogICAgICAgICAgbG9vaz0nYWxsSW5PbmUnIGhlaWdodD0nNjAuMHB4Jy8+CiAgICA8ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxMDkuMCw0LjApJz4KICAgICAgICA8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgaGVpZ2h0PSIxNi4wIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiB3aWR0aD0iMTYuMCI+CiAgICAgICAgICAgIDxwb2x5Z29uIGZpbGw9IiNlNWRmZDMiIGxvb2s9ImJhY2tncm91bmQiCiAgICAgICAgICAgICAgICAgICAgIHBvaW50cz0iODUsMTEzLjgwNSA1LDExMy44MDUgNSw1MS4wNzEgODUsNTEuMDcxIDg1LDEyLjMzMiAxNTIuOTI4LDgyLjMzMSA4NSwxNDguMTg4ICAiLz4KICAgICAgICAgICAgPHBhdGggZD0iTTkwLDI0LjY2NGw1NS44NTYsNTcuNTU5TDkwLDEzNi4zNzZ2LTE3LjU3MnYtMTBIODBIMTBWNTYuMDcyaDcwaDEwdi0xMFYyNC42NjQgTTgwLDB2NDYuMDcySDB2NzIuNzMzaDgwVjE2MGw4MC03Ny41NjIgICBMODAsMEw4MCwweiIKICAgICAgICAgICAgICAgICAgZmlsbD0iIzMzMzMzMyIgbG9vaz0iYm9yZGVyIiBzdHJva2U9Im5vbmUiLz4KICAgICAgICA8L3N2Zz4KICAgIDwvZz4KCjwvc3ZnPg==" preserveAspectRatio="none"/>
+<text x="345.0" y="141.5" class="node-label">≪Application≫ Process</text>
+<line x1="162.0" y1="47.5" x2="258.0" y2="47.5" stroke="#333" stroke-width="1.2" marker-end="url(#arrow-closed)"/>
+<circle cx="162.0" cy="47.5" r="4" fill="#333"/>
+<text x="210.0" y="42.5" class="rel-label">assignment</text>
+<line x1="162.0" y1="137.5" x2="258.0" y2="137.5" stroke="#333" stroke-width="1.2" marker-end="url(#arrow-closed)"/>
+<circle cx="162.0" cy="137.5" r="4" fill="#333"/>
+<text x="210.0" y="132.5" class="rel-label">assignment</text>
+<line x1="345.0" y1="108.0" x2="345.0" y2="77.0" stroke="#333" stroke-width="1.2" marker-end="url(#arrow-hollow)"/>
+<text x="345.0" y="87.5" class="rel-label">specialization</text>
+</svg>

@@ -1,0 +1,66 @@
+# title: How Linked.Archi Works — From Existing Tools to One Knowledge Graph
+# desc: Architecture pipeline showing how models from existing tools (ArchiMate exchange XML, BPMN 2.0 XML, PlantUML, Structurizr / C4, Backstage, LeanIX exports) are converted into RDF and become one knowledge graph that is classified with SKOS, validated and derived with SHACL and asked with SPARQL, producing cross-domain queries, answers with evidence through agent skills, model questions published as data, and SHACL governance reports in CI.
+
+sources: "Your Existing Tools" {
+  style: {
+    fill: "#fce4ec"
+    stroke: "#c62828"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+
+  grid-rows: 2
+  grid-columns: 3
+  grid-gap: 4
+
+  S1: "ArchiMate\nexchange XML" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  S2: "Processes\nBPMN 2.0 XML" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  S3: "Diagrams\nPlantUML" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  S4: "Software architecture\nStructurizr / C4" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  S5: "Service catalogue\nBackstage" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  S6: "Portfolio\nLeanIX export" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+}
+
+linked_archi: "Linked.Archi" {
+  style: {
+    fill: "#e0f2f1"
+    stroke: "#00897b"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+
+  grid-rows: 2
+  grid-columns: 3
+  grid-gap: 8
+
+  CONVERT: "Convert\ninto RDF" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  GRAPH: "Knowledge graph\na named graph per model" {style.fill: "#b2dfdb"; style.border-radius: 5; style.font-size: 14; style.bold: true}
+  CLASSIFY: "Classify\nSKOS taxonomies" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  VALIDATE: "Validate\nSHACL shapes" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  DERIVE: "Derive\nSHACL rules" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  ASK: "Ask\nSPARQL · model questions" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+outputs: "What You Get" {
+  style: {
+    fill: "#e3f2fd"
+    stroke: "#1565c0"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+
+  grid-rows: 2
+  grid-columns: 2
+  grid-gap: 8
+
+  O1: "🔍 Cross-domain queries\nSPARQL" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  O2: "🤖 Answers with evidence\nagent skills" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  O3: "❓ Model questions\npublished as data" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  O4: "✅ Governance reports\nSHACL in CI" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+sources -> linked_archi: convert {style.stroke: "#c62828"; style.stroke-width: 2; style.font-size: 12}
+linked_archi -> outputs: produces {style.stroke: "#1565c0"; style.stroke-width: 2; style.font-size: 12}

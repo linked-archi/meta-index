@@ -1,0 +1,27 @@
+# title: Solution Design — Illustrative Example
+# desc: What a Solution Design (a Design — project-scoped, IT-focused) typically contains: application components, services, data objects, an external system, deployment node, and the technical relationships that make it actionable for a project team.
+
+direction: right
+
+sd: "Solution Design — Checkout Service\nDesign · project-scoped · technical + functional" {
+  style.fill: "#FFFDE7"; style.stroke: "#FBC02D"; style.border-radius: 8; style.font-size: 16; style.bold: true
+
+  storefront: "Web Storefront\n«application component»" { style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14 }
+  checkoutapi: "Checkout API\n«application service»" { style.fill: "#fff8e1"; style.stroke: "#f9a825"; style.border-radius: 5; style.font-size: 14 }
+  checkout: "Checkout Service\n«application component»" { style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14 }
+  payadapter: "Payment Adapter\n«application component»" { style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14 }
+  paygw: "Payment Gateway\n«external system»" { style.fill: "#eceff1"; style.stroke: "#607d8b"; style.border-radius: 5; style.font-size: 14 }
+
+  order: "Order\n«data object»" { style.fill: "#ffffff"; style.stroke: "#9e9e9e"; style.border-radius: 5; style.font-size: 14 }
+  txn: "Payment Transaction\n«data object»" { style.fill: "#ffffff"; style.stroke: "#9e9e9e"; style.border-radius: 5; style.font-size: 14 }
+
+  aks: "AKS Cluster\n«node»" { style.fill: "#e0f2f1"; style.stroke: "#00897b"; style.border-radius: 5; style.font-size: 14 }
+
+  storefront -> checkoutapi: "uses" { style.stroke-width: 2 }
+  checkout -> checkoutapi: "realizes" { style.stroke-width: 2 }
+  checkout -> order: "accesses" { style.stroke-width: 2; style.stroke-dash: 3 }
+  checkout -> payadapter: "calls" { style.stroke-width: 2 }
+  payadapter -> paygw: "flows to" { style.stroke-width: 2 }
+  payadapter -> txn: "accesses" { style.stroke-width: 2; style.stroke-dash: 3 }
+  aks -> checkout: "deploys" { style.stroke-width: 2 }
+}

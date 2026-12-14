@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outlines — ACME Corp Architecture Catalog</title>
+    <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+    <header>
+        <nav><a href="../">← Catalog Home</a></nav>
+        <div class="type-badge" style="background: var(--color-outlines); color: #000">O</div>
+        <h1>Outlines</h1>
+        <p class="meta">Changes · Business-focused · Short-lived · Initiative Delivery</p>
+    </header>
+
+    <main>
+        <section class="description">
+            <p>High-level descriptions of separate IT initiatives understandable to business leaders. Essentially benefit, time, and price tags for proposed initiatives — used to evaluate, approve, and fund them.</p>
+        </section>
+
+        <section class="artifacts">
+            <h2>Artifacts</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Artifact</th>
+                        <th>Status</th>
+                        <th>Owner</th>
+                        <th>Initiative</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Payment Platform Solution Overview</strong></td>
+                        <td><span class="status status-current">Approved</span></td>
+                        <td>Solution Architect (Payments)</td>
+                        <td>Payment Modernization</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="instance-data">
+            <h2>Architecture Decision — Payment Platform</h2>
+            <dl>
+                <dt>Issue</dt>
+                <dd>Legacy payment system cannot support real-time processing</dd>
+                <dt>Status</dt>
+                <dd>Decided (2026-02-15)</dd>
+                <dt>Selected Option</dt>
+                <dd><strong>Option C: Hybrid (Stripe + Internal Ledger)</strong></dd>
+            </dl>
+            <h3 style="font-size: 0.9rem; margin-top: 1rem; margin-bottom: 0.5rem;">Options Evaluated</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Description</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Option A: SaaS (Stripe)</td>
+                        <td>Adopt Stripe as sole processor. Fastest time-to-market, highest per-transaction cost.</td>
+                        <td>Adds: Payment Gateway · Removes: Legacy Payments</td>
+                    </tr>
+                    <tr>
+                        <td>Option B: Build In-House</td>
+                        <td>Build on open-source stack. Lowest per-transaction cost, highest build investment.</td>
+                        <td>Adds: Payment Gateway · Removes: Legacy Payments</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Option C: Hybrid ✓</strong></td>
+                        <td>Stripe for card processing, internal ledger for reconciliation. Balanced cost and control.</td>
+                        <td>Adds: Payment Gateway, Payment Ledger · Removes: Legacy Payments</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="data-source">Source: <a href="../acme-model.ttl"><code>acme-model.ttl</code></a> — modeled using <a href="https://meta.linked.archi/arch-decision#">Architecture Decision ontology</a></p>
+        </section>
+
+        <section class="viewpoints">
+            <h2>Relevant Viewpoints</h2>
+            <table>
+                <thead>
+                    <tr><th>Viewpoint</th><th>Purpose</th><th>Key Question</th><th>Completeness</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Solution Overview</strong></td>
+                        <td>Deciding</td>
+                        <td>"How does this proposed initiative fit into the existing landscape?"</td>
+                        <td><span class="status status-current">Complete</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="governance">
+            <h2>Governance</h2>
+            <dl>
+                <dt>Governed by</dt>
+                <dd>Architecture Review Board (ARB)</dd>
+                <dt>Review cadence</dt>
+                <dd>Per initiative (at initiation gate)</dd>
+                <dt>Approval process</dt>
+                <dd>Solution Architect drafts → ARB reviews → Business Sponsor signs off</dd>
+                <dt>Staleness threshold</dt>
+                <dd>Archived automatically 30 days after initiative closure</dd>
+                <dt>Lifecycle</dt>
+                <dd>Short-lived — active during initiative, archived on delivery or cancellation</dd>
+                <dt>Escalation path</dt>
+                <dd>Solution Architect → ARB → Steering Group</dd>
+            </dl>
+        </section>
+
+        <section class="relationships">
+            <h2>Inter-Type Relationships</h2>
+            <ul>
+                <li>Outlines <strong>provide basis</strong> for → Designs</li>
+                <li>Visions <strong>initiate new</strong> → Outlines</li>
+                <li>Landscapes <strong>provide environment</strong> for → Outlines</li>
+                <li>Standards <strong>provide guidelines</strong> for → Outlines</li>
+                <li>Considerations <strong>influence structure</strong> of → Outlines</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <a href="../">← Back to Catalog</a>
+    </footer>
+</body>
+</html>

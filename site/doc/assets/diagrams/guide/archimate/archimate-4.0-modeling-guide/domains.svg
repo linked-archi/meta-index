@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ArchiMate 4 Elements by Domain — The Hexagonion"
+     viewBox="0 0 600 540" width="600" height="540">
+<title>ArchiMate 4 Elements by Domain — The Hexagonion</title>
+<desc>The seven architecture domains in ArchiMate 4 arranged as concentric hexagonal rings: Motivation at the centre, Strategy around it, then Common, with Business, Application, and Technology around Common, and Implementation and Migration as the outermost ring.</desc>
+<style>
+  .domain-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; text-anchor: middle; fill: #333; font-weight: 600; }
+</style>
+<rect width="600" height="540" fill="#ffffff"/>
+
+<!-- Centre = 300, 270 -->
+<!-- Outer hex (r=250): 50,270 | 175,53 | 425,53 | 550,270 | 425,487 | 175,487 -->
+<!-- Inner boundary of I&M ring (r=200): 100,270 | 200,97 | 400,97 | 500,270 | 400,443 | 200,443 -->
+<!-- Common hex (r=140): 160,270 | 230,149 | 370,149 | 440,270 | 370,391 | 230,391 -->
+
+<!-- Ring 4 (outermost): Implementation & Migration -->
+<polygon points="50,270 175,53 425,53 550,270 425,487 175,487" fill="#FFE0E0" stroke="#333" stroke-width="1.5"/>
+
+<!-- Ring 3: Three domains between I&M inner boundary and Common -->
+<!-- Business: top 2 sides -->
+<polygon points="100,270 200,97 400,97 370,149 230,149 160,270" fill="#FFFFB5" stroke="#333" stroke-width="1.2"/>
+<text x="285" y="125" class="domain-label">Business</text>
+
+<!-- Application: right 2 sides -->
+<polygon points="400,97 500,270 400,443 370,391 440,270 370,149" fill="#AFFFFF" stroke="#333" stroke-width="1.2"/>
+<text x="450" y="230" class="domain-label" transform="rotate(60, 450, 230)">Application</text>
+
+<!-- Technology: bottom-left 2 sides -->
+<polygon points="400,443 200,443 100,270 160,270 230,391 370,391" fill="#AFFFAF" stroke="#333" stroke-width="1.2"/>
+<text x="300" y="420" class="domain-label">Technology</text>
+
+<!-- I&M label — visible in the outer strip -->
+<text x="300" y="480" class="domain-label">Implementation &amp; Migration</text>
+
+<!-- Ring 2: Common Domain -->
+<polygon points="160,270 230,149 370,149 440,270 370,391 230,391" fill="#E5DFD3" stroke="#333" stroke-width="1.5"/>
+<text x="300" y="385" class="domain-label">Common</text>
+
+<!-- Ring 1: Strategy — r=95 -->
+<polygon points="205,270 253,187 347,187 395,270 347,353 253,353" fill="#F5DEAA" stroke="#333" stroke-width="1.5"/>
+<text x="300" y="347" class="domain-label">Strategy</text>
+
+<!-- Centre: Motivation — r=55 -->
+<polygon points="245,270 273,222 327,222 355,270 327,318 273,318" fill="#CBCBFF" stroke="#333" stroke-width="1.8"/>
+<text x="300" y="274" class="domain-label">Motivation</text>
+
+</svg>

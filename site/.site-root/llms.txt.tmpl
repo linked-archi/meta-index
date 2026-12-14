@@ -1,0 +1,44 @@
+# Linked.Archi — Semantic Assets for Enterprise Architecture
+
+> Ontologies, metamodels, taxonomies, and SHACL shapes for building architectural knowledge graphs.
+
+This site publishes RDF vocabularies (OWL/SHACL/SKOS) with full HTTP content negotiation.
+All namespace URIs are dereferenceable — request `text/turtle`, `application/ld+json`,
+`application/rdf+xml`, or `application/n-triples` via the Accept header.
+
+## Disclaimer
+
+Linked.Archi is an independent, unofficial project. It is NOT affiliated with, endorsed by,
+or produced by The Open Group, OMG, ISO, Spotify, SAP, or any other standards body or vendor.
+Trademarked names (ArchiMate, TOGAF, BPMN, UML, Backstage, LeanIX, etc.) are property of
+their respective owners. The ontologies here are interpretive formalizations of published
+specifications — they represent one possible OWL/SHACL encoding, not an authoritative
+normative definition. Always refer to the original specifications for definitive semantics.
+
+## Key Entry Points
+
+- [Ontology Catalog](https://meta.linked.archi/): Interactive index of all semantic assets
+- [Documentation](https://meta.linked.archi/docs/): Guides, design decisions, and quick start
+- [Full LLM Map](https://meta.linked.archi/llms-full.txt): Complete resource listing with descriptions
+
+## Canonical Namespaces and Current Versions
+
+{{NAMESPACE_TABLE}}
+
+Turtle is the canonical serialization. All source files are authored in Turtle.
+
+## Published Ontologies
+
+{{ONTOLOGY_LIST}}
+
+## Namespace Convention
+
+All ontologies use `https://meta.linked.archi/` as the base namespace.
+Append `#` for hash-namespace ontologies (e.g., `https://meta.linked.archi/core#`).
+
+## How to Use
+
+1. Dereference any namespace URI with an RDF-aware client (e.g., `curl -H "Accept: text/turtle" https://meta.linked.archi/core`)
+2. Browse the [Ontology Catalog](https://meta.linked.archi/) for interactive HTML documentation
+3. Read the [Quick Start Guide](https://meta.linked.archi/docs/guide/quick-start/) for authoring models
+4. Use SHACL shapes for validation (every metamodel ships with constraint shapes)

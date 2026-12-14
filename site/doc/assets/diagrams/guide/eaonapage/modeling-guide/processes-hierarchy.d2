@@ -1,0 +1,15 @@
+# title: EA Process Class Hierarchy
+# desc: The three EA on a Page processes — Strategic Planning, Technology Optimization, and Initiative Delivery — as specialisations of eaop:EAProcess under ap:ArchitectureProcess.
+
+direction: down
+
+ap: "ap:ArchitectureProcess" { style.fill: "#EDF2F7"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 15 }
+ep: "eaop:EAProcess" { style.fill: "#4A90D9"; style.font-color: "#ffffff"; style.border-radius: 8; style.font-size: 15 }
+sp: "eaop:StrategicPlanning" { style.fill: "#EDF2F7"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 14 }
+to: "eaop:TechnologyOptimization" { style.fill: "#EDF2F7"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 14 }
+id: "eaop:InitiativeDelivery" { style.fill: "#EDF2F7"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 14 }
+
+ap -> ep { style.stroke-width: 2 }
+ep -> sp { style.stroke-width: 2 }
+ep -> to { style.stroke-width: 2 }
+ep -> id { style.stroke-width: 2 }

@@ -1,0 +1,58 @@
+# title: Federation vs Collapse
+# desc: Two approaches to unifying heterogeneous architecture vocabularies — collapsing into one vocabulary (lossy) versus federating via a canonical superclass layer (lossless).
+
+direction: down
+
+collapse: "Collapse" {
+  style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 2
+  grid-columns: 1
+  grid-gap: 12
+
+  sources: "Native types discarded" {
+    style: {fill: "#ffffff"; border-radius: 5; font-size: 14}
+    grid-rows: 1
+    grid-columns: 3
+    grid-gap: 8
+
+    am: "am4:ApplicationComponent" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14; style.stroke-dash: 3}
+    bs: "bs:Component" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14; style.stroke-dash: 3}
+    c4: "c4:Container" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14; style.stroke-dash: 3}
+  }
+
+  single: "generic:Application" {
+    style: {fill: "#ffffff"; border-radius: 5; font-size: 14}
+  }
+
+  sources -> single: "lossy conversion" {style.stroke-width: 2; style.stroke-dash: 3}
+}
+
+federate: "Federate (Linked.Archi)" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 3
+  grid-columns: 1
+  grid-gap: 12
+
+  canonical: "ex-org:Application" {
+    style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 5; font-size: 14; bold: true}
+  }
+
+  native: "Native types preserved" {
+    style: {fill: "#ffffff"; border-radius: 5; font-size: 14}
+    grid-rows: 1
+    grid-columns: 3
+    grid-gap: 8
+
+    am: "am4:ApplicationComponent" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+    bs: "bs:Component" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+    c4: "c4:Container" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  }
+
+  note: "rdfs:subClassOf" {
+    style: {fill: "#ffffff"; border-radius: 5; font-size: 14; font-color: "#1565c0"}
+  }
+
+  native -> canonical: "subsumption" {style.stroke-width: 2}
+}

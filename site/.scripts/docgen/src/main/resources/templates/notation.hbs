@@ -1,0 +1,68 @@
+        {{#each notationSets}}
+        <div class="section">
+            <h2>{{label}}</h2>
+            {{#if definition}}<p>{{definition}}</p>{{/if}}
+            <p class="notation-meta"><code>{{uri}}</code></p>
+        </div>
+        {{/each}}
+
+        <p class="guide-link">📖 See the <a href="{{guideUrl}}" target="_blank" rel="noopener">Visual Notation Guide</a> for rendering rules and usage.</p>
+
+        {{#if hasElementNotations}}
+        <div class="section">
+            <h2>Element Notations <span class="count-badge">{{elementCount}}</span></h2>
+            <p>Visual appearance definitions for model elements — shape, fill color, icon, and default dimensions.</p>
+            {{#each elementGroups}}
+            <details class="notation-color-group" open>
+                <summary class="color-group-header">{{#if hasFillColor}}<span class="color-swatch" style="background:{{fillColor}};"></span>{{/if}} {{groupLabel}} <span class="count-badge">{{count}}</span></summary>
+                <div class="notation-grid">
+                    {{#each notations}}
+                    <div class="notation-card">
+                        <div class="notation-card-header">
+                            {{#if hasFillColor}}<span class="color-swatch" style="background:{{fillColor}};"></span>{{/if}}
+                            <strong>{{localName}}</strong>
+                        </div>
+                        <div class="notation-card-body">
+                            <div class="notation-target">Target: {{{targetLabel}}}</div>
+                            {{#if hasIconUri}}<div class="notation-prop"><span class="prop-label">Preferred Icon:</span> <a href="{{iconUri}}" target="_blank" rel="noopener" class="icon-link"><img src="{{iconUri}}" alt="preferred notation icon" class="notation-icon-preview" /> {{iconUri}}</a></div>{{/if}}
+                            {{#if hasAltIconUris}}{{#each altIconUris}}<div class="notation-prop"><span class="prop-label">Alternative Icon:</span> <a href="{{uri}}" target="_blank" rel="noopener" class="icon-link"><img src="{{uri}}" alt="alternative notation icon" class="notation-icon-preview" /> {{uri}}</a></div>{{/each}}{{/if}}
+                            {{#if shapeType}}<div class="notation-prop"><span class="prop-label">Shape:</span> {{shapeType}}</div>{{/if}}
+                            {{#if fillColor}}<div class="notation-prop"><span class="prop-label">Fill:</span> <code>{{fillColor}}</code></div>{{/if}}
+                            {{#if lineColor}}<div class="notation-prop"><span class="prop-label">Line:</span> <code>{{lineColor}}</code></div>{{/if}}
+                            {{#if renderingMode}}<div class="notation-prop"><span class="prop-label">Rendering:</span> {{renderingMode}}</div>{{/if}}
+                            {{#if iconPlacement}}<div class="notation-prop"><span class="prop-label">Icon placement:</span> {{iconPlacement}}</div>{{/if}}
+                            {{#if defaultWidth}}<div class="notation-prop"><span class="prop-label">Size:</span> {{defaultWidth}} × {{defaultHeight}}</div>{{/if}}
+                            {{#if iconSymbol}}<div class="notation-prop"><span class="prop-label">Glyph:</span> <a href="{{iconSymbol}}" target="_blank" rel="noopener" class="icon-link">{{iconSymbol}}</a></div>{{/if}}
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+            </details>
+            {{/each}}
+        </div>
+        {{/if}}
+
+        {{#if hasRelationshipNotations}}
+        <div class="section">
+            <h2>Relationship Notations <span class="count-badge">{{relationshipCount}}</span></h2>
+            <p>Line style and endpoint decorations for relationships.</p>
+            <table class="constraints">
+                <tr>
+                    <th>Notation</th>
+                    <th>Relationship</th>
+                    <th>Line Style</th>
+                    <th>Source</th>
+                    <th>Target</th>
+                </tr>
+                {{#each relationshipNotations}}
+                <tr>
+                    <td><code>{{localName}}</code></td>
+                    <td>{{{targetLabel}}}</td>
+                    <td>{{lineStyle}}</td>
+                    <td>{{sourceDecor}}</td>
+                    <td>{{targetDecor}}</td>
+                </tr>
+                {{/each}}
+            </table>
+        </div>
+        {{/if}}

@@ -1,0 +1,334 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am:       <https://meta.linked.archi/archimate3/onto#> .
+@prefix am3mm:    <https://meta.linked.archi/archimate3/metamodel#> .
+@prefix amvp:     <https://meta.linked.archi/archimate3/viewpoints#> .
+@prefix :         <https://meta.linked.archi/examples/nordfreight-3.2-layered#> .
+
+##  Model
+
+:model a arch:Model ;
+    arch:modelConformsToMetamodel am3mm:ArchiMate3.2 ;
+    arch-vis:hideRelLabels true .
+
+##  Elements — Motivation
+
+:shipper a am:Stakeholder ;
+    skos:prefLabel "Shipper"@en .
+
+:goal-efficiency a am:Goal ;
+    skos:prefLabel "Operational Efficiency"@en .
+
+:req-customs a am:Requirement ;
+    skos:prefLabel "EU Customs Compliance"@en .
+
+##  Elements — Strategy
+
+:cap-tracking a am:Capability ;
+    skos:prefLabel "Shipment Tracking"@en .
+
+:cap-booking a am:Capability ;
+    skos:prefLabel "Freight Booking"@en .
+
+:cap-customs a am:Capability ;
+    skos:prefLabel "Customs Clearance"@en .
+
+##  Elements — Business
+
+:bp-booking a am:BusinessProcess ;
+    skos:prefLabel "Booking Process"@en .
+
+:role-freight a am:BusinessRole ;
+    skos:prefLabel "Freight Operations"@en .
+
+:obj-shipment a am:BusinessObject ;
+    skos:prefLabel "Shipment"@en .
+
+##  Elements — Application Services
+
+:svc-booking a am:ApplicationService ;
+    skos:prefLabel "Booking Service"@en .
+
+:svc-tracking a am:BusinessService ;
+    skos:prefLabel "Tracking Service"@en .
+
+##  Elements — Application Functions
+
+:fn-booking a am:ApplicationFunction ;
+    skos:prefLabel "Booking Function"@en .
+
+:fn-tracking a am:ApplicationFunction ;
+    skos:prefLabel "Tracking Function"@en .
+
+:fn-customs a am:ApplicationFunction ;
+    skos:prefLabel "Customs Processing"@en .
+
+##  Elements — Application Components
+
+:tms a am:ApplicationComponent ;
+    skos:prefLabel "Transport Mgmt System"@en .
+
+:portal a am:ApplicationComponent ;
+    skos:prefLabel "Tracking Portal"@en .
+
+:customs-gw a am:ApplicationComponent ;
+    skos:prefLabel "Customs Gateway"@en .
+
+##  Elements — Technology
+
+:azure a am:Node ;
+    skos:prefLabel "Azure North Europe"@en .
+
+:k8s a am:SystemSoftware ;
+    skos:prefLabel "AKS Kubernetes"@en .
+
+##  Elements — Physical
+
+:nordic-hub a am:Facility ;
+    skos:prefLabel "Oslo Logistics Hub"@en .
+
+##  Relationships
+
+:shipper am:influences :goal-efficiency .
+:customs-gw am:realizes :req-customs .
+:bp-booking am:realizes :cap-booking .
+:svc-tracking am:realizes :cap-tracking .
+:fn-customs am:realizes :cap-customs .
+:role-freight am:assignedTo :bp-booking .
+:tms am:assignedTo :fn-booking .
+:fn-booking am:realizes :svc-booking .
+:svc-booking am:serves :role-freight .
+:portal am:assignedTo :fn-tracking .
+:fn-tracking am:realizes :svc-tracking .
+:svc-tracking am:serves :role-freight .
+:customs-gw am:assignedTo :fn-customs .
+:k8s am:serves :tms .
+:azure am:serves :k8s .
+:bp-booking am:accesses :obj-shipment .
+:tms am:flowsTo :customs-gw .
+
+##  Viewpoint — motivation, strategy and the three layers in one diagram, which no viewpoint of
+##  the ArchiMate 3.2 catalogue admits together; declared here, it admits what the view shows
+
+:CrossLayerViewpoint a arch:Viewpoint ;
+    skos:prefLabel "Cross-Layer Viewpoint"@en ;
+    skos:definition "Motivation, strategy and the business, application and technology layers in one diagram: who wants what, the capabilities that answer it, and what realizes them."@en ;
+    arch:includesConcept am:Stakeholder, am:Goal, am:Requirement, am:Capability,
+                         am:BusinessRole, am:BusinessProcess, am:BusinessService, am:BusinessObject,
+                         am:ApplicationComponent, am:ApplicationFunction, am:ApplicationService,
+                         am:Node, am:SystemSoftware, am:Facility ;
+    arch:targetsStakeholder amvp:EnterpriseArchitect ;
+    arch:viewpointFramesConcern amvp:Consistency, amvp:ImpactOfChange ;
+    arch:viewpointHasPurpose amvp:Informing ;
+    arch:viewType arch:Diagram .
+
+##  View
+
+:view-layered a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "NordFreight - Cross-Layer View (3.2)"@en ;
+    arch:viewConformsToViewpoint :CrossLayerViewpoint .
+
+##  Layout — column-based so links flow vertically
+##
+##  Column 1 (x=20):   Booking chain
+##  Column 2 (x=220):  Tracking chain
+##  Column 3 (x=420):  Customs chain
+##  Column 4 (x=580):  Motivation stack
+
+##  Row 1 — Capabilities (y=10)
+
+:n-cap-booking a arch-vis:ArchNode ;
+    arch-vis:archElement :cap-booking ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "10.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-cap-tracking a arch-vis:ArchNode ;
+    arch-vis:archElement :cap-tracking ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "220.0"^^xsd:double ; arch-vis:bounds-y "10.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-cap-customs a arch-vis:ArchNode ;
+    arch-vis:archElement :cap-customs ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "420.0"^^xsd:double ; arch-vis:bounds-y "10.0"^^xsd:double ;
+    arch-vis:bounds-w "130.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Row 2 — Business (y=90)
+
+:n-role a arch-vis:ArchNode ;
+    arch-vis:archElement :role-freight ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "90.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-bp a arch-vis:ArchNode ;
+    arch-vis:archElement :bp-booking ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "220.0"^^xsd:double ; arch-vis:bounds-y "90.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-obj a arch-vis:ArchNode ;
+    arch-vis:archElement :obj-shipment ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "420.0"^^xsd:double ; arch-vis:bounds-y "90.0"^^xsd:double ;
+    arch-vis:bounds-w "110.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Row 3 — Application Services (y=170)
+
+:n-svc-booking a arch-vis:ArchNode ;
+    arch-vis:archElement :svc-booking ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "170.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-svc-tracking a arch-vis:ArchNode ;
+    arch-vis:archElement :svc-tracking ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "220.0"^^xsd:double ; arch-vis:bounds-y "170.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Row 4 — Application Functions (y=250)
+
+:n-fn-booking a arch-vis:ArchNode ;
+    arch-vis:archElement :fn-booking ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "250.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-fn-tracking a arch-vis:ArchNode ;
+    arch-vis:archElement :fn-tracking ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "220.0"^^xsd:double ; arch-vis:bounds-y "250.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-fn-customs a arch-vis:ArchNode ;
+    arch-vis:archElement :fn-customs ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "420.0"^^xsd:double ; arch-vis:bounds-y "250.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Row 5 — Application Components (y=330)
+
+:n-tms a arch-vis:ArchNode ;
+    arch-vis:archElement :tms ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "330.0"^^xsd:double ;
+    arch-vis:bounds-w "170.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-portal a arch-vis:ArchNode ;
+    arch-vis:archElement :portal ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "220.0"^^xsd:double ; arch-vis:bounds-y "330.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-customs a arch-vis:ArchNode ;
+    arch-vis:archElement :customs-gw ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "420.0"^^xsd:double ; arch-vis:bounds-y "330.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Row 6 — Technology (y=410)
+
+:n-azure a arch-vis:ArchNode ;
+    arch-vis:archElement :azure ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "410.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-k8s a arch-vis:ArchNode ;
+    arch-vis:archElement :k8s ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "220.0"^^xsd:double ; arch-vis:bounds-y "410.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Row 7 — Physical (y=490)
+
+:n-hub a arch-vis:ArchNode ;
+    arch-vis:archElement :nordic-hub ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "490.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Motivation column (x=580)
+
+:n-shipper a arch-vis:ArchNode ;
+    arch-vis:archElement :shipper ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "580.0"^^xsd:double ; arch-vis:bounds-y "10.0"^^xsd:double ;
+    arch-vis:bounds-w "120.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-goal a arch-vis:ArchNode ;
+    arch-vis:archElement :goal-efficiency ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "580.0"^^xsd:double ; arch-vis:bounds-y "90.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-req a arch-vis:ArchNode ;
+    arch-vis:archElement :req-customs ; arch-vis:view :view-layered ;
+    arch-vis:bounds-x "580.0"^^xsd:double ; arch-vis:bounds-y "170.0"^^xsd:double ;
+    arch-vis:bounds-w "170.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Diagram Links — organized by column
+
+## Column 1: TMS → fn-booking → svc-booking → role
+:l-tms-fn-booking a arch-vis:Link ;
+    arch-vis:source :n-tms ; arch-vis:target :n-fn-booking ;
+    arch-vis:view :view-layered .
+
+:l-fn-booking-svc a arch-vis:Link ;
+    arch-vis:source :n-fn-booking ; arch-vis:target :n-svc-booking ;
+    arch-vis:view :view-layered .
+
+:l-svc-booking-role a arch-vis:Link ;
+    arch-vis:source :n-svc-booking ; arch-vis:target :n-role ;
+    arch-vis:view :view-layered .
+
+## Column 2: Portal → fn-tracking → svc-tracking → role
+:l-portal-fn-tracking a arch-vis:Link ;
+    arch-vis:source :n-portal ; arch-vis:target :n-fn-tracking ;
+    arch-vis:view :view-layered .
+
+:l-fn-tracking-svc a arch-vis:Link ;
+    arch-vis:source :n-fn-tracking ; arch-vis:target :n-svc-tracking ;
+    arch-vis:view :view-layered .
+
+:l-svc-tracking-role a arch-vis:Link ;
+    arch-vis:source :n-svc-tracking ; arch-vis:target :n-role ;
+    arch-vis:view :view-layered .
+
+## Column 3: CustomsGW → fn-customs → cap-customs
+:l-customs-fn-customs a arch-vis:Link ;
+    arch-vis:source :n-customs ; arch-vis:target :n-fn-customs ;
+    arch-vis:view :view-layered .
+
+:l-fn-customs-cap a arch-vis:Link ;
+    arch-vis:source :n-fn-customs ; arch-vis:target :n-cap-customs ;
+    arch-vis:view :view-layered .
+
+## Strategy: bp → cap-booking, svc-tracking → cap-tracking
+:l-bp-cap a arch-vis:Link ;
+    arch-vis:source :n-bp ; arch-vis:target :n-cap-booking ;
+    arch-vis:view :view-layered .
+
+:l-svc-cap a arch-vis:Link ;
+    arch-vis:source :n-svc-tracking ; arch-vis:target :n-cap-tracking ;
+    arch-vis:view :view-layered .
+
+## Business: role → bp, bp → obj
+:l-role-bp a arch-vis:Link ;
+    arch-vis:source :n-role ; arch-vis:target :n-bp ;
+    arch-vis:view :view-layered .
+
+:l-bp-obj a arch-vis:Link ;
+    arch-vis:source :n-bp ; arch-vis:target :n-obj ;
+    arch-vis:view :view-layered .
+
+## Technology: azure → k8s → tms
+:l-azure-k8s a arch-vis:Link ;
+    arch-vis:source :n-azure ; arch-vis:target :n-k8s ;
+    arch-vis:view :view-layered .
+
+:l-k8s-tms a arch-vis:Link ;
+    arch-vis:source :n-k8s ; arch-vis:target :n-tms ;
+    arch-vis:view :view-layered .
+
+## Cross-column: tms → customs (flow), customs → req (realizes)
+:l-tms-customs a arch-vis:Link ;
+    arch-vis:source :n-tms ; arch-vis:target :n-customs ;
+    arch-vis:view :view-layered .
+
+:l-customs-req a arch-vis:Link ;
+    arch-vis:source :n-customs ; arch-vis:target :n-req ;
+    arch-vis:view :view-layered .
+
+## Motivation: shipper → goal
+:l-shipper-goal a arch-vis:Link ;
+    arch-vis:source :n-shipper ; arch-vis:target :n-goal ;
+    arch-vis:view :view-layered .

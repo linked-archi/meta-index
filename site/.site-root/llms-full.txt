@@ -1,0 +1,423 @@
+# Linked.Archi — Full Semantic Asset Map
+
+> Complete catalog of ontologies, metamodels, taxonomies, SHACL shapes, and reference data
+> for building architectural knowledge graphs with semantic web technologies.
+
+All namespace URIs below are dereferenceable with HTTP content negotiation:
+- `Accept: text/turtle` → Turtle (canonical)
+- `Accept: application/ld+json` → JSON-LD
+- `Accept: application/rdf+xml` → RDF/XML
+- `Accept: application/n-triples` → N-Triples
+- `Accept: text/html` (or browser) → Interactive HTML documentation
+
+---
+
+## Core Foundation
+
+### Core Ontology
+- URL: https://meta.linked.archi/core
+- Namespace: https://meta.linked.archi/core#
+- Prefix: arch:
+- Version: 0.7.0
+- Description: Base classes for all Linked.Archi metamodels — ModelConcept, Element, QualifiedRelationship, View, Viewpoint, Metamodel, DeliverableTemplate, PresentationFormat. Every modeling language extends these.
+- Note: the core's own relationship types relate two concepts that no loaded language relates, and a tool offers them only there: arch:Association (arch:associatedWith, symmetric), arch:DependsOn (arch:dependsOn, from the concept that needs to the one needed; inverse arch:dependencyOf), arch:HasPart (arch:hasPart) and arch:Refines (arch:refines). arch:dependsOn is not transitive: follow arch:dependsOn+ for a chain of dependencies.
+- Note: a language's relationship types relate its own concepts. Their predicates name the language's own classes in arch:domainIncludes / arch:rangeIncludes (c4:uses names c4:Person, c4:SoftwareSystem, c4:Container and c4:Component); arch:Element or arch:ModelConcept at one end of a type whose other end names a class of its own means any concept of any language, for types meant to relate concepts across languages: ad:modifiesConcept runs from an ad:Option to any arch:ModelConcept. A tool offers a type whose hints name only core classes, or none, only between concepts of its own metamodel, and never a relationship class marked arch:isAbstractClass true. Between concepts of two languages that no such type relates, write one of the core's relationship types.
+- Note: languages align their dependency predicates with the core's, as rdfs:subPropertyOf arch:dependsOn, or of arch:dependencyOf when they run from what is needed to what needs it: am4:serves, am:serves, togaf:usedBy and togaf9:usedBy under arch:dependencyOf; togaf:dependsOn, togaf9:dependsOn, uml:dependsOn, bs:dependsOn, lmm:uses and ad:dependsOn under arch:dependsOn. A query reads them with ?p rdfs:subPropertyOf* arch:dependsOn, and the same for arch:dependencyOf with its triples read the other way: no reasoner needed. Inferred triples are for queries only; saved into a model, a tool opens each as a second relationship.
+
+### Core SHACL Shapes
+- URL: https://meta.linked.archi/core-shapes
+- Namespace: https://meta.linked.archi/core-shapes#
+- Version: 0.3.0
+- Description: Base SHACL constraints that apply to all metamodels: source and target on relationships, concept ownership, approval state, model and view membership, model questions, and viewpoint conformance — a View declares one viewpoint, and its type and contents match what that viewpoint admits. No label rule; each language states its own.
+
+### Core Questions
+- URL: https://meta.linked.archi/core-questions
+- Namespace: https://meta.linked.archi/core-questions#
+- Prefix: archq:
+- Version: 0.1.0
+- Description: Model questions any Linked.Archi model answers, whatever its language — each an arch:ModelQuestion: the question as its label, the SPARQL that answers it, the concerns it informs, what a row means and what it does not prove. Bind its parameters with VALUES at the start of the outermost WHERE group.
+- Note: archq:what-depends-on-it and archq:what-it-depends-on follow every predicate a loaded metamodel declares rdfs:subPropertyOf arch:dependsOn, and of arch:dependencyOf read the other way, two steps out.
+
+### Core Viewpoints
+- URL: https://meta.linked.archi/core-viewpoints
+- Namespace: https://meta.linked.archi/core-viewpoints#
+- Prefix: archvp:
+- Version: 0.1.0
+- Description: Framework-agnostic architecture viewpoints derived from ISO/IEC/IEEE 42010. Universal viewpoints that any modeling language can reference or specialize.
+
+### Core Visualization
+- URL: https://meta.linked.archi/core-vis
+- Namespace: https://meta.linked.archi/core-vis#
+- Prefix: arch-vis:
+- Version: 0.12
+- Description: Diagram interchange vocabulary for visual representation of architecture models. Node, Link, Point, ContainerNode, LabelNode, ViewReferenceNode (a reference to another view), ArchNode, bounds, styles, and the type-level NotationSet / VisualNotation classes.
+- Note: arch-vis:label has rdfs:domain arch-vis:DiagElement, so both shapes and edges can be labelled — a named sequence flow carries its label this way. Node, Link and Point are mutually disjoint (arch-vis:NodeLinkPointDisjoint).
+- Note: A VisualNotation may be arch-vis:basedOn another (core-vis 0.12) and say only what differs, as a specialization's descriptor based on its parent type's: it takes the rest from it — labels after its own — or, in a context whose notation set has a descriptor of that one's concept, from that descriptor. A chain is allowed; a notation based on itself, directly or through others, is not.
+
+### Core Visualization SHACL Shapes
+- URL: https://meta.linked.archi/core-vis-shapes
+- Namespace: https://meta.linked.archi/core-vis-shapes#
+- Prefix: archvissh:
+- Version: 0.8.0
+- Description: SHACL constraints for the diagram layer. An ArchNode must name exactly one archElement; a Node or Link must belong to exactly one view; a Link needs both endpoints; a Point needs both coordinates; enumerated style values must be IRIs from the right enumeration.
+- Note: REQUIRED to validate diagram interchange data. Neither core-shapes nor a notation's own shapes target a core-vis class, so without this document the whole diagram layer goes unchecked. Carries no label rule, matching core-shapes.
+
+### Core Visual Notation
+- URL: https://meta.linked.archi/core-notation
+- Namespace: https://meta.linked.archi/core-notation#
+- Prefix: archnot:
+- Version: 0.1.0
+- Description: The notation of the core's own relationship types, named by no metamodel manifest: loaded with the core and consulted after every loaded metamodel's default notation set, as the last fallback layer. It has a descriptor for each: arch:Association a solid line with nothing at either end; arch:HasPart and arch:Refines a solid line with an open arrowhead at the target; arch:DependsOn a dashed line with an open arrowhead at the concept depended on. Nesting may draw arch:HasPart and arch:Refines instead of a line — the part inside the whole (arch-vis:nestedEnd arch-vis:TargetEnd), and the refining concept inside the refined one (arch-vis:SourceEnd): a view nested in the box of the element it details.
+- Note: never the active set — no manifest names it with arch:notationSet and no presentation context with arch:usesNotationSet. A language's own descriptor for a core class wins over it.
+
+### Core Deliverable Templates
+- URL: https://meta.linked.archi/core-deliverable-templates
+- Namespace: https://meta.linked.archi/core-deliverable-templates#
+- Prefix: archdt:
+- Version: 0.1.0
+- Description: Framework-agnostic deliverable templates produced from a model in any language — sections that answer their concerns by asking the core model questions — and the presentation formats every template renders in. Language- and framework-specific templates (e.g., the ArchiMate Architecture Definition Document) are in their respective modules.
+
+---
+
+## Modeling Languages
+
+### ArchiMate — Version-Neutral Framework Identity
+- URL: https://meta.linked.archi/archimate/framework
+- Namespace: https://meta.linked.archi/archimate/framework#
+- Prefix: amfw:
+- Version: 0.1.0
+- Description: One arch:Framework individual, amfw:ArchiMateFramework, for ArchiMate the language rather than the 3.2 and 4.0 releases. Both version manifests reference it with arch:basedOnFramework, so arch:modelConformsToMetamodel/arch:basedOnFramework answers "is this an ArchiMate model?" in a single hop for either release.
+- Note: the per-version framework IRIs archimate3/metamodel#ArchiMateFramework and archimate4/metamodel#ArchiMateFramework are deprecated. They keep an owl:sameAs to amfw:ArchiMateFramework so published references still resolve, but they are no longer typed arch:Framework — a query for `?fw a arch:Framework` returns one ArchiMate framework.
+- Convention: one arch:Framework IRI per language family, in a namespace with no version in it; version detail lives on the arch:Metamodel individual via owl:versionInfo. bpmn/metamodel#BPMNFramework serves both the full BPMN suite and BPMN Lite on the same basis.
+
+### ArchiMate 3.2
+- Entry point: https://meta.linked.archi/archimate3
+- Ontology: https://meta.linked.archi/archimate3/onto (prefix: am:, amate:)
+- Metamodel: https://meta.linked.archi/archimate3/metamodel (prefix: ammm:)
+- Taxonomy: https://meta.linked.archi/archimate3/tax
+- Shapes: https://meta.linked.archi/archimate3/shapes
+- Relationship Tables: https://meta.linked.archi/archimate3/relationship-tables
+- Element Shapes: https://meta.linked.archi/archimate3/element-shapes
+- Principle Shapes: https://meta.linked.archi/archimate3/principle-shapes
+- Viewpoint Shapes: https://meta.linked.archi/archimate3/viewpoint-shapes
+- Viewpoints: https://meta.linked.archi/archimate3/viewpoints
+- Derivation Rules: https://meta.linked.archi/archimate3/derivation
+- Deliverable Templates: https://meta.linked.archi/archimate3/deliverable-templates
+- Questions: https://meta.linked.archi/archimate3/questions
+- Reference Data: https://meta.linked.archi/archimate3/reference-data
+- Reference Models: https://meta.linked.archi/archimate3/reference-models
+- Presentation Contexts: https://meta.linked.archi/archimate3/presentation-contexts
+- Description: Complete OWL formalization of ArchiMate 3.2 — all element types, qualified relationship types with source/target constraints, layer taxonomy, derivation rules for relationship inference, and SHACL shapes for model validation.
+
+### ArchiMate 4.0
+- Entry point: https://meta.linked.archi/archimate4
+- Ontology: https://meta.linked.archi/archimate4/onto
+- Metamodel: https://meta.linked.archi/archimate4/metamodel
+- Taxonomy: https://meta.linked.archi/archimate4/tax
+- Shapes: https://meta.linked.archi/archimate4/shapes
+- Relationship Tables: https://meta.linked.archi/archimate4/relationship-tables
+- Element Shapes: https://meta.linked.archi/archimate4/element-shapes
+- Principle Shapes: https://meta.linked.archi/archimate4/principle-shapes
+- Viewpoint Shapes: https://meta.linked.archi/archimate4/viewpoint-shapes
+- Viewpoints: https://meta.linked.archi/archimate4/viewpoints
+- Derivation Rules: https://meta.linked.archi/archimate4/derivation
+- Deliverable Templates: https://meta.linked.archi/archimate4/deliverable-templates
+- Questions: https://meta.linked.archi/archimate4/questions
+- Reference Data: https://meta.linked.archi/archimate4/reference-data
+- Reference Models: https://meta.linked.archi/archimate4/reference-models
+- Presentation Contexts: https://meta.linked.archi/archimate4/presentation-contexts
+- Description: Updated for ArchiMate 4.0 specification. Includes new element types, revised relationship semantics, and updated viewpoint definitions.
+
+### BPMN 2.0.2
+- Entry point: https://meta.linked.archi/bpmn
+- Ontology: https://meta.linked.archi/bpmn/onto
+- Infrastructure: https://meta.linked.archi/bpmn/infra
+- Diagram Interchange: https://meta.linked.archi/bpmn/di
+- DI Core: https://meta.linked.archi/bpmn/di-core
+- DC (Diagram Common): https://meta.linked.archi/bpmn/dc
+- Suite (imports aggregate): https://meta.linked.archi/bpmn/suite
+- Suite shapes (imports aggregate; load the shape documents directly): https://meta.linked.archi/bpmn/suite-shapes
+- Taxonomy: https://meta.linked.archi/bpmn/tax
+- Notation: https://meta.linked.archi/bpmn/notation
+- Viewpoints: https://meta.linked.archi/bpmn/viewpoints
+- Metamodel: https://meta.linked.archi/bpmn/metamodel
+- Deliverable Templates: https://meta.linked.archi/bpmn/deliverable-templates
+- Shapes (semantic): https://meta.linked.archi/bpmn/onto-shapes
+- Shapes (infrastructure): https://meta.linked.archi/bpmn/infra-shapes
+- Shapes (BPMNDI): https://meta.linked.archi/bpmn/di-shapes
+- Shapes (DI core): https://meta.linked.archi/bpmn/di-core-shapes
+- Shapes (DC): https://meta.linked.archi/bpmn/dc-shapes
+- Description: Full OWL mapping of BPMN 2.0.2 from the OMG XMI specification. Includes process elements, gateways, events, data objects, and diagram interchange. SHACL shapes are published as one document per ontology module; load them directly, since the suite aggregate only carries owl:imports and contributes no shapes to a SHACL processor.
+
+### BPMN Lite
+- Entry point: https://meta.linked.archi/bpmn-lite
+- Ontology: https://meta.linked.archi/bpmn-lite/onto
+- Metamodel: https://meta.linked.archi/bpmn-lite/metamodel
+- Shapes: https://meta.linked.archi/bpmn-lite/shapes
+- Description: Simplified BPMN subset for lightweight process modeling within architecture models.
+
+### C4 / Structurizr
+- Entry point: https://meta.linked.archi/c4
+- Ontology: https://meta.linked.archi/c4/onto
+- Shapes: https://meta.linked.archi/c4/shapes
+- Taxonomy: https://meta.linked.archi/c4/tax
+- Viewpoints: https://meta.linked.archi/c4/viewpoints
+- Metamodel: https://meta.linked.archi/c4/metamodel
+- Deliverable Templates: https://meta.linked.archi/c4/deliverable-templates
+- Reference Data: https://meta.linked.archi/c4/reference-data
+- Presentation Contexts: https://meta.linked.archi/c4/presentation-contexts
+- Structurizr DSL Mapping: https://meta.linked.archi/c4/structurizr
+- Structurizr Shapes: https://meta.linked.archi/c4/structurizr-shapes
+- Description: C4 model (Context, Container, Component, Code) with Structurizr DSL mapping. Enables round-tripping between Structurizr workspace definitions and RDF knowledge graphs.
+
+### Backstage
+- Entry point: https://meta.linked.archi/backstage
+- Ontology: https://meta.linked.archi/backstage/onto
+- Shapes: https://meta.linked.archi/backstage/shapes
+- Taxonomy: https://meta.linked.archi/backstage/tax
+- Viewpoints: https://meta.linked.archi/backstage/viewpoints
+- Metamodel: https://meta.linked.archi/backstage/metamodel
+- Deliverable Templates: https://meta.linked.archi/backstage/deliverable-templates
+- Notation: https://meta.linked.archi/backstage/notation
+- Reference Data: https://meta.linked.archi/backstage/reference-data
+- Presentation Contexts: https://meta.linked.archi/backstage/presentation-contexts
+- Description: Spotify Backstage developer portal catalog as OWL. Maps Backstage entities (Component, System, API, Resource, Domain, Group, User, Template, Location) to the Linked.Archi core model, with the well-known relations, the well-known annotations, entity status items, a Location's own fields, and the spec.type and lifecycle value vocabularies as named individuals.
+- Scope: all nine of the descriptor format's kinds. Location is catalog configuration rather than a part of the architecture, and has a class so that a query can leave it out. A Template's spec.parameters and spec.steps, and a status item's serialised error object, are deliberately not modelled; the SCOPE STATEMENT skos:editorialNote on the ontology header lists each omission with its reasoning and what to do instead. Do not mint terms in the backstage/onto# namespace to fill an apparent gap — check that note first, then declare what you need in a namespace you own.
+- Upstream documentation: https://backstage.io/docs/features/software-catalog/ — system-model, descriptor-format, well-known-relations, well-known-annotations, well-known-statuses, references
+- Upstream source: https://github.com/backstage/backstage — JSON Schemas at packages/catalog-model/src/schema (Entity, EntityEnvelope, EntityMeta, and one per catalog kind including Location), plugins/scaffolder-common/src/Template.v1beta3.schema.json for the Template kind, docs/features/software-catalog for the Markdown source of the rendered pages
+- Source precedence: every term cites both the rendered page and, where one exists, the schema that defines it. Where they disagree the schema is authoritative and the divergence is recorded on the term. One such divergence exists today — the descriptor format page documents Template as backstage.io/v1beta2 and omits its spec.lifecycle, while Template.v1beta3.schema.json admits only scaffolder.backstage.io/v1beta3 and declares spec.lifecycle.
+- Licensing: Backstage docs and source are published by the Backstage Project Authors under Apache-2.0. Quoted definitions remain theirs; the CC BY 4.0 licence on these assets covers the modelling work only. Backstage is a CNCF incubating project (https://www.cncf.io/projects/backstage/), donated by Spotify.
+
+### LeanIX
+- Entry point: https://meta.linked.archi/leanix
+- Ontology: https://meta.linked.archi/leanix/onto
+- Taxonomy: https://meta.linked.archi/leanix/tax
+- Viewpoints: https://meta.linked.archi/leanix/viewpoints
+- Metamodel: https://meta.linked.archi/leanix/metamodel
+- Deliverable Templates: https://meta.linked.archi/leanix/deliverable-templates
+- Meta Model v3: https://meta.linked.archi/leanix/v3/metamodel — ontology https://meta.linked.archi/leanix/v3/onto, taxonomy https://meta.linked.archi/leanix/v3/tax, notation https://meta.linked.archi/leanix/v3/notation
+- Description: SAP LeanIX Meta Model (v3/v4) formalized as OWL. Enables integration of LeanIX application portfolio data into the knowledge graph.
+
+### Business Model Canvas (BMC)
+- Entry point: https://meta.linked.archi/bmc
+- Ontology: https://meta.linked.archi/bmc/onto
+- Metamodel: https://meta.linked.archi/bmc/metamodel
+- Description: Business Model Canvas as SKOS concept scheme. Nine building blocks (Key Partners, Key Activities, Value Propositions, etc.) as architecture model elements.
+
+### EDGY 23
+- Ontology: https://meta.linked.archi/edgy/onto (prefix: edgy:)
+- Metamodel: https://meta.linked.archi/edgy/metamodel
+- Taxonomy: https://meta.linked.archi/edgy/tax
+- Description: Enterprise Design language by Intersection Group. 16 elements across three facets (Identity, Architecture, Experience) with 24 core link relationships. Open source, CC BY-SA 4.0.
+
+---
+
+## EA Frameworks
+
+### TOGAF 9.2
+- Ontology: https://meta.linked.archi/togaf/onto
+- Taxonomy: https://meta.linked.archi/togaf/tax
+- Viewpoints: https://meta.linked.archi/togaf/viewpoints
+- Metamodel: https://meta.linked.archi/togaf/metamodel (prefix: togaf:)
+- Deliverable Templates: https://meta.linked.archi/togaf/deliverable-templates
+- Description: TOGAF 9.2 Content Metamodel + Architecture Development Method (ADM) phases + viewpoints. Includes catalogs, matrices, and diagrams as deliverable templates.
+
+### DoDAF 2.02
+- Ontology: https://meta.linked.archi/dodaf/onto (prefix: dodaf:)
+- Description: Department of Defense Architecture Framework 2.02. 8 viewpoints (All, Capability, Data & Information, Operational, Project, Services, Standards, Systems) with 52 architecture models.
+
+### Zachman Framework
+- URL: https://meta.linked.archi/zachman
+- Description: Zachman Framework for Enterprise Architecture. Six communication interrogatives (What/How/Where/Who/When/Why) × six reification transformations (Identification/Definition/Representation/Specification/Configuration/Instantiation) producing 36 classification cells. Includes SHACL validation shapes for artifact classification consistency.
+
+### ADMIT
+- Ontology: https://meta.linked.archi/admit/onto
+- Metamodel: https://meta.linked.archi/admit/metamodel
+- Taxonomy: https://meta.linked.archi/admit/tax
+- Description: ADMIT framework — architecture levels (Enterprise, Solution, Software) and domains (Business, Information, Application, Technology).
+
+### TIME Framework
+- Ontology: https://meta.linked.archi/time-framework/onto (prefix: timefw:)
+- Metamodel: https://meta.linked.archi/time-framework/metamodel
+- Taxonomy: https://meta.linked.archi/time-framework/tax
+- Shapes: https://meta.linked.archi/time-framework/shapes
+- Description: Gartner TIME framework (Tolerate, Invest, Migrate, Eliminate) for application portfolio rationalization.
+
+### Platform Design
+- URL: https://meta.linked.archi/platform-design
+- Description: Platform Design taxonomy for platform thinking in enterprise architecture.
+
+### EA on a Page
+- Ontology: https://meta.linked.archi/eaonapage/onto
+- Metamodel: https://meta.linked.archi/eaonapage/metamodel
+- Taxonomy: https://meta.linked.archi/eaonapage/tax
+- Description: Lightweight "EA on a Page" overview framework for executive communication.
+
+### ATAM
+- Ontology: https://meta.linked.archi/atam/onto
+- Metamodel: https://meta.linked.archi/atam/metamodel
+- Relationship types: in the ontology (atam:) — a qualified relationship class per drawable link, named after its predicate (atam:affectsElement → atam:AffectsElement), with the predicate as its arch:unqualifiedForm
+- Taxonomy: https://meta.linked.archi/atam/tax
+- Description: Architecture Tradeoff Analysis Method (SEI/CMU). Scenarios, quality attribute trees, sensitivity points, and tradeoff points.
+
+---
+
+## Extensions
+
+### Architecture Decisions
+- URL: https://meta.linked.archi/arch-decision
+- Namespace: https://meta.linked.archi/arch-decision#
+- Prefix: ad:
+- Version: 0.0.8
+- Metamodel: https://meta.linked.archi/arch-decision/metamodel (admm:ArchitectureDecisions) — load this to model decisions in a tool
+- Relationship types: in the ontology (ad:) — a qualified relationship class per drawable link, named after its predicate (ad:modifiesConcept → ad:ModifiesConcept), with the predicate as its arch:unqualifiedForm
+- Taxonomy: https://meta.linked.archi/arch-decision/tax (adtax:)
+- Description: Issues, candidate options, influencing forces (requirements, constraints, trends), rationale linking forces to chosen options, and decision lifecycle state (Proposed, Accepted, Rejected, Deprecated, Superseded) separating open deliberations from settled decisions. Supports ADD-style iterative decision processes and ADR integration.
+- Shapes: https://meta.linked.archi/arch-decision-shapes
+
+### Architecture Decision Shapes
+- URL: https://meta.linked.archi/arch-decision-shapes
+- Namespace: https://meta.linked.archi/arch-decision-shapes#
+- Prefix: adsh:
+- Version: 0.1.0
+- Description: SHACL shapes for validating architecture decision records. Closes the decision state vocabulary (at most one state, drawn from the five published individuals), enforces state-dependent obligations (an Accepted decision must name its selected option and its rationale; a Superseded one must name its replacement), and checks the Quality Attribute Scenario six-tuple on quality attribute requirements.
+
+### Architecture Processes
+- URL: https://meta.linked.archi/arch-processes
+- Namespace: https://meta.linked.archi/arch-processes#
+- Prefix: ap:
+- Version: 0.3.0
+- Metamodel: https://meta.linked.archi/arch-processes/metamodel (apmm:ArchitectureProcesses) — load this to model governance processes in a tool; processes, activities, tasks, milestones and deliverables are element types (arch:Element)
+- Relationship types: in the ontology (ap:) — a qualified relationship class per drawable link, named after its predicate (ap:hasActivity → ap:HasActivity), with the predicate as its arch:unqualifiedForm
+- Taxonomy: https://meta.linked.archi/arch-processes/tax (aptax:)
+- Description: Governance processes, activities, tasks, inputs, and outputs. Aligned with ISO/IEC/IEEE 42020 (governance), 12207 (software lifecycle), and 15288 (system lifecycle). Also defines the canonical, notation-agnostic lifecycle stage set as instances of ap:LifecycleStage — Plan, Phase In, Active, Phase Out, Retired, grouped by ap:ApplicationLifecycle — mapped to ISO 12207 stages and TIME framework lifecycle states. Lifecycle stages live here rather than in any modeling language's assets because nothing about them derives from a notation.
+- Shapes: https://meta.linked.archi/arch-processes-shapes
+
+### Architecture Processes Shapes
+- URL: https://meta.linked.archi/arch-processes-shapes
+- Namespace: https://meta.linked.archi/arch-processes-shapes#
+- Prefix: apsh:
+- Version: 0.1.0
+- Description: SHACL shapes for the lifecycle concepts in the Architecture Processes extension. Enforces at most one current lifecycle stage per subject with a typed IRI value, validates stage ordering and lifecycle model structure, and supplies an opt-in shape that closes the value set to the canonical five stages. The closing shape is deliberately not auto-targeting, because the ISO 12207 stage model, the TIME framework states, and organisation-specific progressions are all legitimate alternatives.
+
+### Reference Architecture
+- URL: https://meta.linked.archi/ref-arch
+- Namespace: https://meta.linked.archi/ref-arch#
+- Prefix: refa:
+- Version: 0.0.5
+- Metamodel: https://meta.linked.archi/ref-arch/metamodel (refamm:ReferenceArchitecture) — load this to model with building blocks, standards and tactics in a tool; it brings the Tactics catalogue with it
+- Taxonomy: https://meta.linked.archi/ref-arch/tax (refatax:); the tactics' is https://meta.linked.archi/tactics/tax (tactax:)
+- Description: Reference architectures, reference models, architectural patterns (module, integration, deployment), tactics, and building blocks (ABB/SBB). Based on SEI/CMU research.
+
+### Quality Attributes
+- URL: https://meta.linked.archi/quality-attributes
+- Version: 0.1.0
+- Description: Named quality-attribute individuals beyond ISO 25010 — Safety, Survivability, Longevity, Adaptability. For use in decision evaluation, tactic mapping, and scenario modeling.
+
+### Architectural Tactics
+- URL: https://meta.linked.archi/tactics
+- Namespace: https://meta.linked.archi/tactics#
+- Prefix: tac:
+- Version: 0.1.0
+- Description: Taxonomy of architectural tactics organized by quality attribute (availability, interoperability, modifiability, performance, security). Based on Bass et al.
+
+### ML-Enabled Systems
+- Ontology: https://meta.linked.archi/ml-systems/onto (prefix: mlsys:)
+- Metamodel: https://meta.linked.archi/ml-systems/metamodel
+- Taxonomy: https://meta.linked.archi/ml-systems/tax
+- Shapes: https://meta.linked.archi/ml-systems/shapes
+- Quality Attributes: https://meta.linked.archi/ml-systems/quality-attributes
+- Version: 0.1.0
+- Description: ML pipelines, model serving, feature engineering, data lineage, and the integration boundary between ML and non-ML components. Adds stakeholders, viewpoints, and model kinds for data scientists, data engineers, and ML engineers. Based on Moin et al. (2023).
+
+### AI Ethics & Governance
+- Ontology: https://meta.linked.archi/ai-governance/onto
+- Metamodel: https://meta.linked.archi/ai-governance/metamodel
+- Taxonomy: https://meta.linked.archi/ai-governance/tax
+- Shapes: https://meta.linked.archi/ai-governance/shapes
+- Reference Data: https://meta.linked.archi/ai-governance/reference-data
+- Version: 0.1.0
+- Description: EU AI Act risk classification, OECD AI Principles, conformity assessment, bias assessment, explainability documentation, human oversight plans. Governance layer that composes with the ML-Enabled Systems extension.
+
+### Financial Architecture
+- Ontology: https://meta.linked.archi/financial-architecture/onto
+- Metamodel: https://meta.linked.archi/financial-architecture/metamodel
+- Taxonomy: https://meta.linked.archi/financial-architecture/tax
+- Shapes: https://meta.linked.archi/financial-architecture/shapes
+- Reference Data: https://meta.linked.archi/financial-architecture/reference-data
+- Version: 0.1.0
+- Description: Total Cost of Ownership (TCO) models, cost allocation to business capabilities, investment case tracking (Run/Grow/Transform), cost-benefit analysis, and FinOps cloud cost management.
+
+### Cloud Services
+- Ontology: https://meta.linked.archi/cloud-services/onto (prefix: cs:)
+- Taxonomy: https://meta.linked.archi/cloud-services/tax (prefix: cstax:)
+- Version: 0.1.0
+- Description: Classifies the elements that stand for concrete cloud products and services by a classification common to the providers — service categories (compute, storage, databases…), each with the names Microsoft Azure, Amazon Web Services and Google Cloud give it, and service models (IaaS, PaaS, SaaS, after NIST SP 800-145) — so that products of different providers can be compared and queried together. Properties cs:serviceCategory and cs:serviceModel.
+
+### EA-as-a-Service
+- Ontology: https://meta.linked.archi/ea-service/onto
+- Metamodel: https://meta.linked.archi/ea-service/metamodel
+- Taxonomy: https://meta.linked.archi/ea-service/tax
+- Shapes: https://meta.linked.archi/ea-service/shapes
+- Reference Data: https://meta.linked.archi/ea-service/reference-data
+- Version: 0.1.0
+- Description: EA function as internal management consultancy. Service catalogs, engagements, stakeholder satisfaction, capability portfolios, and maturity assessment.
+
+---
+
+## Standards Alignment Vocabularies
+
+- ISO 42010 (Architecture Description): https://meta.linked.archi/iso42010
+- ISO 42020 (Architecture Governance): https://meta.linked.archi/iso42020
+- ISO 12207 (Software Lifecycle): https://meta.linked.archi/iso12207
+- ISO 15288 (System Lifecycle): https://meta.linked.archi/iso15288
+- ISO 25010 (Quality Model): https://meta.linked.archi/iso25010
+- ISO 25011 (IT Service Quality): https://meta.linked.archi/iso25011
+- ISO 25012 (Data Quality): https://meta.linked.archi/iso25012
+
+---
+
+## Examples
+
+- Component & Connector: https://meta.linked.archi/CnC#
+- Simple Example: https://meta.linked.archi/simple-example#
+- Minimal Metamodel: https://meta.linked.archi/basic
+- Fraud Detection (ML): https://model.example.com/fraud-detection#
+- Cloud Platform: https://meta.linked.archi/examples/cloudplatform/onto#
+
+---
+
+## Documentation
+
+- Main docs: https://meta.linked.archi/docs/
+- Quick Start: https://meta.linked.archi/docs/guide/quick-start/
+- Architecture & Approach: https://meta.linked.archi/docs/guide/architecture-and-approach/
+- Modeling Languages Guide: https://meta.linked.archi/docs/guide/modeling-languages-guide/
+- Relationship Modeling: https://meta.linked.archi/docs/guide/relationship-modeling-guide/
+- Domain & Range Guide: https://meta.linked.archi/docs/guide/domain-range-guide/
+- Design Decisions: https://meta.linked.archi/docs/guide/design-decisions/
+- Validation Guide: https://meta.linked.archi/docs/guide/validation/
+- Semantic Architecture as Code: https://meta.linked.archi/docs/guide/semantic-architecture-as-code/
+- Ontology Reference: https://meta.linked.archi/docs/guide/ontology-reference/
+- Extensions Guide: https://meta.linked.archi/docs/guide/extensions-guide/
+- Frameworks Guide: https://meta.linked.archi/docs/guide/frameworks-guide/
+- Use Cases: https://meta.linked.archi/docs/guide/use-cases/
+- Toolbox Overview: https://meta.linked.archi/docs/guide/toolbox-overview/
+
+---
+
+## Design Principles
+
+1. OWL for meaning, SHACL for validity — Minimal OWL profile for vocabulary semantics; SHACL as the normative closed-world constraint layer.
+2. Clean separation of predicates and relationship resources — owl:ObjectProperty for graph traversal; arch:QualifiedRelationship subclasses for governance, lifecycle, and higher-order links.
+3. Composable metamodels — Each modeling language is a self-contained module that imports core and can be combined with others.
+4. Dereferenceable namespace URIs — Every namespace URI resolves to documentation or RDF via content negotiation.
+5. Turtle as canonical serialization — All source files are authored in Turtle; other formats are generated.
+
+## Technical Notes
+
+- RDF 1.2 `rdf:reifies` bridges direct predicates and qualified relationship resources
+- SKOS taxonomies provide classification hierarchies for each modeling language
+- Metamodel manifests (arch:Metamodel) aggregate all resources for a modeling language into a single discoverable entry point
+- SHACL shapes enforce closed-world constraints per metamodel
+- Derivation rules (ArchiMate) enable relationship inference via SPARQL CONSTRUCT or rule engines

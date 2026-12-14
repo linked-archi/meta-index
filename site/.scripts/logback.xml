@@ -1,0 +1,13 @@
+<!-- Logging for the RDF4J tools (validate.sh, sparql-query.sh): warnings and errors only, on stderr.
+     RDF4J 6 logs through logback, which without a configuration logs everything at DEBUG. -->
+<configuration>
+  <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+    <target>System.err</target>
+    <encoder>
+      <pattern>%-5level %logger{36} - %msg%n</pattern>
+    </encoder>
+  </appender>
+  <root level="WARN">
+    <appender-ref ref="STDERR"/>
+  </root>
+</configuration>

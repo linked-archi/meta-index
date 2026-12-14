@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?><svg role="img" aria-label="Knowledge Application Patterns" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 799 568"><svg class="d2-2612737077 d2-svg" width="799" height="568" viewBox="-9 -9 799 568"><rect x="-9.000000" y="-9.000000" width="799.000000" height="568.000000" rx="0.000000" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><title>Knowledge Application Patterns</title><desc>How different types of architectural knowledge are applied in practice — principles in design reviews, decisions in technology selection, patterns in architecture work, assessments in portfolio planning.</desc><style type="text/css"><![CDATA[
+.d2-2612737077 .text-bold {
+	font-family: "d2-2612737077-font-bold";
+}
+@font-face {
+	font-family: d2-2612737077-font-bold;
+	src: url("data:application/font-woff;base64,d09GRgABAAAAAA3gAAoAAAAAFVQAAguFAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAAA9AAAAGAAAABgXxHXrmNtYXAAAAFUAAAAlgAAALoC/QPjZ2x5ZgAAAewAAAdlAAAJ/IbPbgNoZWFkAAAJVAAAADYAAAA2G38e1GhoZWEAAAmMAAAAJAAAACQKfwXgaG10eAAACbAAAACEAAAAhEBqBTpsb2NhAAAKNAAAAEQAAABEJ9gqtm1heHAAAAp4AAAAIAAAACAAOQD3bmFtZQAACpgAAAMoAAAIKgjwVkFwb3N0AAANwAAAAB0AAAAg/9EAMgADAioCvAAFAAACigJYAAAASwKKAlgAAAFeADIBKQAAAgsHAwMEAwICBGAAAvcAAAADAAAAAAAAAABBREJPACAAIP//Au7/BgAAA9gBESAAAZ8AAAAAAfAClAAAACAAA3icbMxNSgIBGIDhZ5qppppq+p9+6SpRm2iRi7mAS8GFiAgeSMWNO0HQhR7Fk3zCrH23D7xIpBIUMnNUSqncpy8/fv1pqXX0DIwiaOS7kX+1tq6+YUTsYhubWMcqlrGIWUxjEuPmfbjEkVTm2IlTuTPnLhQuXblWunHrzr0Hj55Unr149ebdB3sAAAD//wEAAP//3PMgzgAAeJyEVm1sE/cZf/5/n++wcyE5n+/OL3H88o/v7Lw4iS/2JcTBSey8EOy8OCKENiRthDZGIDAII63Y+DCYtjaIDdMJ1olq1aZtEtOE0KSuUjap0tqh8o1W/VSJaRPS+mHyqmwfkGNPd+dAwpd9yP2j0/l5fm/PcwdWmAbAy/gWWMAGDeAAAUDlglxYVRTCaKqmEcmiKYhjprGj8qtfKlEqGqVaA7f9by4tofwivrV9+tX88vJ/l/r7K3f/+GHlOrrwIQCuPgPAGbwBNuAAeEZVZFkhNG3hVZ4ohHna+HZDvbeeYt3PHt1/9PPIJxE0kUp1r6o9ZyrX8Mb22rvvAgAgiFW3cBe+DV4Aa0iWEz3JpBoXJUaWSYimBaeoxpOaRKPjhbdmj1wvpE8EJ90aaT/UNjceSbsmC2zunTOn78yooUXJF18cPnGuxb3wGmDIA+Ac3gC7yViNi6LgpGmiqPFkMtEjy4TkPzhxc2b6xmsdTb2zsdhsbxPeyN44d+7m2KXIwuTksbCBLw8AT/AGWIwqXL6ogzfv49N4A1jzvsqrFp5YGCFfpD56/y///MV7ObxR+Q+qq5Qr64g/8XsAbHD9Hr4NDS+xNZApcR0WCemc0dz8tcOHr82b18zkZCYzOckW7pxaeWdq6qenTt0pXFlbXl5dXV5egxrXLgOLcw9XInBqXC9K8k/GL46Oro3MjK8PprJ4Q1mYyi13fokKJ9VW0wc3AObxBjB6BZIICoR79AA9e4AbL1/eLunPYGitbqHPUBncQACkkA5fM3xiFIOHwBE9A1o8qSUM7/6Unb5axCTqH2xJdK4cWPrGup3yj+1zh/nJlJ89mp6cbwgqLuF1X8vq+co/1CZyXuKP2tt8LsnoN1TdwiLeBCf4Db0UwhBOFZiXRCMhRhBFNBLM+Cj2QpHyZUOp+c7U0rycnGuPOiNsMJDAm/dyHt/Bb+eOvJFeH839oONTx36Dd0t1C22iMnhezp/phJk+GrlHzg6NfycbG2saIYFEOt3livEHwnPswMXC7NpAs7Tkyw0N5oWG1wJeUyuluoXKeBN4COxoZRRWEuouleRam68XzvYv9UR73XRx3U55RrFLcfBtTpLsZN9+Y+biwSZX7rfbmW4PWXe6P3Xsz4wdGgFsYP8bKoOrps/uPDFBUVTjOnaLasQK+cfOD2dO948d76Rw5Qv7aHci2S0v/uyB0h5KsgfXCjNr6fRKlg/bkmrwmKcZHYgmOs1suADQGn6on3o2tL1DKgiqQLhXhodbpjP+nkZvvYf1Nh87hr57xupNzPWw9GmrNSg3X6h8H8ACoWoHZlAZOqEfJgxl5ESPLoQepsQOBUkVSC3EIcXwQY+Xk6Ytu6aEN/8nIdl45OsDi71jvDfg8kQPLCbag3+YYmw985rP7whFpxdez16e8CmKz6co0figElbdQdY78NjT256KUPURvzfeSDmybampCLtSF3L2TbTYG0Te0Z9RZ2LoYWtUiUYi0dZKscUtNVosLneTz9RmSDfbyKg+ebVsChzhDJQMN1Rkmg7HZw4VfYGmiAtv3jvmbls5XnmEgsmIW6rch2oVNAD4Ej/Gsu4jMBCAt8za1S3kwJvQYCaIU7nngfxrrr/I2awM7WDD7KuHMdn+QnIgdMbKmJgsPlSGoIFJUk239iBjnp9D+kyOdieG+OBE9/Thoi8Q7tIvnag06O9oi4S6d+B2Ve7Xjh3eqFzjXeuxm/e6nQrknxNHpXRzxx7eZn6NLPz/fSimz2azZ9Pp1Wx2Nd0Ri3XEOjpqszewNlu4OHApPziU00fQ3BvjWERl4KEZQHqBzoiTrEgC/2Jt6Dh9h5RXTqaWkoGUxzolJ+faWp2RD/Bvuj3kRxeOrKe97qmfoJbnS8Pgjm6gMjj26GtOg8ncm5OFJrur3t3YNOBEpaPxbqv1CkVF45UngECobqH3UBkUw1dF0yfVeCcpMZzoeVFMcIpSMxac9OPub8rDobQ/2OyLeZr7I9860nfUP+zp8fT1yYGB6ElW9i+4vRLPibydbemLjswprnmnqLjc++tIXyxz3MwqV91Cq3gNJEPtRIIkNE3Vp3fXooOFqWyOe/PSJeJj3XaJ19hTcw/P0FevXvikNUxTKzRr1mIBUBWVoB5AtaiSKOoyaJpqefDrW4N23k7ZePvQ9fdR6atwXlHy4a8qjTu7BJdQycjm7t/tqkBq3xIMc+vyzS7aTlNMvU270mtrYCjGxnT+8NK9DqaeoZg6ph2VnobHZXmCPDXO8fDTSuPHZDQSGSUfG/10w7ZQSX+/qbyyqw0jveiz//aNu+120U7tc+wL3f7xnbtdrMRSNqdNQfhf00KbILQJ09V/F4R2QWgTCwb/6kG0jUp6cl94qGl7pNiP18Vgg4dx7AtH7Myfb43VOezUPs6Wun5P6p36iKbOIWuLz4P+/nloNEzGyOeVuoNHWp/vFfgMlXa+O4aKqFRpBFT9He6DWfwY6gA4461iBjsci4XDsRjuayWkVf+D/wEAAP//AQAA///vkgxYAAAAAAEAAAACC4WlZkodXw889QABA+gAAAAA2F2ghAAAAADdZi82/jf+xAhtA/EAAQADAAIAAAAAAAAAAQAAA9j+7wAACJj+N/43CG0AAQAAAAAAAAAAAAAAAAAAACECsgBQAMgAAAI9//oCRgAuAnsATQEtAE0CZgBNAqwALgJUAE0CLAAZAg8AKgI9AEEB0wAkAj0AJwIGACQBVQAYAhYAIgI7AEEBFAA3AR4AQQNZAEECPABBAisAJAI9AEEBjgBBAbsAFQF/ABECCwAMAwgAGAICAA4CCQAMARQAQQAA/60AAAAsACwAUAB8AKAArADGAPIBFAEmAV4BkAG8Ae4CIgJIArAC0gLeAvoDLANOA3oDqgPKBAYELARIBIAErATcBOgE/gABAAAAIQCQAAwAYwAHAAEAAAAAAAAAAAAAAAAABAADeJyclM9uG1UUxn9ObNMKwQJFVbqJ7oJFkejYVEnVNiuH1IpFFAePC0JCSBPP+I8ynhl5Jg7hCVjzFrxFVzwEz4FYo/l87NgF0SaKknx37vnznXO+c4Ed/mabSvUh8Ec9MVxhr35ueIsH9RPD27TrW4arPKn9abhGWJsbrvN5rWf4I95WfzP8gP3qT4YfslttG/6YZ9Udw59sO/4y/Cn7vF3gCrzgV8MVdskMb7HDj4a3eYTFrFR5RNNwjc/YM1xnD+gzoSBmQsIIx5AJI66YEZHjEzFjwpCIEEeHFjGFviYEQo7Rf34N8CmYESjimAJHjE9MQM7YIv4ir5RzZRzqNLO7FgVjAi7kcUlAgiNlREpCxKXiFBRkvKJBg5yB+GYU5HjkTIjxSJkxokGXNqf0GTMhx9FWpJKZT8qQgmsC5XdmUXZmQERCbqyuSAjF04lfJO8Opzi6ZLJdj3y6EeFLHN/Ju+SWyvYrPP26NWabeZdsAubqZ6yuxLq51gTHui3ztvhWuOAV7l792WTy/h6F+l8o8gVXmn+oSSVikuDcLi18Kch3j3Ec6dzBV0e+p0OfE7q8oa9zix49WpzRp8Nr+Xbp4fiaLmccy6MjvLhrSzFn/IDjGzqyKWNH1p/FxCJ+JjN15+I4Ux1TMvW8ZO6p1kgV3n3C5Q6lG+rI5TPQHpWWTvNLtGcBI1NFJoZT9XKpjdz6F5oipqqlnO3tfbkNc9u95RbfkGqHS7UuOJWTWzB631S9dzRzrR+PgJCUC1kMSJnSoOBGvM8JuCLGcazunWhLClornzLPjVQSMRWDDonizMj0NzDd+MZ9sKF7Z29JKP+S6eWqqvtkcerV7YzeqHvLO9+6HK1NoGFTTdfUNBDXxLQfaafW+fvyzfW6pTzliJSY8F8vwDM8muxzwCFjZRjoZm6vQ1MvRJOXHKr6SyJZDaXnyCIc4PGcAw54yfN3+rhk4oyLW3FZz93imCO6HH5QFQv7Lke8Xn37/6y/i2lTtTierk4v7j3FJ3dQ6xfas9v3sqeJlZOYW7TbrTgjYFpycbvrNbnHeP8AAAD//wEAAP//9LdPUXicYmBmAIP/5xiMGLAAAAAAAP//AQAA//8vAQIDAAAA");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-2612737077 .fill-N1{fill:#0A0F25;}
+		.d2-2612737077 .fill-N2{fill:#676C7E;}
+		.d2-2612737077 .fill-N3{fill:#9499AB;}
+		.d2-2612737077 .fill-N4{fill:#CFD2DD;}
+		.d2-2612737077 .fill-N5{fill:#DEE1EB;}
+		.d2-2612737077 .fill-N6{fill:#EEF1F8;}
+		.d2-2612737077 .fill-N7{fill:#FFFFFF;}
+		.d2-2612737077 .fill-B1{fill:#0D32B2;}
+		.d2-2612737077 .fill-B2{fill:#0D32B2;}
+		.d2-2612737077 .fill-B3{fill:#E3E9FD;}
+		.d2-2612737077 .fill-B4{fill:#E3E9FD;}
+		.d2-2612737077 .fill-B5{fill:#EDF0FD;}
+		.d2-2612737077 .fill-B6{fill:#F7F8FE;}
+		.d2-2612737077 .fill-AA2{fill:#4A6FF3;}
+		.d2-2612737077 .fill-AA4{fill:#EDF0FD;}
+		.d2-2612737077 .fill-AA5{fill:#F7F8FE;}
+		.d2-2612737077 .fill-AB4{fill:#EDF0FD;}
+		.d2-2612737077 .fill-AB5{fill:#F7F8FE;}
+		.d2-2612737077 .stroke-N1{stroke:#0A0F25;}
+		.d2-2612737077 .stroke-N2{stroke:#676C7E;}
+		.d2-2612737077 .stroke-N3{stroke:#9499AB;}
+		.d2-2612737077 .stroke-N4{stroke:#CFD2DD;}
+		.d2-2612737077 .stroke-N5{stroke:#DEE1EB;}
+		.d2-2612737077 .stroke-N6{stroke:#EEF1F8;}
+		.d2-2612737077 .stroke-N7{stroke:#FFFFFF;}
+		.d2-2612737077 .stroke-B1{stroke:#0D32B2;}
+		.d2-2612737077 .stroke-B2{stroke:#0D32B2;}
+		.d2-2612737077 .stroke-B3{stroke:#E3E9FD;}
+		.d2-2612737077 .stroke-B4{stroke:#E3E9FD;}
+		.d2-2612737077 .stroke-B5{stroke:#EDF0FD;}
+		.d2-2612737077 .stroke-B6{stroke:#F7F8FE;}
+		.d2-2612737077 .stroke-AA2{stroke:#4A6FF3;}
+		.d2-2612737077 .stroke-AA4{stroke:#EDF0FD;}
+		.d2-2612737077 .stroke-AA5{stroke:#F7F8FE;}
+		.d2-2612737077 .stroke-AB4{stroke:#EDF0FD;}
+		.d2-2612737077 .stroke-AB5{stroke:#F7F8FE;}
+		.d2-2612737077 .background-color-N1{background-color:#0A0F25;}
+		.d2-2612737077 .background-color-N2{background-color:#676C7E;}
+		.d2-2612737077 .background-color-N3{background-color:#9499AB;}
+		.d2-2612737077 .background-color-N4{background-color:#CFD2DD;}
+		.d2-2612737077 .background-color-N5{background-color:#DEE1EB;}
+		.d2-2612737077 .background-color-N6{background-color:#EEF1F8;}
+		.d2-2612737077 .background-color-N7{background-color:#FFFFFF;}
+		.d2-2612737077 .background-color-B1{background-color:#0D32B2;}
+		.d2-2612737077 .background-color-B2{background-color:#0D32B2;}
+		.d2-2612737077 .background-color-B3{background-color:#E3E9FD;}
+		.d2-2612737077 .background-color-B4{background-color:#E3E9FD;}
+		.d2-2612737077 .background-color-B5{background-color:#EDF0FD;}
+		.d2-2612737077 .background-color-B6{background-color:#F7F8FE;}
+		.d2-2612737077 .background-color-AA2{background-color:#4A6FF3;}
+		.d2-2612737077 .background-color-AA4{background-color:#EDF0FD;}
+		.d2-2612737077 .background-color-AA5{background-color:#F7F8FE;}
+		.d2-2612737077 .background-color-AB4{background-color:#EDF0FD;}
+		.d2-2612737077 .background-color-AB5{background-color:#F7F8FE;}
+		.d2-2612737077 .color-N1{color:#0A0F25;}
+		.d2-2612737077 .color-N2{color:#676C7E;}
+		.d2-2612737077 .color-N3{color:#9499AB;}
+		.d2-2612737077 .color-N4{color:#CFD2DD;}
+		.d2-2612737077 .color-N5{color:#DEE1EB;}
+		.d2-2612737077 .color-N6{color:#EEF1F8;}
+		.d2-2612737077 .color-N7{color:#FFFFFF;}
+		.d2-2612737077 .color-B1{color:#0D32B2;}
+		.d2-2612737077 .color-B2{color:#0D32B2;}
+		.d2-2612737077 .color-B3{color:#E3E9FD;}
+		.d2-2612737077 .color-B4{color:#E3E9FD;}
+		.d2-2612737077 .color-B5{color:#EDF0FD;}
+		.d2-2612737077 .color-B6{color:#F7F8FE;}
+		.d2-2612737077 .color-AA2{color:#4A6FF3;}
+		.d2-2612737077 .color-AA4{color:#EDF0FD;}
+		.d2-2612737077 .color-AA5{color:#F7F8FE;}
+		.d2-2612737077 .color-AB4{color:#EDF0FD;}
+		.d2-2612737077 .color-AB5{color:#F7F8FE;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-darker-d2-2612737077);mix-blend-mode:lighten}.sketch-overlay-B2{fill:url(#streaks-darker-d2-2612737077);mix-blend-mode:lighten}.sketch-overlay-B3{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-B4{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-B5{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-B6{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-AA2{fill:url(#streaks-dark-d2-2612737077);mix-blend-mode:overlay}.sketch-overlay-AA4{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-AA5{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-AB4{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-AB5{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-N1{fill:url(#streaks-darker-d2-2612737077);mix-blend-mode:lighten}.sketch-overlay-N2{fill:url(#streaks-dark-d2-2612737077);mix-blend-mode:overlay}.sketch-overlay-N3{fill:url(#streaks-normal-d2-2612737077);mix-blend-mode:color-burn}.sketch-overlay-N4{fill:url(#streaks-normal-d2-2612737077);mix-blend-mode:color-burn}.sketch-overlay-N5{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-N6{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.sketch-overlay-N7{fill:url(#streaks-bright-d2-2612737077);mix-blend-mode:darken}.light-code{display: block}.dark-code{display: none}]]></style><g class="a25vd2xlZGdl"><g class="shape" ><rect x="12.000000" y="35.000000" width="220.000000" height="484.000000" rx="8.000000" stroke="#2e7d32" fill="#e8f5e9" style="stroke-width:2;" /></g><text x="122.000000" y="54.000000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Available Knowledge</text></g><g class="Y29udGV4dHM="><g class="shape" ><rect x="422.000000" y="12.000000" width="347.000000" height="526.000000" rx="8.000000" stroke="#5e35b1" fill="#ede7f6" style="stroke-width:2;" /></g><text x="595.500000" y="31.000000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Application Contexts</text></g><g class="a25vd2xlZGdlLnA="><g class="shape" ><rect x="80.000000" y="85.000000" width="102.000000" height="80.000000" rx="5.000000" stroke="#0D32B2" fill="#ffffff" class=" stroke-B1" style="stroke-width:2;" /></g><text x="131.000000" y="129.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px">Principles</text></g><g class="a25vd2xlZGdlLmQ="><g class="shape" ><rect x="83.000000" y="185.000000" width="99.000000" height="120.000000" rx="5.000000" stroke="#0D32B2" fill="#ffffff" class=" stroke-B1" style="stroke-width:2;" /></g><text x="132.500000" y="249.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px">Decisions</text></g><g class="a25vd2xlZGdlLnBh"><g class="shape" ><rect x="88.000000" y="325.000000" width="94.000000" height="62.000000" rx="5.000000" stroke="#0D32B2" fill="#ffffff" class=" stroke-B1" style="stroke-width:2;" /></g><text x="135.000000" y="360.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px">Patterns</text></g><g class="a25vd2xlZGdlLmE="><g class="shape" ><rect x="62.000000" y="407.000000" width="120.000000" height="62.000000" rx="5.000000" stroke="#0D32B2" fill="#ffffff" class=" stroke-B1" style="stroke-width:2;" /></g><text x="122.000000" y="442.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px">Assessments</text></g><g class="Y29udGV4dHMuYTE="><g class="shape" ><rect x="552.000000" y="62.000000" width="125.000000" height="62.000000" rx="5.000000" stroke="#0D32B2" fill="#ffffff" class=" stroke-B1" style="stroke-width:2;" /></g><text x="614.500000" y="97.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px">Design review</text></g><g class="Y29udGV4dHMuYTQ="><g class="shape" ><rect x="552.000000" y="144.000000" width="147.000000" height="80.000000" rx="5.000000" stroke="#0D32B2" fill="#ffffff" class=" stroke-B1" style="stroke-width:2;" /></g><text x="625.500000" y="188.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px">Incident response</text></g><g class="Y29udGV4dHMuYTI="><g class="shape" ><rect x="552.000000" y="244.000000" width="167.000000" height="80.000000" rx="5.000000" stroke="#0D32B2" fill="#ffffff" class=" stroke-B1" style="stroke-width:2;" /></g><text x="635.500000" y="288.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px">Technology selection</text></g><g class="Y29udGV4dHMuYTU="><g class="shape" ><rect x="552.000000" y="344.000000" width="114.000000" height="62.000000" rx="5.000000" stroke="#0D32B2" fill="#ffffff" class=" stroke-B1" style="stroke-width:2;" /></g><text x="609.000000" y="379.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px">Onboarding</text></g><g class="Y29udGV4dHMuYTM="><g class="shape" ><rect x="552.000000" y="426.000000" width="149.000000" height="62.000000" rx="5.000000" stroke="#0D32B2" fill="#ffffff" class=" stroke-B1" style="stroke-width:2;" /></g><text x="626.500000" y="461.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px">Portfolio planning</text></g><g class="KGtub3dsZWRnZS5wIC0mZ3Q7IGNvbnRleHRzLmExKVswXQ=="><marker id="mk-d2-2612737077-3488378134" markerWidth="10.000000" markerHeight="12.000000" refX="7.000000" refY="6.000000" viewBox="0.000000 0.000000 10.000000 12.000000" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0.000000,0.000000 10.000000,6.000000 0.000000,12.000000" fill="#0D32B2" class="connection fill-B1" stroke-width="2" /> </marker><path d="M 184.000000 111.833000 L 267.583500 111.833000 C 286.416500 111.833000 267.583500 93.000000 286.416500 93.000000 L 548.000000 93.000000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-2612737077-3488378134)" mask="url(#d2-2612737077)" /></g><g class="KGtub3dsZWRnZS5wIC0mZ3Q7IGNvbnRleHRzLmE0KVswXQ=="><path d="M 184.000000 138.500000 L 267.000000 138.500000 S 277.000000 138.500000 277.000000 148.500000 L 277.000000 160.666000 S 277.000000 170.666000 287.000000 170.666000 L 548.000000 170.666000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-2612737077-3488378134)" mask="url(#d2-2612737077)" /></g><g class="KGtub3dsZWRnZS5kIC0mZ3Q7IGNvbnRleHRzLmE0KVswXQ=="><path d="M 184.000000 215.166000 L 268.083496 215.166000 C 285.916504 215.166000 268.083496 197.332993 285.916504 197.332993 L 548.000000 197.332993" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-2612737077-3488378134)" mask="url(#d2-2612737077)" /></g><g class="KGtub3dsZWRnZS5kIC0mZ3Q7IGNvbnRleHRzLmEyKVswXQ=="><path d="M 184.000000 245.166000 L 367.000000 245.166000 S 377.000000 245.166000 377.000000 255.166000 L 377.000000 260.665985 S 377.000000 270.665985 387.000000 270.665985 L 548.000000 270.665985" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-2612737077-3488378134)" mask="url(#d2-2612737077)" /></g><g class="KGtub3dsZWRnZS5kIC0mZ3Q7IGNvbnRleHRzLmE1KVswXQ=="><path d="M 184.000000 275.165985 L 317.000000 275.165985 S 327.000000 275.165985 327.000000 285.165985 L 327.000000 365.000000 S 327.000000 375.000000 337.000000 375.000000 L 548.000000 375.000000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-2612737077-3488378134)" mask="url(#d2-2612737077)" /></g><g class="KGtub3dsZWRnZS5wYSAtJmd0OyBjb250ZXh0cy5hMilbMF0="><path d="M 184.000000 356.165985 L 267.000000 356.165985 S 277.000000 356.165985 277.000000 366.165985 L 277.000000 375.000000 S 277.000000 385.000000 287.000000 385.000000 L 502.000000 385.000000 S 512.000000 385.000000 512.000000 375.000000 L 512.000000 307.333008 S 512.000000 297.333008 522.000000 297.333008 L 548.000000 297.333008" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-2612737077-3488378134)" mask="url(#d2-2612737077)" /></g><g class="KGtub3dsZWRnZS5hIC0mZ3Q7IGNvbnRleHRzLmEzKVswXQ=="><path d="M 184.000000 457.000000 L 548.000000 457.000000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-2612737077-3488378134)" mask="url(#d2-2612737077)" /></g><mask id="d2-2612737077" maskUnits="userSpaceOnUse" x="-9" y="-9" width="799" height="568">
+<rect x="-9" y="-9" width="799" height="568" fill="white"></rect>
+
+</mask></svg></svg>

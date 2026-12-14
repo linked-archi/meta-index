@@ -1,0 +1,57 @@
+# title: Part 4 — ACME Corp Two-Tier Governance Model
+# desc: Governance bodies (Architecture Steering Group, Technology Council, Architecture Review Board, CTO) with their cadences, decision scopes, and escalation paths.
+
+direction: down
+
+title: "ACME Corp — Two-Tier Governance Model" {
+  style.font-size: 20
+  near: top-center
+}
+
+steering: "Architecture Steering Group" {
+  style.fill: "#F5DEAA"
+  style.font-size: 14
+  freq: "Quarterly" { style.fill: "#FBF0D8"; style.font-size: 11 }
+  scope: "Considers + Visions\nStrategic direction\nPractice health" { style.fill: "#FBF0D8"; style.font-size: 11 }
+}
+
+techcouncil: "Technology Council" {
+  style.fill: "#AFFFAF"
+  style.font-size: 14
+  freq: "Monthly" { style.fill: "#DFFFDF"; style.font-size: 11 }
+  scope: "Standards\nTech Reference Model\nAdoption decisions" { style.fill: "#DFFFDF"; style.font-size: 11 }
+}
+
+arb: "Architecture Review Board" {
+  style.fill: "#AFFFFF"
+  style.font-size: 14
+  freq: "Fortnightly" { style.fill: "#DFFFFF"; style.font-size: 11 }
+  scope: "Outlines + Designs\nStandards compliance\nIntegration feasibility" { style.fill: "#DFFFFF"; style.font-size: 11 }
+}
+
+cto: "CTO" {
+  style.fill: "#FFE0E0"
+  style.font-size: 14
+  scope: "Final escalation\nPractice-level decisions" { style.fill: "#FFF0F0"; style.font-size: 11 }
+}
+
+# Escalation paths
+arb -> steering: escalates {style.stroke: "#D94A4A"; style.stroke-dash: 3}
+techcouncil -> steering: escalates {style.stroke: "#D94A4A"; style.stroke-dash: 3}
+steering -> cto: escalates {style.stroke: "#D94A4A"; style.stroke-dash: 3}
+
+# Governance relationships
+ea: "Enterprise Architect" {
+  style.fill: "#CBCBFF"
+  style.font-size: 13
+}
+
+sa: "Solution Architect" {
+  style.fill: "#CBCBFF"
+  style.font-size: 13
+}
+
+ea -> steering: reports to
+ea -> techcouncil: participates
+ea -> arb: participates
+sa -> arb: submits to

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Linked.Archi</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #333; background: #fafafa;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 2rem;
+        }
+        .container { max-width: 560px; text-align: center; }
+        .logo { height: 48px; margin-bottom: 1.5rem; opacity: 0.85; }
+        h1 { font-size: 5rem; color: #0d47a1; margin-bottom: 0.3rem; font-weight: 700; }
+        .tagline { font-size: 1.1rem; color: #555; margin-bottom: 1.2rem; }
+        .joke {
+            font-size: 0.92rem; color: #777; font-style: italic;
+            margin-bottom: 2rem; line-height: 1.5;
+            background: #f0f4fa; padding: 1rem 1.2rem; border-radius: 8px;
+            border-left: 3px solid #0d47a1;
+        }
+        .joke code { font-style: normal; font-size: 0.84rem; background: #e3edf7; padding: 0.1rem 0.4rem; border-radius: 3px; }
+        .links {
+            display: flex; flex-wrap: wrap; gap: 0.8rem;
+            justify-content: center; margin-top: 1rem;
+        }
+        .links a {
+            display: inline-block; padding: 0.6rem 1.2rem;
+            background: #0d47a1; color: white; text-decoration: none;
+            border-radius: 6px; font-size: 0.9rem; transition: background 0.2s;
+        }
+        .links a:hover { background: #1565c0; }
+        .links a.secondary {
+            background: white; color: #0d47a1;
+            border: 1px solid #0d47a1;
+        }
+        .links a.secondary:hover { background: #e3f2fd; }
+        .path {
+            margin-top: 2rem; font-size: 0.78rem; color: #aaa;
+            font-family: monospace; word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://meta.linked.archi/favicon.svg" alt="Linked.Archi" class="logo">
+        <h1>404</h1>
+        <div class="tagline">This resource could not be dereferenced</div>
+        <div class="joke">
+            We queried every named graph.<br>
+            This triple was not found — not even under the open-world assumption.
+        </div>
+        <div class="links">
+            <a href="https://meta.linked.archi/">Ontology Index</a>
+            <a href="https://meta.linked.archi/docs/" class="secondary">Documentation</a>
+        </div>
+        <div class="path" id="path"></div>
+    </div>
+    <script>
+        document.getElementById('path').textContent = location.pathname;
+    </script>
+</body>
+</html>

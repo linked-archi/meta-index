@@ -1,0 +1,46 @@
+# Linked.Archi — Full Semantic Asset Map
+
+> Complete catalog of ontologies, metamodels, taxonomies, SHACL shapes, and reference data
+> for building architectural knowledge graphs with semantic web technologies.
+
+All namespace URIs below are dereferenceable with HTTP content negotiation:
+- `Accept: text/turtle` → Turtle (canonical)
+- `Accept: application/ld+json` → JSON-LD
+- `Accept: application/rdf+xml` → RDF/XML
+- `Accept: application/n-triples` → N-Triples
+- `Accept: text/html` (or browser) → Interactive HTML documentation
+
+## Disclaimer
+
+Linked.Archi is an independent, unofficial project. It is NOT affiliated with, endorsed by,
+or produced by The Open Group, OMG, ISO, Spotify, SAP, or any other standards body or vendor.
+Trademarked names (ArchiMate, TOGAF, BPMN, UML, Backstage, LeanIX, etc.) are property of
+their respective owners. The ontologies here are interpretive formalizations of published
+specifications — they represent one possible OWL/SHACL encoding, not an authoritative
+normative definition. Always refer to the original specifications for definitive semantics.
+
+---
+
+{{FULL_CATALOG}}
+
+---
+
+## Design Principles
+
+1. OWL for meaning, SHACL for validity — Minimal OWL profile for vocabulary semantics; SHACL as the normative closed-world constraint layer.
+2. Clean separation of predicates and relationship resources — owl:ObjectProperty for graph traversal; arch:QualifiedRelationship subclasses for governance, lifecycle, and higher-order links.
+3. Composable metamodels — Each modeling language is a self-contained module that imports core and can be combined with others.
+4. Dereferenceable namespace URIs — Every namespace URI resolves to documentation or RDF via content negotiation.
+5. Turtle as canonical serialization — All source files are authored in Turtle; other formats are generated.
+
+## Technical Notes
+
+- RDF 1.2 `rdf:reifies` bridges direct predicates and qualified relationship resources
+- SKOS taxonomies provide classification hierarchies for each modeling language
+- Metamodel manifests (arch:Metamodel) aggregate all resources for a modeling language into a single discoverable entry point
+- SHACL shapes enforce closed-world constraints per metamodel
+- Derivation rules (ArchiMate) enable relationship inference via SPARQL CONSTRUCT or rule engines
+
+## Documentation
+
+{{DOCS_LIST}}

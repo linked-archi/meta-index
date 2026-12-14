@@ -1,0 +1,54 @@
+# title: Cross-Notation Linking via arch:core
+# desc: Multiple modelling languages — ArchiMate 4.0, C4, Backstage, BPMN, and TOGAF — all import the shared arch:core foundation, enabling cross-notation linking.
+
+direction: down
+
+CORE: "arch:core" {
+  style.fill: "#2D3748"
+  style.stroke: "#ffffff"
+  style.font-color: "#ffffff"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+AM: "ArchiMate 4.0" {
+  style.fill: "#B3D9FF"
+  style.stroke: "#333"
+  style.border-radius: 8
+  style.font-size: 14
+}
+
+C4: "C4" {
+  style.fill: "#D5E8D4"
+  style.stroke: "#333"
+  style.border-radius: 8
+  style.font-size: 14
+}
+
+BS: "Backstage" {
+  style.fill: "#FFE6CC"
+  style.stroke: "#333"
+  style.border-radius: 8
+  style.font-size: 14
+}
+
+BPMN: "BPMN" {
+  style.fill: "#FFFFCC"
+  style.stroke: "#333"
+  style.border-radius: 8
+  style.font-size: 14
+}
+
+TOGAF: "TOGAF" {
+  style.fill: "#E8D5F5"
+  style.stroke: "#333"
+  style.border-radius: 8
+  style.font-size: 14
+}
+
+AM -> CORE: "imports" {style.stroke: "#666"; style.font-size: 11}
+C4 -> CORE: "imports" {style.stroke: "#666"; style.font-size: 11}
+BS -> CORE: "imports" {style.stroke: "#666"; style.font-size: 11}
+BPMN -> CORE: "imports" {style.stroke: "#666"; style.font-size: 11}
+TOGAF -> CORE: "imports" {style.stroke: "#666"; style.font-size: 11}

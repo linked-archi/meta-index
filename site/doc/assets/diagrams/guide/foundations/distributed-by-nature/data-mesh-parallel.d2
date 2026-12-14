@@ -1,0 +1,26 @@
+direction: right
+
+mesh: Data Mesh Principle {
+  direction: down
+  style.fill: "#f5f5f5"
+
+  p1: Domain Ownership
+  p2: Data as Product
+  p3: Self-serve Platform
+  p4: Federated Governance
+}
+
+arch: Architecture Knowledge {
+  direction: down
+  style.fill: "#f5f5f5"
+
+  a1: Teams own models in native tools
+  a2: Published with SHACL quality rules
+  a3: Shared ontology + SPARQL interface
+  a4: Metamodel manifest as contract
+}
+
+mesh.p1 -> arch.a1: analogous {style.stroke-dash: 3}
+mesh.p2 -> arch.a2: analogous {style.stroke-dash: 3}
+mesh.p3 -> arch.a3: analogous {style.stroke-dash: 3}
+mesh.p4 -> arch.a4: analogous {style.stroke-dash: 3}

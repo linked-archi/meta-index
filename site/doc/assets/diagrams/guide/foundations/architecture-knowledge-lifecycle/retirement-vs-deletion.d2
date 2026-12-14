@@ -1,0 +1,31 @@
+# title: Retirement vs Deletion
+# desc: Why architectural knowledge should be retired (marked inactive, history preserved) rather than deleted — contrasting the anti-pattern of deletion with the correct approach of retirement.
+
+direction: right
+
+d1: "Decision exists" {
+  style: {fill: "#ffffff"; stroke: "#bdbdbd"; border-radius: 8; font-size: 13; bold: true}
+}
+d2: "System decommissioned" {
+  style: {fill: "#ffffff"; stroke: "#bdbdbd"; border-radius: 8; font-size: 13; bold: true}
+}
+
+d3: "Decision deleted" {
+  style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 8; font-size: 13; bold: true}
+}
+d4: "History lost" {
+  style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 8; font-size: 13; bold: true}
+}
+
+r3: "Decision retired" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 13; bold: true}
+}
+r4: "History preserved" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 13; bold: true}
+}
+
+d1 -> d2: {style.stroke-width: 2}
+d2 -> d3: {style.stroke-width: 2; style.stroke: "#c62828"}
+d3 -> d4: {style.stroke-width: 2; style.stroke: "#c62828"}
+d2 -> r3: {style.stroke-width: 2; style.stroke: "#2e7d32"}
+r3 -> r4: {style.stroke-width: 2; style.stroke: "#2e7d32"}

@@ -1,0 +1,122 @@
+# Linked.Archi Documentation Generator
+
+Generates the semantic asset part of meta.linked.archi: a page for every asset (OWL ontologies,
+SHACL shapes, relationship tables, SKOS taxonomies, metamodels, viewpoints, deliverable templates,
+question sets, reference data, presentation contexts, notation sets, example models), the index page
+with its SEO metadata,
+and the DCAT catalogue (`catalog.ttl`, `catalog.jsonld`) — built as RDF and checked against
+`catalog-shapes.ttl` after every run (see [DCAT-GENERATION.md](DCAT-GENERATION.md)).
+
+`generate-docs.sh` compiles the generator from the checked-out source when its code changes. Run it
+in the assembled scratch tree so that it can read the pinned asset modules and the site inputs.
+
+## Prerequisites
+
+- Java 25 — found as for the validation tools (`rdf4j-env.sh`: the `java` on `PATH`, `JAVA_HOME`,
+  or macOS's `java_home`)
+- Network access on the first run, for the RDF4J SDK and the jars pinned in `generate-docs.sh`
+
+## Directory Contents
+
+```
+.scripts/docgen/
+├── generate-docs.sh        # Entry point: compiles the generator when its source changed, then runs it
+├── docgen-index.yaml       # The index page: sections, subsections and the assets in each
+├── catalog-shapes.ttl      # What the generated DCAT catalogue must hold
+├── INDEX-CONFIG.md         # Guide for configuring the index page
+├── DCAT-GENERATION.md      # What the DCAT catalogue and SEO metadata contain
+├── MODEL-ASSET-SUPPORT.md  # How example models and deliverable templates are documented
+├── README.md               # This file
+└── src/main/
+    ├── java/archi/docgen/  # The generator (main class archi.docgen.DocGenerator)
+    └── resources/templates/ # Handlebars templates, read from here at run time
+```
+
+## Usage
+
+From the assembled scratch tree:
+
+```bash
+# Generate docs for all .ttl files
+.scripts/docgen/generate-docs.sh
+
+# Open the result
+open .onto-docs/index.html
+
+# Generate docs for a single modeling language
+.scripts/docgen/generate-docs.sh modelingLanguages/archimate
+
+# Generate docs for a single file
+.scripts/docgen/generate-docs.sh core/core-onto.ttl
+```
+
+A template change takes effect on the next run without a compile: the templates are read from
+`src/main/resources` on the class path.
+
+## Dependencies
+
+| What | Where it comes from |
+|------|---------------------|
+| RDF4J, and the libraries the SDK bundles (SLF4J, Logback, Commons Lang and Text) | The RDF4J SDK of `rdf4j-env.sh`, shared with the validation tools |
+| Handlebars 4.4.0, SnakeYAML 2.2 | Maven Central, pinned with their SHA-256 in `generate-docs.sh` |
+| WIDOCO 1.4.25 (run as a separate process for OWL ontologies) | Its GitHub release, pinned the same way |
+
+The pinned jars are downloaded once into `.scripts/.lib/docgen/` (gitignored), checked against
+their SHA-256 on every run, and replaced if a copy does not match; a jar no longer pinned is
+removed. A runner can cache `.scripts/.lib/` keyed by `rdf4j-env.sh` and this script. The compiled classes go to
+`.scripts/.build/<RDF4J version>/docgen/`. To change a version, change it here with its SHA-256 —
+nothing else names it.
+
+## Output
+
+Documentation is generated into `.onto-docs/` mirroring the namespace IRI structure:
+
+```
+.onto-docs/
+├── index.html                    # Index page with all assets, and the SEO metadata
+├── catalog.ttl, catalog.jsonld   # DCAT catalogue of all assets (https://meta.linked.archi/catalog)
+├── archimate4/
+│   ├── onto/index-en.html        # OWL ontology (WIDOCO)
+│   ├── shapes/index.html         # SHACL constraints
+│   ├── relationship-tables/index.html  # The relationship tables as a matrix, by layer or domain
+│   ├── tax/index.html            # SKOS tree (D3.js)
+│   ├── metamodel/index.html      # Metamodel dashboard
+│   └── ...
+├── core/index-en.html
+└── ...
+```
+
+No generated file carries the path it was generated at: after a run, the generator replaces the
+output directory's absolute path with `https://meta.linked.archi/` wherever it appears — WIDOCO
+titles the provenance page of an ontology without `owl:versionIRI` with the folder it wrote to.
+
+## Index Page Configuration
+
+The index page layout is controlled by `docgen-index.yaml` in this directory. It defines sections (Core, Modeling Languages, Frameworks, Extensions), subsections per language, and which asset is the "featured" card.
+
+See [INDEX-CONFIG.md](INDEX-CONFIG.md) for the full configuration guide.
+
+## CLI Reference
+
+`generate-docs.sh` runs `archi.docgen.DocGenerator` with these arguments:
+
+| Argument | Description |
+|----------|-------------|
+| `--input <path>` | TTL file or directory (recursive) |
+| `--output <path>` | Output directory for HTML |
+| `--index <path>` | Index page structure config (YAML) |
+| `--no-filename-fallback` | Disable filename-based detection |
+| `-Dwidoco.jar=<path>` | Path to WIDOCO JAR (Java system property) |
+
+## What is scanned
+
+For the whole repository, `generate-docs.sh` copies the asset directories (`core`, `extensions`,
+`modelingLanguages`, `frameworks`, `examples`, `standards`) without their `.reference/` folders to
+a temporary directory and runs the generator on that, so nothing else reaches it or WIDOCO. A
+path given as an argument is scanned as it is.
+
+Each file's kind is read from its content: a metamodel, a question set, a model or deliverable
+templates by the class of its individuals; then an OWL ontology — `owl:Ontology` with classes or
+properties, and no SHACL shapes — documented by WIDOCO even when it also holds viewpoints or a
+concept scheme, as the core ontology and some extension ontologies do; then viewpoints, notation
+sets, shapes and taxonomies.

@@ -1,0 +1,147 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am4:      <https://meta.linked.archi/archimate4/onto#> .
+@prefix am4mm:    <https://meta.linked.archi/archimate4/metamodel#> .
+@prefix am4vp:    <https://meta.linked.archi/archimate4/viewpoints#> .
+@prefix :         <https://meta.linked.archi/examples/checkout-solution-design#> .
+
+##  Model — a Solution Design (Design): IT-focused, project-scoped, actionable
+
+:model a arch:Model ;
+    arch:modelConformsToMetamodel am4mm:ArchiMate4 .
+
+##  Elements
+
+:storefront a am4:ApplicationComponent ;
+    skos:prefLabel "Web Storefront"@en .
+
+:checkout-svc a am4:Service ;
+    skos:prefLabel "Checkout API"@en .
+
+:order a am4:DataObject ;
+    skos:prefLabel "Order"@en .
+
+:checkout a am4:ApplicationComponent ;
+    skos:prefLabel "Checkout Service"@en .
+
+:checkout-fn a am4:Function ;
+    skos:prefLabel "Checkout Processing"@en .
+
+:pay-adapter a am4:ApplicationComponent ;
+    skos:prefLabel "Payment Adapter"@en .
+
+:paygw a am4:ApplicationComponent ;
+    skos:prefLabel "Payment Gateway (external)"@en .
+
+:aks a am4:Node ;
+    skos:prefLabel "AKS Cluster"@en .
+
+:txn a am4:DataObject ;
+    skos:prefLabel "Payment Transaction"@en .
+
+##  Relationships — component → function → service, access, flow, deployment
+
+:checkout-svc am4:serves :storefront .
+:checkout am4:assignedTo :checkout-fn .
+:checkout-fn am4:realizes :checkout-svc .
+:checkout am4:accesses :order .
+:checkout am4:flowsTo :pay-adapter .
+:pay-adapter am4:flowsTo :paygw .
+:pay-adapter am4:accesses :txn .
+:aks am4:serves :checkout .
+:aks am4:serves :pay-adapter .
+
+##  View
+
+:view-design a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "Solution Design — Checkout Service"@en ;
+    arch:viewConformsToViewpoint am4vp:TechnologyUsageViewpoint .
+
+##  Diagram Nodes
+
+:n-storefront a arch-vis:ArchNode ;
+    arch-vis:archElement :storefront ; arch-vis:view :view-design ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-checkout-svc a arch-vis:ArchNode ;
+    arch-vis:archElement :checkout-svc ; arch-vis:view :view-design ;
+    arch-vis:bounds-x "240.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-order a arch-vis:ArchNode ;
+    arch-vis:archElement :order ; arch-vis:view :view-design ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "130.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-checkout a arch-vis:ArchNode ;
+    arch-vis:archElement :checkout ; arch-vis:view :view-design ;
+    arch-vis:bounds-x "240.0"^^xsd:double ; arch-vis:bounds-y "130.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-checkout-fn a arch-vis:ArchNode ;
+    arch-vis:archElement :checkout-fn ; arch-vis:view :view-design ;
+    arch-vis:bounds-x "460.0"^^xsd:double ; arch-vis:bounds-y "130.0"^^xsd:double ;
+    arch-vis:bounds-w "170.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-pay-adapter a arch-vis:ArchNode ;
+    arch-vis:archElement :pay-adapter ; arch-vis:view :view-design ;
+    arch-vis:bounds-x "240.0"^^xsd:double ; arch-vis:bounds-y "240.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-paygw a arch-vis:ArchNode ;
+    arch-vis:archElement :paygw ; arch-vis:view :view-design ;
+    arch-vis:bounds-x "460.0"^^xsd:double ; arch-vis:bounds-y "240.0"^^xsd:double ;
+    arch-vis:bounds-w "170.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-aks a arch-vis:ArchNode ;
+    arch-vis:archElement :aks ; arch-vis:view :view-design ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "350.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-txn a arch-vis:ArchNode ;
+    arch-vis:archElement :txn ; arch-vis:view :view-design ;
+    arch-vis:bounds-x "460.0"^^xsd:double ; arch-vis:bounds-y "350.0"^^xsd:double ;
+    arch-vis:bounds-w "170.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+##  Diagram Links
+
+:l-svc-storefront a arch-vis:Link ;
+    arch-vis:source :n-checkout-svc ; arch-vis:target :n-storefront ;
+    arch-vis:view :view-design .
+
+:l-checkout-fn a arch-vis:Link ;
+    arch-vis:source :n-checkout ; arch-vis:target :n-checkout-fn ;
+    arch-vis:view :view-design .
+
+:l-fn-svc a arch-vis:Link ;
+    arch-vis:source :n-checkout-fn ; arch-vis:target :n-checkout-svc ;
+    arch-vis:view :view-design .
+
+:l-checkout-order a arch-vis:Link ;
+    arch-vis:source :n-checkout ; arch-vis:target :n-order ;
+    arch-vis:view :view-design .
+
+:l-checkout-pay a arch-vis:Link ;
+    arch-vis:source :n-checkout ; arch-vis:target :n-pay-adapter ;
+    arch-vis:view :view-design .
+
+:l-pay-gw a arch-vis:Link ;
+    arch-vis:source :n-pay-adapter ; arch-vis:target :n-paygw ;
+    arch-vis:view :view-design .
+
+:l-pay-txn a arch-vis:Link ;
+    arch-vis:source :n-pay-adapter ; arch-vis:target :n-txn ;
+    arch-vis:view :view-design .
+
+:l-aks-checkout a arch-vis:Link ;
+    arch-vis:source :n-aks ; arch-vis:target :n-checkout ;
+    arch-vis:view :view-design .
+
+:l-aks-pay a arch-vis:Link ;
+    arch-vis:source :n-aks ; arch-vis:target :n-pay-adapter ;
+    arch-vis:view :view-design .

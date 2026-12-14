@@ -1,0 +1,44 @@
+# title: Classification Layers — Canonical Integration Module and Notation Ontologies
+# desc: The org-specific integration ontology defines broad canonical superclasses and more precise tailored refinements. Notation ontologies preserve language-native types. Notation types and tailored refinements both subclass the broad superclasses, while a tailored class relates to a notation type through a projection rule, not a subclass axiom.
+
+direction: down
+
+notation: "Notation ontologies\n(separate modules)" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 1
+  grid-columns: 3
+  grid-gap: 8
+
+  am: "am4:ApplicationComponent" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  bs: "bs:Component" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  c4: "c4:Container" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+broad: "Broad canonical superclasses\n(org integration ontology)" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 1
+  grid-columns: 3
+  grid-gap: 8
+
+  app: "ex-org:Application" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  svc: "ex-org:Service" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  cap: "ex-org:Capability" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+tailored: "Tailored refinements\n(same org integration ontology)" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 16; bold: true}
+
+  grid-rows: 1
+  grid-columns: 3
+  grid-gap: 8
+
+  web: "ex-org:PublicFacingWebApp" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  batch: "ex-org:BatchProcessor" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  legacy: "ex-org:LegacyCOBOL" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+notation -> broad: "rdfs:subClassOf" {style.stroke-width: 2}
+tailored -> broad: "rdfs:subClassOf" {style.stroke-width: 2}
+tailored -> notation: "projection rule" {style.stroke-width: 2; style.stroke-dash: 3}

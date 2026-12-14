@@ -1,0 +1,61 @@
+# title: Two Paths from the Same Starting Point
+# desc: A bespoke tool can go two ways — tool-local choices produce a new silo, while building on shared semantic assets produces an interoperable node in the knowledge graph.
+
+direction: right
+
+start: "You build a\nbespoke tool" {
+  style.fill: "#fff3e0"
+  style.stroke: "#e65100"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+siloed: "Tool-local choices" {
+  style.fill: "#fafafa"
+  style.stroke: "#bdbdbd"
+  style.border-radius: 8
+  grid-rows: 4
+  grid-columns: 1
+  grid-gap: 8
+
+  s1: "Local vocabulary (strings)" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s2: "Local primary keys" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s3: "Proprietary storage" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  s4: "Tool-private API" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+datafirst: "Shared semantic assets" {
+  style.fill: "#fafafa"
+  style.stroke: "#bdbdbd"
+  style.border-radius: 8
+  grid-rows: 4
+  grid-columns: 1
+  grid-gap: 8
+
+  d1: "Shared ontology + taxonomy" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  d2: "Resolvable IRIs" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  d3: "RDF (lossless)" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  d4: "SHACL contract + SPARQL" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+silo_out: "Another silo\nneeds integration" {
+  style.fill: "#fce4ec"
+  style.stroke: "#c62828"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+graph_out: "A node in the\nknowledge graph" {
+  style.fill: "#e8f5e9"
+  style.stroke: "#2e7d32"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+start -> siloed: "default path" {style.stroke-width: 2; style.stroke-dash: 3}
+start -> datafirst: "interoperable by design" {style.stroke-width: 2}
+siloed -> silo_out {style.stroke-width: 2}
+datafirst -> graph_out {style.stroke-width: 2}

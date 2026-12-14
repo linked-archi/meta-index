@@ -1,0 +1,88 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+from assemble import SITE, collect, digest, main, write_tree
+from unittest.mock import patch
+
+
+def ontology(slug, declarations=""):
+    namespace = f"{SITE}/{slug}#"
+    return (
+        f'<{namespace}> <http://purl.org/vocab/vann/preferredNamespaceUri> '
+        f'"{namespace}" .\n{declarations}'
+    )
+
+
+class AssemblyTest(TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+
+    def module(self, name, assets, *, requires=(), files=None):
+        directory = self.root / name
+        directory.mkdir()
+        manifest = {"id": name, "requires": list(requires), "assets": [], "staticAssets": []}
+        for slug, declarations in assets.items():
+            (directory / f"{slug}.ttl").write_text(ontology(slug, declarations))
+            manifest["assets"].append({"file": f"{slug}.ttl", "namespace": f"{SITE}/{slug}#"})
+        if files is not None:
+            manifest["files"] = files
+        (directory / "module.json").write_text(json.dumps(manifest))
+        return directory, name
+
+    def test_rdf12_and_offline_aliases(self):
+        core = self.module("core", {"core": ""})
+        model = self.module("model", {"model": f"""
+            <{SITE}/model#> <http://www.w3.org/2002/07/owl#versionIRI> <{SITE}/model/1#> .
+            <{SITE}/model#> <http://www.w3.org/2002/07/owl#imports> <{SITE}/core.ttl> .
+            <{SITE}/model#> <http://www.w3.org/2002/07/owl#imports> <{SITE}/model/1#> .
+            [] <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies>
+               <<( <{SITE}/a> <{SITE}/b> <{SITE}/c> )>> .
+        """}, requires=["core"])
+
+        lock, files = collect([core, model])
+        self.assertEqual(lock["importAliases"], {
+            SITE + "/core.ttl": SITE + "/core#",
+            SITE + "/model/1#": SITE + "/model#",
+        })
+        self.assertEqual(set(lock["routes"]), {"/core", "/model"})
+        self.assertEqual((lock, files), collect([model, core]))
+
+    def test_version_cannot_claim_another_canonical_namespace(self):
+        core = self.module("core", {"core": ""})
+        model = self.module("model", {"model": (
+            f"<{SITE}/model#> <http://www.w3.org/2002/07/owl#versionIRI> <{SITE}/core#> ."
+        )})
+        with self.assertRaisesRegex(ValueError, "aliases overlap canonical namespaces"):
+            collect([core, model])
+
+    def test_supplementary_file_is_hashed_and_checked(self):
+        module = self.module("example", {"example": ""}, files=["template.hbs"])
+        template = module[0] / "template.hbs"
+        template.write_bytes(b"first template")
+        lock, files = collect([module])
+        key = Path("tree/example/template.hbs")
+        self.assertEqual(lock["files"][key.as_posix()], digest(b"first template"))
+        self.assertEqual(set(lock["routes"]), {"/example"})
+
+        output = self.root / "first"
+        write_tree(output, lock, files)
+        self.assertEqual((output / key).read_bytes(), b"first template")
+        lockfile = self.root / "lock.json"
+        lockfile.write_text(json.dumps(lock))
+        template.write_bytes(b"changed template")
+
+        output = self.root / "second"
+        argv = ["assemble.py", "--module", str(module[0]), module[1], "assemble", str(lockfile), str(output)]
+        with patch("sys.argv", argv), patch("sys.stderr"), self.assertRaises(SystemExit) as result:
+            main()
+        self.assertEqual(result.exception.code, 1)
+        self.assertFalse(output.exists())
+
+    def test_supplementary_file_must_stay_inside_module(self):
+        module = self.module("example", {"example": ""}, files=["../other.txt"])
+        with self.assertRaisesRegex(ValueError, "Invalid relative path"):
+            collect([module])

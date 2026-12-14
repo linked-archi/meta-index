@@ -1,0 +1,81 @@
+# title: One RDF Dataset — One Store, Named Graphs Kept Apart
+# desc: What loading several converter runs into one store actually produces. Each model keeps its own semantic, model, views, derived and provenance graphs; cross-cutting reconciliation and derived graphs sit beside them; the union that spans models is a query-time view rather than a rewrite of the data.
+
+direction: down
+
+dataset: "One RDF dataset — one identity" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 16; bold: true}
+
+  am: "ArchiMate model" {
+    style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}
+    grid-rows: 5
+    grid-columns: 1
+    grid-gap: 5
+
+    s: "graph/semantic" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    m: "graph/model" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    v: "graph/views" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    d: "graph/derived\nrule output, this model" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    p: "graph/provenance" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+  }
+
+  bpmn: "BPMN model" {
+    style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}
+    grid-rows: 5
+    grid-columns: 1
+    grid-gap: 5
+
+    s: "graph/semantic" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    m: "graph/model" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    v: "graph/views" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    d: "graph/derived\nrule output, this model" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    p: "graph/provenance" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+  }
+
+  bs: "Backstage catalogue" {
+    style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}
+    grid-rows: 6
+    grid-columns: 1
+    grid-gap: 5
+
+    s1: "graph/semantic/{slug}" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    s2: "graph/semantic/{slug}" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    m: "graph/model" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    d: "graph/derived\nrule output, this model" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    p: "graph/provenance" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    novw: "no views —\nno geometry in the source" {style.fill: "#fce4ec"; style.stroke: "#c62828"; style.border-radius: 4; style.font-size: 11; style.italic: true}
+  }
+
+  cross: "Cross-cutting, beside the models" {
+    style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 8; font-size: 14; bold: true}
+    grid-rows: 1
+    grid-columns: 3
+    grid-gap: 8
+
+    recon: "graph/reconciliation\nskos:exactMatch, reviewed" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    derived: "graph/derived\nrule output, across models" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+    report: "SHACL report\nloaded, not inlined" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+  }
+}
+
+query: "A query chooses its evidence" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 15; bold: true}
+
+  grid-rows: 4
+  grid-columns: 1
+  grid-gap: 6
+
+  one: "one GRAPH clause\n= what one input asserted" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+  union: "union of graph/semantic*\n= the whole landscape" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+  hop: "traverse reconciliation\n= cross-source, one extra hop" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+  drop: "skip derived or views\n= trust only what was authored" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+flat: "Flattened output\n(Turtle, RDF/XML, N-Triples)" {
+  style: {fill: "#fff3e0"; stroke: "#e65100"; border-radius: 8; font-size: 13; bold: true}
+
+  keep: "arch:inModel survives —\nmodel membership is asserted,\nso the artifact reassembles" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+dataset -> query: "graph boundaries are the choice" {style.stroke-width: 2}
+dataset -> flat: "serialize without graphs" {style.stroke-width: 2; style.stroke-dash: 3}

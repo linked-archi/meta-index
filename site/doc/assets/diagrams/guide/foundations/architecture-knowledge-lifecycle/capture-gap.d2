@@ -1,0 +1,24 @@
+# title: The Capture Gap
+# desc: How architectural knowledge is progressively lost between emergence and structured capture — from 100% that occurs in conversations and decisions to roughly 5% materialised as linked, typed, queryable knowledge.
+
+direction: right
+
+emerges: "Emerges\n100%" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 14; bold: true}
+}
+
+informal: "Retained informally\n~60%" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 14; bold: true}
+}
+
+formal: "Captured formally\n~25%" {
+  style: {fill: "#fff3e0"; stroke: "#e65100"; border-radius: 8; font-size: 14; bold: true}
+}
+
+structured: "Structured\n~5%" {
+  style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 8; font-size: 14; bold: true}
+}
+
+emerges -> informal: {style.stroke-width: 2}
+informal -> formal: {style.stroke-width: 2}
+formal -> structured: {style.stroke-width: 2}

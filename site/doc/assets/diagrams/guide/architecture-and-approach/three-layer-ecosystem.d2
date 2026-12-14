@@ -1,0 +1,20 @@
+# title: The Three-Layer Ecosystem
+# desc: Linked.Archi is three layers. meta.linked.archi (this repository) holds the shared semantic assets — the single source of truth. The platform tools at linked.archi consume those assets to convert, generate, validate, and serve. pub.linked.archi documents the whole, presenting guidance and generated outputs to readers.
+
+direction: up
+
+meta: "meta.linked.archi — THIS REPOSITORY\nShared ontologies & vocabularies\n(Core · Languages · Frameworks · Extensions)" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}
+}
+
+tools: "linked.archi — Platform tools & services\nConverters · Generators · Visualizers · MCP server · AI enablement" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 14; bold: true}
+}
+
+pub: "pub.linked.archi — Publications\nGuides · case studies · generated deliverables" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 14; bold: true}
+}
+
+meta -> tools: "consumed by\n(reads ontologies,\nshapes, taxonomies)" {style: {stroke: "#00897b"; font-size: 11}}
+tools -> pub: "produces\n(generated docs,\nviews, deliverables)" {style: {stroke: "#f9a825"; font-size: 11}}
+meta -> pub: "documented in" {style: {stroke: "#bdbdbd"; font-size: 11; stroke-dash: 4}}

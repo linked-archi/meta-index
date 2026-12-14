@@ -1,0 +1,34 @@
+# title: Knowledge Decay Curve
+# desc: How architectural knowledge accuracy degrades over time without active lifecycle management — from creation through progressive decay to unreliability at 36 months.
+
+direction: right
+
+m0: "Month 0\n100%" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 13; bold: true}
+}
+
+m3: "Month 3\n~90%" {
+  style: {fill: "#e8f5e9"; stroke: "#4a7a2d"; border-radius: 8; font-size: 13; bold: true}
+}
+
+m6: "Month 6\n~70%" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 13; bold: true}
+}
+
+m12: "Month 12\n~50%" {
+  style: {fill: "#fff3e0"; stroke: "#e65100"; border-radius: 8; font-size: 13; bold: true}
+}
+
+m24: "Month 24\n~30%" {
+  style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 8; font-size: 13; bold: true}
+}
+
+m36: "Month 36\nUnreliable" {
+  style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 8; font-size: 13; bold: true}
+}
+
+m0 -> m3: {style.stroke-width: 2}
+m3 -> m6: {style.stroke-width: 2}
+m6 -> m12: {style.stroke-width: 2}
+m12 -> m24: {style.stroke-width: 2}
+m24 -> m36: {style.stroke-width: 2}

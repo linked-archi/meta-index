@@ -1,0 +1,61 @@
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+
+@prefix uaf:     <https://meta.linked.archi/uaf/onto#> .
+@prefix dodaf:   <https://meta.linked.archi/dodaf/onto#> .
+
+<https://meta.linked.archi/crossmappings/uaf-dodaf#>
+    a                             owl:Ontology ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/crossmappings/uaf-dodaf#" ;
+    vann:preferredNamespacePrefix "uaf-dodaf" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                 "Linked.Archi UAF to DoDAF Mappings"@en ;
+    dcterms:description           '''Type-level SKOS mappings from UAF 1.2 concepts (uaf:) to DoDAF 2.02
+concepts (dodaf:).
+
+UAF supersedes DoDAF. These mappings are derived from the OMG UAF 1.2
+Specification, Appendix A — Traceability (https://www.omg.org/spec/UAF/1.2/),
+whose tables map UAF grid cells and domain model elements to their DoDAF,
+MODAF and NAF equivalents.'''@en ;
+    dcterms:created               "2026-12-03"^^xsd:date ;
+    dcterms:modified              "2026-12-03"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:replaces              <https://meta.linked.archi/uaf/crossmappings#> ;
+    dcterms:source                <https://www.omg.org/spec/UAF/1.2/> ;
+    prov:wasDerivedFrom           <https://www.omg.org/spec/UAF/1.2/> ;
+    rdfs:seeAlso                  <https://www.omg.org/spec/UAF/>,
+                                  <https://meta.linked.archi/docs/guide/authoring-crossmappings/> ;
+.
+
+
+#################################################################
+# UAF ↔ DoDAF 2.02
+#################################################################
+#
+# UAF supersedes DoDAF. These mappings are derived from:
+#   OMG UAF 1.2 Specification, Appendix A — Traceability
+#   https://www.omg.org/spec/UAF/1.2/
+# Appendix A provides traceability tables mapping UAF grid cells
+# and domain model elements to their DoDAF, MODAF, and NAF
+# equivalents.
+
+uaf:Capability               skos:closeMatch   dodaf:Capability .
+uaf:OperationalActivity      skos:closeMatch   dodaf:OperationalActivity .
+uaf:OperationalPerformer     skos:closeMatch   dodaf:Performer .
+uaf:Service                  skos:closeMatch   dodaf:Service .
+uaf:ServiceFunction          skos:closeMatch   dodaf:ServiceFunction .
+uaf:ServiceInterface         skos:closeMatch   dodaf:ServiceInterface .
+uaf:Organization             skos:closeMatch   dodaf:Organization .
+uaf:Project                  skos:closeMatch   dodaf:Project .
+uaf:Standard                 skos:closeMatch   dodaf:Standard .
+uaf:ResourcePerformer        skos:relatedMatch  dodaf:System .

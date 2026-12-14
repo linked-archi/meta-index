@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked.Archi SPARQL Playground</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+        header { background: #1565c0; color: white; padding: 8px 16px; display: flex; align-items: center; gap: 12px; }
+        header h1 { font-size: 16px; font-weight: 600; }
+        header .subtitle { font-size: 12px; opacity: 0.8; }
+        .toolbar { background: #f5f5f5; border-bottom: 1px solid #e0e0e0; padding: 6px 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .toolbar button { padding: 4px 12px; border: 1px solid #ccc; border-radius: 4px; background: white; cursor: pointer; font-size: 12px; }
+        .toolbar button:hover { background: #e3f2fd; border-color: #1565c0; }
+        .toolbar button.primary { background: #1565c0; color: white; border-color: #1565c0; }
+        .toolbar button.primary:hover { background: #0d47a1; }
+        .toolbar select { padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; }
+        .toolbar label { font-size: 11px; color: #666; }
+        .editor-wrap { border-bottom: 1px solid #e0e0e0; }
+        textarea {
+            width: 100%; min-height: 180px; padding: 12px 16px;
+            font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+            font-size: 12px; border: none; outline: none; resize: vertical;
+            tab-size: 4; line-height: 1.5; background: white;
+        }
+        .status { padding: 4px 16px; font-size: 11px; color: #666; border-bottom: 1px solid #e0e0e0; display: none; }
+        .status.loading { display: block; background: #fff3e0; color: #e65100; }
+        .status.success { display: block; background: #e8f5e9; color: #2e7d32; }
+        .status.error { display: block; background: #fce4ec; color: #c62828; }
+        .results-wrap { flex: 1; overflow: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th {
+            position: sticky; top: 0;
+            background: #f5f5f5; color: #333;
+            padding: 6px 12px; text-align: left;
+            border-bottom: 2px solid #e0e0e0;
+            font-family: "JetBrains Mono", "Fira Code", monospace;
+            font-size: 11px;
+        }
+        td {
+            padding: 4px 12px; border-bottom: 1px solid #f0f0f0;
+            font-family: "JetBrains Mono", "Fira Code", monospace;
+            font-size: 11px; white-space: nowrap;
+            max-width: 400px; overflow: hidden; text-overflow: ellipsis;
+        }
+        tr:hover td { background: #f5f9ff; }
+        .row-count { font-size: 11px; color: #666; padding: 6px 16px; text-align: right; border-top: 1px solid #e0e0e0; }
+        .prefixed { color: #1565c0; }
+        .literal { color: #6a1b9a; }
+        a { color: #1565c0; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Linked.Archi SPARQL Playground</h1>
+        <span class="subtitle">Execute queries against semantic assets using Comunica · Ctrl+Enter to run</span>
+    </header>
+
+    <div class="toolbar">
+        <label for="asset-select">Language:</label>
+        <select id="asset-select">
+            <option value="archimate3.2">ArchiMate 3.2</option>
+            <option value="archimate4.0">ArchiMate 4.0</option>
+            <option value="c4">C4</option>
+            <option value="edgy">EDGY</option>
+            <option value="uml">UML 2.5.1</option>
+            <option value="backstage">Backstage</option>
+            <option value="leanix">LeanIX</option>
+            <option value="bpmn-lite">BPMN Lite</option>
+            <option value="bpmn">BPMN 2.0.2</option>
+        </select>
+        <select id="examples">
+            <option value="">Load example…</option>
+            <option value="elements">Concrete Elements</option>
+            <option value="relationships">Relationships</option>
+            <option value="palette-groups">Palette Groups</option>
+            <option value="notation">Visual Notation</option>
+            <option value="hierarchy">Taxonomy Hierarchy</option>
+        </select>
+        <button id="run-btn" class="primary">▶ Execute</button>
+        <button id="btn-ref">📖 Reference</button>
+    </div>
+
+    <div id="reference" style="display:none; background:#fff; border-bottom:1px solid #e0e0e0; padding:12px 16px; max-height:200px; overflow-y:auto;">
+        <div style="margin-bottom:6px;" id="ref-metamodel"></div>
+        <div style="margin-bottom:8px;">
+            <span style="font-size:11px; font-weight:600; color:#1565c0; text-transform:uppercase; letter-spacing:0.05em;">Element Types</span>
+            <div id="ref-elements" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;"></div>
+        </div>
+        <div>
+            <span style="font-size:11px; font-weight:600; color:#00897b; text-transform:uppercase; letter-spacing:0.05em;">Relationship Types</span>
+            <div id="ref-rels" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:4px;"></div>
+        </div>
+    </div>
+
+    <div class="editor-wrap">
+        <textarea id="query" spellcheck="false"></textarea>
+    </div>
+
+    <div id="status" class="status"></div>
+    <div id="results" class="results-wrap"></div>
+
+    <script>
+    // ── UI Setup (runs immediately, no async dependencies) ──
+    const EXAMPLES = {
+        elements: 'PREFIX arch: <https://meta.linked.archi/core#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?class ?label ?definition WHERE {\n    ?class rdfs:subClassOf+ arch:Element ;\n           skos:prefLabel ?label .\n    FILTER NOT EXISTS { ?class arch:isAbstractClass true }\n    OPTIONAL { ?class skos:definition ?definition }\n    FILTER(lang(?label) = "en" || lang(?label) = "")\n}\nORDER BY ?label',
+        relationships: 'PREFIX arch: <https://meta.linked.archi/core#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?class ?label ?predicate ?sourceDomain ?targetRange WHERE {\n    ?class rdfs:subClassOf arch:QualifiedRelationship ;\n           skos:prefLabel ?label ;\n           arch:unqualifiedForm ?predicate .\n    OPTIONAL { ?predicate arch:domainIncludes ?sourceDomain }\n    OPTIONAL { ?predicate arch:rangeIncludes ?targetRange }\n    FILTER(lang(?label) = "en" || lang(?label) = "")\n}\nORDER BY ?label',
+        'palette-groups': 'PREFIX arch: <https://meta.linked.archi/core#>\nPREFIX owl:  <http://www.w3.org/2002/07/owl#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?group ?groupLabel ?class ?classLabel WHERE {\n    ?group a skos:Concept ;\n           skos:narrower ?class ;\n           skos:prefLabel ?groupLabel .\n    ?class a owl:Class ;\n           skos:prefLabel ?classLabel .\n    FILTER NOT EXISTS { ?class arch:isAbstractClass true }\n    FILTER(lang(?groupLabel) = "en" || lang(?groupLabel) = "")\n    FILTER(lang(?classLabel) = "en" || lang(?classLabel) = "")\n}\nORDER BY ?groupLabel ?classLabel',
+        notation: 'PREFIX arch:     <https://meta.linked.archi/core#>\nPREFIX arch-vis: <https://meta.linked.archi/core-vis#>\nPREFIX skos:     <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?class ?label ?shape ?fillColor ?iconSymbol ?renderingMode WHERE {\n    ?vn a arch-vis:VisualNotation ;\n        arch-vis:notationFor ?class ;\n        arch-vis:defaultStyle ?style .\n    ?class skos:prefLabel ?label .\n    ?style arch-vis:shapeType ?shape ;\n           arch-vis:fillColor ?fillColor .\n    OPTIONAL { ?style arch-vis:iconSymbol ?iconSymbol }\n    OPTIONAL { ?style arch-vis:renderingMode ?renderingMode }\n    FILTER(lang(?label) = "en" || lang(?label) = "")\n}\nORDER BY ?label',
+        hierarchy: 'PREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?child ?childLabel ?parent ?parentLabel WHERE {\n    ?child a skos:Concept ;\n           skos:broader ?parent ;\n           skos:prefLabel ?childLabel .\n    ?parent skos:prefLabel ?parentLabel .\n    FILTER(lang(?childLabel) = "en" || lang(?childLabel) = "")\n    FILTER(lang(?parentLabel) = "en" || lang(?parentLabel) = "")\n}\nORDER BY ?parentLabel ?childLabel',
+    };
+
+    // ── Only hardcoded data: metamodel TTL URLs per language ──
+    // Everything else (sources, element types, relationships) is derived dynamically.
+    var METAMODELS = {
+        'archimate3.2': { label: 'ArchiMate 3.2', url: 'https://meta.linked.archi/archimate3/metamodel/ontology.ttl' },
+        'archimate4.0': { label: 'ArchiMate 4.0', url: 'https://meta.linked.archi/archimate4/metamodel/ontology.ttl' },
+        'c4':           { label: 'C4', url: 'https://meta.linked.archi/c4/metamodel/ontology.ttl' },
+        'edgy':         { label: 'EDGY', url: 'https://meta.linked.archi/edgy/metamodel/ontology.ttl' },
+        'uml':          { label: 'UML 2.5.1', url: 'https://meta.linked.archi/uml/metamodel/ontology.ttl' },
+        'backstage':    { label: 'Backstage', url: 'https://meta.linked.archi/backstage/metamodel/ontology.ttl' },
+        'leanix':       { label: 'LeanIX', url: 'https://meta.linked.archi/leanix/metamodel/ontology.ttl' },
+        'bpmn-lite':    { label: 'BPMN Lite', url: 'https://meta.linked.archi/bpmn-lite/metamodel/ontology.ttl' },
+        'bpmn':         { label: 'BPMN 2.0.2', url: 'https://meta.linked.archi/bpmn/metamodel/ontology.ttl' },
+    };
+
+    var queryEl = document.getElementById('query');
+    var examplesEl = document.getElementById('examples');
+
+    // Load default or URL-provided query
+    var params = new URLSearchParams(window.location.search);
+    if (params.has('q')) {
+        try {
+            // Handle URL-safe base64 (+ may have been decoded to space by URLSearchParams)
+            var raw = params.get('q').replace(/ /g, '+');
+            queryEl.value = atob(raw);
+        } catch(e) {
+            // If not base64, try URI decoding, else use as-is
+            try { queryEl.value = decodeURIComponent(params.get('q')); } catch(e2) { queryEl.value = params.get('q'); }
+        }
+    } else {
+        queryEl.value = EXAMPLES['elements'];
+    }
+    if (params.has('lang')) {
+        document.getElementById('asset-select').value = params.get('lang');
+    }
+
+    // Examples dropdown — keep selected visible
+    examplesEl.addEventListener('change', function() {
+        var val = examplesEl.value;
+        if (val && EXAMPLES[val]) {
+            queryEl.value = EXAMPLES[val];
+        }
+    });
+
+    // Reference panel toggle
+    document.getElementById('btn-ref').addEventListener('click', function() {
+        var panel = document.getElementById('reference');
+        if (panel.style.display === 'none') {
+            panel.style.display = 'block';
+            if (window._updateReference) window._updateReference();
+            else document.getElementById('ref-metamodel').textContent = 'Loading…';
+        } else {
+            panel.style.display = 'none';
+        }
+    });
+
+    // Update reference when language changes
+    document.getElementById('asset-select').addEventListener('change', function() {
+        if (document.getElementById('reference').style.display !== 'none') {
+            if (window._updateReference) window._updateReference();
+        }
+    });
+
+    // Ctrl+Enter
+    queryEl.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); doRunQuery(); }
+    });
+
+    // Execute button
+    document.getElementById('run-btn').addEventListener('click', function() { doRunQuery(); });
+
+    function doRunQuery() {
+        if (window._runQuery) window._runQuery();
+        else showStatus('Engine still loading…', 'loading');
+    }
+
+    function showStatus(msg, type) {
+        var el = document.getElementById('status');
+        el.textContent = msg;
+        el.className = 'status ' + type;
+    }
+    </script>
+
+    <script type="module">
+    // ── Query Engine using pre-built Comunica bundle ──
+    import './comunica-bundle.js';
+    const QueryEngine = window.ComunicaQueryEngine;
+
+    const BASE = 'https://meta.linked.archi';
+    // Core assets always loaded (these IRIs never change)
+    const CORE_SOURCES = [BASE+'/core/ontology.ttl', BASE+'/core-vis/ontology.ttl'];
+
+    showStatus('Loading SPARQL engine…', 'loading');
+    const engine = new QueryEngine();
+    let running = false;
+
+    // Cache: lang → { sources: [...], ontoIri: '...' }
+    const langCache = {};
+
+    // Bootstrap: fetch metamodel TTL, extract asset IRIs, return source list
+    async function bootstrapLang(lang) {
+        if (langCache[lang]) return langCache[lang];
+
+        const mm = METAMODELS[lang];
+        if (!mm) throw new Error('Unknown language: ' + lang);
+
+        // Fetch the metamodel manifest
+        showStatus('Loading metamodel for ' + mm.label + '…', 'loading');
+        const metamodelSources = [mm.url];
+        const bootstrapQuery = `
+            PREFIX arch: <https://meta.linked.archi/core#>
+            SELECT ?property ?value WHERE {
+                ?metamodel a arch:Metamodel .
+                ?metamodel ?property ?value .
+                VALUES ?property {
+                    arch:modelConcepts
+                    arch:conceptClassification
+                    arch:notationSet
+                }
+            }
+        `;
+        const stream = await engine.queryBindings(bootstrapQuery, { sources: metamodelSources });
+        const bindings = await stream.toArray();
+
+        // Extract the ontology namespace IRIs and convert to fetchable .ttl URLs
+        var sources = [...CORE_SOURCES];
+        var ontoIri = null;
+        for (const b of bindings) {
+            const prop = b.get('property').value;
+            const val = b.get('value').value;
+            // Convert IRI to fetchable TTL URL:
+            // - Namespace IRIs end with # (e.g. https://meta.linked.archi/archimate3/onto#)
+            //   → strip #, append /ontology.ttl
+            // - Individual IRIs contain # mid-string (e.g. .../notation#ArchiMate32StandardNotation)
+            //   → take everything before #, append /ontology.ttl
+            const hashIdx = val.indexOf('#');
+            const base = hashIdx > -1 ? val.slice(0, hashIdx) : val;
+            const ttlUrl = base + '/ontology.ttl';
+            sources.push(ttlUrl);
+            if (prop === 'https://meta.linked.archi/core#modelConcepts') {
+                ontoIri = base;
+            }
+        }
+
+        // Deduplicate
+        sources = [...new Set(sources)];
+
+        const result = { sources, ontoIri, metamodelUrl: mm.url.replace('/ontology.ttl', '') };
+        langCache[lang] = result;
+        return result;
+    }
+
+    function shorten(iri) {
+        // Dynamic: use the first segment after meta.linked.archi as prefix
+        if (iri.indexOf('https://meta.linked.archi/') === 0) {
+            const rest = iri.slice('https://meta.linked.archi/'.length);
+            const hashIdx = rest.indexOf('#');
+            if (hashIdx > -1) {
+                const ns = rest.slice(0, hashIdx);
+                const local = rest.slice(hashIdx + 1);
+                // Shorten namespace path to last segment
+                const parts = ns.split('/');
+                return parts[parts.length - 1] + ':' + local;
+            }
+        }
+        const knownPrefixes = {
+            'http://www.w3.org/2002/07/owl#': 'owl:',
+            'http://www.w3.org/2000/01/rdf-schema#': 'rdfs:',
+            'http://www.w3.org/2004/02/skos/core#': 'skos:',
+            'http://www.w3.org/1999/02/22-rdf-syntax-ns#': 'rdf:',
+        };
+        for (var ns in knownPrefixes) {
+            if (iri.indexOf(ns) === 0) return knownPrefixes[ns] + iri.slice(ns.length);
+        }
+        var idx = Math.max(iri.lastIndexOf('#'), iri.lastIndexOf('/'));
+        return idx > 0 ? iri.slice(idx + 1) : iri;
+    }
+
+    function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function formatTerm(binding) {
+        if (!binding) return '';
+        var val = binding.value;
+        if (binding.termType === 'Literal') return '<span class="literal">' + escHtml(val) + '</span>';
+        return '<span class="prefixed" title="' + escHtml(val) + '">' + escHtml(shorten(val)) + '</span>';
+    }
+
+    window._runQuery = async function() {
+        if (running) return;
+        running = true;
+        var btn = document.getElementById('run-btn');
+        btn.disabled = true;
+        btn.textContent = '\u23F3 Running\u2026';
+        var query = document.getElementById('query').value;
+        var lang = document.getElementById('asset-select').value;
+        try {
+            var langData = await bootstrapLang(lang);
+            showStatus('Executing query against ' + langData.sources.length + ' sources\u2026', 'loading');
+            var t0 = performance.now();
+            var stream = await engine.queryBindings(query, { sources: langData.sources });
+            var bindings = await stream.toArray();
+            var sec = ((performance.now() - t0) / 1000).toFixed(2);
+            var resultsEl = document.getElementById('results');
+            if (!bindings.length) { showStatus('No results. (' + sec + 's)', 'success'); resultsEl.innerHTML = ''; }
+            else {
+                var vars = Array.from(bindings[0].keys()).map(function(k) { return k.value; });
+                var h = '<table><thead><tr>' + vars.map(function(v) { return '<th>?' + v + '</th>'; }).join('') + '</tr></thead><tbody>';
+                for (var i = 0; i < bindings.length; i++) {
+                    var b = bindings[i];
+                    h += '<tr>' + vars.map(function(v) { return '<td>' + formatTerm(b.get(v)) + '</td>'; }).join('') + '</tr>';
+                }
+                h += '</tbody></table><div class="row-count">' + bindings.length + ' rows \u00B7 ' + sec + 's</div>';
+                resultsEl.innerHTML = h;
+                showStatus(bindings.length + ' results in ' + sec + 's', 'success');
+            }
+        } catch (err) { showStatus('Error: ' + err.message, 'error'); console.error(err); }
+        finally { running = false; btn.disabled = false; btn.textContent = '\u25B6 Execute'; }
+    };
+
+    // Dynamic reference panel — queries the loaded sources for elements and relationships
+    window._updateReference = async function() {
+        var lang = document.getElementById('asset-select').value;
+        var mm = METAMODELS[lang];
+        var pill = 'display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-family:monospace; text-decoration:none;';
+
+        try {
+            var langData = await bootstrapLang(lang);
+            var ontoIri = langData.ontoIri || '';
+            var metamodelUrl = langData.metamodelUrl || '';
+
+            // Header links
+            document.getElementById('ref-metamodel').innerHTML =
+                '<a href="' + metamodelUrl + '" target="_blank" style="font-size:11px; color:#1565c0; font-weight:600; text-decoration:none;">\uD83D\uDCD6 ' + mm.label + ' Metamodel</a>' +
+                (ontoIri ? ' \u00B7 <a href="' + ontoIri + '" target="_blank" style="font-size:11px; color:#1565c0; text-decoration:none;">Ontology</a>' : '') +
+                ' \u00B7 <a href="https://meta.linked.archi/core" target="_blank" style="font-size:11px; color:#666; text-decoration:none;">core</a>' +
+                ' \u00B7 <a href="https://meta.linked.archi/core-vis" target="_blank" style="font-size:11px; color:#666; text-decoration:none;">core-vis</a>';
+
+            // Query for concrete element types
+            var elemStream = await engine.queryBindings(`
+                PREFIX arch: <https://meta.linked.archi/core#>
+                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+                PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+                SELECT ?class ?label WHERE {
+                    ?class rdfs:subClassOf+ arch:Element ; skos:prefLabel ?label .
+                    FILTER NOT EXISTS { ?class arch:isAbstractClass true }
+                    FILTER(lang(?label) = "en" || lang(?label) = "")
+                } ORDER BY ?label
+            `, { sources: langData.sources });
+            var elems = await elemStream.toArray();
+            document.getElementById('ref-elements').innerHTML = elems.map(function(b) {
+                var iri = b.get('class').value;
+                var label = b.get('label').value;
+                return '<a href="' + iri.replace(/#/, '/ontology.ttl#') + '" target="_blank" style="' + pill + ' background:#e3f2fd; color:#333;">' + escHtml(label) + '</a>';
+            }).join('');
+
+            // Query for relationship types
+            var relStream = await engine.queryBindings(`
+                PREFIX arch: <https://meta.linked.archi/core#>
+                PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+                PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+                SELECT ?class ?label WHERE {
+                    ?class rdfs:subClassOf arch:QualifiedRelationship ; skos:prefLabel ?label .
+                    FILTER(lang(?label) = "en" || lang(?label) = "")
+                } ORDER BY ?label
+            `, { sources: langData.sources });
+            var rels = await relStream.toArray();
+            document.getElementById('ref-rels').innerHTML = rels.map(function(b) {
+                var iri = b.get('class').value;
+                var label = b.get('label').value;
+                return '<a href="' + iri.replace(/#/, '/ontology.ttl#') + '" target="_blank" style="' + pill + ' background:#e0f2f1; color:#333;">' + escHtml(label) + '</a>';
+            }).join('');
+
+        } catch(err) {
+            document.getElementById('ref-metamodel').textContent = 'Error loading: ' + err.message;
+            console.error(err);
+        }
+    };
+
+    showStatus('Engine ready.', 'success');
+
+    // Auto-run if requested
+    if (new URLSearchParams(window.location.search).has('autorun')) {
+        window._runQuery();
+    }
+    </script>
+</body>
+</html>

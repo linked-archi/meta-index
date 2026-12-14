@@ -1,0 +1,31 @@
+# Find references to meta.linked.archi IRIs that nothing in the repo declares.
+#
+# A taxonomy concept points at the ontology classes it groups, a viewpoint names the
+# concepts it includes, and a metamodel manifest names its shape documents. Each of those
+# is a promise that the target exists. When it does not, nothing complains: SPARQL answers
+# an unmatched pattern with no rows, so a broken link and an empty category look identical
+# from the outside.
+#
+# "Declared" means the IRI appears as a subject somewhere in the loaded sources. That is
+# deliberately weaker than "is an owl:Class" - skos:narrower legitimately points at other
+# concepts, and eaonapage groups arch:Viewpoint instances the same way - so the check asks
+# only whether the target is described at all.
+#
+# Run over every source .ttl at once: a reference crossing directories is normal, an
+# example model naming an ArchiMate class for instance.
+#
+# Source: added after ten such references were found by hand across five files - see
+# validate_references() in validate.sh for the list.
+
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX arch: <https://meta.linked.archi/core#>
+
+SELECT ?predicate ?target ?referencedBy
+WHERE {
+    VALUES ?predicate { skos:narrower skos:broader arch:includesConcept arch:formalRules }
+    ?referencedBy ?predicate ?target .
+    FILTER(isIRI(?target))
+    FILTER(STRSTARTS(STR(?target), "https://meta.linked.archi/"))
+    FILTER NOT EXISTS { ?target ?anyPredicate ?anyObject }
+}
+ORDER BY ?target ?referencedBy

@@ -1,0 +1,69 @@
+# title: From Question to Cited Answer
+# desc: The path a question takes through the APM skills. Settle the dataset, fit and verify a profile, orient once per session, route the question to a pattern, resolve the names it used, then run a template. A refusal is an answer that names an alternative rather than a crash, and an empty result sends you back to orientation because absence is what orientation exists to qualify.
+
+direction: down
+
+ask: "A question in natural language" {
+  style: {fill: "#fff3e0"; stroke: "#e65100"; border-radius: 8; font-size: 14; bold: true}
+}
+
+settle: "1. Settle the dataset" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}
+  d: "la-connect datasets —\nlists candidates, chooses none" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+fit: "2. Fit a profile" {
+  style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 8; font-size: 14; bold: true}
+  d: "la-profile recommend, then verify —\nexit 1 when a claim is false" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+orient: "3. Orient — once per session" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 14; bold: true}
+  d: "core/inventory-summary, core/models —\nso a later absence can be trusted" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+route: "4. Route and plan" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}
+  d: "la-analyse plan — pattern,\nordered steps, stop rules" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+run: "5. Resolve, then run" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}
+  d: "core/resolve-element, then\nla-query query run <template>" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+gate: "does the profile\nsupport it?" {
+  shape: diamond
+  style: {fill: "#fff3e0"; stroke: "#e65100"; font-size: 13; bold: true}
+}
+
+refuse: "Refused — exit 1" {
+  style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 8; font-size: 14; bold: true}
+  d: "names the missing role or capability\nand a template to use instead —\nre-plan from step 4" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+env: "Result envelope" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 14; bold: true}
+  d: "rows plus a citation line: template |\nquery id | dataset | profile version |\ntimestamp | row count" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+empty: "Zero rows is not an absence" {
+  style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 8; font-size: 13; bold: true}
+  d: "re-run orientation before reporting\nthat something is not there" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+bundle: "Evidence bundle" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 14; bold: true}
+  d: "la-analyse bundle — graph facts,\ninference and unknowns kept apart" {style.fill: "#ffffff"; style.border-radius: 4; style.font-size: 12}
+}
+
+ask -> settle: {style.stroke-width: 2}
+settle -> fit: {style.stroke-width: 2}
+fit -> orient: {style.stroke-width: 2}
+orient -> route: {style.stroke-width: 2}
+route -> run: {style.stroke-width: 2}
+run -> gate: {style.stroke-width: 2}
+gate -> refuse: "no" {style.stroke-width: 2; style.stroke: "#c62828"}
+gate -> env: "yes" {style.stroke-width: 2}
+env -> empty: "no rows" {style.stroke-width: 2; style.stroke: "#c62828"; style.stroke-dash: 3}
+env -> bundle: "one step of a plan" {style.stroke-width: 2}

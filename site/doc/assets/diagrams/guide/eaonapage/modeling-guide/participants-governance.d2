@@ -1,0 +1,15 @@
+# title: Participants and Governance Class Hierarchy
+# desc: EA on a Page participants (Enterprise Architect, Solution Architect) and governance bodies as specialisations of arch:Stakeholder, alongside the MaturityStage concept.
+
+direction: down
+
+st: "arch:Stakeholder" { style.fill: "#EDF2F7"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 15 }
+pa: "eaop:EAParticipant" { style.fill: "#7BC67B"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 15 }
+ea: "eaop:EnterpriseArchitect" { style.fill: "#EDF2F7"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 14 }
+sa: "eaop:SolutionArchitect" { style.fill: "#EDF2F7"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 14 }
+gb: "eaop:GovernanceBody" { style.fill: "#E8A838"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 15 }
+
+st -> pa { style.stroke-width: 2 }
+pa -> ea { style.stroke-width: 2 }
+pa -> sa { style.stroke-width: 2 }
+st -> gb { style.stroke-width: 2 }

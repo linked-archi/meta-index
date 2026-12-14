@@ -1,0 +1,117 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am4:      <https://meta.linked.archi/archimate4/onto#> .
+@prefix am4mm:    <https://meta.linked.archi/archimate4/metamodel#> .
+@prefix am4vp:    <https://meta.linked.archi/archimate4/viewpoints#> .
+@prefix :         <https://meta.linked.archi/examples/checkout-solution-overview#> .
+
+##  Model — a Solution Overview (Outline): business/strategy-focused, initiative-scoped
+
+:model a arch:Model ;
+    arch:modelConformsToMetamodel am4mm:ArchiMate4 ;
+    arch-vis:hideRelLabels false .
+
+##  Elements
+
+:revamp a am4:WorkPackage ;
+    skos:prefLabel "Checkout Revamp"@en .
+
+:target-state a am4:Plateau ;
+    skos:prefLabel "Checkout Target State"@en .
+
+:cap-order a am4:Capability ;
+    skos:prefLabel "Order Management"@en .
+
+:cap-pay a am4:Capability ;
+    skos:prefLabel "Payment Processing"@en .
+
+:cap-cust a am4:Capability ;
+    skos:prefLabel "Customer Experience"@en .
+
+:checkout-app a am4:ApplicationComponent ;
+    skos:prefLabel "Checkout Service (new)"@en .
+
+##  Relationships — implementation & migration + coarse scope
+
+:revamp am4:realizes :target-state .
+:target-state am4:aggregates :cap-order .
+:target-state am4:aggregates :cap-pay .
+:target-state am4:aggregates :cap-cust .
+:target-state am4:aggregates :checkout-app .
+
+##  Viewpoint — a change initiative and what it delivers, from capabilities to applications,
+##  which no viewpoint of the ArchiMate 4.0 catalogue admits together; declared here, it admits
+##  what the view shows
+
+:SolutionOverviewViewpoint a arch:Viewpoint ;
+    skos:prefLabel "Solution Overview Viewpoint"@en ;
+    skos:definition "What a change initiative delivers: the work package, the target plateau it realizes, and the capabilities and applications that plateau aggregates."@en ;
+    arch:includesConcept am4:WorkPackage, am4:Plateau, am4:Capability, am4:ApplicationComponent ;
+    arch:targetsStakeholder am4vp:EnterpriseArchitect, am4vp:OperationalManager ;
+    arch:viewpointFramesConcern am4vp:ArchitectureVision, am4vp:Motivation ;
+    arch:viewpointHasPurpose am4vp:Deciding, am4vp:Informing ;
+    arch:viewType arch:Diagram .
+
+##  View
+
+:view-overview a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "Solution Overview — Checkout Revamp"@en ;
+    arch:viewConformsToViewpoint :SolutionOverviewViewpoint .
+
+##  Diagram Nodes
+
+:n-revamp a arch-vis:ArchNode ;
+    arch-vis:archElement :revamp ; arch-vis:view :view-overview ;
+    arch-vis:bounds-x "270.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "180.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-target a arch-vis:ArchNode ;
+    arch-vis:archElement :target-state ; arch-vis:view :view-overview ;
+    arch-vis:bounds-x "270.0"^^xsd:double ; arch-vis:bounds-y "130.0"^^xsd:double ;
+    arch-vis:bounds-w "180.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-cap-order a arch-vis:ArchNode ;
+    arch-vis:archElement :cap-order ; arch-vis:view :view-overview ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "250.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-cap-pay a arch-vis:ArchNode ;
+    arch-vis:archElement :cap-pay ; arch-vis:view :view-overview ;
+    arch-vis:bounds-x "185.0"^^xsd:double ; arch-vis:bounds-y "250.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-cap-cust a arch-vis:ArchNode ;
+    arch-vis:archElement :cap-cust ; arch-vis:view :view-overview ;
+    arch-vis:bounds-x "350.0"^^xsd:double ; arch-vis:bounds-y "250.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+:n-checkout-app a arch-vis:ArchNode ;
+    arch-vis:archElement :checkout-app ; arch-vis:view :view-overview ;
+    arch-vis:bounds-x "525.0"^^xsd:double ; arch-vis:bounds-y "250.0"^^xsd:double ;
+    arch-vis:bounds-w "175.0"^^xsd:double ; arch-vis:bounds-h "55.0"^^xsd:double .
+
+##  Diagram Links
+
+:l-revamp-target a arch-vis:Link ;
+    arch-vis:source :n-revamp ; arch-vis:target :n-target ;
+    arch-vis:view :view-overview .
+
+:l-target-order a arch-vis:Link ;
+    arch-vis:source :n-target ; arch-vis:target :n-cap-order ;
+    arch-vis:view :view-overview .
+
+:l-target-pay a arch-vis:Link ;
+    arch-vis:source :n-target ; arch-vis:target :n-cap-pay ;
+    arch-vis:view :view-overview .
+
+:l-target-cust a arch-vis:Link ;
+    arch-vis:source :n-target ; arch-vis:target :n-cap-cust ;
+    arch-vis:view :view-overview .
+
+:l-target-app a arch-vis:Link ;
+    arch-vis:source :n-target ; arch-vis:target :n-checkout-app ;
+    arch-vis:view :view-overview .

@@ -1,0 +1,19 @@
+# What core-vis-shapes.ttl (with core-shapes.ttl) reports on styles-invalid-example.ttl:
+# the shape, then the resource it reports, one result per line. The core-vis-styles
+# preset (.scripts/validate.sh) passes when the report is exactly this.
+BasedOnOneShape	TwoBases
+BasedOnShape	OnALookForOneContext
+BasedOnShape	OnASetLookForOneContext
+BasedOnShape	OnAnotherConcept
+BasedOnShape	OnAnotherNode
+ConceptStyleBasedOnShape	LedgerLook
+ConceptStyleInSetShape	LedgerLookForExecutives
+ConceptStyleUseShape	Payments
+NamedStyleBasedOnShape	Derived
+NamedStyleLookShape	ElsewhereForExecutives
+NamedStyleLookShape	ForExecutives
+NamedStyleLookShape	LedgerLookForExecutives
+NamedStyleLooksShape	Plain
+NamedStyleNameShape	NoName
+StyleSetNameShape	Unnamed
+StyleSetUseTargetShape	OtherModel

@@ -1,0 +1,14 @@
+direction: down
+
+DT: arch:DeliverableTemplate
+TS: arch:TemplateSection\n(ordered by arch:sectionOrder)
+SQ: arch:sectionQuery → SPARQL SELECT
+SK: arch:sectionResultKey → JSON key name
+SV: arch:sectionViewpoint → viewpoint coverage
+TR: arch:templateResource → path to .md.hbs template
+
+DT -> TS
+TS -> SQ
+TS -> SK
+TS -> SV
+DT -> TR

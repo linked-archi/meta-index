@@ -1,0 +1,98 @@
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+
+@prefix uaf:     <https://meta.linked.archi/uaf/onto#> .
+@prefix am:      <https://meta.linked.archi/archimate3/onto#> .
+@prefix am4:     <https://meta.linked.archi/archimate4/onto#> .
+
+<https://meta.linked.archi/crossmappings/uaf-archimate#>
+    a                             owl:Ontology ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/crossmappings/uaf-archimate#" ;
+    vann:preferredNamespacePrefix "uaf-archimate" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                 "Linked.Archi UAF to ArchiMate Mappings"@en ;
+    dcterms:description           '''Type-level SKOS mappings from UAF 1.2 concepts (uaf:) to ArchiMate 3.2 (am:)
+and ArchiMate 4.0 (am4:) concepts.
+
+These mappings are editorial: no OMG or Open Group document maps UAF to
+ArchiMate. They express semantic proximity based on the concept definitions in
+the UAF 1.2 and ArchiMate specifications.'''@en ;
+    dcterms:created               "2026-12-03"^^xsd:date ;
+    dcterms:modified              "2026-12-03"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:replaces              <https://meta.linked.archi/uaf/crossmappings#> ;
+    dcterms:source                <https://www.omg.org/spec/UAF/1.2/>,
+                                  <https://pubs.opengroup.org/architecture/archimate3-doc/>,
+                                  <https://pubs.opengroup.org/architecture/archimate4-doc/> ;
+    rdfs:seeAlso                  <https://meta.linked.archi/docs/guide/authoring-crossmappings/> ;
+.
+
+
+#################################################################
+# UAF ↔ ArchiMate 3.2
+#################################################################
+#
+# Editorial mappings — no official cross-framework specification
+# exists. These express semantic proximity based on concept
+# definitions in the UAF 1.2 and ArchiMate 3.2 specifications.
+
+uaf:Capability               skos:relatedMatch  am:Capability .
+uaf:Service                  skos:relatedMatch  am:ApplicationService .
+uaf:Organization             skos:relatedMatch  am:BusinessActor .
+uaf:OperationalActivity      skos:relatedMatch  am:BusinessProcess .
+uaf:ResourcePerformer        skos:relatedMatch  am:ApplicationComponent .
+uaf:Driver                   skos:relatedMatch  am:Driver .
+uaf:EnterpriseGoal           skos:relatedMatch  am:Goal .
+uaf:OperationalConstraint    skos:relatedMatch  am:Constraint .
+uaf:ServiceInterface         skos:relatedMatch  am:ApplicationInterface .
+uaf:Standard                 skos:relatedMatch  am:Constraint .
+
+
+#################################################################
+# UAF ↔ ArchiMate 4.0
+#################################################################
+#
+# Editorial mappings — no official cross-framework specification
+# exists. These express semantic proximity based on concept
+# definitions in the UAF 1.2 and ArchiMate 4.0 specifications.
+# All use skos:relatedMatch (weaker assertion).
+
+## Strategy
+uaf:Capability               skos:relatedMatch  am4:Capability .
+uaf:EnterpriseGoal           skos:relatedMatch  am4:Goal .
+uaf:EnterpriseVision         skos:relatedMatch  am4:Goal .
+uaf:EnterpriseObjective      skos:relatedMatch  am4:Outcome .
+uaf:Driver                   skos:relatedMatch  am4:Driver .
+uaf:Mission                  skos:relatedMatch  am4:CourseOfAction .
+
+## Operational → Common Domain behavior
+uaf:OperationalActivity      skos:relatedMatch  am4:Process .
+uaf:Service                  skos:relatedMatch  am4:Service .
+uaf:ServiceFunction          skos:relatedMatch  am4:Function .
+
+## Structure
+uaf:Organization             skos:relatedMatch  am4:BusinessActor .
+uaf:Person                   skos:relatedMatch  am4:BusinessActor .
+uaf:Post                     skos:relatedMatch  am4:Role .
+uaf:Responsibility           skos:relatedMatch  am4:Role .
+uaf:ResourcePerformer        skos:relatedMatch  am4:ApplicationComponent .
+uaf:ServiceInterface         skos:relatedMatch  am4:ApplicationInterface .
+
+## Resources & Standards
+uaf:NaturalResource          skos:relatedMatch  am4:Resource .
+uaf:KnownResource            skos:relatedMatch  am4:Resource .
+uaf:Standard                 skos:relatedMatch  am4:Requirement .
+uaf:OperationalConstraint    skos:relatedMatch  am4:Requirement .
+
+## Projects
+uaf:Project                  skos:relatedMatch  am4:WorkPackage .
+uaf:ProjectMilestone         skos:relatedMatch  am4:Event .

@@ -1,0 +1,142 @@
+        {{#if description}}
+        <div class="section"><p>{{description}}</p></div>
+        {{/if}}
+
+        {{#if hasConformsTo}}
+        <div class="section">
+            <h2>Conforms to Metamodel</h2>
+            <div class="card">
+                <h3><a href="{{conformsToUri}}">{{conformsToLabel}}</a></h3>
+                <div class="ns">{{conformsToUri}}</div>
+            </div>
+        </div>
+        {{/if}}
+
+        {{#if hasElements}}
+        <div class="section">
+            <h2>Element Inventory</h2>
+            <p style="color:#666;margin-bottom:1rem;">{{statistics.totalElements}} elements across {{elementGroups.length}} types</p>
+
+            {{#each elementGroups}}
+            <div class="element-group">
+                <h3 class="group-heading">{{typeName}} <span class="count-badge">{{count}}</span></h3>
+                <div class="element-list">
+                    {{#each elements}}
+                    <div class="element-item" id="{{uri}}">
+                        <div class="element-label">{{label}}</div>
+                        {{#if definition}}<div class="element-def">{{definition}}</div>{{/if}}
+                    </div>
+                    {{/each}}
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        {{/if}}
+
+        {{#if hasRelationships}}
+        <div class="section">
+            <h2>Relationship Summary</h2>
+            <p style="color:#666;margin-bottom:1rem;">{{statistics.totalRelationships}} relationships across {{relationshipGroups.length}} types</p>
+
+            <div class="view-toggle">
+                <button class="active" onclick="showRelView('grouped')">Grouped</button>
+                <button onclick="showRelView('table')">Table</button>
+            </div>
+
+            <!-- Grouped view -->
+            <div id="rel-grouped">
+                {{#each relationshipGroups}}
+                <div class="element-group">
+                    <h3 class="group-heading">{{relName}} <span class="count-badge">{{count}}</span></h3>
+                    <table class="constraints">
+                        <tr><th>Source</th><th>Target</th></tr>
+                        {{#each relationships}}
+                        <tr>
+                            <td>{{source}}</td>
+                            <td>{{target}}</td>
+                        </tr>
+                        {{/each}}
+                    </table>
+                </div>
+                {{/each}}
+            </div>
+
+            <!-- Flat table view -->
+            <table id="rel-table" class="constraints" style="display:none;">
+                <tr><th>Source</th><th>Relationship</th><th>Target</th></tr>
+                {{#each relationshipGroups}}
+                {{#each relationships}}
+                <tr>
+                    <td>{{source}}</td>
+                    <td><span class="tag">{{relationship}}</span></td>
+                    <td>{{target}}</td>
+                </tr>
+                {{/each}}
+                {{/each}}
+            </table>
+        </div>
+
+        <script>
+        function showRelView(view) {
+            document.getElementById('rel-grouped').style.display = view === 'grouped' ? 'block' : 'none';
+            document.getElementById('rel-table').style.display = view === 'table' ? 'table' : 'none';
+            var btns = document.querySelectorAll('.view-toggle button');
+            btns.forEach(function(b) { b.classList.remove('active'); });
+            event.target.classList.add('active');
+        }
+        </script>
+        {{/if}}
+
+        {{#if hasViews}}
+        <div class="section">
+            <h2>Views</h2>
+            <table class="constraints">
+                <tr><th>View</th><th>Viewpoint</th></tr>
+                {{#each views}}
+                <tr>
+                    <td>{{viewLabel}}</td>
+                    <td>{{viewpointLabel}}</td>
+                </tr>
+                {{/each}}
+            </table>
+        </div>
+        {{/if}}
+
+        <div class="section">
+            <h2>Statistics</h2>
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="card">
+                    <h3>Elements</h3>
+                    <div class="stat-number">{{statistics.totalElements}}</div>
+                    {{#each statistics.elementsByType}}
+                    <div class="stat-row"><span>{{typeName}}</span><span class="stat-count">{{count}}</span></div>
+                    {{/each}}
+                </div>
+                <div class="card">
+                    <h3>Relationships</h3>
+                    <div class="stat-number">{{statistics.totalRelationships}}</div>
+                    {{#each statistics.relationshipsByType}}
+                    <div class="stat-row"><span>{{relName}}</span><span class="stat-count">{{count}}</span></div>
+                    {{/each}}
+                </div>
+                {{#if statistics.hasConformsTo}}
+                <div class="card">
+                    <h3>Metamodel</h3>
+                    <div style="margin-top:0.5rem;"><a href="{{statistics.conformsToUri}}">{{statistics.conformsToLabel}}</a></div>
+                </div>
+                {{/if}}
+            </div>
+        </div>
+
+        <style>
+        .element-group { margin-bottom: 1.5rem; }
+        .group-heading { font-size: 1rem; color: #1565c0; border-bottom: 1px solid #e3f2fd; padding-bottom: 0.4rem; margin-bottom: 0.6rem; }
+        .count-badge { background: #e3f2fd; color: #1565c0; font-size: 0.78rem; padding: 0.15rem 0.5rem; border-radius: 10px; font-weight: normal; }
+        .element-list { display: flex; flex-direction: column; gap: 0.4rem; }
+        .element-item { padding: 0.5rem 0.8rem; background: #fafafa; border-radius: 6px; border-left: 3px solid #90caf9; }
+        .element-label { font-weight: 500; color: #212121; }
+        .element-def { font-size: 0.82rem; color: #666; margin-top: 0.2rem; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: #1565c0; margin: 0.3rem 0; }
+        .stat-row { display: flex; justify-content: space-between; padding: 0.25rem 0; font-size: 0.85rem; border-bottom: 1px solid #f5f5f5; }
+        .stat-count { font-weight: 600; color: #1565c0; }
+        </style>

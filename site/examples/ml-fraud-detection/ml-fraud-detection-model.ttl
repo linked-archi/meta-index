@@ -1,0 +1,363 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix ad:      <https://meta.linked.archi/arch-decision#> .
+@prefix mlsys:   <https://meta.linked.archi/ml-systems/onto#> .
+@prefix mlqa:    <https://meta.linked.archi/ml-systems/quality-attributes#> .
+@prefix :        <https://model.example.com/fraud-detection#> .
+
+<https://model.example.com/fraud-detection#>
+    a                             owl:Ontology ;
+    owl:imports                   <https://meta.linked.archi/ml-systems/onto#> ;
+    vann:preferredNamespaceUri    "https://model.example.com/fraud-detection#" ;
+    vann:preferredNamespacePrefix "fraud" ;
+    dcterms:title                      "Fraud Detection ML-Enabled System — Example Model"@en ;
+    dcterms:description                '''Example architecture model for a real-time fraud detection system
+that demonstrates the ML-Enabled Systems extension. Shows how ML components
+(models, pipelines, feature stores) integrate with traditional software
+components (payment service, transaction database, notification service).'''@en ;
+    dcterms:created               "2026-05-03"^^xsd:date ;
+    dcterms:modified              "2026-05-03"^^xsd:date ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string .
+
+
+#################################################################
+# Stakeholder Instances
+#################################################################
+
+:FraudDataScientist
+    a               arch:Stakeholder ;
+    skos:prefLabel  "Fraud Analytics Team — Data Scientists"@en ;
+    skos:definition "Data scientists responsible for developing and improving fraud detection models."@en ;
+.
+
+:PlatformDataEngineer
+    a               arch:Stakeholder ;
+    skos:prefLabel  "Platform Team — Data Engineers"@en ;
+    skos:definition "Data engineers responsible for ML infrastructure, pipelines, and model serving."@en ;
+.
+
+:PaymentsSoftwareEngineer
+    a               arch:Stakeholder ;
+    skos:prefLabel  "Payments Team — Software Engineers"@en ;
+    skos:definition "Software engineers responsible for the payment processing service."@en ;
+.
+
+:ComplianceOfficer
+    a               arch:Stakeholder ;
+    skos:prefLabel  "Compliance Officer"@en ;
+    skos:definition "Responsible for regulatory compliance of the fraud detection system (PSD2, GDPR)."@en ;
+.
+
+
+#################################################################
+# Non-ML Components (traditional software)
+#################################################################
+
+:PaymentService
+    a               arch:Element ;
+    skos:prefLabel  "Payment Processing Service"@en ;
+    skos:definition "Core payment processing service that handles transaction authorization."@en ;
+.
+
+:TransactionDB
+    a               arch:Element ;
+    skos:prefLabel  "Transaction Database"@en ;
+    skos:definition "PostgreSQL database storing all payment transactions."@en ;
+.
+
+:NotificationService
+    a               arch:Element ;
+    skos:prefLabel  "Notification Service"@en ;
+    skos:definition "Service that sends fraud alerts to customers and compliance team."@en ;
+.
+
+:CaseManagementUI
+    a               arch:Element ;
+    skos:prefLabel  "Fraud Case Management UI"@en ;
+    skos:definition "Web application used by fraud analysts to review flagged transactions."@en ;
+.
+
+
+#################################################################
+# ML Components
+#################################################################
+
+## ── Datasets ──
+
+:TransactionDataset
+    a                    mlsys:Dataset ;
+    skos:prefLabel       "Transaction Training Dataset v2.3"@en ;
+    skos:definition      "Labeled transaction dataset with fraud/non-fraud labels, covering 18 months of history."@en ;
+    mlsys:hasDataLineage :TransactionDB ;
+.
+
+:FeatureDataset
+    a                    mlsys:Dataset ;
+    skos:prefLabel       "Engineered Feature Dataset v2.3"@en ;
+    skos:definition      "Feature-engineered dataset derived from raw transactions — velocity features, aggregates, embeddings."@en ;
+    mlsys:hasDataLineage :TransactionDataset ;
+.
+
+
+## ── Feature Store ──
+
+:FraudFeatureStore
+    a               mlsys:FeatureStore ;
+    skos:prefLabel  "Fraud Feature Store"@en ;
+    skos:definition '''Feast-based feature store providing consistent features for both
+training and real-time serving. Features include transaction velocity (count/sum
+over 1h/24h/7d windows), merchant risk scores, and device fingerprint embeddings.'''@en ;
+.
+
+# Feature store feeds both training and serving
+:FraudFeatureStore mlsys:feedsFeatures :FraudTrainingPipeline .
+:FraudFeatureStore mlsys:feedsFeatures :FraudModelServer .
+
+
+## ── Data Pipeline ──
+
+:TransactionETL
+    a               mlsys:DataPipeline ;
+    skos:prefLabel  "Transaction ETL Pipeline"@en ;
+    skos:definition "Airflow DAG that extracts transactions from the DB, transforms them, and loads into the feature store."@en ;
+    mlsys:consumesData    :TransactionDB ;
+    mlsys:producesDataset :TransactionDataset ;
+.
+
+
+## ── Training Pipeline ──
+
+:FraudTrainingPipeline
+    a               mlsys:TrainingPipeline ;
+    skos:prefLabel  "Fraud Model Training Pipeline"@en ;
+    skos:definition '''Kubeflow pipeline that trains the fraud detection model:
+1. Pull features from feature store
+2. Split train/validation/test
+3. Train XGBoost ensemble
+4. Evaluate on holdout set
+5. Register model if metrics pass threshold'''@en ;
+    mlsys:producesModel :FraudDetectionModel ;
+.
+
+:FraudTrainingPipeline mlsys:qualifiedProducesModel :qr-FraudTrainingPipeline-producesModel-FraudDetectionModel .
+:qr-FraudTrainingPipeline-producesModel-FraudDetectionModel a mlsys:ProducesModel ;
+    arch:source :FraudTrainingPipeline ; arch:target :FraudDetectionModel ;
+    rdf:reifies <<( :FraudTrainingPipeline mlsys:producesModel :FraudDetectionModel )>> .
+
+
+## ── Experiment Tracker ──
+
+:FraudExperimentTracker
+    a               mlsys:ExperimentTracker ;
+    skos:prefLabel  "MLflow Experiment Tracker"@en ;
+    skos:definition "MLflow instance tracking all fraud model experiments — hyperparameters, metrics, artifacts."@en ;
+.
+
+
+## ── ML Model ──
+
+:FraudDetectionModel
+    a                        mlsys:MLModel ;
+    skos:prefLabel           "Fraud Detection Model v3.1"@en ;
+    skos:definition          '''XGBoost gradient-boosted ensemble for real-time transaction fraud scoring.
+Outputs a fraud probability score (0.0–1.0) for each transaction. Transactions
+scoring above 0.85 are blocked; 0.60–0.85 are flagged for manual review.'''@en ;
+    mlsys:hasModelVersion    "3.1.0" ;
+    mlsys:hasModelArchitecture "XGBoost ensemble, 500 trees, max_depth=8, learning_rate=0.05" ;
+    mlsys:hasFramework       "XGBoost 2.0 + scikit-learn 1.4" ;
+    mlsys:hasPerformanceMetric "precision=0.92, recall=0.87, F1=0.89, AUC-ROC=0.96" ;
+    mlsys:hasRetrainingSchedule "Weekly, plus on-demand when drift detected" ;
+    mlsys:trainedOn          :FeatureDataset ;
+    mlsys:registeredIn       :FraudModelRegistry ;
+    mlsys:hasMonitoringPlan  :FraudModelMonitor ;
+.
+
+:FraudDetectionModel mlsys:qualifiedTrainedOn :qr-FraudDetectionModel-trainedOn-FeatureDataset .
+:qr-FraudDetectionModel-trainedOn-FeatureDataset a mlsys:TrainedOn ;
+    arch:source :FraudDetectionModel ; arch:target :FeatureDataset ;
+    rdf:reifies <<( :FraudDetectionModel mlsys:trainedOn :FeatureDataset )>> .
+
+
+## ── Model Registry ──
+
+:FraudModelRegistry
+    a               mlsys:ModelRegistry ;
+    skos:prefLabel  "Fraud Model Registry"@en ;
+    skos:definition "MLflow Model Registry tracking all fraud model versions, their approval status, and deployment targets."@en ;
+.
+
+
+## ── Serving Infrastructure ──
+
+:FraudModelServer
+    a                          mlsys:ServingInfrastructure ;
+    skos:prefLabel             "Fraud Scoring Service"@en ;
+    skos:definition            '''Seldon Core deployment serving the fraud detection model via gRPC.
+Receives transaction features, returns fraud probability score.
+Deployed on Kubernetes with autoscaling (2–20 replicas).'''@en ;
+    mlsys:serves               :FraudDetectionModel ;
+    mlsys:hasServingLatencySLA "p99 < 50ms" ;
+.
+
+
+## ── Monitoring ──
+
+:FraudModelMonitor
+    a               mlsys:MonitoringComponent ;
+    skos:prefLabel  "Fraud Model Monitor"@en ;
+    skos:definition '''Evidently AI-based monitoring component tracking:
+- Prediction distribution (score histogram drift)
+- Feature drift (PSI on top 20 features)
+- Model performance (precision/recall on labeled feedback)
+- Serving latency and error rates'''@en ;
+    mlsys:monitors           :FraudDetectionModel ;
+    mlsys:monitors           :FraudModelServer ;
+    mlsys:triggersRetraining :FraudTrainingPipeline ;
+.
+
+
+#################################################################
+# Integration Relationships (ML ↔ non-ML boundary)
+#################################################################
+
+## Each integration as its direct triple, qualified predicate and resource
+:FraudModelServer  mlsys:integratesWith :PaymentService .
+:FraudModelMonitor mlsys:integratesWith :NotificationService .
+:FraudModelMonitor mlsys:qualifiedIntegratesWith :qr-FraudModelMonitor-integratesWith-NotificationService .
+:qr-FraudModelMonitor-integratesWith-NotificationService a mlsys:IntegratesWith ;
+    arch:source :FraudModelMonitor ; arch:target :NotificationService ;
+    rdf:reifies <<( :FraudModelMonitor mlsys:integratesWith :NotificationService )>> .
+:FraudModelServer  mlsys:integratesWith :CaseManagementUI .
+:FraudModelServer mlsys:qualifiedIntegratesWith :qr-FraudModelServer-integratesWith-CaseManagementUI .
+:qr-FraudModelServer-integratesWith-CaseManagementUI a mlsys:IntegratesWith ;
+    arch:source :FraudModelServer ; arch:target :CaseManagementUI ;
+    rdf:reifies <<( :FraudModelServer mlsys:integratesWith :CaseManagementUI )>> .
+
+## The payment scoring integration's resource carries its contract
+:FraudModelServer mlsys:qualifiedIntegratesWith :integration-payment-scoring .
+:integration-payment-scoring
+    a                    mlsys:IntegratesWith ;
+    arch:source          :FraudModelServer ;
+    arch:target          :PaymentService ;
+    rdf:reifies          <<( :FraudModelServer mlsys:integratesWith :PaymentService )>> ;
+    skos:prefLabel       "Fraud Scoring Integration"@en ;
+    skos:definition      '''Payment service calls fraud scoring service via gRPC for every
+transaction. Contract: send TransactionFeatures proto, receive FraudScore proto.
+Latency budget: 50ms (within the 200ms total authorization window).
+Fallback: if scoring service is unavailable, approve transaction and flag for
+async review (fail-open policy agreed with risk team).'''@en ;
+    arch:rationale       "Fail-open chosen over fail-closed to avoid blocking legitimate transactions during outages."@en ;
+.
+
+
+#################################################################
+# Architecture Decisions (using arch-decision extension)
+#################################################################
+
+:ADR001-ModelChoice
+    a                    ad:Decision ;
+    skos:prefLabel       "ADR-001: Use XGBoost for Fraud Detection"@en ;
+    ad:justification     '''XGBoost chosen over deep learning (LSTM) because:
+1. Comparable accuracy on tabular transaction data (AUC 0.96 vs 0.97)
+2. 10x faster inference (5ms vs 50ms) — critical for real-time scoring
+3. Better explainability — SHAP values directly available
+4. Simpler serving infrastructure — no GPU required'''@en ;
+    ad:hasIssue          :Issue-ModelSelection ;
+    ad:hasSelectedOption :Option-XGBoost ;
+    ad:hasAlternative    :Option-LSTM, :Option-RandomForest ;
+    ad:influencedByForce :Force-Latency, :Force-Explainability, :Force-InfraCost ;
+    ad:relatedConcept    :FraudDetectionModel ;
+.
+
+:Issue-ModelSelection
+    a                ad:Issue ;
+    skos:prefLabel   "Which ML algorithm for real-time fraud scoring?"@en ;
+    ad:problemStatement "Need to select an ML algorithm that balances detection accuracy, inference latency, and explainability for real-time transaction fraud scoring."@en ;
+.
+
+:Option-XGBoost
+    a               ad:Option ;
+    skos:prefLabel  "XGBoost Gradient Boosted Ensemble"@en ;
+    ad:addressesForce :Force-Latency, :Force-Explainability ;
+.
+
+:Option-LSTM
+    a               ad:Option ;
+    skos:prefLabel  "LSTM Recurrent Neural Network"@en ;
+    ad:addressesForce :Force-SequentialPatterns ;
+.
+
+:Option-RandomForest
+    a               ad:Option ;
+    skos:prefLabel  "Random Forest"@en ;
+    ad:addressesForce :Force-Latency ;
+.
+
+:Force-Latency
+    a                       ad:QualityAttributeRequirement ;
+    skos:prefLabel          "Real-time Latency Requirement"@en ;
+    ad:qasStimulus          "Transaction authorization request"@en ;
+    ad:qasResponse          "Fraud score returned"@en ;
+    ad:qasResponseMeasure   "p99 < 50ms inference latency"@en ;
+    ad:hasImportanceMeasure "critical" ;
+.
+
+:Force-Explainability
+    a                       ad:QualityAttributeRequirement ;
+    skos:prefLabel          "Model Explainability for PSD2 Compliance"@en ;
+    skos:definition         "PSD2 requires that declined transactions can be explained to customers."@en ;
+    ad:onQualityAttribute   <https://meta.linked.archi/ml-systems/quality-attributes#Explainability> ;
+    ad:hasImportanceMeasure "critical" ;
+.
+
+:Force-InfraCost
+    a                       ad:BusinessConstraint ;
+    skos:prefLabel          "No GPU Infrastructure"@en ;
+    skos:definition         "Current Kubernetes cluster has no GPU nodes. Adding GPU support requires 3-month procurement cycle."@en ;
+    ad:hasImportanceMeasure "high" ;
+.
+
+:Force-SequentialPatterns
+    a                       ad:QualityAttributeRequirement ;
+    skos:prefLabel          "Sequential Transaction Pattern Detection"@en ;
+    skos:definition         "Ability to detect fraud patterns across sequences of transactions."@en ;
+    ad:hasImportanceMeasure "medium" ;
+.
+
+
+#################################################################
+# Quality Attribute Scenarios (ML-specific)
+#################################################################
+
+:QAS-DriftDetection
+    a                       ad:QualityAttributeRequirement ;
+    skos:prefLabel          "Drift Detection Response Time"@en ;
+    ad:onQualityAttribute   <https://meta.linked.archi/ml-systems/quality-attributes#MLMonitorability> ;
+    ad:qasSourceOfStimulus  "Changing fraud patterns (new attack vectors)"@en ;
+    ad:qasStimulus          "Feature distribution shift exceeds PSI threshold of 0.2"@en ;
+    ad:qasEnvironment       "Normal production operation"@en ;
+    ad:qasArtifact          :FraudDetectionModel ;
+    ad:qasResponse          "Alert raised, retraining pipeline triggered automatically"@en ;
+    ad:qasResponseMeasure   "Drift detected within 4 hours, retrained model deployed within 24 hours"@en ;
+.
+
+:QAS-FairnessAudit
+    a                       ad:QualityAttributeRequirement ;
+    skos:prefLabel          "Fraud Model Fairness Audit"@en ;
+    ad:onQualityAttribute   <https://meta.linked.archi/ml-systems/quality-attributes#Fairness> ;
+    ad:qasSourceOfStimulus  "Quarterly compliance audit"@en ;
+    ad:qasStimulus          "Audit request for demographic parity analysis"@en ;
+    ad:qasEnvironment       "Audit environment with production model snapshot"@en ;
+    ad:qasArtifact          :FraudDetectionModel ;
+    ad:qasResponse          "Fairness report generated showing false positive rates by demographic group"@en ;
+    ad:qasResponseMeasure   "Max disparity in false positive rate across groups < 5%"@en ;
+.

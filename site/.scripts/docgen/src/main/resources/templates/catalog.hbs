@@ -1,0 +1,66 @@
+<div class="catalog-page">
+    <div class="catalog-header" style="margin-bottom:2rem;">
+        <h2>{{catalogTitle}}</h2>
+        {{#if catalogDescription}}
+        <p style="color:#555;line-height:1.6;">{{catalogDescription}}</p>
+        {{/if}}
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
+            <span class="header-badge" style="background:#e3f2fd;color:#0d47a1;">{{datasetCount}} datasets</span>
+            {{#if mostRecentModified}}
+            <span class="header-badge" style="background:#e8f5e9;color:#2e7d32;">Last updated: {{mostRecentModified}}</span>
+            {{/if}}
+            <a href="/catalog.ttl" style="font-size:0.85rem;color:#1565c0;text-decoration:none;">⬇ catalog.ttl</a>
+            <a href="/catalog.jsonld" style="font-size:0.85rem;color:#1565c0;text-decoration:none;">⬇ catalog.jsonld</a>
+        </div>
+    </div>
+
+    <p style="font-size:0.88rem;color:#666;margin-bottom:1.5rem;">
+        This page is the dereferenceable resource for <code style="font-size:0.82rem;">https://meta.linked.archi/catalog</code>.
+        It lists all semantic assets published in this catalog as W3C DCAT datasets.
+        Machine-readable versions are available as <a href="/catalog.ttl">Turtle</a> and <a href="/catalog.jsonld">JSON-LD</a>, and embedded in this page's <code>&lt;head&gt;</code>.
+    </p>
+
+    <table class="constraints" style="width:100%;">
+        <thead>
+            <tr>
+                <th>Dataset</th>
+                <th>Type</th>
+                <th>Version</th>
+                <th>Modified</th>
+                <th>Distributions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each datasets}}
+            <tr>
+                <td>
+                    <a href="{{docLink}}">{{title}}</a>
+                    <div style="font-family:monospace;font-size:0.75rem;color:#888;margin-top:0.2rem;">{{iri}}</div>
+                    {{#if description}}<div style="font-size:0.8rem;color:#666;margin-top:0.2rem;">{{description}}</div>{{/if}}
+                </td>
+                <td><span class="tag">{{type}}</span></td>
+                <td>{{#if version}}<span class="header-badge" style="background:#e3f2fd;color:#0d47a1;font-size:0.75rem;">v{{version}}</span>{{/if}}</td>
+                <td style="font-size:0.82rem;color:#555;">{{modified}}</td>
+                <td>
+                    {{#if distributions}}
+                    {{#each distributions}}
+                    <span style="display:inline-block;font-size:0.75rem;background:#f5f5f5;border:1px solid #e0e0e0;border-radius:3px;padding:0.1rem 0.4rem;margin:0.1rem;">{{mediaType}}</span>
+                    {{/each}}
+                    {{else}}
+                    <span style="font-size:0.75rem;color:#999;">—</span>
+                    {{/if}}
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <div style="margin-top:2rem;padding:1rem;background:#f8f9fa;border-radius:6px;border:1px solid #e0e0e0;">
+        <h3 style="margin-top:0;font-size:0.95rem;color:#333;">Content Negotiation</h3>
+        <p style="font-size:0.85rem;color:#555;line-height:1.5;margin-bottom:0;">
+            <code>https://meta.linked.archi/catalog</code> answers <code>Accept: text/turtle</code> with
+            <a href="/catalog.ttl">catalog.ttl</a>, <code>Accept: application/ld+json</code> with
+            <a href="/catalog.jsonld">catalog.jsonld</a>, and a browser with this page.
+        </p>
+    </div>
+</div>

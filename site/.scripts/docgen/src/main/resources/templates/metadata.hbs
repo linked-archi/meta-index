@@ -1,0 +1,13 @@
+        <div class="metadata">
+            <h2>Metadata</h2>
+            <table>
+                {{#if meta.description}}<tr><th>Description</th><td>{{meta.description}}</td></tr>{{/if}}
+                {{#if meta.version}}<tr><th>Version</th><td>{{meta.version}}</td></tr>{{/if}}
+                {{#if meta.creator}}<tr><th>Creator</th><td>{{meta.creator}}</td></tr>{{/if}}
+                {{#if meta.publisher}}<tr><th>Publisher</th><td>{{meta.publisher}}</td></tr>{{/if}}
+                {{#if meta.status}}<tr><th>Status</th><td>{{meta.status}}</td></tr>{{/if}}
+                {{#if meta.created}}<tr><th>Created</th><td>{{meta.created}}</td></tr>{{/if}}
+                {{#if meta.modified}}<tr><th>Modified</th><td>{{meta.modified}}</td></tr>{{/if}}
+                {{#if meta.license}}<tr><th>License</th><td><a href="{{meta.license}}">{{meta.license}}</a></td></tr>{{/if}}
+            </table>
+        </div>

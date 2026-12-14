@@ -1,0 +1,78 @@
+# title: Structure of a Linked.Archi Semantic Set
+# desc: Anatomy of a metamodel manifest — the entry point that aggregates all constituent resources making up a modelling language or framework definition, and how models declare conformance to it.
+
+direction: down
+
+metamodel: "arch:Metamodel (Manifest)" {
+  style: {
+    fill: "#e0f2f1"
+    stroke: "#00897b"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+
+  grid-rows: 4
+  grid-columns: 3
+  grid-gap: 12
+
+  onto: "OWL Ontology\n(elements & relationships)" {
+    style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 5; font-size: 14}
+  }
+
+  shapes: "SHACL Shapes\n(validation rules)" {
+    style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 5; font-size: 14}
+  }
+
+  derivation: "Derivation Rules\n(inferred relationships)" {
+    style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 5; font-size: 14}
+  }
+
+  viewpoints: "Viewpoints\n(stakeholder views)" {
+    style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 5; font-size: 14}
+  }
+
+  tax: "SKOS Taxonomy\n(classification by facet)" {
+    style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 5; font-size: 14}
+  }
+
+  templates: "Deliverable Templates\n(SPARQL-driven docs)" {
+    style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 5; font-size: 14}
+  }
+
+  refdata: "Reference Data\n(controlled vocabularies)" {
+    style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 5; font-size: 14}
+  }
+
+  refmodels: "Reference Models\n(reusable patterns)" {
+    style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 5; font-size: 14}
+  }
+
+  presentation: "Presentation Contexts\n(stakeholder rendering)" {
+    style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 5; font-size: 14}
+  }
+
+  notation: "Visual Notation\n(element appearance)" {
+    style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 5; font-size: 14}
+  }
+
+  stakeholders: "Stakeholders\n(who uses this)" {
+    style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 5; font-size: 14}
+  }
+
+  concerns: "Concerns\n(what it answers)" {
+    style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 5; font-size: 14}
+  }
+}
+
+model: "ex:MyModel (arch:Model)" {
+  style: {
+    fill: "#fff3e0"
+    stroke: "#e65100"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+}
+
+model -> metamodel: "arch:modelConformsToMetamodel" {style.stroke-width: 2}

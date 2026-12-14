@@ -1,0 +1,9 @@
+# What core-vis-shapes.ttl (with core-shapes.ttl) reports on notation-based-on-invalid.ttl:
+# the shape, then the resource it reports, one result per line. The core-vis-notation
+# preset (.scripts/validate.sh) passes when the report is exactly this.
+BasedOnOneShape	OnTwo
+BasedOnShape	StyleOnANotation
+NotationBasedOnShape	Itself
+NotationBasedOnShape	RoundOne
+NotationBasedOnShape	RoundTwo
+NotationBasedOnTargetShape	OnAStyle

@@ -1,0 +1,43 @@
+# title: Architecture Knowledge Lifecycle
+# desc: The seven stages of architectural knowledge — from conception through capture, validation, sharing, application, evolution, and retirement — with three feedback loops: application and retirement back to conception, and evolution back to validation.
+
+direction: right
+
+conceive: "Conceive" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 16; bold: true}
+}
+
+capture: "Capture" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 16; bold: true}
+}
+
+validate: "Validate" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 16; bold: true}
+}
+
+share: "Share" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 16; bold: true}
+}
+
+apply: "Apply" {
+  style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 8; font-size: 16; bold: true}
+}
+
+evolve: "Evolve" {
+  style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 8; font-size: 16; bold: true}
+}
+
+retire: "Retire" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 16; bold: true}
+}
+
+conceive -> capture: {style.stroke-width: 2}
+capture -> validate: {style.stroke-width: 2}
+validate -> share: {style.stroke-width: 2}
+share -> apply: {style.stroke-width: 2}
+apply -> evolve: {style.stroke-width: 2}
+evolve -> retire: {style.stroke-width: 2}
+
+apply -> conceive: "new insights" {style.stroke-dash: 3; style.font-size: 11}
+evolve -> validate: "re-validate" {style.stroke-dash: 3; style.font-size: 11}
+retire -> conceive: "replacement" {style.stroke-dash: 3; style.font-size: 11}

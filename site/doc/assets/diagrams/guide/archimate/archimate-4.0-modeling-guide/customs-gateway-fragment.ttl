@@ -1,0 +1,90 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am4:      <https://meta.linked.archi/archimate4/onto#> .
+@prefix am4mm:    <https://meta.linked.archi/archimate4/metamodel#> .
+@prefix am4vp:    <https://meta.linked.archi/archimate4/viewpoints#> .
+@prefix :         <https://meta.linked.archi/examples/customs-gateway-fragment#> .
+
+##  Model
+
+:model a arch:Model ;
+    arch:modelConformsToMetamodel am4mm:ArchiMate4 .
+
+##  Elements
+
+:req-customs a am4:Requirement ;
+    skos:prefLabel "EU Customs Compliance"@en .
+
+:customs-gw a am4:ApplicationComponent ;
+    skos:prefLabel "Customs Gateway"@en .
+
+:fn-customs a am4:Function ;
+    skos:prefLabel "Customs Processing"@en .
+
+:cap-customs a am4:Capability ;
+    skos:prefLabel "Customs Clearance"@en .
+
+:tms a am4:ApplicationComponent ;
+    skos:prefLabel "Transport Mgmt System"@en .
+
+##  Relationships
+
+:customs-gw am4:realizes :req-customs .
+:customs-gw am4:assignedTo :fn-customs .
+:fn-customs am4:realizes :cap-customs .
+:tms am4:flowsTo :customs-gw .
+
+##  View
+
+:view-fragment a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "NordFreight - Customs Gateway Fragment"@en ;
+    arch:viewConformsToViewpoint am4vp:RequirementsRealizationViewpoint .
+
+##  Diagram Nodes
+
+:n-req a arch-vis:ArchNode ;
+    arch-vis:archElement :req-customs ; arch-vis:view :view-fragment ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-customs-gw a arch-vis:ArchNode ;
+    arch-vis:archElement :customs-gw ; arch-vis:view :view-fragment ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "120.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-fn-customs a arch-vis:ArchNode ;
+    arch-vis:archElement :fn-customs ; arch-vis:view :view-fragment ;
+    arch-vis:bounds-x "220.0"^^xsd:double ; arch-vis:bounds-y "120.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-cap-customs a arch-vis:ArchNode ;
+    arch-vis:archElement :cap-customs ; arch-vis:view :view-fragment ;
+    arch-vis:bounds-x "420.0"^^xsd:double ; arch-vis:bounds-y "120.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-tms a arch-vis:ArchNode ;
+    arch-vis:archElement :tms ; arch-vis:view :view-fragment ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "220.0"^^xsd:double ;
+    arch-vis:bounds-w "150.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Diagram Links
+
+:l-customs-req a arch-vis:Link ;
+    arch-vis:source :n-customs-gw ; arch-vis:target :n-req ;
+    arch-vis:view :view-fragment .
+
+:l-customs-fn a arch-vis:Link ;
+    arch-vis:source :n-customs-gw ; arch-vis:target :n-fn-customs ;
+    arch-vis:view :view-fragment .
+
+:l-fn-cap a arch-vis:Link ;
+    arch-vis:source :n-fn-customs ; arch-vis:target :n-cap-customs ;
+    arch-vis:view :view-fragment .
+
+:l-tms-customs a arch-vis:Link ;
+    arch-vis:source :n-tms ; arch-vis:target :n-customs-gw ;
+    arch-vis:view :view-fragment .

@@ -1,0 +1,37 @@
+# title: The Metamodel Pattern — Semantic Asset Structure
+# desc: A Linked.Archi metamodel is a collection of semantic assets tied together by a manifest. The manifest references the ontology, taxonomy, SHACL shapes, viewpoints, deliverable templates, reference data, and presentation contexts.
+
+grid-rows: 2
+grid-columns: 1
+grid-gap: 8
+
+manifest: "{name}-metamodel.ttl — Manifest (entry point)" {
+  style: {
+    fill: "#e0f2f1"
+    stroke: "#00897b"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+}
+
+resources: "Resources referenced by the manifest" {
+  style: {
+    fill: "#fafafa"
+    stroke: "#bdbdbd"
+    border-radius: 8
+    font-size: 14
+  }
+
+  grid-rows: 3
+  grid-columns: 3
+  grid-gap: 4
+
+  onto: "{name}-onto.ttl\nElements + relationships\n(OWL)" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 13}
+  tax: "{name}-tax.ttl\nClassification\n(SKOS)" {style.fill: "#fff8e1"; style.stroke: "#f9a825"; style.border-radius: 5; style.font-size: 13}
+  shapes: "{name}-shapes.ttl\nValidation rules\n(SHACL)" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 13}
+  vp: "{name}-viewpoints.ttl\nViewpoint definitions" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 13}
+  dt: "{name}-deliverable-\ntemplates.ttl\nDocument templates" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 13}
+  rd: "{name}-reference-\ndata.ttl\nControlled vocabularies" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 13}
+  pc: "{name}-presentation-\ncontexts.ttl\nRendering themes" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 13}
+}

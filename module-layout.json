@@ -1,0 +1,16 @@
+{
+  "meta-core": "core",
+  "meta-archimate": "modelingLanguages/archimate",
+  "meta-backstage": "modelingLanguages/backstage",
+  "meta-basic": "modelingLanguages/basic",
+  "meta-bmc": "modelingLanguages/bmc",
+  "meta-bpmn": "modelingLanguages",
+  "meta-c4": "modelingLanguages/c4",
+  "meta-edgy": "modelingLanguages/edgy",
+  "meta-leanix": "modelingLanguages/leanIX",
+  "meta-uml": "modelingLanguages/uml",
+  "meta-extensions": "extensions",
+  "meta-frameworks": "frameworks",
+  "meta-standards": "standards",
+  "meta-togaf": "frameworks/togaf"
+}

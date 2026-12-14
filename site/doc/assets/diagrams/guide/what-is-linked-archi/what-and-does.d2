@@ -1,0 +1,57 @@
+# title: What Linked.Archi Is and What It Does
+# desc: Overview diagram showing Linked.Archi as an open-source semantic asset ecosystem providing OWL ontologies, SKOS taxonomies, and SHACL shapes for enterprise architecture — enabling knowledge graph connectivity, SPARQL queries, SHACL validation, and AI agent reasoning.
+
+what: "Meta.Linked.Archi Is\nOpen-source semantic assets for enterprise architecture" {
+  style: {
+    fill: "#e3f2fd"
+    stroke: "#1565c0"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+  grid-rows: 2
+  grid-columns: 1
+  grid-gap: 12
+  # This nested container holds the 3-column top row
+  top_row: "" {
+    style: {
+      fill: "transparent"
+      stroke: "transparent"
+    }
+
+    grid-columns: 3
+    grid-gap: 12
+    W1: "OWL Ontologies\nFormal semantics &\ninference rules" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+    W2: "SKOS Taxonomies\nClassification vocabularies\n& navigation" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+    W3: "SHACL Shapes\nValidation constraints &\ngovernance rules" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  }
+  scope: "Based on modelling languages & governance frameworks\nArchiMate · C4 · BPMN · UML · EDGY · Backstage · TOGAF · DoDAF · Zachman · TIME · more" {
+    style: {
+      fill: "#ffffff"
+      stroke: "#90caf9"
+      border-radius: 5
+      font-size: 13
+    }
+  }
+}
+
+does: "What It Enables" {
+  style: {
+    fill: "#e0f2f1"
+    stroke: "#00897b"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+
+  grid-rows: 2
+  grid-columns: 2
+  grid-gap: 12
+
+  D1: "🔗 Connects\nScattered tools into\none knowledge graph" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  D2: "🔍 Queries\nAsk cross-domain questions\nvia SPARQL" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  D3: "✅ Validates\nGovernance & compliance\nautomatically" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  D4: "🤖 Enables AI\nAgents reason over\nyour architecture" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+what -> does: {style.stroke: "#1565c0"; style.stroke-width: 2}

@@ -1,0 +1,45 @@
+---
+title: "Service Catalog"
+date: "{{meta.date}}"
+author: "{{meta.author}}"
+status: "{{meta.status}}"
+---
+
+# Service Catalog
+
+| Property | Value |
+|----------|-------|
+| Date | {{meta.date}} |
+| Author | {{meta.author}} |
+| Status | {{meta.status}} |
+| Metamodel | Cloud Platform Architecture |
+
+---
+
+## 1. Service Inventory
+
+| Service | Resilience | Tier | Deployment Strategy |
+|---------|-----------|------|---------------------|
+{{#each services}}
+| {{this.label}} | {{this.resilience}} | {{this.tier}} | {{this.strategy}} |
+{{/each}}
+
+---
+
+## 2. Event-Driven Dependencies
+
+| Publisher | Topic | Subscriber |
+|-----------|-------|------------|
+{{#each eventDependencies}}
+| {{this.publisherLabel}} | {{this.topicLabel}} | {{this.subscriberLabel}} |
+{{/each}}
+
+---
+
+## 3. Deployment Status
+
+| Service | Container Image | Replicas | Cluster |
+|---------|----------------|----------|---------|
+{{#each deployments}}
+| {{this.serviceLabel}} | {{this.image}} | {{this.replicas}} | {{this.clusterLabel}} |
+{{/each}}

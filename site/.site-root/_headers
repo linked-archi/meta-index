@@ -1,0 +1,6 @@
+# GitLab Pages custom headers
+# This is the mirror — tell crawlers not to index it.
+# The canonical site is https://meta.linked.archi/
+
+/*
+  X-Robots-Tag: noindex, nofollow

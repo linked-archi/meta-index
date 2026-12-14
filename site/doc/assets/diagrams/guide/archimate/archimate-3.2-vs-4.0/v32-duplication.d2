@@ -1,0 +1,12 @@
+# title: ArchiMate 3.2 — Layer Duplication Problem
+# desc: In ArchiMate 3.2, modelling a partially automated process requires duplicate behaviour elements and artificial realization relationships between layers.
+direction: right
+
+BA: "Business Actor" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+BP: "Business Process" {style.fill: "#fce4ec"; style.stroke: "#c62828"; style.border-radius: 5; style.font-size: 14}
+AC: "Application Component" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+AP: "Application Process" {style.fill: "#fce4ec"; style.stroke: "#c62828"; style.border-radius: 5; style.font-size: 14}
+
+BA -> BP: assignment {style.stroke: "#1565c0"; style.font-size: 12}
+AC -> AP: assignment {style.stroke: "#1565c0"; style.font-size: 12}
+AP -> BP: realization {style.stroke: "#c62828"; style.stroke-dash: 3; style.font-size: 12}

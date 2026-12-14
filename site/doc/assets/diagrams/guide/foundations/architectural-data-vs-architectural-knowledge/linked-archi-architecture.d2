@@ -1,0 +1,31 @@
+# title: Linked.Archi Knowledge Architecture — Three-Layer Design
+# desc: Architecture diagram showing Linked.Archi's three-layer design: Data Layer (imported models, service catalogs, runtime data), Semantic Layer (arch:core typed elements, cross-language connectivity across 8+ notations, SPARQL queryability), and Knowledge Layer (architecture decisions with rationale, SHACL governance as executable rules, OWL inference for derived facts).
+direction: up
+
+linked_archi: "Linked.Archi — Knowledge Architecture" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8}
+
+  data_layer: "Data Layer" {
+    style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}
+    MODELS: "Imported Models\nArchiMate XML, Backstage YAML, etc." {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    CATALOGS: "Service Catalogs\nInventories, CMDBs" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    RUNTIME: "Runtime Data\nAPM, cost, metrics" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  }
+
+  semantic_layer: "Semantic Layer" {
+    style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 14; bold: true}
+    CORE: "arch:core\nTyped elements, qualified relationships" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    CROSS: "Cross-language connectivity\nArchiMate + C4 + BPMN + UML + Backstage + EDGY + LeanIX + BMC" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 11}
+    SPARQL: "SPARQL Queryability\nTraversable by humans and AI" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  }
+
+  knowledge_layer: "Knowledge Layer" {
+    style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}
+    AD: "Architecture Decisions\nad: — rationale, forces, options" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    SHACL: "SHACL Governance\nPrinciples as executable rules" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    INF: "OWL Inference\nDerived facts from reasoning" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  }
+}
+
+linked_archi.data_layer -> linked_archi.semantic_layer: {style.stroke: "#1565c0"; style.stroke-width: 2}
+linked_archi.semantic_layer -> linked_archi.knowledge_layer: {style.stroke: "#00897b"; style.stroke-width: 2}

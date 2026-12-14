@@ -1,0 +1,53 @@
+# title: Before and After Linked.Archi — Architecture Practice Transformation
+# desc: Comparison diagram: without Linked.Archi, research takes days per question, governance is quarterly and manual, documentation is always outdated and AI has no structured context; with architecture formalized as a knowledge graph, SPARQL answers in seconds, SHACL validation runs continuously in CI/CD, deliverable templates describe documents as queries over the model, and the agent skills answer with the evidence attached.
+
+grid-rows: 1
+grid-columns: 3
+grid-gap: 8
+
+before: "Without" {
+  style: {
+    fill: "#fce4ec"
+    stroke: "#c62828"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+
+  grid-rows: 4
+  grid-columns: 1
+  grid-gap: 4
+
+  B1: "Manual research — days per question" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 14}
+  B2: "Governance — quarterly, manual" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 14}
+  B3: "Documentation — always outdated" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 14}
+  B4: "AI — no structured context" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 14}
+}
+
+arrow: "→\nformalize as\nknowledge graph" {
+  style: {
+    fill: "#fafafa"
+    stroke: "#e0e0e0"
+    border-radius: 8
+    font-size: 13
+  }
+}
+
+after: "With Linked.Archi" {
+  style: {
+    fill: "#e8f5e9"
+    stroke: "#2e7d32"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+
+  grid-rows: 4
+  grid-columns: 1
+  grid-gap: 4
+
+  A1: "SPARQL queries — seconds per question" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 14}
+  A2: "SHACL validation — continuous, in CI/CD" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 14}
+  A3: "Deliverable templates — documents as queries" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 14}
+  A4: "Agent skills — answers with evidence" {style.fill: "#ffffff"; style.stroke: "#e0e0e0"; style.border-radius: 5; style.font-size: 14}
+}

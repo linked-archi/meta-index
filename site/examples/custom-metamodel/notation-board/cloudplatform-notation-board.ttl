@@ -1,0 +1,72 @@
+@prefix owl:           <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:           <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:          <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:          <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:       <http://purl.org/dc/terms/> .
+@prefix cc:            <http://creativecommons.org/ns#> .
+@prefix vann:          <http://purl.org/vocab/vann/> .
+@prefix arch-vis:      <https://meta.linked.archi/core-vis#> .
+@prefix am4:           <https://meta.linked.archi/archimate4/onto#> .
+@prefix archimate4not: <https://meta.linked.archi/archimate4/notation#> .
+@prefix :              <https://meta.linked.archi/examples/cloudplatform/notation-board#> .
+
+<https://meta.linked.archi/examples/cloudplatform/notation-board#>
+    a                             owl:Ontology ;
+    owl:imports                   <https://meta.linked.archi/core#>,
+                                  <https://meta.linked.archi/core-vis#>,
+                                  <https://meta.linked.archi/archimate4/notation#> ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/examples/cloudplatform/notation-board#" ;
+    vann:preferredNamespacePrefix "cpnotboard" ;
+    dcterms:title                 "Cloud Platform Notation (board)"@en ;
+    dcterms:description           '''Alternative visual notation set of the Cloud Platform example metamodel, for the
+board. The manifest does not name it: the Board context in
+https://meta.linked.archi/examples/cloudplatform/presentation-contexts# selects it with
+arch:usesNotationSet. It has one descriptor, of an ArchiMate 4.0 type: an application component in
+grey. The Cloud Platform kinds of application component are grey for the board too, because their
+descriptors in the default set, https://meta.linked.archi/examples/cloudplatform/notation#, are based
+on the application component's.'''@en ;
+    dcterms:created               "2026-12-10"^^xsd:date ;
+    dcterms:modified              "2026-12-10"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    rdfs:seeAlso                  <https://meta.linked.archi/examples/cloudplatform/notation#> .
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Notation Set
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:CloudPlatformBoardNotation
+    a               arch-vis:NotationSet ;
+    skos:prefLabel  "Cloud Platform Board Notation"@en ;
+    skos:definition "The look for the board: application components, and the Cloud Platform kinds of them, in grey."@en ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## An application component, in grey
+##
+## Based on the standard descriptor, which gives the shape, the glyph and the
+## size; only the two colours are said here.
+##
+## A microservice has no descriptor in this set. Its descriptor in the default
+## set is based on the standard descriptor of an application component; drawn
+## for the board, it takes from this one in that one's place, so a microservice
+## is grey there, with «Microservice» above its name. A container is a kind of
+## node, which this set says nothing of: it is drawn for the board as for
+## everyone else.
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:ApplicationComponentNotation
+    a                      arch-vis:VisualNotation ;
+    arch-vis:notationFor   am4:ApplicationComponent ;
+    arch-vis:inNotationSet :CloudPlatformBoardNotation ;
+    arch-vis:basedOn       archimate4not:ApplicationComponentNotation ;
+    arch-vis:defaultStyle  [
+        a                  arch-vis:Style ;
+        arch-vis:fillColor "#E8EAED" ;
+        arch-vis:lineColor "#5F6368"
+    ] ;
+.

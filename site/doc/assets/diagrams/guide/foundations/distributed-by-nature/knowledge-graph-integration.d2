@@ -1,0 +1,46 @@
+direction: down
+
+tools: Tools {
+  direction: right
+  style.fill: "#ffffff"
+  style.stroke: "#e0e0e0"
+
+  archi: ArchiMate
+  c4: C4
+  backstage: Backstage
+  bpmn: BPMN
+  leanix: LeanIX
+}
+
+contract: Interoperability Contract {
+  direction: right
+  style.fill: "#f5f5f5"
+  style.stroke: "#1565c0"
+
+  metamodel: Metamodel Manifest
+  owl: OWL Ontology
+  skos: SKOS Taxonomy
+  shacl: SHACL Shapes
+}
+
+graph: Architecture Knowledge Graph {
+  style.fill: "#f5f5f5"
+  style.stroke: "#2e7d32"
+
+  desc: Queryable · Linkable · Federated
+}
+
+consumers: Consumers {
+  direction: right
+  style.fill: "#ffffff"
+  style.stroke: "#e0e0e0"
+
+  query: Cross-source Queries
+  impact: Impact Analysis
+  docs: Document Generation
+  ai: AI Agents (MCP)
+}
+
+tools -> contract: RDF
+contract -> graph: validates + loads
+graph -> consumers

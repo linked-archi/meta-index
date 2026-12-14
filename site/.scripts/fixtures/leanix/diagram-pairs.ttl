@@ -1,0 +1,518 @@
+# SAP Meta Model v4 conformance examples, checked 2026-11-16.
+# https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133
+# XML SHA-256: eb93fa711e22f89a13136a18c4488979aa53c38acc0b2d08f51dd3ab043a96be
+# 51 directed diagram pairs, plus parent-child examples for all 15 fact sheet types.
+# IDs and names are synthetic test data, not SAP example landscapes.
+# XML edge 12 label and free endpoints on edges 162 and 165 were resolved from the diagram.
+@prefix : <urn:leanix-conformance:> .
+@prefix lmm: <https://meta.linked.archi/leanix/onto#> .
+@prefix arch: <https://meta.linked.archi/core#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+:AIAgent a lmm:AIAgent ; skos:prefLabel "AIAgent example"@en .
+:AIModel a lmm:AIModel ; skos:prefLabel "AIModel example"@en .
+:API a lmm:API ; skos:prefLabel "API example"@en .
+:Application a lmm:Application ; skos:prefLabel "Application example"@en .
+:BusinessApplication a lmm:BusinessApplication ; skos:prefLabel "BusinessApplication example"@en .
+:BusinessCapability a lmm:BusinessCapability ; skos:prefLabel "BusinessCapability example"@en .
+:BusinessContext a lmm:BusinessContext ; skos:prefLabel "BusinessContext example"@en .
+:BusinessUnit a lmm:BusinessUnit ; skos:prefLabel "BusinessUnit example"@en .
+:Contract a lmm:Contract ; skos:prefLabel "Contract example"@en .
+:Customer a lmm:Customer ; skos:prefLabel "Customer example"@en .
+:CustomerJourney a lmm:CustomerJourney ; skos:prefLabel "CustomerJourney example"@en .
+:DataObject a lmm:DataObject ; skos:prefLabel "DataObject example"@en .
+:DataProduct a lmm:DataProduct ; skos:prefLabel "DataProduct example"@en .
+:ESGCapability a lmm:ESGCapability ; skos:prefLabel "ESGCapability example"@en .
+:Epic a lmm:Epic ; skos:prefLabel "Epic example"@en .
+:Extension a lmm:Extension ; skos:prefLabel "Extension example"@en .
+:Hardware a lmm:Hardware ; skos:prefLabel "Hardware example"@en .
+:ITComponent a lmm:ITComponent ; skos:prefLabel "ITComponent example"@en .
+:IaaS a lmm:IaaS ; skos:prefLabel "IaaS example"@en .
+:Idea a lmm:Idea ; skos:prefLabel "Idea example"@en .
+:Initiative a lmm:Initiative ; skos:prefLabel "Initiative example"@en .
+:Interface a lmm:Interface ; skos:prefLabel "Interface example"@en .
+:LegalEntity a lmm:LegalEntity ; skos:prefLabel "LegalEntity example"@en .
+:LogicalInterface a lmm:LogicalInterface ; skos:prefLabel "LogicalInterface example"@en .
+:MCPServer a lmm:MCPServer ; skos:prefLabel "MCPServer example"@en .
+:Microservice a lmm:Microservice ; skos:prefLabel "Microservice example"@en .
+:Objective a lmm:Objective ; skos:prefLabel "Objective example"@en .
+:Organization a lmm:Organization ; skos:prefLabel "Organization example"@en .
+:PaaS a lmm:PaaS ; skos:prefLabel "PaaS example"@en .
+:Platform a lmm:Platform ; skos:prefLabel "Platform example"@en .
+:Process a lmm:Process ; skos:prefLabel "Process example"@en .
+:Product a lmm:Product ; skos:prefLabel "Product example"@en .
+:Program a lmm:Program ; skos:prefLabel "Program example"@en .
+:Project a lmm:Project ; skos:prefLabel "Project example"@en .
+:Provider a lmm:Provider ; skos:prefLabel "Provider example"@en .
+:Region a lmm:Region ; skos:prefLabel "Region example"@en .
+:SaaS a lmm:SaaS ; skos:prefLabel "SaaS example"@en .
+:Service a lmm:Service ; skos:prefLabel "Service example"@en .
+:Software a lmm:Software ; skos:prefLabel "Software example"@en .
+:System a lmm:System ; skos:prefLabel "System example"@en .
+:Team a lmm:Team ; skos:prefLabel "Team example"@en .
+:TechCategory a lmm:TechCategory ; skos:prefLabel "TechCategory example"@en .
+:ValueStream a lmm:ValueStream ; skos:prefLabel "ValueStream example"@en .
+:ApplicationChild a lmm:Application ; skos:prefLabel "Application child example"@en .
+:BusinessCapabilityChild a lmm:BusinessCapability ; skos:prefLabel "BusinessCapability child example"@en .
+:BusinessContextChild a lmm:BusinessContext ; skos:prefLabel "BusinessContext child example"@en .
+:ContractChild a lmm:Contract ; skos:prefLabel "Contract child example"@en .
+:DataObjectChild a lmm:DataObject ; skos:prefLabel "DataObject child example"@en .
+:DataProductChild a lmm:DataProduct ; skos:prefLabel "DataProduct child example"@en .
+:ITComponentChild a lmm:ITComponent ; skos:prefLabel "ITComponent child example"@en .
+:InitiativeChild a lmm:Initiative ; skos:prefLabel "Initiative child example"@en .
+:InterfaceChild a lmm:Interface ; skos:prefLabel "Interface child example"@en .
+:ObjectiveChild a lmm:Objective ; skos:prefLabel "Objective child example"@en .
+:OrganizationChild a lmm:Organization ; skos:prefLabel "Organization child example"@en .
+:PlatformChild a lmm:Platform ; skos:prefLabel "Platform child example"@en .
+:ProviderChild a lmm:Provider ; skos:prefLabel "Provider child example"@en .
+:SystemChild a lmm:System ; skos:prefLabel "System child example"@en .
+:TechCategoryChild a lmm:TechCategory ; skos:prefLabel "TechCategory child example"@en .
+
+# SAP XML edge 113.
+:AIAgent lmm:runsOn :BusinessApplication ; lmm:qualifiedRunsOn :AIAgentRunsOnBusinessApplication .
+:AIAgentRunsOnBusinessApplication a lmm:RunsOn ;
+    arch:source :AIAgent ; arch:target :BusinessApplication ;
+    rdf:reifies <<( :AIAgent lmm:runsOn :BusinessApplication )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 167.
+:Application lmm:consumes :DataProduct ; lmm:qualifiedConsumes :ApplicationConsumesDataProduct .
+:ApplicationConsumesDataProduct a lmm:Consumes ;
+    arch:source :Application ; arch:target :DataProduct ;
+    rdf:reifies <<( :Application lmm:consumes :DataProduct )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 43.
+:Application lmm:consumes :Interface ; lmm:qualifiedConsumes :ApplicationConsumesInterface .
+:ApplicationConsumesInterface a lmm:Consumes ;
+    arch:source :Application ; arch:target :Interface ;
+    rdf:reifies <<( :Application lmm:consumes :Interface )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 45.
+:Application lmm:crud :DataObject ; lmm:qualifiedCrud :ApplicationCrudDataObject .
+:ApplicationCrudDataObject a lmm:Crud ;
+    arch:source :Application ; arch:target :DataObject ;
+    rdf:reifies <<( :Application lmm:crud :DataObject )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 167.
+:Application lmm:produces :DataProduct ; lmm:qualifiedProduces :ApplicationProducesDataProduct .
+:ApplicationProducesDataProduct a lmm:Produces ;
+    arch:source :Application ; arch:target :DataProduct ;
+    rdf:reifies <<( :Application lmm:produces :DataProduct )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 43.
+:Application lmm:provides :Interface ; lmm:qualifiedProvides :ApplicationProvidesInterface .
+:ApplicationProvidesInterface a lmm:Provides ;
+    arch:source :Application ; arch:target :Interface ;
+    rdf:reifies <<( :Application lmm:provides :Interface )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 47.
+:Application lmm:runsOn :System ; lmm:qualifiedRunsOn :ApplicationRunsOnSystem .
+:ApplicationRunsOnSystem a lmm:RunsOn ;
+    arch:source :Application ; arch:target :System ;
+    rdf:reifies <<( :Application lmm:runsOn :System )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 39.
+:Application lmm:supports :BusinessCapability ; lmm:qualifiedSupports :ApplicationSupportsBusinessCapability .
+:ApplicationSupportsBusinessCapability a lmm:Supports ;
+    arch:source :Application ; arch:target :BusinessCapability ;
+    rdf:reifies <<( :Application lmm:supports :BusinessCapability )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 41.
+:Application lmm:supports :BusinessContext ; lmm:qualifiedSupports :ApplicationSupportsBusinessContext .
+:ApplicationSupportsBusinessContext a lmm:Supports ;
+    arch:source :Application ; arch:target :BusinessContext ;
+    rdf:reifies <<( :Application lmm:supports :BusinessContext )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 49.
+:Application lmm:uses :ITComponent ; lmm:qualifiedUses :ApplicationUsesITComponent .
+:ApplicationUsesITComponent a lmm:Uses ;
+    arch:source :Application ; arch:target :ITComponent ;
+    rdf:reifies <<( :Application lmm:uses :ITComponent )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 89.
+:BusinessCapability lmm:isAssociatedWith :ESGCapability ; lmm:qualifiedIsAssociatedWith :BusinessCapabilityIsAssociatedWithESGCapability .
+:BusinessCapabilityIsAssociatedWithESGCapability a lmm:IsAssociatedWith ;
+    arch:source :BusinessCapability ; arch:target :ESGCapability ;
+    rdf:reifies <<( :BusinessCapability lmm:isAssociatedWith :ESGCapability )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 22.
+:BusinessCapability lmm:supports :Platform ; lmm:qualifiedSupports :BusinessCapabilitySupportsPlatform .
+:BusinessCapabilitySupportsPlatform a lmm:Supports ;
+    arch:source :BusinessCapability ; arch:target :Platform ;
+    rdf:reifies <<( :BusinessCapability lmm:supports :Platform )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 25.
+:BusinessContext lmm:isAssociatedWith :BusinessCapability ; lmm:qualifiedIsAssociatedWith :BusinessContextIsAssociatedWithBusinessCapability .
+:BusinessContextIsAssociatedWithBusinessCapability a lmm:IsAssociatedWith ;
+    arch:source :BusinessContext ; arch:target :BusinessCapability ;
+    rdf:reifies <<( :BusinessContext lmm:isAssociatedWith :BusinessCapability )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 143.
+:Contract lmm:isAttachedTo :Application ; lmm:qualifiedIsAttachedTo :ContractIsAttachedToApplication .
+:ContractIsAttachedToApplication a lmm:IsAttachedTo ;
+    arch:source :Contract ; arch:target :Application ;
+    rdf:reifies <<( :Contract lmm:isAttachedTo :Application )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 159.
+:DataProduct lmm:derivesFrom :DataProductChild ; lmm:qualifiedDerivesFrom :DataProductDerivesFromDataProduct .
+:DataProductDerivesFromDataProduct a lmm:DerivesFrom ;
+    arch:source :DataProduct ; arch:target :DataProductChild ;
+    rdf:reifies <<( :DataProduct lmm:derivesFrom :DataProductChild )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 160.
+:DataProduct lmm:realizes :DataObject ; lmm:qualifiedRealizes :DataProductRealizesDataObject .
+:DataProductRealizesDataObject a lmm:Realizes ;
+    arch:source :DataProduct ; arch:target :DataObject ;
+    rdf:reifies <<( :DataProduct lmm:realizes :DataObject )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 165.
+:DataProduct lmm:supports :BusinessCapability ; lmm:qualifiedSupports :DataProductSupportsBusinessCapability .
+:DataProductSupportsBusinessCapability a lmm:Supports ;
+    arch:source :DataProduct ; arch:target :BusinessCapability ;
+    rdf:reifies <<( :DataProduct lmm:supports :BusinessCapability )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 157.
+:DataProduct lmm:supports :Initiative ; lmm:qualifiedSupports :DataProductSupportsInitiative .
+:DataProductSupportsInitiative a lmm:Supports ;
+    arch:source :DataProduct ; arch:target :Initiative ;
+    rdf:reifies <<( :DataProduct lmm:supports :Initiative )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 154.
+:Extension lmm:powers :BusinessApplication ; lmm:qualifiedPowers :ExtensionPowersBusinessApplication .
+:ExtensionPowersBusinessApplication a lmm:Powers ;
+    arch:source :Extension ; arch:target :BusinessApplication ;
+    rdf:reifies <<( :Extension lmm:powers :BusinessApplication )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 60.
+:ITComponent lmm:belongsTo :TechCategory ; lmm:qualifiedBelongsTo :ITComponentBelongsToTechCategory .
+:ITComponentBelongsToTechCategory a lmm:BelongsTo ;
+    arch:source :ITComponent ; arch:target :TechCategory ;
+    rdf:reifies <<( :ITComponent lmm:belongsTo :TechCategory )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 62.
+:ITComponent lmm:implements :Platform ; lmm:qualifiedImplements :ITComponentImplementsPlatform .
+:ITComponentImplementsPlatform a lmm:Implements ;
+    arch:source :ITComponent ; arch:target :Platform ;
+    rdf:reifies <<( :ITComponent lmm:implements :Platform )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 110.
+:Initiative lmm:affects :Application ; lmm:qualifiedAffects :InitiativeAffectsApplication .
+:InitiativeAffectsApplication a lmm:Affects ;
+    arch:source :Initiative ; arch:target :Application ;
+    rdf:reifies <<( :Initiative lmm:affects :Application )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 13.
+:Initiative lmm:affects :BusinessContext ; lmm:qualifiedAffects :InitiativeAffectsBusinessContext .
+:InitiativeAffectsBusinessContext a lmm:Affects ;
+    arch:source :Initiative ; arch:target :BusinessContext ;
+    rdf:reifies <<( :Initiative lmm:affects :BusinessContext )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 57.
+:Initiative lmm:affects :DataObject ; lmm:qualifiedAffects :InitiativeAffectsDataObject .
+:InitiativeAffectsDataObject a lmm:Affects ;
+    arch:source :Initiative ; arch:target :DataObject ;
+    rdf:reifies <<( :Initiative lmm:affects :DataObject )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 87.
+:Initiative lmm:affects :ESGCapability ; lmm:qualifiedAffects :InitiativeAffectsESGCapability .
+:InitiativeAffectsESGCapability a lmm:Affects ;
+    arch:source :Initiative ; arch:target :ESGCapability ;
+    rdf:reifies <<( :Initiative lmm:affects :ESGCapability )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 64.
+:Initiative lmm:affects :ITComponent ; lmm:qualifiedAffects :InitiativeAffectsITComponent .
+:InitiativeAffectsITComponent a lmm:Affects ;
+    arch:source :Initiative ; arch:target :ITComponent ;
+    rdf:reifies <<( :Initiative lmm:affects :ITComponent )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 12.
+:Initiative lmm:affects :Interface ; lmm:qualifiedAffects :InitiativeAffectsInterface .
+:InitiativeAffectsInterface a lmm:Affects ;
+    arch:source :Initiative ; arch:target :Interface ;
+    rdf:reifies <<( :Initiative lmm:affects :Interface )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 10.
+:Initiative lmm:affects :Platform ; lmm:qualifiedAffects :InitiativeAffectsPlatform .
+:InitiativeAffectsPlatform a lmm:Affects ;
+    arch:source :Initiative ; arch:target :Platform ;
+    rdf:reifies <<( :Initiative lmm:affects :Platform )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 81.
+:Initiative lmm:affects :System ; lmm:qualifiedAffects :InitiativeAffectsSystem .
+:InitiativeAffectsSystem a lmm:Affects ;
+    arch:source :Initiative ; arch:target :System ;
+    rdf:reifies <<( :Initiative lmm:affects :System )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 19.
+:Initiative lmm:affects :TechCategory ; lmm:qualifiedAffects :InitiativeAffectsTechCategory .
+:InitiativeAffectsTechCategory a lmm:Affects ;
+    arch:source :Initiative ; arch:target :TechCategory ;
+    rdf:reifies <<( :Initiative lmm:affects :TechCategory )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 15.
+:Initiative lmm:improves :BusinessCapability ; lmm:qualifiedImproves :InitiativeImprovesBusinessCapability .
+:InitiativeImprovesBusinessCapability a lmm:Improves ;
+    arch:source :Initiative ; arch:target :BusinessCapability ;
+    rdf:reifies <<( :Initiative lmm:improves :BusinessCapability )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 77.
+:Initiative lmm:supports :Objective ; lmm:qualifiedSupports :InitiativeSupportsObjective .
+:InitiativeSupportsObjective a lmm:Supports ;
+    arch:source :Initiative ; arch:target :Objective ;
+    rdf:reifies <<( :Initiative lmm:supports :Objective )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 52.
+:Interface lmm:transfers :DataObject ; lmm:qualifiedTransfers :InterfaceTransfersDataObject .
+:InterfaceTransfersDataObject a lmm:Transfers ;
+    arch:source :Interface ; arch:target :DataObject ;
+    rdf:reifies <<( :Interface lmm:transfers :DataObject )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 54.
+:Interface lmm:uses :ITComponent ; lmm:qualifiedUses :InterfaceUsesITComponent .
+:InterfaceUsesITComponent a lmm:Uses ;
+    arch:source :Interface ; arch:target :ITComponent ;
+    rdf:reifies <<( :Interface lmm:uses :ITComponent )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 129.
+:Microservice lmm:supports :BusinessApplication ; lmm:qualifiedSupports :MicroserviceSupportsBusinessApplication .
+:MicroserviceSupportsBusinessApplication a lmm:Supports ;
+    arch:source :Microservice ; arch:target :BusinessApplication ;
+    rdf:reifies <<( :Microservice lmm:supports :BusinessApplication )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 152.
+:Microservice lmm:supports :Extension ; lmm:qualifiedSupports :MicroserviceSupportsExtension .
+:MicroserviceSupportsExtension a lmm:Supports ;
+    arch:source :Microservice ; arch:target :Extension ;
+    rdf:reifies <<( :Microservice lmm:supports :Extension )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 2.
+:Objective lmm:improves :BusinessCapability ; lmm:qualifiedImproves :ObjectiveImprovesBusinessCapability .
+:ObjectiveImprovesBusinessCapability a lmm:Improves ;
+    arch:source :Objective ; arch:target :BusinessCapability ;
+    rdf:reifies <<( :Objective lmm:improves :BusinessCapability )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 84.
+:Objective lmm:improves :ESGCapability ; lmm:qualifiedImproves :ObjectiveImprovesESGCapability .
+:ObjectiveImprovesESGCapability a lmm:Improves ;
+    arch:source :Objective ; arch:target :ESGCapability ;
+    rdf:reifies <<( :Objective lmm:improves :ESGCapability )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 34.
+:Organization lmm:owns :BusinessContext ; lmm:qualifiedOwns :OrganizationOwnsBusinessContext .
+:OrganizationOwnsBusinessContext a lmm:Owns ;
+    arch:source :Organization ; arch:target :BusinessContext ;
+    rdf:reifies <<( :Organization lmm:owns :BusinessContext )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 30.
+:Organization lmm:owns :ITComponent ; lmm:qualifiedOwns :OrganizationOwnsITComponent .
+:OrganizationOwnsITComponent a lmm:Owns ;
+    arch:source :Organization ; arch:target :ITComponent ;
+    rdf:reifies <<( :Organization lmm:owns :ITComponent )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 28.
+:Organization lmm:owns :Initiative ; lmm:qualifiedOwns :OrganizationOwnsInitiative .
+:OrganizationOwnsInitiative a lmm:Owns ;
+    arch:source :Organization ; arch:target :Initiative ;
+    rdf:reifies <<( :Organization lmm:owns :Initiative )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 36.
+:Organization lmm:owns :Objective ; lmm:qualifiedOwns :OrganizationOwnsObjective .
+:OrganizationOwnsObjective a lmm:Owns ;
+    arch:source :Organization ; arch:target :Objective ;
+    rdf:reifies <<( :Organization lmm:owns :Objective )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 32.
+:Organization lmm:uses :Application ; lmm:qualifiedUses :OrganizationUsesApplication .
+:OrganizationUsesApplication a lmm:Uses ;
+    arch:source :Organization ; arch:target :Application ;
+    rdf:reifies <<( :Organization lmm:uses :Application )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 162.
+:Organization lmm:uses :DataProduct ; lmm:qualifiedUses :OrganizationUsesDataProduct .
+:OrganizationUsesDataProduct a lmm:Uses ;
+    arch:source :Organization ; arch:target :DataProduct ;
+    rdf:reifies <<( :Organization lmm:uses :DataProduct )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 7.
+:Platform lmm:runs :Application ; lmm:qualifiedRuns :PlatformRunsApplication .
+:PlatformRunsApplication a lmm:Runs ;
+    arch:source :Platform ; arch:target :Application ;
+    rdf:reifies <<( :Platform lmm:runs :Application )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 5.
+:Platform lmm:supports :Objective ; lmm:qualifiedSupports :PlatformSupportsObjective .
+:PlatformSupportsObjective a lmm:Supports ;
+    arch:source :Platform ; arch:target :Objective ;
+    rdf:reifies <<( :Platform lmm:supports :Objective )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 70.
+:Provider lmm:offers :ITComponent ; lmm:qualifiedOffers :ProviderOffersITComponent .
+:ProviderOffersITComponent a lmm:Offers ;
+    arch:source :Provider ; arch:target :ITComponent ;
+    rdf:reifies <<( :Provider lmm:offers :ITComponent )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 142.
+:Provider lmm:provides :Contract ; lmm:qualifiedProvides :ProviderProvidesContract .
+:ProviderProvidesContract a lmm:Provides ;
+    arch:source :Provider ; arch:target :Contract ;
+    rdf:reifies <<( :Provider lmm:provides :Contract )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 68.
+:Provider lmm:supports :Initiative ; lmm:qualifiedSupports :ProviderSupportsInitiative .
+:ProviderSupportsInitiative a lmm:Supports ;
+    arch:source :Provider ; arch:target :Initiative ;
+    rdf:reifies <<( :Provider lmm:supports :Initiative )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 79.
+:System lmm:uses :ITComponent ; lmm:qualifiedUses :SystemUsesITComponent .
+:SystemUsesITComponent a lmm:Uses ;
+    arch:source :System ; arch:target :ITComponent ;
+    rdf:reifies <<( :System lmm:uses :ITComponent )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+# SAP XML edge 131.
+:Team lmm:owns :Microservice ; lmm:qualifiedOwns :TeamOwnsMicroservice .
+:TeamOwnsMicroservice a lmm:Owns ;
+    arch:source :Team ; arch:target :Microservice ;
+    rdf:reifies <<( :Team lmm:owns :Microservice )>> ;
+    dcterms:source <https://d.dam.sap.com/a/TFZhXtR?rc=10&doi=SAP1273133> .
+
+:Application lmm:parentOf :ApplicationChild ; lmm:qualifiedFactSheetHierarchy :ApplicationHierarchy .
+:ApplicationHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :Application ; arch:target :ApplicationChild ;
+    rdf:reifies <<( :Application lmm:parentOf :ApplicationChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:BusinessCapability lmm:parentOf :BusinessCapabilityChild ; lmm:qualifiedFactSheetHierarchy :BusinessCapabilityHierarchy .
+:BusinessCapabilityHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :BusinessCapability ; arch:target :BusinessCapabilityChild ;
+    rdf:reifies <<( :BusinessCapability lmm:parentOf :BusinessCapabilityChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:BusinessContext lmm:parentOf :BusinessContextChild ; lmm:qualifiedFactSheetHierarchy :BusinessContextHierarchy .
+:BusinessContextHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :BusinessContext ; arch:target :BusinessContextChild ;
+    rdf:reifies <<( :BusinessContext lmm:parentOf :BusinessContextChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:Contract lmm:parentOf :ContractChild ; lmm:qualifiedFactSheetHierarchy :ContractHierarchy .
+:ContractHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :Contract ; arch:target :ContractChild ;
+    rdf:reifies <<( :Contract lmm:parentOf :ContractChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:DataObject lmm:parentOf :DataObjectChild ; lmm:qualifiedFactSheetHierarchy :DataObjectHierarchy .
+:DataObjectHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :DataObject ; arch:target :DataObjectChild ;
+    rdf:reifies <<( :DataObject lmm:parentOf :DataObjectChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:DataProduct lmm:parentOf :DataProductChild ; lmm:qualifiedFactSheetHierarchy :DataProductHierarchy .
+:DataProductHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :DataProduct ; arch:target :DataProductChild ;
+    rdf:reifies <<( :DataProduct lmm:parentOf :DataProductChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:ITComponent lmm:parentOf :ITComponentChild ; lmm:qualifiedFactSheetHierarchy :ITComponentHierarchy .
+:ITComponentHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :ITComponent ; arch:target :ITComponentChild ;
+    rdf:reifies <<( :ITComponent lmm:parentOf :ITComponentChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:Initiative lmm:parentOf :InitiativeChild ; lmm:qualifiedFactSheetHierarchy :InitiativeHierarchy .
+:InitiativeHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :Initiative ; arch:target :InitiativeChild ;
+    rdf:reifies <<( :Initiative lmm:parentOf :InitiativeChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:Interface lmm:parentOf :InterfaceChild ; lmm:qualifiedFactSheetHierarchy :InterfaceHierarchy .
+:InterfaceHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :Interface ; arch:target :InterfaceChild ;
+    rdf:reifies <<( :Interface lmm:parentOf :InterfaceChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:Objective lmm:parentOf :ObjectiveChild ; lmm:qualifiedFactSheetHierarchy :ObjectiveHierarchy .
+:ObjectiveHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :Objective ; arch:target :ObjectiveChild ;
+    rdf:reifies <<( :Objective lmm:parentOf :ObjectiveChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:Organization lmm:parentOf :OrganizationChild ; lmm:qualifiedFactSheetHierarchy :OrganizationHierarchy .
+:OrganizationHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :Organization ; arch:target :OrganizationChild ;
+    rdf:reifies <<( :Organization lmm:parentOf :OrganizationChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:Platform lmm:parentOf :PlatformChild ; lmm:qualifiedFactSheetHierarchy :PlatformHierarchy .
+:PlatformHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :Platform ; arch:target :PlatformChild ;
+    rdf:reifies <<( :Platform lmm:parentOf :PlatformChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:Provider lmm:parentOf :ProviderChild ; lmm:qualifiedFactSheetHierarchy :ProviderHierarchy .
+:ProviderHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :Provider ; arch:target :ProviderChild ;
+    rdf:reifies <<( :Provider lmm:parentOf :ProviderChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:System lmm:parentOf :SystemChild ; lmm:qualifiedFactSheetHierarchy :SystemHierarchy .
+:SystemHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :System ; arch:target :SystemChild ;
+    rdf:reifies <<( :System lmm:parentOf :SystemChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .
+
+:TechCategory lmm:parentOf :TechCategoryChild ; lmm:qualifiedFactSheetHierarchy :TechCategoryHierarchy .
+:TechCategoryHierarchy a lmm:FactSheetHierarchy ;
+    arch:source :TechCategory ; arch:target :TechCategoryChild ;
+    rdf:reifies <<( :TechCategory lmm:parentOf :TechCategoryChild )>> ;
+    dcterms:source <https://help.sap.com/docs/leanix/ea/relations> .

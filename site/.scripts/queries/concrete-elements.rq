@@ -1,0 +1,16 @@
+# Discover all concrete (palette-ready) element types.
+# Excludes abstract classes used for inheritance/validation.
+# Source: Palette Construction Conformance Spec, Step 1.
+
+PREFIX arch: <https://meta.linked.archi/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?class ?label ?definition WHERE {
+    ?class rdfs:subClassOf+ arch:Element ;
+           skos:prefLabel ?label .
+    FILTER NOT EXISTS { ?class arch:isAbstractClass true }
+    OPTIONAL { ?class skos:definition ?definition }
+    FILTER(lang(?label) = "en" || lang(?label) = "")
+}
+ORDER BY ?label

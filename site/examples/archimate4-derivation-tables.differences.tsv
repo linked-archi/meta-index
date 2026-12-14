@@ -1,0 +1,52 @@
+# What the relationship tables of ArchiMate 4.0 (Appendix B.5) print as derived that the derivation
+# rules do not derive from the relationships the tables print as direct — one element of each type,
+# between different types, without Grouping and Location: most of the tables' relationships to and from
+# them are allowed by Appendix B.6 (a grouping may be the source or target of any relationship), not
+# derived. .scripts/check-archimate-derivation-tables.sh 4.0 passes when the difference is exactly this,
+# and nothing the rules derive is outside the tables.
+
+# Derived through a potential relationship. The tables chain over potential relationships; the rules
+# do not take one as a premise: it is for the modeller to confirm (B.3), and once asserted it is a
+# premise like any other. Process triggers Path: PDR11 proposes that a process may trigger an
+# application interface, and DR7 would take that, with the interface's realization of a path.
+ApplicationComponent triggers Path
+ApplicationInterface triggers Path
+BusinessActor triggers Path
+BusinessInterface triggers Path
+Collaboration triggers Path
+CommunicationNetwork triggers Path
+Device triggers Path
+DistributionNetwork triggers Path
+Equipment triggers Path
+Event serves Service
+Event triggers Path
+Facility triggers Path
+Function triggers Path
+Node triggers Path
+Path serves Event
+Path serves Service
+Path triggers ApplicationComponent
+Path triggers ApplicationInterface
+Path triggers BusinessActor
+Path triggers BusinessInterface
+Path triggers Collaboration
+Path triggers CommunicationNetwork
+Path triggers Device
+Path triggers DistributionNetwork
+Path triggers Equipment
+Path triggers Facility
+Path triggers Node
+Path triggers Product
+Path triggers Role
+Path triggers SystemSoftware
+Path triggers TechnologyInterface
+Process triggers Path
+Product triggers Path
+Role triggers Path
+Service triggers Path
+SystemSoftware triggers Path
+TechnologyInterface triggers Path
+
+# Needs two elements of one type, which a model of one element per type cannot have: a node composed
+# of a facility assigned to another node, which aggregates a facility (DR2, twice).
+Node assignedTo Facility

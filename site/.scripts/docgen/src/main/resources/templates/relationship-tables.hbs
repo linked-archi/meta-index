@@ -1,0 +1,59 @@
+        <div class="section">
+            <p>{{typeCount}} element types and the relationships each may have to each other: {{pairCount}} permitted, of which {{directCount}} a modeller may draw and {{drawnCount}} a figure of the specification's metamodel draws. A row is the source, a column the target; hover over a cell for what it holds.</p>
+            <div class="rt-legend">
+                {{#each relationships}}<span class="rt-key"><span class="L direct">{{upper}}</span> {{name}}</span>{{/each}}
+            </div>
+            <p class="rt-note"><span class="L direct">R</span> upper case: permitted directly — a modeller may draw it.
+                <span class="L derived">r</span> lower case: permitted only as the conclusion of a derivation.
+                <span class="L direct drawn">R</span> underlined: drawn by a figure of the metamodel.</p>
+            <div class="rt-controls">
+                <label>Relationship
+                    <select onchange="document.getElementById('rt').dataset.only = this.value">
+                        <option value="">All</option>
+                        {{#each relationships}}<option value="{{letter}}">{{upper}} — {{name}}</option>{{/each}}
+                    </select>
+                </label>
+                <label><input type="checkbox" onchange="document.getElementById('rt').classList.toggle('direct-only', this.checked)"> Only what a modeller may draw</label>
+                <label><input type="checkbox" onchange="document.getElementById('rt').classList.toggle('drawn-only', this.checked)"> Only what the figures draw</label>
+            </div>
+            <div class="rt-wrap">{{{tableHtml}}}</div>
+        </div>
+
+        {{#if properties}}
+        <div class="section">
+            <details>
+                <summary>The properties the tables use ({{properties.length}})</summary>
+                <table class="rt-props">
+                    {{#each properties}}<tr><td><code>{{name}}</code></td><td>{{definition}}</td></tr>{{/each}}
+                </table>
+            </details>
+        </div>
+        {{/if}}
+
+        <style>
+        .rt-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0.6rem 0; font-size: 0.85rem; }
+        .rt-note { font-size: 0.85rem; color: #555; }
+        .rt-controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; margin: 0.6rem 0; font-size: 0.85rem; }
+        .rt-wrap { overflow: auto; max-height: 80vh; border: 1px solid #e0e0e0; }
+        table.rt { border-collapse: separate; border-spacing: 0; font-size: 0.75rem; }
+        table.rt th, table.rt td { border-right: 1px solid #eee; border-bottom: 1px solid #eee; padding: 1px 3px; }
+        table.rt td { text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; min-width: 1.6rem; }
+        table.rt thead th { position: sticky; top: 0; z-index: 2; background: #fafafa; vertical-align: bottom; }
+        table.rt th.col span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-weight: 500; }
+        table.rt th.row { position: sticky; left: 0; z-index: 1; background: #fff; text-align: left; white-space: nowrap; font-weight: 500; }
+        table.rt th.corner { left: 0; z-index: 3; text-align: left; white-space: nowrap; color: #777; font-weight: normal; }
+        table.rt tr.grp th.row, table.rt tr.grp td { background: #e3f2fd; color: #1565c0; font-weight: 600; }
+        table.rt .g1 { background: #f7f9fc; }
+        table.rt thead th.g1 { background: #eef3fa; }
+        table.rt td.self { background: #fff8e1; }
+        table.rt tbody tr:not(.grp):hover td, table.rt tbody tr:not(.grp):hover th.row { background: #fffde7; }
+        .L { display: inline-block; min-width: 0.6rem; }
+        .L.direct { font-weight: 600; color: #1a237e; }
+        .L.derived { color: #78909c; }
+        .L.drawn { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: #ef6c00; }
+        #rt.direct-only .L.derived { display: none; }
+        #rt.drawn-only .L:not(.drawn) { display: none; }
+        {{#each relationships}}#rt[data-only="{{letter}}"] .L:not(.r-{{letter}}) { display: none; }
+        {{/each}}
+        table.rt-props td { padding: 0.2rem 0.6rem; vertical-align: top; font-size: 0.85rem; border-bottom: 1px solid #f0f0f0; }
+        </style>

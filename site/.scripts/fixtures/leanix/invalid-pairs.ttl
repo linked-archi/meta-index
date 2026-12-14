@@ -1,0 +1,39 @@
+# Near misses and reversed edges must fail; see invalid-pairs.expected.tsv.
+@prefix : <urn:leanix-conformance:> .
+@prefix lmm: <https://meta.linked.archi/leanix/onto#> .
+@prefix arch: <https://meta.linked.archi/core#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+:AIAgent a lmm:AIAgent ; skos:prefLabel "AIAgent example"@en .
+:BusinessApplication a lmm:BusinessApplication ; skos:prefLabel "BusinessApplication example"@en .
+:Contract a lmm:Contract ; skos:prefLabel "Contract example"@en .
+:DataProduct a lmm:DataProduct ; skos:prefLabel "DataProduct example"@en .
+:Extension a lmm:Extension ; skos:prefLabel "Extension example"@en .
+:ITComponent a lmm:ITComponent ; skos:prefLabel "ITComponent example"@en .
+:Microservice a lmm:Microservice ; skos:prefLabel "Microservice example"@en .
+:Organization a lmm:Organization ; skos:prefLabel "Organization example"@en .
+:Platform a lmm:Platform ; skos:prefLabel "Platform example"@en .
+:Provider a lmm:Provider ; skos:prefLabel "Provider example"@en .
+:Team a lmm:Team ; skos:prefLabel "Team example"@en .
+
+:WrongProviderSupport a lmm:Supports ; arch:source :Provider ; arch:target :Platform .
+
+:ReversedMicroserviceSupport a lmm:Supports ; arch:source :BusinessApplication ; arch:target :Microservice .
+
+:OverbroadApplicationSupport a lmm:Supports ; arch:source :BusinessApplication ; arch:target :Extension .
+
+:OrganizationIsNotTeam a lmm:Owns ; arch:source :Organization ; arch:target :Microservice .
+
+:TeamCannotOwnBusinessApplication a lmm:Owns ; arch:source :Team ; arch:target :BusinessApplication .
+
+:ReversedAgentHosting a lmm:RunsOn ; arch:source :BusinessApplication ; arch:target :AIAgent .
+
+:WrongAgentHost a lmm:RunsOn ; arch:source :AIAgent ; arch:target :Microservice .
+
+:ReversedExtensionPower a lmm:Powers ; arch:source :BusinessApplication ; arch:target :Extension .
+
+:ReversedOffers a lmm:Offers ; arch:source :ITComponent ; arch:target :Provider .
+
+:CrossTypeHierarchy a lmm:FactSheetHierarchy ; arch:source :DataProduct ; arch:target :Contract .

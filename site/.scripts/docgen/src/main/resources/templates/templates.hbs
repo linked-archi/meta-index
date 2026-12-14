@@ -1,0 +1,69 @@
+        {{#each templates}}
+        <div class="section">
+            <h2>{{label}}</h2>
+            {{#if definition}}<p>{{definition}}</p>{{/if}}
+
+            {{#if templateResource}}
+            <div style="margin:0.8rem 0;">
+                <strong>Template:</strong> <a href="{{templateResource}}" target="_blank"><code>{{templateResource}}</code></a>
+            </div>
+            {{/if}}
+
+            {{#if viewpoints}}
+            <div style="margin:0.5rem 0;"><strong>Required Viewpoints:</strong>
+                {{#each viewpointLinks}}<span class="tag">{{{this}}}</span> {{/each}}
+            </div>
+            {{/if}}
+            {{#if purposes}}
+            <div style="margin:0.5rem 0;"><strong>Target Purposes:</strong> {{purposes}}</div>
+            {{/if}}
+            {{#if formats}}
+            <div style="margin:0.5rem 0;"><strong>Available Formats:</strong> {{formats}}</div>
+            {{/if}}
+            {{#if parameters}}
+            <div style="margin:0.5rem 0;"><strong>Produced for:</strong>
+                {{#each parameters}}<span class="tag"><code>{{variable}}</code>{{#if optional}} (optional){{/if}}</span> {{/each}}
+            </div>
+            {{/if}}
+
+            {{#if sections}}
+            <h3 style="margin-top:1.2rem;color:#0d47a1;">Sections</h3>
+            {{#each sections}}
+            <div class="card" style="margin-bottom:0.8rem;">
+                <div style="display:flex;align-items:baseline;gap:0.5rem;">
+                    <span class="header-badge" style="background:#e3f2fd;color:#0d47a1;">{{order}}</span>
+                    <strong>{{label}}</strong>
+                </div>
+                {{#if definition}}<div class="desc" style="margin-top:0.3rem;">{{definition}}</div>{{/if}}
+                <div style="margin-top:0.4rem;font-size:0.85rem;">
+                    {{#if viewpointLink}}<span style="color:#555;">Viewpoint:</span> {{{viewpointLink}}} {{/if}}
+                    {{#if resultKey}}<span style="color:#555;margin-left:0.8rem;">Result key:</span> <code>{{resultKey}}</code>{{/if}}
+                </div>
+                {{#if concernLinks}}
+                <div style="margin-top:0.4rem;font-size:0.85rem;"><span style="color:#555;">Concerns:</span>
+                    {{#each concernLinks}}<span class="tag">{{{this}}}</span> {{/each}}
+                </div>
+                {{/if}}
+                {{#if askLinks}}
+                <div style="margin-top:0.4rem;font-size:0.85rem;"><span style="color:#555;">Asks:</span>
+                    <ol style="margin:0.3rem 0 0 1.4rem;padding:0;">{{#each askLinks}}<li>{{{this}}}</li>{{/each}}</ol>
+                </div>
+                {{/if}}
+                {{#if sparqlQuery}}
+                <details class="sparql-block" style="margin-top:0.5rem;">
+                    <summary>SPARQL Query</summary>
+                    <pre>{{sparqlQuery}}</pre>
+                </details>
+                {{/if}}
+            </div>
+            {{/each}}
+            {{/if}}
+
+            {{#if templateContent}}
+            <details style="margin-top:1rem;">
+                <summary style="cursor:pointer;color:#0d47a1;font-size:0.9rem;font-weight:600;">📄 Template Preview</summary>
+                <pre style="margin-top:0.5rem;max-height:500px;overflow:auto;">{{templateContent}}</pre>
+            </details>
+            {{/if}}
+        </div>
+        {{/each}}

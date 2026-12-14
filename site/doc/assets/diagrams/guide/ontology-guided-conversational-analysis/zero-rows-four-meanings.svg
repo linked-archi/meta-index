@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zero rows, four meanings — why an empty result cannot be read as a finding" viewBox="0 0 1200 640" width="1200" height="640">
+<title>Zero rows, four meanings</title>
+<desc>One query returns zero rows. That single result is consistent with four different states of the world: the capability was never modelled, the converter emitted no graph for it, the dataset cannot support the query at all, or the architecture genuinely has none. Only the last is a finding. Generic text-to-SPARQL returns the empty result and leaves the reader unable to tell which applies; the ontology-guided path orients first, declares each template's prerequisites, and refuses with a named alternative.</desc>
+<defs>
+  <linearGradient id="zrbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#F5F7FB"/><stop offset="1" stop-color="#EEF1F7"/></linearGradient>
+  <radialGradient id="zrglow" cx="40%" cy="42%" r="58%"><stop offset="0" stop-color="#5BC8E8" stop-opacity="0.10"/><stop offset="0.6" stop-color="#B98CF0" stop-opacity="0.04"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="zrpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23829A"/><stop offset="0.45" stop-color="#155060"/><stop offset="1" stop-color="#0B2730"/></linearGradient>
+  <radialGradient id="zrpillglow" cx="50%" cy="70%" r="62%"><stop offset="0" stop-color="#3FB7C9" stop-opacity="0.22"/><stop offset="1" stop-color="#0B2730" stop-opacity="0"/></radialGradient>
+  <filter id="zrsoft" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/><feOffset in="b" dy="4" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.13"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="zrarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9DB0C4"/></marker>
+  <style>
+    .k  { font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; letter-spacing:3.4px; fill:#1F7E94; font-weight:600; text-anchor:middle; }
+    .h1 { font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:34px; font-weight:800; letter-spacing:-0.4px; text-anchor:middle; }
+    .sub{ font-family:'Sora','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:13.5px; font-weight:600; fill:#4B6178; text-anchor:middle; }
+    .z  { font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9.5px; font-weight:700; fill:#6E839C; letter-spacing:2px; text-anchor:middle; }
+    .mono{ font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:9px; font-weight:600; fill:#2E6B7E; }
+    .ct { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:12.5px; font-weight:700; fill:#101F2E; }
+    .cd { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:10px; font-weight:600; fill:#6E839C; }
+    .chip{ font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:8.5px; font-weight:700; letter-spacing:1.4px; text-anchor:middle; }
+    .pill{ font-family:'Sora','IBM Plex Sans',system-ui,sans-serif; font-size:25px; font-weight:800; fill:#ffffff; text-anchor:middle; letter-spacing:-0.4px; }
+    .pillsub{ font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:9.5px; font-weight:600; fill:#A9D8E0; text-anchor:middle; }
+    .lt { font-family:'Sora','IBM Plex Sans',system-ui,sans-serif; font-size:12px; font-weight:700; letter-spacing:1.6px; }
+    .lb { font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:11.5px; font-weight:600; fill:#4B6178; }
+    .note{ font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:8.5px; font-weight:600; fill:#9DB0C4; letter-spacing:0.4px; text-anchor:middle; }
+  </style>
+</defs>
+
+<rect width="1200" height="640" fill="url(#zrbg)"/>
+<rect width="1200" height="640" fill="url(#zrglow)"/>
+
+<text class="k" x="600" y="44">LINKED.ARCHI &#183; REFUSAL VS EMPTY RESULT</text>
+<text class="h1" x="600" y="86"><tspan fill="#101F2E">Zero Rows,</tspan><tspan dx="11" fill="#1F7E94">Four Meanings</tspan></text>
+<text class="sub" x="600" y="112">Only one of them is a finding — and the result alone cannot tell you which</text>
+
+<!-- ============ left: the query ============ -->
+<text class="z" x="195" y="166">THE QUERY</text>
+<g filter="url(#zrsoft)">
+  <rect x="60" y="180" width="270" height="158" rx="14" fill="#F7FBFC" stroke="#D7E2EC" stroke-width="1.2"/>
+</g>
+<text class="mono" xml:space="preserve" x="80" y="206">SELECT ?cap WHERE {</text>
+<text class="mono" xml:space="preserve" x="80" y="222">  GRAPH ?g {</text>
+<text class="mono" xml:space="preserve" x="80" y="238">    ?cap a am:Capability .</text>
+<text class="mono" xml:space="preserve" x="80" y="254">    FILTER NOT EXISTS {</text>
+<text class="mono" xml:space="preserve" x="80" y="270">      ?r arch:target ?cap }</text>
+<text class="mono" xml:space="preserve" x="80" y="286">  }</text>
+<text class="mono" xml:space="preserve" x="80" y="302">}</text>
+<line x1="80" y1="314" x2="310" y2="314" stroke="#E2EAF2" stroke-width="1"/>
+<text class="cd" x="80" y="329">&#8220;which capability is unrealized?&#8221;</text>
+<text class="note" x="195" y="358">SYNTACTICALLY VALID &#183; RUNS EVERYWHERE</text>
+
+<line x1="340" y1="259" x2="392" y2="259" stroke="#9DB0C4" stroke-width="1.6" marker-end="url(#zrarrow)"/>
+
+<!-- ============ centre: the result ============ -->
+<text class="z" x="480" y="166">THE RESULT</text>
+<g filter="url(#zrsoft)">
+  <rect x="400" y="218" width="160" height="82" rx="41" fill="url(#zrpill)"/>
+  <rect x="400" y="218" width="160" height="82" rx="41" fill="url(#zrpillglow)"/>
+</g>
+<text class="pill" x="480" y="256">0 rows</text>
+<text class="pillsub" x="480" y="275">no error &#183; no warning</text>
+<text class="note" x="480" y="322">EXIT 0 &#183; READS AS AN ANSWER</text>
+
+<line x1="570" y1="259" x2="622" y2="259" stroke="#9DB0C4" stroke-width="1.6" marker-end="url(#zrarrow)"/>
+
+<!-- ============ right: four readings ============ -->
+<text class="z" x="885" y="166">FOUR READINGS OF THE SAME ZERO</text>
+
+<g filter="url(#zrsoft)">
+  <rect x="630" y="182" width="510" height="62" rx="12" fill="#FDF7EC" stroke="#EBD9B4" stroke-width="1.1"/>
+</g>
+<rect x="630" y="182" width="5" height="62" rx="2.5" fill="#E0A93B"/>
+<text class="ct" x="656" y="208">Not modelled</text>
+<text class="cd" x="656" y="226">nobody captured the capability in the first place</text>
+<rect x="1000" y="200" width="122" height="26" rx="13" fill="#F7EEDA" stroke="#E0A93B" stroke-width="1"/>
+<text class="chip" x="1061" y="217" fill="#9A6F16">UNKNOWN</text>
+
+<g filter="url(#zrsoft)">
+  <rect x="630" y="254" width="510" height="62" rx="12" fill="#FDF7EC" stroke="#EBD9B4" stroke-width="1.1"/>
+</g>
+<rect x="630" y="254" width="5" height="62" rx="2.5" fill="#E0A93B"/>
+<text class="ct" x="656" y="280">Not converted</text>
+<text class="cd" x="656" y="298">the run emitted no graph holding that part of the model</text>
+<rect x="1000" y="272" width="122" height="26" rx="13" fill="#F7EEDA" stroke="#E0A93B" stroke-width="1"/>
+<text class="chip" x="1061" y="289" fill="#9A6F16">UNKNOWN</text>
+
+<g filter="url(#zrsoft)">
+  <rect x="630" y="326" width="510" height="62" rx="12" fill="#F6F2FD" stroke="#D8C8F2" stroke-width="1.1"/>
+</g>
+<rect x="630" y="326" width="5" height="62" rx="2.5" fill="#8A5FD0"/>
+<text class="ct" x="656" y="352">Not supported</text>
+<text class="cd" x="656" y="370">this dataset has no such predicate, graph or capability</text>
+<rect x="1000" y="344" width="122" height="26" rx="13" fill="#EFE6FB" stroke="#8A5FD0" stroke-width="1"/>
+<text class="chip" x="1061" y="361" fill="#6B43AD">REFUSE</text>
+
+<g filter="url(#zrsoft)">
+  <rect x="630" y="398" width="510" height="62" rx="12" fill="#F0F8F2" stroke="#BEE0C8" stroke-width="1.1"/>
+</g>
+<rect x="630" y="398" width="5" height="62" rx="2.5" fill="#3FA85C"/>
+<text class="ct" x="656" y="424">Not true</text>
+<text class="cd" x="656" y="442">every capability in the graph really is realized by something</text>
+<rect x="1000" y="416" width="122" height="26" rx="13" fill="#E4F3E9" stroke="#3FA85C" stroke-width="1"/>
+<text class="chip" x="1061" y="433" fill="#2B7842">FINDING</text>
+
+<!-- ============ bottom: the two paths ============ -->
+<line x1="60" y1="492" x2="1140" y2="492" stroke="#E2EAF2" stroke-width="1"/>
+
+<g filter="url(#zrsoft)">
+  <rect x="60" y="514" width="525" height="102" rx="14" fill="#FFFFFF" stroke="#D7E2EC" stroke-width="1.2" stroke-dasharray="5 4"/>
+</g>
+<text class="lt" x="84" y="544" fill="#8597AC">GENERIC TEXT-TO-SPARQL</text>
+<text class="lb" x="84" y="567">Hands back the empty result. Nothing in the answer says which</text>
+<text class="lb" x="84" y="584">of the four applies, so the reader picks the flattering one.</text>
+<text class="mono" x="84" y="604" fill="#9DB0C4">0 rows &#8594; &#8220;nothing exists&#8221;</text>
+
+<g filter="url(#zrsoft)">
+  <rect x="615" y="514" width="525" height="102" rx="14" fill="#F2F9FB" stroke="#9ED4E0" stroke-width="1.3"/>
+</g>
+<text class="lt" x="639" y="544" fill="#1F7E94">ONTOLOGY-GUIDED</text>
+<text class="lb" x="639" y="567">Orients first, checks the profile the template declares it needs,</text>
+<text class="lb" x="639" y="584">and refuses with the reason and a template that can answer.</text>
+<text class="mono" x="639" y="604" fill="#2E6B7E">Try instead: core/dependents-qualified</text>
+</svg>

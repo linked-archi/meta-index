@@ -1,0 +1,36 @@
+# title: DIKW Hierarchy — Data to Wisdom with Semantic Engines
+# desc: The DIKW (Data-Information-Knowledge-Wisdom) hierarchy showing how raw architectural data progresses through each layer. Each transition names the specific semantic engine: SKOS taxonomies and OWL typing elevate data to information, OWL classification (open-world) and SPARQL+SHACL consequence (closed-world) produce knowledge, and architecture decisions with governance SHACL encode wisdom.
+direction: up
+
+data: "Data — Raw Facts" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}
+  D1: Application Inventory {style.fill: "#ffffff"; style.border-radius: 5}
+  D2: Technology Catalogue {style.fill: "#ffffff"; style.border-radius: 5}
+  D3: Dependency lists {style.fill: "#ffffff"; style.border-radius: 5}
+  D4: Cost spreadsheets {style.fill: "#ffffff"; style.border-radius: 5}
+}
+
+information: "Information — Structured & Typed" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 14; bold: true}
+  I1: "Typed elements (OWL classes)" {style.fill: "#ffffff"; style.border-radius: 5}
+  I2: "Classified concepts (SKOS)" {style.fill: "#ffffff"; style.border-radius: 5}
+  I3: Named relationships {style.fill: "#ffffff"; style.border-radius: 5}
+}
+
+knowledge: "Knowledge — Consequence & Reasoning" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}
+  K1: "OWL classification (open-world)\nsubsumption, TIME quadrant" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  K2: "SPARQL traversal (closed-world)\nproperty paths, chain-following" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  K3: "SHACL + negation (closed-world)\nSPOF detection, governance" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+wisdom: "Wisdom — Generalized Principles" {
+  style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 8; font-size: 14; bold: true}
+  W1: "Governance rules as SHACL" {style.fill: "#ffffff"; style.border-radius: 5}
+  W2: "Decision patterns (ad:)" {style.fill: "#ffffff"; style.border-radius: 5}
+  W3: "Reusable architecture tactics" {style.fill: "#ffffff"; style.border-radius: 5}
+}
+
+data -> information: "SKOS taxonomies\n+ OWL type declarations" {style.stroke: "#1565c0"; style.font-size: 11}
+information -> knowledge: "OWL classification (open-world)\n+ SPARQL/SHACL consequence (closed-world)" {style.stroke: "#f9a825"; style.font-size: 11}
+knowledge -> wisdom: "ad: decisions\n+ governance SHACL" {style.stroke: "#00897b"; style.font-size: 11}

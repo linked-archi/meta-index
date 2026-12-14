@@ -1,0 +1,206 @@
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+
+@prefix am:      <https://meta.linked.archi/archimate3/onto#> .
+@prefix am4:     <https://meta.linked.archi/archimate4/onto#> .
+
+<https://meta.linked.archi/crossmappings/archimate3-archimate4#>
+    a                             owl:Ontology ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/crossmappings/archimate3-archimate4#" ;
+    vann:preferredNamespacePrefix "archimate3-archimate4" ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
+    dcterms:title                 "Linked.Archi ArchiMate 3.2 to 4.0 Mappings"@en ;
+    dcterms:description           '''Type-level SKOS mappings from ArchiMate 3.2 (am:) to ArchiMate 4.0 (am4:).
+
+The two versions live in separate namespaces because the 3.2 to 4.0 transition
+breaks the metamodel (see owl:priorVersion on archimate4-onto). These mappings let
+a query written against one version reach models written in the other, and they
+show migration tooling where each 3.2 type goes.
+
+Predicate policy:
+  - skos:exactMatch: concept carried over unchanged in name and scope.
+  - skos:closeMatch: same idea with shifted edges (layer to domain, Path moved to
+    the Common Domain, Collaboration made generic).
+  - skos:broadMatch: per-layer 3.2 concept folded into a generic 4.0 concept
+    (for example BusinessProcess to Process); the 3.2 side is narrower.
+  - skos:relatedMatch: 3.2 concept removed in 4.0 whose migration target differs
+    in kind (Interaction, Gap, Representation).
+
+When migrating a broadMatch, the lost layer information should be kept as
+domain-specific assignment or a specialization; it is not recoverable from the
+mapping alone. Sources: ArchiMate 3.2 vs 4 guide, sections 5 and 6.
+
+Editorial, not normative: The Open Group publishes no machine-readable mapping.'''@en ;
+    dcterms:created               "2026-12-03"^^xsd:date ;
+    dcterms:modified              "2026-12-10"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:replaces              <https://meta.linked.archi/archimate/crossmappings-3.2-4.0#> ;
+    dcterms:source                <https://pubs.opengroup.org/architecture/archimate3-doc/>,
+                                  <https://pubs.opengroup.org/architecture/archimate4-doc/> ;
+    rdfs:seeAlso                  <https://meta.linked.archi/docs/guide/archimate/archimate-3.2-vs-4.0/>,
+                                  <https://meta.linked.archi/docs/guide/authoring-crossmappings/> ;
+.
+
+
+#################################################################
+# Unchanged elements and abstract classes (exactMatch)
+#################################################################
+
+am:BusinessActor skos:exactMatch am4:BusinessActor .
+am:BusinessInterface skos:exactMatch am4:BusinessInterface .
+am:BusinessObject skos:exactMatch am4:BusinessObject .
+am:Product skos:exactMatch am4:Product .
+am:ApplicationComponent skos:exactMatch am4:ApplicationComponent .
+am:ApplicationInterface skos:exactMatch am4:ApplicationInterface .
+am:DataObject skos:exactMatch am4:DataObject .
+am:Node skos:exactMatch am4:Node .
+am:Device skos:exactMatch am4:Device .
+am:SystemSoftware skos:exactMatch am4:SystemSoftware .
+am:TechnologyInterface skos:exactMatch am4:TechnologyInterface .
+am:CommunicationNetwork skos:exactMatch am4:CommunicationNetwork .
+am:Artifact skos:exactMatch am4:Artifact .
+am:Equipment skos:exactMatch am4:Equipment .
+am:Facility skos:exactMatch am4:Facility .
+am:DistributionNetwork skos:exactMatch am4:DistributionNetwork .
+am:Material skos:exactMatch am4:Material .
+am:Stakeholder skos:exactMatch am4:Stakeholder .
+am:Driver skos:exactMatch am4:Driver .
+am:Assessment skos:exactMatch am4:Assessment .
+am:Goal skos:exactMatch am4:Goal .
+am:Outcome skos:exactMatch am4:Outcome .
+am:Principle skos:exactMatch am4:Principle .
+am:Requirement skos:exactMatch am4:Requirement .
+am:Meaning skos:exactMatch am4:Meaning .
+am:Value skos:exactMatch am4:Value .
+am:Resource skos:exactMatch am4:Resource .
+am:Capability skos:exactMatch am4:Capability .
+am:ValueStream skos:exactMatch am4:ValueStream .
+am:CourseOfAction skos:exactMatch am4:CourseOfAction .
+am:WorkPackage skos:exactMatch am4:WorkPackage .
+am:Deliverable skos:exactMatch am4:Deliverable .
+am:Plateau skos:exactMatch am4:Plateau .
+am:Location skos:exactMatch am4:Location .
+am:Grouping skos:exactMatch am4:Grouping .
+am:ActiveStructureElement skos:exactMatch am4:ActiveStructureElement .
+am:InternalActiveStructureElement skos:exactMatch am4:InternalActiveStructureElement .
+am:ExternalActiveStructureElement skos:exactMatch am4:ExternalActiveStructureElement .
+am:BehaviorElement skos:exactMatch am4:BehaviorElement .
+am:InternalBehaviorElement skos:exactMatch am4:InternalBehaviorElement .
+am:ExternalBehaviorElement skos:exactMatch am4:ExternalBehaviorElement .
+am:PassiveStructureElement skos:exactMatch am4:PassiveStructureElement .
+am:StructureElement skos:exactMatch am4:StructureElement .
+am:CompositeElement skos:exactMatch am4:CompositeElement .
+am:MotivationElement skos:exactMatch am4:MotivationElement .
+am:StrategyBehaviorElement skos:exactMatch am4:StrategyBehaviorElement .
+
+
+#################################################################
+# Relationships: classes and properties (exactMatch)
+#################################################################
+
+am:Composition skos:exactMatch am4:Composition .
+am:Aggregation skos:exactMatch am4:Aggregation .
+am:Assignment skos:exactMatch am4:Assignment .
+am:Realization skos:exactMatch am4:Realization .
+am:Serving skos:exactMatch am4:Serving .
+am:Access skos:exactMatch am4:Access .
+am:ReadAccess skos:exactMatch am4:ReadAccess .
+am:WriteAccess skos:exactMatch am4:WriteAccess .
+am:ReadWriteAccess skos:exactMatch am4:ReadWriteAccess .
+am:Influence skos:exactMatch am4:Influence .
+am:Triggering skos:exactMatch am4:Triggering .
+am:Flow skos:exactMatch am4:Flow .
+am:Specialization skos:exactMatch am4:Specialization .
+am:Association skos:exactMatch am4:Association .
+am:DirectedAssociation skos:exactMatch am4:DirectedAssociation .
+am:accesses skos:exactMatch am4:accesses .
+am:aggregates skos:exactMatch am4:aggregates .
+am:assignedTo skos:exactMatch am4:assignedTo .
+am:associatedWith skos:exactMatch am4:associatedWith .
+am:composedOf skos:exactMatch am4:composedOf .
+am:flowsTo skos:exactMatch am4:flowsTo .
+am:influences skos:exactMatch am4:influences .
+am:realizes skos:exactMatch am4:realizes .
+am:serves skos:exactMatch am4:serves .
+am:specializes skos:exactMatch am4:specializes .
+am:triggers skos:exactMatch am4:triggers .
+am:qualifiedAccess skos:exactMatch am4:qualifiedAccess .
+am:qualifiedAggregation skos:exactMatch am4:qualifiedAggregation .
+am:qualifiedAssignment skos:exactMatch am4:qualifiedAssignment .
+am:qualifiedAssociation skos:exactMatch am4:qualifiedAssociation .
+am:qualifiedComposition skos:exactMatch am4:qualifiedComposition .
+am:qualifiedFlow skos:exactMatch am4:qualifiedFlow .
+am:qualifiedInfluence skos:exactMatch am4:qualifiedInfluence .
+am:qualifiedRealization skos:exactMatch am4:qualifiedRealization .
+am:qualifiedServing skos:exactMatch am4:qualifiedServing .
+am:qualifiedSpecialization skos:exactMatch am4:qualifiedSpecialization .
+am:qualifiedTriggering skos:exactMatch am4:qualifiedTriggering .
+am:Junction_And skos:exactMatch am4:AndJunction .   # renamed
+am:Junction_Or skos:exactMatch am4:OrJunction .   # renamed
+
+
+#################################################################
+# Per-layer behaviour merged into Common Domain (broadMatch)
+#################################################################
+
+am:BusinessService skos:broadMatch am4:Service .
+am:ApplicationService skos:broadMatch am4:Service .
+am:TechnologyService skos:broadMatch am4:Service .
+am:BusinessProcess skos:broadMatch am4:Process .
+am:ApplicationProcess skos:broadMatch am4:Process .
+am:TechnologyProcess skos:broadMatch am4:Process .
+am:BusinessFunction skos:broadMatch am4:Function .
+am:ApplicationFunction skos:broadMatch am4:Function .
+am:TechnologyFunction skos:broadMatch am4:Function .
+am:BusinessEvent skos:broadMatch am4:Event .
+am:ApplicationEvent skos:broadMatch am4:Event .
+am:TechnologyEvent skos:broadMatch am4:Event .
+am:BusinessCollaboration skos:broadMatch am4:Collaboration .
+am:ApplicationCollaboration skos:broadMatch am4:Collaboration .
+am:TechnologyCollaboration skos:broadMatch am4:Collaboration .
+am:ImplementationEvent skos:broadMatch am4:Event .   # removed; use generic Event
+am:BusinessRole skos:broadMatch am4:Role .   # Role is generic in 4.0
+am:Event skos:closeMatch am4:Event .   # abstract 3.2 Event vs concrete generic 4.0 Event
+am:Process skos:closeMatch am4:Process .   # abstract 3.2 Process vs concrete generic 4.0 Process
+am:Function skos:closeMatch am4:Function .   # abstract 3.2 Function vs concrete generic 4.0 Function
+am:Collaboration skos:closeMatch am4:Collaboration .   # now cross-domain
+am:Path skos:closeMatch am4:Path .   # moved to the Common Domain
+
+
+#################################################################
+# Layers to domains
+#################################################################
+
+am:BusinessLayerElement skos:closeMatch am4:BusinessDomainElement .
+am:ApplicationLayerElement skos:closeMatch am4:ApplicationDomainElement .
+am:TechnologyLayerElement skos:closeMatch am4:TechnologyDomainElement .
+am:PhysicalLayerElement skos:broadMatch am4:TechnologyDomainElement .   # physical elements folded into Technology Domain
+am:StrategyLayerElement skos:closeMatch am4:StrategyElement .
+am:ImplementationAndMigrationLayerElement skos:closeMatch am4:ImplementationAndMigrationDomainElement .
+am:CoreLayerElement skos:relatedMatch am4:CommonDomainElement .   # 3.2 core = business/app/tech; 4.0 common = shared behaviour
+
+
+#################################################################
+# Elements removed in 4.0
+#################################################################
+
+am:BusinessInteraction skos:relatedMatch am4:Process .   # Process + assignment multiplicity (2..*)
+am:ApplicationInteraction skos:relatedMatch am4:Process .   # Process + assignment multiplicity (2..*)
+am:TechnologyInteraction skos:relatedMatch am4:Process .   # Process + assignment multiplicity (2..*)
+am:Interaction skos:relatedMatch am4:Process .
+am:Contract skos:broadMatch am4:BusinessObject .   # specialization of Business Object
+am:Constraint skos:broadMatch am4:Requirement .   # specialization of Requirement
+am:Gap skos:relatedMatch am4:Assessment .   # or Deliverable; specialize
+am:Gap skos:relatedMatch am4:Deliverable .
+am:Representation skos:relatedMatch am4:DataObject .   # specialize
+am:Representation skos:relatedMatch am4:Artifact .   # specialize
+am:Representation skos:relatedMatch am4:Material .   # specialize

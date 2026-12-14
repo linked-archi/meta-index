@@ -1,0 +1,42 @@
+        <div class="section">
+            <p>{{questionCount}} model questions: questions the model answers, each with the SPARQL that answers it, bound to the concerns it informs. A finding question's rows are problems against those concerns: none means they are met.</p>
+        </div>
+
+        {{#each stages}}
+        <div class="section">
+            <h2>{{stage}}</h2>
+            {{#each questions}}
+            <div class="card" id="{{anchor}}" style="margin-bottom:0.9rem;">
+                <div style="display:flex;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+                    <strong>{{label}}</strong>
+                    {{#if finding}}<span class="header-badge" style="background:#fff3e0;color:#e65100;">finding · {{severity}}</span>{{/if}}
+                    {{#if identifier}}<code style="font-size:0.8rem;color:#555;">{{identifier}}</code>{{/if}}
+                </div>
+                {{#if description}}<div class="desc" style="margin-top:0.3rem;">{{description}}</div>{{/if}}
+                {{#if answers}}<div style="margin-top:0.4rem;font-size:0.9rem;"><span style="color:#555;">A row:</span> {{answers}}</div>{{/if}}
+                {{#if doesNotProve}}<div style="margin-top:0.2rem;font-size:0.9rem;"><span style="color:#555;">Does not prove:</span> {{doesNotProve}}</div>{{/if}}
+                <div style="margin-top:0.4rem;font-size:0.85rem;">
+                    {{#if concerns}}<span style="color:#555;">Concerns:</span> {{#each concerns}}<span class="tag">{{{this}}}</span> {{/each}}{{/if}}
+                    {{#if stakeholders}}<span style="color:#555;margin-left:0.6rem;">Stakeholders:</span> {{#each stakeholders}}<span class="tag">{{{this}}}</span> {{/each}}{{/if}}
+                    {{#if viewpoints}}<span style="color:#555;margin-left:0.6rem;">Fits:</span> {{#each viewpoints}}<span class="tag">{{{this}}}</span> {{/each}}{{/if}}
+                    {{#if purposes}}<span style="color:#555;margin-left:0.6rem;">Purposes:</span> {{#each purposes}}<span class="tag">{{{this}}}</span> {{/each}}{{/if}}
+                </div>
+                <div style="margin-top:0.3rem;font-size:0.85rem;">
+                    <span style="color:#555;">Reads:</span> {{dataset}}
+                    {{#if focus}}<span style="color:#555;margin-left:0.8rem;">Each finding is about:</span> <code>?{{focus}}</code>{{/if}}
+                </div>
+                {{#if parameters}}
+                <ul style="margin:0.4rem 0 0 1rem;padding:0;font-size:0.85rem;">
+                    {{#each parameters}}<li><code>{{variable}}</code>{{#if optional}} (optional){{/if}}{{#if description}} — {{description}}{{/if}}</li>{{/each}}
+                </ul>
+                {{/if}}
+                {{#if query}}
+                <details class="sparql-block" style="margin-top:0.5rem;">
+                    <summary>SPARQL</summary>
+                    <pre>{{query}}</pre>
+                </details>
+                {{/if}}
+            </div>
+            {{/each}}
+        </div>
+        {{/each}}

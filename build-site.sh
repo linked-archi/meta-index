@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+build_directory=$1
+python=${2:-python3}
+public="$build_directory/public"
+cd "$build_directory/tree"
+
+# MkDocs consumes these demos at paths relative to its documentation tree.
+mkdir -p doc/demos
+cp frameworks/TIME/examples/time-framework-d3-demo.html doc/demos/time-framework-demo.html
+cp frameworks/TIME/examples/time-framework-example-data.jsonld doc/demos/
+cp .playground/playground.html doc/demos/playground.html
+cp .playground/index.html doc/demos/playground-ttl.html
+cp .site-assets/sparql-playground.html .site-assets/comunica-bundle.js doc/demos/
+cp -R examples/acme-corp doc/demos/
+
+mkdir "$public"
+"$python" -m mkdocs build -f mkdocs.yml -d "$public/docs"
+bash .scripts/docgen/generate-docs.sh
+cp -R .onto-docs/. "$public/"
+cp -R .site-root/. "$public/"
+cp .site-assets/favicon.svg "$public/favicon.svg"
+
+# Add index metadata and canonical URLs after the asset pages are in place.
+"$python" - "$public" <<'PY'
+from pathlib import Path
+import sys
+
+public = Path(sys.argv[1])
+index = public / 'index.html'
+seo = (public / '_seo-head.html').read_text(encoding='utf-8')
+index.write_text(index.read_text(encoding='utf-8').replace('</head>', '</head>\n' + seo, 1), encoding='utf-8')
+for page in public.rglob('index-en.html'):
+    route = page.parent.relative_to(public).as_posix()
+    canonical = f'<link rel="canonical" href="https://meta.linked.archi/{route}">'
+    page.write_text(page.read_text(encoding='utf-8').replace('</head>', canonical + '</head>', 1), encoding='utf-8')
+PY
+
+bash .scripts/inject-jsonld.sh "$public/"
+bash .scripts/generate-sitemap.sh "$public/"
+bash .scripts/generate-llms-txt.sh "$public/"
+bash .scripts/copy-ttl-sources.sh "$public/"
+cp -R "$build_directory/static/." "$public/"
+"$python" .scripts/build-webmcp.py "$public/"
+
+for relative in index.html docs/index.html core/index-en.html catalog.ttl catalog.jsonld \
+    favicon.svg _redirects sitemap.xml llms.txt llms-full.txt docs/demos/time-framework-demo.html \
+    webmcp/index.json webmcp/tools.js; do
+    test -s "$public/$relative" || { printf 'Missing site output %s\n' "$relative" >&2; exit 1; }
+done
+grep -q '/webmcp/tools.js?v=' "$public/index.html"
+grep -q '/webmcp/tools.js?v=' "$public/docs/index.html"

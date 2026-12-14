@@ -1,0 +1,29 @@
+# title: Standing Structures Projected into Scoped Changes
+# desc: How standing business and application architecture (Visions and Landscapes) is projected into initiative- and project-scoped change artifacts (Outlines and Designs), keeping Focus fixed while moving right on the Nature axis, coloured with Kotusev's CSVLOD gradient.
+
+direction: right
+
+standing: "Structures — standing reference" {
+  style.fill: "#ffffff"; style.stroke: "#e2e8f0"; style.border-radius: 8; style.font-size: 16; style.bold: true
+  vision: "Vision\nCapability / business functional map\n(business-focused)" {
+    style.fill: "#FF5000"; style.font-color: "#000000"; style.border-radius: 5; style.font-size: 14
+  }
+  landscape: "Landscape\nApplication decomposition\n(IT-focused)" {
+    style.fill: "#91FF00"; style.font-color: "#000000"; style.border-radius: 5; style.font-size: 14
+  }
+}
+
+change: "Changes — scoped, disposable" {
+  style.fill: "#ffffff"; style.stroke: "#e2e8f0"; style.border-radius: 8; style.font-size: 16; style.bold: true
+  outline: "Outline\nSolution Overview\n(initiative-scoped, business)" {
+    style.fill: "#FFAA00"; style.font-color: "#000000"; style.border-radius: 5; style.font-size: 14
+  }
+  design: "Design\nSolution Design\n(project-scoped, IT)" {
+    style.fill: "#FFFF00"; style.font-color: "#000000"; style.border-radius: 5; style.font-size: 14
+  }
+}
+
+standing.vision -> change.outline: "initiate new" { style.stroke-width: 2 }
+standing.landscape -> change.outline: "provide environment" { style.stroke-width: 2; style.stroke-dash: 3 }
+standing.landscape -> change.design: "provide environment" { style.stroke-width: 2; style.stroke-dash: 3 }
+change.outline -> change.design: "provide basis" { style.stroke-width: 2 }

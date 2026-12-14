@@ -1,0 +1,103 @@
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix am4:     <https://meta.linked.archi/archimate4/onto#> .
+@prefix :        <https://meta.linked.archi/examples/archimate4-multiplicity/> .
+
+#################################################################
+# Relationship multiplicity reference example
+#
+# The data the `archimate4-multiplicity` preset validates against
+# the core's multiplicity shape and ArchiMate 4.0's, which narrows
+# it. The first block is well formed and must not be reported; each
+# relationship in the second breaks one rule. The results the preset
+# expects, one per line, are in
+# archimate4-multiplicity-example.expected.tsv next to this file.
+#
+# The relationships are the specification's claim and insurance
+# policy (Section 5.6). A multiplicity says how many claims and
+# policies may be related; the model holds none of them, so nothing
+# here is checked against what a multiplicity says (DD-46).
+#
+# No owl:Ontology header, following
+# examples/archimate4-viewpoint-example.ttl: this is preset data,
+# not a published asset.
+#################################################################
+
+:Claim    a am4:BusinessObject ; skos:prefLabel "Claim"@en .
+:Policy   a am4:BusinessObject ; skos:prefLabel "Insurance Policy"@en .
+:Customer a am4:BusinessActor  ; skos:prefLabel "Customer"@en .
+:Either   a am4:OrJunction .
+
+## Well formed ───────────────────────────────────────────────────
+
+# A claim is related to exactly one policy; a policy to any number of claims.
+:ClaimPolicy a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:sourceMultiplicity "*" ; am4:targetMultiplicity "1" .
+
+# Ranges, open and closed.
+:ClaimPolicyRanges a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:sourceMultiplicity "0..1" ; am4:targetMultiplicity "1..*" .
+
+:ClaimPolicyBounds a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:sourceMultiplicity "2..5" ; am4:targetMultiplicity "12" .
+
+# The core's own property, on an ArchiMate relationship.
+:CustomerPolicyCore a am4:Association ;
+    arch:source :Customer ; arch:target :Policy ;
+    arch:targetMultiplicity "1..*" .
+
+# The same value under the language's name and the core's: stated twice, not two.
+:CustomerClaimBoth a am4:Association ;
+    arch:source :Customer ; arch:target :Claim ;
+    am4:targetMultiplicity "*" ; arch:targetMultiplicity "*" .
+
+# The core allows 0 and n..n; ArchiMate does not, but this is the core's own type.
+:CustomerClaimCore a arch:Association ;
+    arch:source :Customer ; arch:target :Claim ;
+    arch:sourceMultiplicity "0" ; arch:targetMultiplicity "3..3" .
+
+## Broken ────────────────────────────────────────────────────────
+
+# Core: not the notation.
+:NotNotation a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:targetMultiplicity "1-3" .
+
+# Core: not a plain string.
+:NotString a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:targetMultiplicity "1"^^xsd:integer .
+
+# Core: m less than n.
+:Reversed a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:sourceMultiplicity "5..2" .
+
+# Core: two values on one end, under one name or two.
+:TwoValues a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:targetMultiplicity "1", "2" .
+
+:TwoNames a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:sourceMultiplicity "1" ; arch:sourceMultiplicity "*" .
+
+# ArchiMate: n is positive.
+:Zero a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:sourceMultiplicity "0" .
+
+# ArchiMate: in n..m, m is greater than n.
+:Equal a am4:Association ;
+    arch:source :Claim ; arch:target :Policy ;
+    am4:targetMultiplicity "3..3" .
+
+# ArchiMate: an end connected to a junction has none.
+:AtJunction a am4:Association ;
+    arch:source :Either ; arch:target :Policy ;
+    am4:sourceMultiplicity "1" ; am4:targetMultiplicity "1" .

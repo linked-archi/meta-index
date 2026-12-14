@@ -1,0 +1,142 @@
+@prefix am: <https://meta.linked.archi/archimate3/onto#> .
+@prefix :   <https://meta.linked.archi/examples/archimate3.2-derivation/> .
+
+#################################################################
+# ArchiMate 3.2 derivation rules reference example
+#
+# The data the `archimate-derivation` preset runs the derivation
+# rules over (archimate3.2-derivation-rules.ttl). Each block below is
+# a case of one rule — or of a restriction that stops one — and what
+# it should derive is in archimate3.2-derivation-example.expected.tsv
+# next to this file. A rule that stops deriving what it should, or
+# starts deriving something new, turns the preset red. The cases are
+# those of the 4.0 example, in 3.2's element types.
+#
+# The relationships are ones the ArchiMate 3.2 relationship tables
+# permit: the preset validates this model against the relationship
+# shapes too.
+#
+# The relationships are written as direct triples only: a graph
+# trimmed to them, which the rules give each a resource of its own
+# before they run (:QualifyRelationships), as a model already does.
+# A valid derivation comes with its triple and qualified predicate; a
+# potential one is the resource alone, reifying its triple without
+# asserting it.
+#
+# No owl:Ontology header: this is preset data, not a published asset.
+#################################################################
+
+## DR2: the weaker of two structural relationships in line — assignment then realization: realization;
+## and assignment, aggregation, realization.
+:portal a am:ApplicationComponent . :track a am:ApplicationFunction . :shipTracking a am:Capability .
+:portal am:assignedTo :track . :track am:realizes :shipTracking .
+:finApp a am:ApplicationComponent . :fin a am:ApplicationFunction . :pay a am:ApplicationFunction . :paySvc a am:ApplicationService .
+:finApp am:assignedTo :fin . :fin am:aggregates :pay . :pay am:realizes :paySvc .
+
+## DR3: a structural relationship, then a dependency.
+:node a am:Node . :hosting a am:TechnologyFunction . :order a am:BusinessProcess .
+:node am:assignedTo :hosting . :hosting am:serves :order .
+
+## DR4: a structural relationship, and a dependency into its target.
+:crm a am:ApplicationComponent . :sell a am:ApplicationFunction . :auth a am:ApplicationService .
+:crm am:assignedTo :sell . :auth am:serves :sell .
+
+## DR5: a structural relationship, then triggering and flow.
+:team a am:BusinessRole . :p1 a am:BusinessProcess . :p2 a am:BusinessProcess . :p3 a am:BusinessProcess .
+:team am:assignedTo :p1 . :p1 am:triggers :p2 . :p1 am:flowsTo :p3 .
+
+## DR1: specialization is transitive.
+:s1 a am:ApplicationComponent . :s2 a am:ApplicationComponent . :s3 a am:ApplicationComponent .
+:s1 am:specializes :s2 . :s2 am:specializes :s3 .
+
+## DR2 into Motivation: realization, which B.4 allows from Core to Motivation.
+:gw a am:ApplicationComponent . :req a am:Requirement . :out a am:Outcome .
+:gw am:realizes :req . :req am:realizes :out .
+
+## B.4 stops DR2: no derived composition between passive structure elements.
+:bo1 a am:BusinessObject . :bo2 a am:BusinessObject . :bo3 a am:BusinessObject .
+:bo1 am:composedOf :bo2 . :bo2 am:composedOf :bo3 .
+
+## PDR1: a specialization may have what its generalization has.
+:webShop a am:ApplicationComponent . :shop a am:ApplicationComponent . :checkout a am:BusinessProcess .
+:webShop am:specializes :shop . :shop am:serves :checkout .
+
+## PDR7: the weaker of two dependency relationships in line — serving, then association.
+:billing a am:BusinessService . :invoicing a am:BusinessProcess . :cashFlow a am:Goal .
+:billing am:serves :invoicing . :invoicing am:associatedWith :cashFlow .
+
+## PDR12: what a grouping aggregates may have the grouping's realization.
+:platform a am:Grouping . :api a am:ApplicationComponent . :apiService a am:ApplicationService .
+:platform am:aggregates :api . :platform am:realizes :apiService .
+
+## A potential relationship is not a premise: DR3 takes the platform's asserted realization, not
+## api realizes apiService; from its result, PDR6 gives api serves orderEntry — potential.
+:orderEntry a am:BusinessProcess .
+:apiService am:serves :orderEntry .
+
+## A relationship potential first (PDR12) is valid once DR2 derives it.
+:leads a am:Grouping . :lead a am:ApplicationComponent . :leadFn a am:ApplicationFunction .
+:leadSub a am:ApplicationFunction . :leadSvc a am:ApplicationService .
+:lead am:assignedTo :leadFn . :leadFn am:aggregates :leadSub . :leadSub am:realizes :leadSvc .
+:leads am:aggregates :lead . :leads am:realizes :leadSvc .
+
+## DR6: a structural relationship, and a flow into its target — the flow reaches its source.
+:courierTeam a am:BusinessRole . :pickUp a am:BusinessProcess . :booking a am:BusinessProcess .
+:courierTeam am:assignedTo :pickUp . :booking am:flowsTo :pickUp .
+
+## DR7: triggering, then a structural relationship.
+:intake a am:BusinessProcess . :assess a am:BusinessProcess . :scoring a am:BusinessProcess .
+:intake am:triggers :assess . :assess am:composedOf :scoring .
+
+## DR8: triggering is transitive.
+:receive a am:BusinessProcess . :pick a am:BusinessProcess . :ship a am:BusinessProcess .
+:receive am:triggers :pick . :pick am:triggers :ship .
+
+## PDR2: what has a relationship to a generalization may have it to its specialization.
+:delivery a am:BusinessProcess . :expressDelivery a am:BusinessProcess . :courier a am:BusinessRole .
+:expressDelivery am:specializes :delivery . :courier am:assignedTo :delivery .
+
+## PDR3: a generalization may have what its specialization has.
+:mobileApp a am:ApplicationComponent . :clientApp a am:ApplicationComponent . :fieldWork a am:BusinessProcess .
+:mobileApp am:specializes :clientApp . :mobileApp am:serves :fieldWork .
+
+## PDR4: what has a relationship to a specialization may have it to its generalization.
+:gpsTracker a am:ApplicationComponent . :tracker a am:ApplicationComponent . :fleetPortal a am:ApplicationComponent .
+:gpsTracker am:specializes :tracker . :fleetPortal am:serves :gpsTracker .
+
+## PDR5: a dependency on the source of a structural relationship may reach its target.
+:erp a am:ApplicationComponent . :erpLedger a am:ApplicationComponent . :reporting a am:ApplicationComponent .
+:erp am:composedOf :erpLedger . :reporting am:serves :erp .
+
+## PDR8: a flow, then a structural relationship.
+:loading a am:BusinessProcess . :dispatch a am:BusinessProcess . :dispatchCheck a am:BusinessProcess .
+:loading am:flowsTo :dispatch . :dispatch am:composedOf :dispatchCheck .
+
+## PDR9: what the source of a structural relationship triggers, its target may trigger.
+:claims a am:BusinessProcess . :claimCheck a am:BusinessProcess . :payout a am:BusinessProcess .
+:claims am:composedOf :claimCheck . :claims am:triggers :payout .
+
+## PDR10: flow, potentially transitive.
+:quote a am:BusinessProcess . :contracting a am:BusinessProcess . :billingRun a am:BusinessProcess .
+:quote am:flowsTo :contracting . :contracting am:flowsTo :billingRun .
+
+## PDR11: what triggers a part may trigger its whole.
+:escalate a am:BusinessProcess . :incident a am:BusinessProcess . :incidentStep a am:BusinessProcess .
+:escalate am:triggers :incidentStep . :incident am:composedOf :incidentStep .
+
+## PDR12's "only if the metamodel allows": the grouping aggregates an application component and is
+## assigned to an artifact, but an application component may not be assigned to an artifact.
+:toolkit a am:Grouping . :editor a am:ApplicationComponent . :manual a am:Artifact .
+:toolkit am:aggregates :editor . :toolkit am:assignedTo :manual .
+
+## 3.2's PDR12 also takes composition: what a grouping is composed of may have its realization.
+:suite a am:Grouping . :suiteApp a am:ApplicationComponent . :suiteService a am:ApplicationService .
+:suite am:composedOf :suiteApp . :suite am:realizes :suiteService .
+
+## A junction is in no domain: DR2 derives through one, between two Motivation elements.
+:privacy a am:Requirement . :both a am:Junction_And . :customerTrust a am:Goal .
+:privacy am:realizes :both . :both am:realizes :customerTrust .
+
+## B.4 is not applied to specialization: DR1 derives one between business objects.
+:invoice a am:BusinessObject . :bill a am:BusinessObject . :document a am:BusinessObject .
+:invoice am:specializes :bill . :bill am:specializes :document .

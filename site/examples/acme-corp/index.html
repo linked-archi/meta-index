@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACME Corp — Architecture Artifact Catalog</title>
+    <style>
+        :root {
+            /* CSVLOD type colours — Option A (default): Kotusev business→IT gradient */
+            --color-considerations: #FF0000;
+            --color-standards: #00FF00;
+            --color-visions: #FF5000;
+            --color-landscapes: #91FF00;
+            --color-outlines: #FFAA00;
+            --color-designs: #FFFF00;
+            --color-accent: #3A7BC8;
+            --color-bg: #f8f9fa;
+            --color-text: #2d3748;
+            --color-muted: #718096;
+            --color-border: #e2e8f0;
+        }
+
+        /* Option B (secondary) — colourblind-safe orange→blue. Add class="palette-cvd" to <html>. */
+        .palette-cvd {
+            --color-considerations: #B35806;
+            --color-standards: #2166AC;
+            --color-visions: #E08214;
+            --color-landscapes: #4393C3;
+            --color-outlines: #FDB863;
+            --color-designs: #92C5DE;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--color-border);
+            padding: 1.5rem 2rem;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        header p {
+            color: var(--color-muted);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .subtitle {
+            display: inline-block;
+            background: #edf2f7;
+            color: var(--color-muted);
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            margin-top: 0.5rem;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .intro {
+            margin-bottom: 2rem;
+        }
+
+        .intro h2 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .intro p {
+            color: var(--color-muted);
+            font-size: 0.9rem;
+        }
+
+        .csvlod-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .artifact-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-decoration: none;
+            color: inherit;
+            transition: box-shadow 0.15s, transform 0.15s;
+            display: block;
+        }
+
+        .artifact-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #000;
+        }
+
+        .card-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .card-meta {
+            font-size: 0.8rem;
+            color: var(--color-muted);
+        }
+
+        .card-description {
+            font-size: 0.85rem;
+            color: var(--color-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+            background: #edf2f7;
+            color: var(--color-muted);
+        }
+
+        .dimensions {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .dimensions h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .dimension-matrix {
+            display: grid;
+            grid-template-columns: auto 1fr 1fr 1fr;
+            gap: 2px;
+            font-size: 0.8rem;
+            background: var(--color-border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .dimension-matrix .cell {
+            background: white;
+            padding: 0.6rem 0.8rem;
+        }
+
+        .dimension-matrix .header {
+            background: #f7fafc;
+            font-weight: 600;
+        }
+
+        .dimension-matrix .row-label {
+            background: #f7fafc;
+            font-weight: 600;
+        }
+
+        footer {
+            max-width: 1100px;
+            margin: 3rem auto 2rem;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--color-border);
+            font-size: 0.8rem;
+            color: var(--color-muted);
+        }
+
+        footer a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .semantic-assets {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .semantic-assets h2 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .asset-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .asset-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            text-decoration: none;
+            color: inherit;
+            transition: box-shadow 0.15s, border-color 0.15s;
+        }
+
+        .asset-link:hover {
+            border-color: var(--color-accent);
+            box-shadow: 0 2px 8px rgba(74, 144, 217, 0.1);
+        }
+
+        .asset-icon {
+            font-size: 1.2rem;
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+
+        .asset-link strong {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .asset-desc {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--color-muted);
+            margin-top: 0.15rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ACME Corp — Architecture Artifact Catalog</h1>
+        <p>Fictional mid-size enterprise · 2,000 staff · 150 applications · 3 business units</p>
+        <span class="subtitle">Worked example from <a href="https://meta.linked.archi/docs/practice/architecture-practice-from-scratch/">Architecture Practice from Scratch</a></span>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Artifact Types (CSVLOD)</h2>
+            <p>The architecture catalog is organized by EA on a Page's six artifact types — classified by nature (rules, structures, changes) and focus (business, IT).</p>
+            <p style="margin-top: 0.5rem;"><a href="viewpoints/" style="color: var(--color-accent); text-decoration: none; font-size: 0.9rem;">→ View the Viewpoint Catalog (5 viewpoints, cross-dependencies, shared concepts)</a></p>
+        </section>
+
+        <div class="csvlod-grid">
+            <!-- Row 1: Business-focused (C, V, O) -->
+            <a href="considerations/" class="artifact-card">
+                <div class="card-header">
+                    <div class="card-badge" style="background: var(--color-considerations)">C</div>
+                    <div>
+                        <h3>Considerations</h3>
+                        <div class="card-meta">Rules · Business · Permanent</div>
+                    </div>
+                </div>
+                <p class="card-description">Principles, policies, direction statements.</p>
+                <div class="card-tags">
+                    <span class="tag">Strategic Planning</span>
+                    <span class="tag">3 artifacts</span>
+                </div>
+            </a>
+
+            <a href="visions/" class="artifact-card">
+                <div class="card-header">
+                    <div class="card-badge" style="background: var(--color-visions)">V</div>
+                    <div>
+                        <h3>Visions</h3>
+                        <div class="card-meta">Structures · Business · Long-lived</div>
+                    </div>
+                </div>
+                <p class="card-description">Capability models, target architectures, roadmaps.</p>
+                <div class="card-tags">
+                    <span class="tag">Strategic Planning</span>
+                    <span class="tag">2 artifacts</span>
+                </div>
+            </a>
+
+            <a href="outlines/" class="artifact-card">
+                <div class="card-header">
+                    <div class="card-badge" style="background: var(--color-outlines); color: #000">O</div>
+                    <div>
+                        <h3>Outlines</h3>
+                        <div class="card-meta">Changes · Business · Short-lived</div>
+                    </div>
+                </div>
+                <p class="card-description">Solution overviews, options assessments.</p>
+                <div class="card-tags">
+                    <span class="tag">Initiative Delivery</span>
+                    <span class="tag">1 artifact</span>
+                </div>
+            </a>
+
+            <!-- Row 2: IT-focused (S, L, D) -->
+            <a href="standards/" class="artifact-card">
+                <div class="card-header">
+                    <div class="card-badge" style="background: var(--color-standards)">S</div>
+                    <div>
+                        <h3>Standards</h3>
+                        <div class="card-meta">Rules · IT · Permanent</div>
+                    </div>
+                </div>
+                <p class="card-description">Technology reference models, patterns, guidelines.</p>
+                <div class="card-tags">
+                    <span class="tag">Technology Optimization</span>
+                    <span class="tag">2 artifacts</span>
+                </div>
+            </a>
+
+            <a href="landscapes/" class="artifact-card">
+                <div class="card-header">
+                    <div class="card-badge" style="background: var(--color-landscapes)">L</div>
+                    <div>
+                        <h3>Landscapes</h3>
+                        <div class="card-meta">Structures · IT · Long-lived</div>
+                    </div>
+                </div>
+                <p class="card-description">Application landscapes, inventories, portfolios.</p>
+                <div class="card-tags">
+                    <span class="tag">Technology Optimization</span>
+                    <span class="tag">3 artifacts</span>
+                </div>
+            </a>
+
+            <a href="designs/" class="artifact-card">
+                <div class="card-header">
+                    <div class="card-badge" style="background: var(--color-designs); color: #000">D</div>
+                    <div>
+                        <h3>Designs</h3>
+                        <div class="card-meta">Changes · IT · Short-lived</div>
+                    </div>
+                </div>
+                <p class="card-description">Solution designs, detailed specifications.</p>
+                <div class="card-tags">
+                    <span class="tag">Initiative Delivery</span>
+                    <span class="tag">1 artifact</span>
+                </div>
+            </a>
+        </div>
+
+        <section class="semantic-assets">
+            <h2>Semantic Assets (Turtle Files)</h2>
+            <p style="color: var(--color-muted); font-size: 0.9rem; margin-bottom: 1rem;">The formal RDF assets underpinning this catalog. Download or open in any Turtle-aware tool.</p>
+            <div class="asset-list">
+                <a href="acme-metamodel.ttl" class="asset-link" download>
+                    <span class="asset-icon">⬡</span>
+                    <div>
+                        <strong>acme-metamodel.ttl</strong>
+                        <span class="asset-desc">Metamodel manifest — entry point for tools</span>
+                    </div>
+                </a>
+                <a href="acme-onto.ttl" class="asset-link" download>
+                    <span class="asset-icon">◇</span>
+                    <div>
+                        <strong>acme-onto.ttl</strong>
+                        <span class="asset-desc">Custom element types &amp; relationships (OWL)</span>
+                    </div>
+                </a>
+                <a href="acme-tax.ttl" class="asset-link" download>
+                    <span class="asset-icon">▤</span>
+                    <div>
+                        <strong>acme-tax.ttl</strong>
+                        <span class="asset-desc">Controlled vocabularies (SKOS) — adoption, sensitivity, maturity</span>
+                    </div>
+                </a>
+                <a href="acme-viewpoints.ttl" class="asset-link" download>
+                    <span class="asset-icon">◫</span>
+                    <div>
+                        <strong>acme-viewpoints.ttl</strong>
+                        <span class="asset-desc">Viewpoint definitions &amp; viewpoint catalog</span>
+                    </div>
+                </a>
+                <a href="acme-shapes.ttl" class="asset-link" download>
+                    <span class="asset-icon">⬢</span>
+                    <div>
+                        <strong>acme-shapes.ttl</strong>
+                        <span class="asset-desc">SHACL validation shapes — governance as code</span>
+                    </div>
+                </a>
+                <a href="acme-model.ttl" class="asset-link" download>
+                    <span class="asset-icon">●</span>
+                    <div>
+                        <strong>acme-model.ttl</strong>
+                        <span class="asset-desc">Instance data — applications, technologies, capabilities, decisions</span>
+                    </div>
+                </a>
+                <a href="acme-deliverable-templates.ttl" class="asset-link" download>
+                    <span class="asset-icon">⎘</span>
+                    <div>
+                        <strong>acme-deliverable-templates.ttl</strong>
+                        <span class="asset-desc">Deliverable templates with SPARQL queries for generation</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="dimensions">
+            <h2>Classification Matrix</h2>
+            <div class="dimension-matrix">
+                <div class="cell header"></div>
+                <div class="cell header">Rules (permanent)</div>
+                <div class="cell header">Structures (long-lived)</div>
+                <div class="cell header">Changes (short-lived)</div>
+                <div class="cell row-label">Business-focused</div>
+                <div class="cell">Considerations</div>
+                <div class="cell">Visions</div>
+                <div class="cell">Outlines</div>
+                <div class="cell row-label">IT-focused</div>
+                <div class="cell">Standards</div>
+                <div class="cell">Landscapes</div>
+                <div class="cell">Designs</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            This is the worked example for the
+            <a href="https://meta.linked.archi/docs/practice/architecture-practice-from-scratch/">Architecture Practice from Scratch</a>
+            series. ACME Corp is fictional. Classified using
+            <a href="https://meta.linked.archi/eaonapage/tax">EA on a Page CSVLOD taxonomy</a>.
+        </p>
+    </footer>
+</body>
+</html>

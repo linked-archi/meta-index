@@ -1,0 +1,28 @@
+# title: Where OKF and the RDF Knowledge Graph Sit on the DIKW Ladder
+# desc: A matrix mapping the four DIKW levels against what OKF and an RDF knowledge graph each provide. OKF carries data and structures information well but leaves knowledge in prose that machines cannot traverse. The RDF knowledge graph types and classifies information, then performs the information-to-knowledge and knowledge-to-wisdom transitions with OWL, SPARQL, SHACL, decisions, and governance.
+grid: "DIKW coverage — OKF vs RDF knowledge graph" {
+  grid-rows: 5
+  grid-columns: 3
+  grid-gap: 10
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 16; bold: true}
+
+  h0: "DIKW level" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13; style.bold: true}
+  h1: "OKF" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13; style.bold: true}
+  h2: "RDF knowledge graph" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13; style.bold: true}
+
+  d0: "Data" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 13}
+  d1: "carries facts as files" {style.fill: "#e8f5e9"; style.stroke: "#2e7d32"; style.border-radius: 5; style.font-size: 12}
+  d2: "carries + assigns type" {style.fill: "#e8f5e9"; style.stroke: "#2e7d32"; style.border-radius: 5; style.font-size: 12}
+
+  i0: "Information" {style.fill: "#fff8e1"; style.stroke: "#f9a825"; style.border-radius: 5; style.font-size: 13}
+  i1: "structures well\n(frontmatter · tags)" {style.fill: "#e8f5e9"; style.stroke: "#2e7d32"; style.border-radius: 5; style.font-size: 12}
+  i2: "typed + classified\n(OWL · SKOS)" {style.fill: "#e8f5e9"; style.stroke: "#2e7d32"; style.border-radius: 5; style.font-size: 12}
+
+  k0: "Knowledge" {style.fill: "#e0f2f1"; style.stroke: "#00897b"; style.border-radius: 5; style.font-size: 13}
+  k1: "prose only\n(not machine-traversable)" {style.fill: "#fce4ec"; style.stroke: "#c62828"; style.border-radius: 5; style.font-size: 12}
+  k2: "traversal + inference\n(SPARQL · SHACL · OWL)" {style.fill: "#e8f5e9"; style.stroke: "#2e7d32"; style.border-radius: 5; style.font-size: 12}
+
+  w0: "Wisdom" {style.fill: "#ede7f6"; style.stroke: "#5e35b1"; style.border-radius: 5; style.font-size: 13}
+  w1: "out of scope" {style.fill: "#fafafa"; style.stroke: "#bdbdbd"; style.border-radius: 5; style.font-size: 12}
+  w2: "decisions + governance\n(ad: · SHACL shapes)" {style.fill: "#e8f5e9"; style.stroke: "#2e7d32"; style.border-radius: 5; style.font-size: 12}
+}

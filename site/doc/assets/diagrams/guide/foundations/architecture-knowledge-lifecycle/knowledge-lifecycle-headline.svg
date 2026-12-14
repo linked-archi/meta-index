@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="'IBM Plex Sans',sans-serif">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#F5F7FB"/><stop offset="1" stop-color="#EEF1F7"/></linearGradient>
+  <radialGradient id="bggrad" cx="50%" cy="56%" r="52%"><stop offset="0" stop-color="#5BC8E8" stop-opacity="0.10"/><stop offset="0.6" stop-color="#B98CF0" stop-opacity="0.05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/><feOffset in="b" dy="4" result="o"/><feComponentTransfer in="o" result="s"><feFuncA type="linear" slope="0.16"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arw" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" refX="9.5" refY="7" orient="auto"><path d="M3.5,2.5 L11,7 L3.5,11.5" fill="none" stroke="#94A6BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arw2" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="8" refY="6" orient="auto"><path d="M3,2 L9.5,6 L3,10" fill="none" stroke="#3E8FA3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap');
+    .kicker { font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:3.5px; fill:#1F7E94; font-weight:600; text-anchor:middle; }
+    .t { font-family:'Sora',sans-serif; font-size:40px; font-weight:800; letter-spacing:-1px; }
+    .sub { font-family:'Sora',sans-serif; font-size:14.5px; font-weight:600; fill:#4B6178; text-anchor:middle; }
+    .stnum { font-family:'Sora',sans-serif; font-size:18px; font-weight:800; }
+    .stname { font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:700; letter-spacing:1.6px; }
+    .stmech { font-family:'IBM Plex Mono',monospace; font-size:9px; font-weight:500; fill:#6E839C; letter-spacing:0.6px; }
+    .fb { font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:700; fill:#357E92; font-style:italic; letter-spacing:0.5px; }
+  </style>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#bggrad)"/>
+<g>
+<circle cx="931" cy="569" r="2.0" fill="#3FA85C" fill-opacity="0.41"/>
+<circle cx="167" cy="313" r="1.3" fill="#3FA85C" fill-opacity="0.45"/>
+<circle cx="319" cy="455" r="1.5" fill="#8A5FD0" fill-opacity="0.81"/>
+<circle cx="898" cy="146" r="2.0" fill="#8A5FD0" fill-opacity="0.68"/>
+<circle cx="538" cy="131" r="2.3" fill="#2C9BBE" fill-opacity="0.49"/>
+<circle cx="281" cy="591" r="2.1" fill="#E0A93B" fill-opacity="0.54"/>
+<circle cx="263" cy="533" r="1.8" fill="#8A5FD0" fill-opacity="0.82"/>
+<circle cx="814" cy="582" r="2.2" fill="#E0A93B" fill-opacity="0.41"/>
+<circle cx="335" cy="239" r="2.1" fill="#3FA85C" fill-opacity="0.40"/>
+<circle cx="104" cy="587" r="1.0" fill="#E0A93B" fill-opacity="0.78"/>
+<circle cx="60" cy="485" r="1.5" fill="#3FA85C" fill-opacity="0.78"/>
+<circle cx="173" cy="193" r="2.1" fill="#D85578" fill-opacity="0.55"/>
+<circle cx="909" cy="118" r="2.0" fill="#E0A93B" fill-opacity="0.79"/>
+<circle cx="81" cy="571" r="1.1" fill="#E0A93B" fill-opacity="0.63"/>
+<circle cx="446" cy="140" r="1.4" fill="#3FA85C" fill-opacity="0.44"/>
+</g>
+
+<text x="600" y="60" class="kicker">LINKED.ARCHI &#183; FOUNDATIONS</text>
+<text x="600" y="104" class="t" text-anchor="middle"><tspan fill="#101F2E">Architecture Knowledge</tspan><tspan fill="#1F7E94" dx="7.16">Lifecycle</tspan></text>
+<text x="600" y="134" class="sub">Architectural knowledge as a living cycle — not a one-time artifact</text>
+
+<circle cx="600" cy="392" r="176" fill="none" stroke="#D7DEE8" stroke-width="1.4"/>
+<path d="M 633.6 219.2 A 176 176 0 0 1 714.1 258.0" fill="none" stroke="#AEBCCE" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)"/><path d="M 756.0 310.5 A 176 176 0 0 1 775.9 397.7" fill="none" stroke="#AEBCCE" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)"/><path d="M 761.0 463.2 A 176 176 0 0 1 705.2 533.1" fill="none" stroke="#AEBCCE" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)"/><path d="M 644.7 562.2 A 176 176 0 0 1 555.3 562.2" fill="none" stroke="#AEBCCE" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)"/><path d="M 494.8 533.1 A 176 176 0 0 1 439.0 463.2" fill="none" stroke="#AEBCCE" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)"/><path d="M 424.1 397.7 A 176 176 0 0 1 444.0 310.5" fill="none" stroke="#AEBCCE" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)"/><path d="M 485.9 258.0 A 176 176 0 0 1 566.4 219.2" fill="none" stroke="#AEBCCE" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)"/>
+<path d="M 537.5 521.7 Q 556 356 600.0 248.0" fill="none" stroke="#3E8FA3" stroke-width="1.5" stroke-opacity="0.8" stroke-dasharray="5 4" marker-end="url(#arw2)"/>
+<text x="534" y="346" text-anchor="end" class="fb">new insights</text>
+<path d="M 459.6 424.1 Q 600 492 740.4 424.1" fill="none" stroke="#3E8FA3" stroke-width="1.5" stroke-opacity="0.8" stroke-dasharray="5 4" marker-end="url(#arw2)"/>
+<text x="600" y="506" text-anchor="middle" class="fb">re-validate</text>
+<text x="544" y="252" text-anchor="middle" class="fb">replacement</text>
+<text x="600" y="166" text-anchor="middle" class="stname" fill="#1F7E94">CONCEIVE</text>
+<text x="600" y="180" text-anchor="middle" class="stmech">design sessions · reviews · workshops</text>
+<circle cx="600" cy="216" r="26" fill="#fff" stroke="#1F7E94" stroke-width="2.6" filter="url(#soft)"/>
+<circle cx="600" cy="216" r="26" fill="#1F7E94" fill-opacity="0.13"/>
+<text x="600" y="223" text-anchor="middle" class="stnum" fill="#1F7E94">1</text>
+<text x="770" y="280" text-anchor="start" class="stname" fill="#2C9BBE">CAPTURE</text>
+<text x="770" y="294" text-anchor="start" class="stmech">decisions · models · principles</text>
+<circle cx="738" cy="282" r="26" fill="#fff" stroke="#2C9BBE" stroke-width="2.6" filter="url(#soft)"/>
+<circle cx="738" cy="282" r="26" fill="#2C9BBE" fill-opacity="0.13"/>
+<text x="738" y="289" text-anchor="middle" class="stnum" fill="#2C9BBE">2</text>
+<text x="804" y="429" text-anchor="start" class="stname" fill="#3FA85C">VALIDATE</text>
+<text x="804" y="443" text-anchor="start" class="stmech">consistency · completeness · alignment</text>
+<circle cx="772" cy="431" r="26" fill="#fff" stroke="#3FA85C" stroke-width="2.6" filter="url(#soft)"/>
+<circle cx="772" cy="431" r="26" fill="#3FA85C" fill-opacity="0.13"/>
+<text x="772" y="438" text-anchor="middle" class="stnum" fill="#3FA85C">3</text>
+<text x="708" y="549" text-anchor="start" class="stname" fill="#E0A93B">SHARE</text>
+<text x="708" y="563" text-anchor="start" class="stmech">developers · execs · architects</text>
+<circle cx="676" cy="551" r="26" fill="#fff" stroke="#E0A93B" stroke-width="2.6" filter="url(#soft)"/>
+<circle cx="676" cy="551" r="26" fill="#E0A93B" fill-opacity="0.13"/>
+<text x="676" y="558" text-anchor="middle" class="stnum" fill="#E0A93B">4</text>
+<text x="492" y="549" text-anchor="end" class="stname" fill="#E0883B">APPLY</text>
+<text x="492" y="563" text-anchor="end" class="stmech">strategy · decisions · solution design</text>
+<circle cx="524" cy="551" r="26" fill="#fff" stroke="#E0883B" stroke-width="2.6" filter="url(#soft)"/>
+<circle cx="524" cy="551" r="26" fill="#E0883B" fill-opacity="0.13"/>
+<text x="524" y="558" text-anchor="middle" class="stnum" fill="#E0883B">5</text>
+<text x="396" y="429" text-anchor="end" class="stname" fill="#D85578">EVOLVE</text>
+<text x="396" y="443" text-anchor="end" class="stmech">supersede · revise · review</text>
+<circle cx="428" cy="431" r="26" fill="#fff" stroke="#D85578" stroke-width="2.6" filter="url(#soft)"/>
+<circle cx="428" cy="431" r="26" fill="#D85578" fill-opacity="0.13"/>
+<text x="428" y="438" text-anchor="middle" class="stnum" fill="#D85578">6</text>
+<text x="430" y="280" text-anchor="end" class="stname" fill="#8A5FD0">RETIRE</text>
+<text x="430" y="294" text-anchor="end" class="stmech">decommission · archive · preserve</text>
+<circle cx="462" cy="282" r="26" fill="#fff" stroke="#8A5FD0" stroke-width="2.6" filter="url(#soft)"/>
+<circle cx="462" cy="282" r="26" fill="#8A5FD0" fill-opacity="0.13"/>
+<text x="462" y="289" text-anchor="middle" class="stnum" fill="#8A5FD0">7</text>
+</svg>

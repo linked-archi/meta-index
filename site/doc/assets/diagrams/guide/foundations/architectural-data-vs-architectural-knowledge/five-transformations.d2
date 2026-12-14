@@ -1,0 +1,29 @@
+# title: Five Transformations — How Ontologies Convert Data to Knowledge
+# desc: Diagram showing the five specific transformations that ontologies enable in enterprise architecture: typed relationships (generic links to semantic predicates), decision rationale (facts to justified choices), classification with evidence (labels to assessed positions), patterns and principles (instances to generalized guidance), and impact semantics (dependencies to consequence models).
+direction: down
+
+DATA: "Architectural\nData" {style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}}
+
+transforms: "Five Transformations" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8}
+
+  T1: "1. Typed Relationships\nGeneric links → semantic predicates" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  T2: "2. Decision Rationale\nFacts → justified choices" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  T3: "3. Classification + Evidence\nLabels → assessed positions" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  T4: "4. Patterns & Principles\nInstances → generalized guidance" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  T5: "5. Impact Semantics\nDependencies → consequence models" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+KNOWLEDGE: "Architectural\nKnowledge" {style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}}
+
+DATA -> transforms.T1: {style.stroke: "#1565c0"}
+DATA -> transforms.T2: {style.stroke: "#1565c0"}
+DATA -> transforms.T3: {style.stroke: "#1565c0"}
+DATA -> transforms.T4: {style.stroke: "#1565c0"}
+DATA -> transforms.T5: {style.stroke: "#1565c0"}
+
+transforms.T1 -> KNOWLEDGE: {style.stroke: "#00897b"}
+transforms.T2 -> KNOWLEDGE: {style.stroke: "#00897b"}
+transforms.T3 -> KNOWLEDGE: {style.stroke: "#00897b"}
+transforms.T4 -> KNOWLEDGE: {style.stroke: "#00897b"}
+transforms.T5 -> KNOWLEDGE: {style.stroke: "#00897b"}

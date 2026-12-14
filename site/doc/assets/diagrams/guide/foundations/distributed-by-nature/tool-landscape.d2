@@ -1,0 +1,59 @@
+direction: down
+
+teams: Teams {
+  direction: right
+  style.fill: "#ffffff"
+  style.stroke: "#e0e0e0"
+
+  ea: Enterprise Architect
+  dev: Developer
+  platform: Platform Engineer
+  analyst: Business Analyst
+  pmo: PMO
+}
+
+tools: Tools {
+  direction: right
+  style.fill: "#ffffff"
+  style.stroke: "#e0e0e0"
+
+  archi: ArchiMate
+  c4: C4 / Structurizr
+  backstage: Backstage
+  bpmn: BPMN
+  leanix: LeanIX
+}
+
+silos: Isolated Data {
+  direction: right
+  style.fill: "#fff8f8"
+  style.stroke: "#c62828"
+
+  s1: XML
+  s2: JSON
+  s3: YAML
+  s4: XML
+  s5: Vendor DB
+}
+
+teams.ea -> tools.archi
+teams.dev -> tools.c4
+teams.dev -> tools.backstage
+teams.platform -> tools.backstage
+teams.analyst -> tools.bpmn
+teams.pmo -> tools.leanix
+
+tools.archi -> silos.s1
+tools.c4 -> silos.s2
+tools.backstage -> silos.s3
+tools.bpmn -> silos.s4
+tools.leanix -> silos.s5
+
+silos.s1 -> silos.s3: no link {
+  style.stroke: "#c62828"
+  style.stroke-dash: 5
+}
+silos.s2 -> silos.s4: no link {
+  style.stroke: "#c62828"
+  style.stroke-dash: 5
+}

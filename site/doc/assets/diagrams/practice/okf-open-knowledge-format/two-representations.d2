@@ -1,0 +1,29 @@
+# title: The Same Scenario in OKF and in an RDF Knowledge Graph
+# desc: A side-by-side comparison of one architecture scenario — a CRM system that realizes a customer management service supporting the customer onboarding capability, owned by a team — represented first as an OKF markdown bundle where links are untyped, and second as an RDF knowledge graph where every relationship carries a formal type that a query engine and reasoner can traverse.
+direction: right
+
+okf: "OKF Bundle — portable markdown\n(links are untyped)" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 16; bold: true}
+
+  crm: "crm-system.md\ntype: ApplicationComponent" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  svc: "customer-management.md\ntype: ApplicationService" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  cap: "customer-onboarding.md\ntype: Capability" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  team: "team-sales.md\ntype: Group" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+
+  crm -> svc: "[markdown link]" {style.stroke: "#f9a825"; style.font-size: 11; style.stroke-dash: 3}
+  svc -> cap: "[markdown link]" {style.stroke: "#f9a825"; style.font-size: 11; style.stroke-dash: 3}
+  crm -> team: "[markdown link]" {style.stroke: "#f9a825"; style.font-size: 11; style.stroke-dash: 3}
+}
+
+graph: "RDF Knowledge Graph — typed RDF\n(relationships carry meaning)" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 16; bold: true}
+
+  crm: "ex:crm-system\nam:ApplicationComponent" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  svc: "ex:customer-mgmt-service\nam:ApplicationService" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  cap: "ex:customer-onboarding-cap\nam:Capability" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  team: "ex:team-sales\nbs:Group" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+
+  crm -> svc: "am:realizes" {style.stroke: "#00897b"; style.font-size: 11}
+  svc -> cap: "am:realizes" {style.stroke: "#00897b"; style.font-size: 11}
+  crm -> team: "bs:ownedBy" {style.stroke: "#00897b"; style.font-size: 11}
+}

@@ -1,0 +1,34 @@
+# title: Knowledge Conception — Triggers and Outputs
+# desc: What triggers the conception of architectural knowledge and what types of knowledge are produced — from design challenges to decisions, principles, and patterns.
+
+direction: right
+
+triggers: "Conception Triggers" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 14; bold: true}
+
+  t1: "Design challenge" {style.fill: "#ffffff"; style.stroke: "#e65100"; style.border-radius: 5; style.font-size: 13}
+  t2: "Architecture review" {style.fill: "#ffffff"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 13}
+  t4: "Strategy change" {style.fill: "#ffffff"; style.stroke: "#5e35b1"; style.border-radius: 5; style.font-size: 13}
+  t5: "Technology shift" {style.fill: "#ffffff"; style.stroke: "#00897b"; style.border-radius: 5; style.font-size: 13}
+  t3: "Incident / failure" {style.fill: "#ffffff"; style.stroke: "#c62828"; style.border-radius: 5; style.font-size: 13}
+}
+
+outputs: "Knowledge Conceived" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 14; bold: true}
+
+  o1: "Decision + rationale" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  o2: "New principle" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  o5: "Target state update" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  o4: "Impact assessment" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  o3: "Pattern recognition" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+}
+
+triggers.t1 -> outputs.o1: {style.stroke-width: 2; style.stroke: "#e65100"}
+triggers.t2 -> outputs.o1: {style.stroke-width: 2; style.stroke: "#1565c0"}
+triggers.t2 -> outputs.o2: {style.stroke-width: 2; style.stroke: "#1565c0"}
+triggers.t4 -> outputs.o1: {style.stroke-width: 2; style.stroke: "#5e35b1"}
+triggers.t4 -> outputs.o5: {style.stroke-width: 2; style.stroke: "#5e35b1"}
+triggers.t5 -> outputs.o1: {style.stroke-width: 2; style.stroke: "#00897b"}
+triggers.t5 -> outputs.o4: {style.stroke-width: 2; style.stroke: "#00897b"}
+triggers.t3 -> outputs.o3: {style.stroke-width: 2; style.stroke: "#c62828"}
+triggers.t3 -> outputs.o4: {style.stroke-width: 2; style.stroke: "#c62828"}

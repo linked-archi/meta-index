@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} — Linked.Archi</title>
+    <style>
+{{> css}}
+    </style>
+    {{{extraHead}}}
+    {{#if jsonLd}}
+    <script type="application/ld+json">
+    {{{jsonLd}}}
+    </script>
+    {{/if}}
+</head>
+<body>
+    <div class="header">
+        <img src="https://linked.archi/img/la-logo-v1.png" alt="Linked.Archi" onerror="this.style.display='none'">
+        <h1>{{title}}</h1>
+        <p class="asset-type">{{assetTypeLabel}}</p>
+        {{#if meta.namespaceUri}}
+        <p style="font-family:monospace;font-size:0.82rem;opacity:0.7;margin-top:0.3rem;">{{meta.namespaceUri}} <button onclick="navigator.clipboard.writeText('{{meta.namespaceUri}}').then(function(){var b=event.target;b.textContent='✓';setTimeout(function(){b.textContent='⧉'},1200)})" style="background:none;border:none;cursor:pointer;font-size:0.9rem;opacity:0.7;padding:0 0.3rem;vertical-align:middle;" title="Copy IRI">⧉</button></p>
+        {{/if}}
+        {{#if hasMetadata}}
+        <div class="header-meta">
+            {{#if meta.version}}<span class="header-badge">v{{meta.version}}</span>{{/if}}
+            {{#if meta.status}}<span class="header-badge">{{meta.status}}</span>{{/if}}
+            {{#if meta.namespacePrefix}}<span class="header-badge">{{meta.namespacePrefix}}:</span>{{/if}}
+            {{#if meta.creator}}<span class="header-badge">{{meta.creator}}</span>{{/if}}
+            {{#if meta.publisher}}<span class="header-badge">{{meta.publisher}}</span>{{/if}}
+            {{#if meta.modified}}<span class="header-badge">Modified: {{meta.modified}}</span>{{/if}}
+            {{#if meta.license}}<span class="header-badge"><a href="{{meta.license}}" target="_blank" rel="noopener" style="color:#bbdefb;">License</a></span>{{/if}}
+        </div>
+        {{#if meta.description}}
+        <p class="header-desc">{{meta.description}}</p>
+        {{/if}}
+        {{/if}}
+        {{#if showNav}}
+        <nav>
+            <a href="{{rootPath}}index.html">&larr; All Documentation</a>
+            {{#if ttlFile}}<a href="{{ttlFile}}" download>&#x2B07; TTL</a>{{/if}}
+            {{#if hasTtlViewer}}<a href="#" onclick="document.getElementById('ttl-viewer-modal').style.display='flex';return false;">&#x1F50D; View TTL</a>{{/if}}
+            {{#if hasJsonLdViewer}}<a href="#" onclick="document.getElementById('jsonld-viewer-modal').style.display='flex';return false;">&#x1F4C4; View JSON-LD</a>{{/if}}
+        </nav>
+        {{/if}}
+        {{#if showExternalNav}}
+        <nav>
+            {{#each navLinks}}
+            <a href="{{this.url}}"{{#if this.external}} target="_blank" rel="noopener"{{/if}}>{{this.label}}</a>
+            {{/each}}
+        </nav>
+        {{/if}}
+    </div>
+    <div class="container">
+        {{{body}}}
+    </div>
+    <div class="footer">
+        Source: <a href="https://github.com/linked-archi/meta-index">meta-index</a> &bull;
+        <a href="https://linked.archi">Linked.Archi</a>
+    </div>
+    {{#if hasTtlViewer}}
+    <div id="ttl-viewer-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center;">
+        <div style="background:white;border-radius:10px;width:90%;max-width:1000px;height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,0.3);">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid #e0e0e0;">
+                <div style="display:flex;align-items:center;gap:0.8rem;">
+                    <h3 style="margin:0;font-size:1rem;color:#0d47a1;">TTL Source</h3>
+                    <span style="font-size:0.78rem;color:#888;font-family:monospace;">{{ttlFile}}</span>
+                </div>
+                <div style="display:flex;gap:0.5rem;align-items:center;">
+                    <button onclick="copyTtlSource()" style="padding:0.3rem 0.8rem;border:1px solid #1565c0;background:white;color:#1565c0;border-radius:4px;cursor:pointer;font-size:0.82rem;" title="Copy to clipboard">&#x1F4CB; Copy</button>
+                    <button onclick="document.getElementById('ttl-viewer-modal').style.display='none'" style="padding:0.3rem 0.8rem;border:1px solid #999;background:white;color:#666;border-radius:4px;cursor:pointer;font-size:0.82rem;">&#x2715; Close</button>
+                </div>
+            </div>
+            <div id="ttl-viewer-content" style="flex:1;overflow:auto;padding:0;margin:0;">
+                <pre id="ttl-viewer-pre" style="margin:0;padding:1rem 1.2rem;font-size:0.82rem;line-height:1.6;background:#fafafa;min-height:100%;white-space:pre-wrap;word-wrap:break-word;tab-size:4;"></pre>
+            </div>
+        </div>
+    </div>
+    <script>
+    // TTL Viewer — syntax highlighting and copy
+    (function() {
+        const srcEl = document.getElementById('ttl-source');
+        if (!srcEl) return;
+        const raw = srcEl.textContent;
+        const pre = document.getElementById('ttl-viewer-pre');
+        if (!pre) return;
+
+        // Single-pass TTL syntax highlighter using CSS classes
+        function highlightTtl(text) {
+            const lines = text.split('\n');
+            const out = [];
+            let inMultiStr = false; // track multi-line string literals (''' or """)
+            let multiDelim = '';
+
+            for (let li = 0; li < lines.length; li++) {
+                let line = lines[li];
+
+                // If inside a multi-line string, look for closing delimiter
+                if (inMultiStr) {
+                    const endIdx = line.indexOf(multiDelim);
+                    if (endIdx >= 0) {
+                        const strPart = line.substring(0, endIdx + 3);
+                        const rest = line.substring(endIdx + 3);
+                        out.push(esc(strPart) + '</span>' + tokenizeLine(rest));
+                        inMultiStr = false;
+                    } else {
+                        out.push(esc(line));
+                    }
+                    continue;
+                }
+
+                // Check for comment lines (# at start, ignoring whitespace)
+                if (/^\s*#/.test(line)) {
+                    out.push('<span class="ttl-comment">' + esc(line) + '</span>');
+                    continue;
+                }
+
+                // Check if a multi-line string starts on this line
+                const tripleIdx = findTripleQuote(line);
+                if (tripleIdx >= 0) {
+                    multiDelim = line.substring(tripleIdx, tripleIdx + 3);
+                    const before = line.substring(0, tripleIdx);
+                    const afterStart = line.substring(tripleIdx + 3);
+                    const closeIdx = afterStart.indexOf(multiDelim);
+                    if (closeIdx >= 0) {
+                        // Opens and closes on same line
+                        const strContent = afterStart.substring(0, closeIdx + 3);
+                        const rest = afterStart.substring(closeIdx + 3);
+                        out.push(tokenizeLine(before) + '<span class="ttl-string">' + esc(multiDelim + strContent) + '</span>' + tokenizeLine(rest));
+                    } else {
+                        // Opens but doesn't close — multi-line
+                        out.push(tokenizeLine(before) + '<span class="ttl-string">' + esc(multiDelim + afterStart));
+                        inMultiStr = true;
+                    }
+                    continue;
+                }
+
+                out.push(tokenizeLine(line));
+            }
+            return out.join('\n');
+        }
+
+        function esc(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // Find first unquoted ''' or """ in a line
+        function findTripleQuote(line) {
+            const i3 = line.indexOf("'''");
+            const i3d = line.indexOf('"""');
+            if (i3 < 0 && i3d < 0) return -1;
+            if (i3 < 0) return i3d;
+            if (i3d < 0) return i3;
+            return Math.min(i3, i3d);
+        }
+
+        // Tokenize a single line (no multi-line strings)
+        function tokenizeLine(line) {
+            if (!line) return '';
+            // Regex that matches tokens in order of priority
+            const rx = /(@prefix|@base)\b|(<[^>]*>)|('''[\s\S]*?'''|"""[\s\S]*?"""|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')(@[a-z]{2,3}(?:-[a-zA-Z0-9]+)*)?\s*(\^\^)?|(\^\^)|(@[a-z]{2,3}(?:-[a-zA-Z0-9]+)*)\b|(\b[a-zA-Z_][\w-]*)(:[a-zA-Z_][\w.-]*)|\s(a)\s|\s(\.\s*)$|\s(;\s*)$/g;
+            let result = '';
+            let lastIdx = 0;
+            let m;
+            while ((m = rx.exec(line)) !== null) {
+                // Append any text before this match (escaped)
+                if (m.index > lastIdx) result += esc(line.substring(lastIdx, m.index));
+
+                if (m[1]) {
+                    // @prefix / @base
+                    result += '<span class="ttl-directive">' + esc(m[1]) + '</span>';
+                } else if (m[2]) {
+                    // <URI>
+                    const uri = m[2].substring(1, m[2].length - 1);
+                    if (uri.startsWith('http')) {
+                        result += '&lt;<a class="ttl-uri-link" href="' + esc(uri) + '" target="_blank" rel="noopener">' + esc(uri) + '</a>&gt;';
+                    } else {
+                        result += '<span class="ttl-uri">' + esc(m[2]) + '</span>';
+                    }
+                } else if (m[3]) {
+                    // String literal (possibly with lang tag and ^^)
+                    result += '<span class="ttl-string">' + esc(m[3]) + '</span>';
+                    if (m[4]) result += '<span class="ttl-lang">' + esc(m[4]) + '</span>';
+                    if (m[5]) result += '<span class="ttl-datatype">' + esc(m[5]) + '</span>';
+                } else if (m[6]) {
+                    // Standalone ^^
+                    result += '<span class="ttl-datatype">' + esc(m[6]) + '</span>';
+                } else if (m[7]) {
+                    // Standalone language tag
+                    result += '<span class="ttl-lang">' + esc(m[7]) + '</span>';
+                } else if (m[8] && m[9]) {
+                    // prefix:localName
+                    result += '<span class="ttl-prefix">' + esc(m[8]) + '</span><span class="ttl-local">' + esc(m[9]) + '</span>';
+                } else if (m[10]) {
+                    // keyword 'a'
+                    result += ' <span class="ttl-keyword">' + esc(m[10]) + '</span> ';
+                } else if (m[11]) {
+                    // trailing .
+                    result += ' <span class="ttl-punct">' + esc(m[11].trim()) + '</span>' + (m[11].endsWith(' ') ? ' ' : '');
+                } else if (m[12]) {
+                    // trailing ;
+                    result += ' <span class="ttl-punct">' + esc(m[12].trim()) + '</span>';
+                }
+                lastIdx = m.index + m[0].length;
+            }
+            // Append remaining text
+            if (lastIdx < line.length) result += esc(line.substring(lastIdx));
+            return result;
+        }
+
+        pre.innerHTML = highlightTtl(raw);
+
+        // Close modal on backdrop click
+        document.getElementById('ttl-viewer-modal').addEventListener('click', function(e) {
+            if (e.target === this) this.style.display = 'none';
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('ttl-viewer-modal').style.display = 'none';
+            }
+        });
+    })();
+
+    function copyTtlSource() {
+        const srcEl = document.getElementById('ttl-source');
+        if (!srcEl) return;
+        navigator.clipboard.writeText(srcEl.textContent).then(() => {
+            const btn = event.target;
+            const orig = btn.textContent;
+            btn.textContent = '✓ Copied';
+            setTimeout(() => btn.innerHTML = '&#x1F4CB; Copy', 1500);
+        });
+    }
+    </script>
+    {{/if}}
+    {{#if hasJsonLdViewer}}
+    <div id="jsonld-viewer-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center;">
+        <div style="background:white;border-radius:10px;width:90%;max-width:1000px;height:85vh;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,0.3);">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid #e0e0e0;">
+                <div style="display:flex;align-items:center;gap:0.8rem;">
+                    <h3 style="margin:0;font-size:1rem;color:#0d47a1;">JSON-LD</h3>
+                    <span style="font-size:0.78rem;color:#888;font-family:monospace;">application/ld+json</span>
+                </div>
+                <div style="display:flex;gap:0.5rem;align-items:center;">
+                    <button onclick="copyJsonLdSource()" style="padding:0.3rem 0.8rem;border:1px solid #1565c0;background:white;color:#1565c0;border-radius:4px;cursor:pointer;font-size:0.82rem;" title="Copy to clipboard">&#x1F4CB; Copy</button>
+                    <button onclick="document.getElementById('jsonld-viewer-modal').style.display='none'" style="padding:0.3rem 0.8rem;border:1px solid #999;background:white;color:#666;border-radius:4px;cursor:pointer;font-size:0.82rem;">&#x2715; Close</button>
+                </div>
+            </div>
+            <div style="flex:1;overflow:auto;padding:0;margin:0;">
+                <pre id="jsonld-viewer-pre" style="margin:0;padding:1rem 1.2rem;font-size:0.82rem;line-height:1.6;background:#fafafa;min-height:100%;white-space:pre-wrap;word-wrap:break-word;tab-size:2;"></pre>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function() {
+        var srcEl = document.getElementById('jsonld-source');
+        if (!srcEl) return;
+        var raw = srcEl.textContent;
+        var pre = document.getElementById('jsonld-viewer-pre');
+        if (!pre) return;
+
+        // JSON syntax highlighting
+        function highlightJson(text) {
+            return text
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/("(?:@\w+|@type|@id|@context|@graph|@value|@language|@list|@set)")\s*:/g, '<span style="color:#0d47a1;font-weight:600;">$1</span>:')
+                .replace(/("(?:[^"\\]|\\.)*")\s*:/g, '<span style="color:#6a1b9a;">$1</span>:')
+                .replace(/:(\s*"(?:https?:\/\/[^"]*)")/g, ':<span style="color:#1565c0;">$1</span>')
+                .replace(/:(\s*"(?:[^"\\]|\\.)*")/g, ':<span style="color:#2e7d32;">$1</span>')
+                .replace(/\b(true|false|null)\b/g, '<span style="color:#e65100;">$1</span>')
+                .replace(/\b(-?\d+\.?\d*(?:[eE][+-]?\d+)?)\b/g, '<span style="color:#e65100;">$1</span>');
+        }
+
+        pre.innerHTML = highlightJson(raw);
+
+        document.getElementById('jsonld-viewer-modal').addEventListener('click', function(e) {
+            if (e.target === this) this.style.display = 'none';
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('jsonld-viewer-modal').style.display = 'none';
+            }
+        });
+    })();
+
+    function copyJsonLdSource() {
+        var srcEl = document.getElementById('jsonld-source');
+        if (!srcEl) return;
+        navigator.clipboard.writeText(srcEl.textContent).then(function() {
+            var btn = event.target;
+            btn.textContent = '✓ Copied';
+            setTimeout(function() { btn.innerHTML = '&#x1F4CB; Copy'; }, 1500);
+        });
+    }
+    </script>
+    {{/if}}
+</body>
+</html>

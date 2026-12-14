@@ -1,0 +1,96 @@
+@prefix rdf:           <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:          <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:           <http://www.w3.org/2002/07/owl#> .
+@prefix skos:          <http://www.w3.org/2004/02/skos/core#> .
+@prefix arch-vis:      <https://meta.linked.archi/core-vis#> .
+@prefix am:            <https://meta.linked.archi/archimate3/onto#> .
+@prefix archimate3not: <https://meta.linked.archi/archimate3/notation#> .
+@prefix :              <urn:core-vis-conformance:> .
+
+#################################################################
+# A notation based on another — what is reported
+#
+# Each resource below breaks one rule of core-vis-shapes for what a
+# notation, or a style, is based on (core-vis 0.12), and its comment names
+# the shape that reports it. The data graph of the `core-vis-notation`
+# validation profile in .scripts/validate.sh, which passes when the report
+# is exactly notation-based-on-invalid.expected.tsv. Two descriptors at the
+# end are valid and must not be reported. A fixture of that check, not a
+# semantic asset: nothing publishes it.
+#################################################################
+
+:Microservice
+    a               owl:Class ;
+    rdfs:subClassOf am:ApplicationComponent ;
+    skos:prefLabel  "Microservice"@en ;
+.
+
+:BrokenNotation
+    a              arch-vis:NotationSet ;
+    skos:prefLabel "Broken notation"@en ;
+.
+
+:Plain
+    a                  arch-vis:Style ;
+    arch-vis:fillColor "#FFFFFF" ;
+.
+
+# NotationBasedOnTargetShape: a notation based on a style.
+:OnAStyle
+    a                      arch-vis:VisualNotation ;
+    arch-vis:notationFor   :Microservice ;
+    arch-vis:inNotationSet :BrokenNotation ;
+    arch-vis:basedOn       :Plain ;
+.
+
+# BasedOnOneShape: a notation based on two.
+:OnTwo
+    a                      arch-vis:VisualNotation ;
+    arch-vis:notationFor   :Microservice ;
+    arch-vis:inNotationSet :BrokenNotation ;
+    arch-vis:basedOn       archimate3not:ApplicationComponentNotation, archimate3not:NodeNotation ;
+.
+
+# NotationBasedOnShape: a notation based on itself.
+:Itself
+    a                      arch-vis:VisualNotation ;
+    arch-vis:notationFor   :Microservice ;
+    arch-vis:inNotationSet :BrokenNotation ;
+    arch-vis:basedOn       :Itself ;
+.
+
+# NotationBasedOnShape, twice: two notations, each based on the other.
+:RoundOne
+    a                      arch-vis:VisualNotation ;
+    arch-vis:notationFor   :Microservice ;
+    arch-vis:inNotationSet :BrokenNotation ;
+    arch-vis:basedOn       :RoundTwo ;
+.
+
+:RoundTwo
+    a                      arch-vis:VisualNotation ;
+    arch-vis:notationFor   :Microservice ;
+    arch-vis:inNotationSet :BrokenNotation ;
+    arch-vis:basedOn       :RoundOne ;
+.
+
+# BasedOnShape: a style based on a notation, which is neither a StyleSet's style nor a concept's look.
+:StyleOnANotation
+    a                arch-vis:Style ;
+    arch-vis:basedOn archimate3not:ApplicationComponentNotation ;
+.
+
+# Not reported: a notation based on one that is based on another, each on one notation.
+:ChainFirst
+    a                      arch-vis:VisualNotation ;
+    arch-vis:notationFor   :Microservice ;
+    arch-vis:inNotationSet :BrokenNotation ;
+    arch-vis:basedOn       archimate3not:ApplicationComponentNotation ;
+.
+
+:ChainSecond
+    a                      arch-vis:VisualNotation ;
+    arch-vis:notationFor   :Microservice ;
+    arch-vis:inNotationSet :BrokenNotation ;
+    arch-vis:basedOn       :ChainFirst ;
+.

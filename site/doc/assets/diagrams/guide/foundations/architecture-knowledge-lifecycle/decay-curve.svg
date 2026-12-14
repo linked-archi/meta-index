@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?><svg role="img" aria-label="Knowledge Decay Curve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 972 117"><svg class="d2-1250606092 d2-svg" width="972" height="117" viewBox="-9 -9 972 117"><rect x="-9.000000" y="-9.000000" width="972.000000" height="117.000000" rx="0.000000" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><title>Knowledge Decay Curve</title><desc>How architectural knowledge accuracy degrades over time without active lifecycle management — from creation through progressive decay to unreliability at 36 months.</desc><style type="text/css"><![CDATA[
+.d2-1250606092 .text-bold {
+	font-family: "d2-1250606092-font-bold";
+}
+@font-face {
+	font-family: d2-1250606092-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-1250606092 .fill-N1{fill:#0A0F25;}
+		.d2-1250606092 .fill-N2{fill:#676C7E;}
+		.d2-1250606092 .fill-N3{fill:#9499AB;}
+		.d2-1250606092 .fill-N4{fill:#CFD2DD;}
+		.d2-1250606092 .fill-N5{fill:#DEE1EB;}
+		.d2-1250606092 .fill-N6{fill:#EEF1F8;}
+		.d2-1250606092 .fill-N7{fill:#FFFFFF;}
+		.d2-1250606092 .fill-B1{fill:#0D32B2;}
+		.d2-1250606092 .fill-B2{fill:#0D32B2;}
+		.d2-1250606092 .fill-B3{fill:#E3E9FD;}
+		.d2-1250606092 .fill-B4{fill:#E3E9FD;}
+		.d2-1250606092 .fill-B5{fill:#EDF0FD;}
+		.d2-1250606092 .fill-B6{fill:#F7F8FE;}
+		.d2-1250606092 .fill-AA2{fill:#4A6FF3;}
+		.d2-1250606092 .fill-AA4{fill:#EDF0FD;}
+		.d2-1250606092 .fill-AA5{fill:#F7F8FE;}
+		.d2-1250606092 .fill-AB4{fill:#EDF0FD;}
+		.d2-1250606092 .fill-AB5{fill:#F7F8FE;}
+		.d2-1250606092 .stroke-N1{stroke:#0A0F25;}
+		.d2-1250606092 .stroke-N2{stroke:#676C7E;}
+		.d2-1250606092 .stroke-N3{stroke:#9499AB;}
+		.d2-1250606092 .stroke-N4{stroke:#CFD2DD;}
+		.d2-1250606092 .stroke-N5{stroke:#DEE1EB;}
+		.d2-1250606092 .stroke-N6{stroke:#EEF1F8;}
+		.d2-1250606092 .stroke-N7{stroke:#FFFFFF;}
+		.d2-1250606092 .stroke-B1{stroke:#0D32B2;}
+		.d2-1250606092 .stroke-B2{stroke:#0D32B2;}
+		.d2-1250606092 .stroke-B3{stroke:#E3E9FD;}
+		.d2-1250606092 .stroke-B4{stroke:#E3E9FD;}
+		.d2-1250606092 .stroke-B5{stroke:#EDF0FD;}
+		.d2-1250606092 .stroke-B6{stroke:#F7F8FE;}
+		.d2-1250606092 .stroke-AA2{stroke:#4A6FF3;}
+		.d2-1250606092 .stroke-AA4{stroke:#EDF0FD;}
+		.d2-1250606092 .stroke-AA5{stroke:#F7F8FE;}
+		.d2-1250606092 .stroke-AB4{stroke:#EDF0FD;}
+		.d2-1250606092 .stroke-AB5{stroke:#F7F8FE;}
+		.d2-1250606092 .background-color-N1{background-color:#0A0F25;}
+		.d2-1250606092 .background-color-N2{background-color:#676C7E;}
+		.d2-1250606092 .background-color-N3{background-color:#9499AB;}
+		.d2-1250606092 .background-color-N4{background-color:#CFD2DD;}
+		.d2-1250606092 .background-color-N5{background-color:#DEE1EB;}
+		.d2-1250606092 .background-color-N6{background-color:#EEF1F8;}
+		.d2-1250606092 .background-color-N7{background-color:#FFFFFF;}
+		.d2-1250606092 .background-color-B1{background-color:#0D32B2;}
+		.d2-1250606092 .background-color-B2{background-color:#0D32B2;}
+		.d2-1250606092 .background-color-B3{background-color:#E3E9FD;}
+		.d2-1250606092 .background-color-B4{background-color:#E3E9FD;}
+		.d2-1250606092 .background-color-B5{background-color:#EDF0FD;}
+		.d2-1250606092 .background-color-B6{background-color:#F7F8FE;}
+		.d2-1250606092 .background-color-AA2{background-color:#4A6FF3;}
+		.d2-1250606092 .background-color-AA4{background-color:#EDF0FD;}
+		.d2-1250606092 .background-color-AA5{background-color:#F7F8FE;}
+		.d2-1250606092 .background-color-AB4{background-color:#EDF0FD;}
+		.d2-1250606092 .background-color-AB5{background-color:#F7F8FE;}
+		.d2-1250606092 .color-N1{color:#0A0F25;}
+		.d2-1250606092 .color-N2{color:#676C7E;}
+		.d2-1250606092 .color-N3{color:#9499AB;}
+		.d2-1250606092 .color-N4{color:#CFD2DD;}
+		.d2-1250606092 .color-N5{color:#DEE1EB;}
+		.d2-1250606092 .color-N6{color:#EEF1F8;}
+		.d2-1250606092 .color-N7{color:#FFFFFF;}
+		.d2-1250606092 .color-B1{color:#0D32B2;}
+		.d2-1250606092 .color-B2{color:#0D32B2;}
+		.d2-1250606092 .color-B3{color:#E3E9FD;}
+		.d2-1250606092 .color-B4{color:#E3E9FD;}
+		.d2-1250606092 .color-B5{color:#EDF0FD;}
+		.d2-1250606092 .color-B6{color:#F7F8FE;}
+		.d2-1250606092 .color-AA2{color:#4A6FF3;}
+		.d2-1250606092 .color-AA4{color:#EDF0FD;}
+		.d2-1250606092 .color-AA5{color:#F7F8FE;}
+		.d2-1250606092 .color-AB4{color:#EDF0FD;}
+		.d2-1250606092 .color-AB5{color:#F7F8FE;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-darker-d2-1250606092);mix-blend-mode:lighten}.sketch-overlay-B2{fill:url(#streaks-darker-d2-1250606092);mix-blend-mode:lighten}.sketch-overlay-B3{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-B4{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-B5{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-B6{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-AA2{fill:url(#streaks-dark-d2-1250606092);mix-blend-mode:overlay}.sketch-overlay-AA4{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-AA5{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-AB4{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-AB5{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-N1{fill:url(#streaks-darker-d2-1250606092);mix-blend-mode:lighten}.sketch-overlay-N2{fill:url(#streaks-dark-d2-1250606092);mix-blend-mode:overlay}.sketch-overlay-N3{fill:url(#streaks-normal-d2-1250606092);mix-blend-mode:color-burn}.sketch-overlay-N4{fill:url(#streaks-normal-d2-1250606092);mix-blend-mode:color-burn}.sketch-overlay-N5{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-N6{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.sketch-overlay-N7{fill:url(#streaks-bright-d2-1250606092);mix-blend-mode:darken}.light-code{display: block}.dark-code{display: none}]]></style><g class="bTA="><g class="shape" ><rect x="12.000000" y="12.000000" width="92.000000" height="75.000000" rx="8.000000" stroke="#2e7d32" fill="#e8f5e9" style="stroke-width:2;" /></g><text x="58.000000" y="47.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px"><tspan x="58.000000" dy="0.000000">Month 0</tspan><tspan x="58.000000" dy="15.000000">100%</tspan></text></g><g class="bTM="><g class="shape" ><rect x="174.000000" y="12.000000" width="92.000000" height="75.000000" rx="8.000000" stroke="#4a7a2d" fill="#e8f5e9" style="stroke-width:2;" /></g><text x="220.000000" y="47.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px"><tspan x="220.000000" dy="0.000000">Month 3</tspan><tspan x="220.000000" dy="15.000000">~90%</tspan></text></g><g class="bTY="><g class="shape" ><rect x="336.000000" y="12.000000" width="92.000000" height="75.000000" rx="8.000000" stroke="#f9a825" fill="#fff8e1" style="stroke-width:2;" /></g><text x="382.000000" y="47.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px"><tspan x="382.000000" dy="0.000000">Month 6</tspan><tspan x="382.000000" dy="15.000000">~70%</tspan></text></g><g class="bTEy"><g class="shape" ><rect x="498.000000" y="12.000000" width="99.000000" height="75.000000" rx="8.000000" stroke="#e65100" fill="#fff3e0" style="stroke-width:2;" /></g><text x="547.500000" y="47.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px"><tspan x="547.500000" dy="0.000000">Month 12</tspan><tspan x="547.500000" dy="15.000000">~50%</tspan></text></g><g class="bTI0"><g class="shape" ><rect x="667.000000" y="12.000000" width="99.000000" height="75.000000" rx="8.000000" stroke="#c62828" fill="#fce4ec" style="stroke-width:2;" /></g><text x="716.500000" y="47.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px"><tspan x="716.500000" dy="0.000000">Month 24</tspan><tspan x="716.500000" dy="15.000000">~30%</tspan></text></g><g class="bTM2"><g class="shape" ><rect x="836.000000" y="12.000000" width="106.000000" height="75.000000" rx="8.000000" stroke="#c62828" fill="#fce4ec" style="stroke-width:2;" /></g><text x="889.000000" y="47.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:13px"><tspan x="889.000000" dy="0.000000">Month 36</tspan><tspan x="889.000000" dy="15.000000">Unreliable</tspan></text></g><g class="KG0wIC0mZ3Q7IG0zKVswXQ=="><marker id="mk-d2-1250606092-3488378134" markerWidth="10.000000" markerHeight="12.000000" refX="7.000000" refY="6.000000" viewBox="0.000000 0.000000 10.000000 12.000000" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0.000000,0.000000 10.000000,6.000000 0.000000,12.000000" fill="#0D32B2" class="connection fill-B1" stroke-width="2" /> </marker><path d="M 106.000000 49.500000 L 170.000000 49.500000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-1250606092-3488378134)" mask="url(#d2-1250606092)" /></g><g class="KG0zIC0mZ3Q7IG02KVswXQ=="><path d="M 268.000000 49.500000 L 332.000000 49.500000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-1250606092-3488378134)" mask="url(#d2-1250606092)" /></g><g class="KG02IC0mZ3Q7IG0xMilbMF0="><path d="M 430.000000 49.500000 L 494.000000 49.500000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-1250606092-3488378134)" mask="url(#d2-1250606092)" /></g><g class="KG0xMiAtJmd0OyBtMjQpWzBd"><path d="M 599.000000 49.500000 L 663.000000 49.500000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-1250606092-3488378134)" mask="url(#d2-1250606092)" /></g><g class="KG0yNCAtJmd0OyBtMzYpWzBd"><path d="M 768.000000 49.500000 L 832.000000 49.500000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-1250606092-3488378134)" mask="url(#d2-1250606092)" /></g><mask id="d2-1250606092" maskUnits="userSpaceOnUse" x="-9" y="-9" width="972" height="117">
+<rect x="-9" y="-9" width="972" height="117" fill="white"></rect>
+
+</mask></svg></svg>

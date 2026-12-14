@@ -1,0 +1,63 @@
+# title: Architecture Enablement — The Unit Behind the Practice
+# desc: The architecture enablement unit operates the architecture platform (repository, metamodel, tooling, methods) that enterprise, solution, and technical architects populate and consume, under the accountability of the governance bodies.
+
+direction: down
+
+governance: "Governance Bodies — Accountable" {
+  style.fill: "#ede7f6"
+  style.stroke: "#5e35b1"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  grid-columns: 2
+  grid-gap: 12
+
+  steering: "Architecture Steering Group" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  council: "Technology Council" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+enablement: "Architecture Enablement Unit\niso42020:ArchitectureEnablement" {
+  style.fill: "#e8f5e9"
+  style.stroke: "#2e7d32"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+}
+
+platform: "Architecture Platform — the means of architecture" {
+  style.fill: "#e0f2f1"
+  style.stroke: "#00897b"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  grid-rows: 2
+  grid-columns: 2
+  grid-gap: 12
+
+  repo: "Architecture Repository\niso42020:ArchitectureRepository" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  meta: "Metamodel & Ontologies\nOWL · SKOS" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  tooling: "Tooling & Pipeline\nSHACL · CI/CD · generation · MCP" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  methods: "Methods & Onboarding\ntemplates · modelling guidance" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+}
+
+architects: "Architect Community — Producers / Consumers" {
+  style.fill: "#e3f2fd"
+  style.stroke: "#1565c0"
+  style.border-radius: 8
+  style.font-size: 16
+  style.bold: true
+  direction: down
+
+  ea: "Enterprise Architect" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  sa: "Solution Architect" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+  ta: "Technical Architect" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 14}
+
+  ea -> sa: "sets direction · constraints" {style.font-size: 12}
+  sa -> ta: "delegates technical detail" {style.font-size: 12}
+}
+
+governance -> enablement: "governs · holds accountable" {style.stroke-width: 2}
+enablement -> platform: "operates · maintains" {style.stroke-width: 2}
+architects -> platform: "populate · consume" {style.stroke-width: 2}
+architects.ea -> enablement: "defines requirements" {style.stroke-width: 2}
+architects.ta -> enablement: "co-owns integration" {style.stroke-width: 2; style.stroke-dash: 3}

@@ -1,0 +1,43 @@
+@prefix owl:        <http://www.w3.org/2002/07/owl#> .
+@prefix skos:       <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:    <http://purl.org/dc/terms/> .
+@prefix xsd:        <http://www.w3.org/2001/XMLSchema#> .
+@prefix cc:         <http://creativecommons.org/ns#> .
+@prefix vann:       <http://purl.org/vocab/vann/> .
+@prefix arch:       <https://meta.linked.archi/core#> .
+@prefix cpnot:      <https://meta.linked.archi/examples/cloudplatform/notation#> .
+@prefix cpnotboard: <https://meta.linked.archi/examples/cloudplatform/notation-board#> .
+@prefix :           <https://meta.linked.archi/examples/cloudplatform/presentation-contexts#> .
+
+:CloudPlatformPresentationContexts
+    a                             skos:ConceptScheme ;
+    skos:prefLabel                "Cloud Platform Presentation Contexts"@en ;
+    skos:hasTopConcept            :EngineeringContext, :BoardContext ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/examples/cloudplatform/presentation-contexts#" ;
+    vann:preferredNamespacePrefix "cppc" ;
+    dcterms:title                 "Cloud Platform Presentation Contexts"@en ;
+    dcterms:description           '''The audiences Cloud Platform views are drawn for. Each context picks a notation
+set with arch:usesNotationSet: the Engineering context the default set, which the manifest names with
+arch:notationSet, and the Board context the board's set, which is reached through this scheme alone.'''@en ;
+    dcterms:created               "2026-12-10"^^xsd:date ;
+    dcterms:modified              "2026-12-10"^^xsd:date ;
+    dcterms:publisher             "Linked.Archi"@en ;
+    owl:versionInfo               "0.1.0"@en ;
+    dcterms:creator               "Kalin Maldzhanski"^^xsd:string .
+
+:EngineeringContext
+    a                    skos:Concept ;
+    skos:topConceptOf    :CloudPlatformPresentationContexts ;
+    skos:inScheme        :CloudPlatformPresentationContexts ;
+    skos:prefLabel       "Engineering"@en ;
+    skos:definition      "Platform and product engineers, who design and run the services: every Cloud Platform type is told apart, by its type above its name."@en ;
+    arch:usesNotationSet cpnot:CloudPlatformStandardNotation .
+
+:BoardContext
+    a                    skos:Concept ;
+    skos:topConceptOf    :CloudPlatformPresentationContexts ;
+    skos:inScheme        :CloudPlatformPresentationContexts ;
+    skos:prefLabel       "Board"@en ;
+    skos:definition      "The board, which reads a platform overview: application components, and the Cloud Platform kinds of them, in grey."@en ;
+    arch:usesNotationSet cpnotboard:CloudPlatformBoardNotation .

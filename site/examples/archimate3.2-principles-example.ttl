@@ -1,0 +1,239 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix am:      <https://meta.linked.archi/archimate3/onto#> .
+@prefix :        <https://meta.linked.archi/examples/archimate3.2-principles/> .
+
+#################################################################
+# ArchiMate 3.2 principle shapes reference example
+#
+# The data the `archimate-principles` preset validates. Each
+# principle in archimate3.2-principle-shapes.ttl has a block below
+# that breaks it, and some blocks hold a near miss that must not
+# be reported. The results the preset expects, one per line, are
+# in archimate3.2-principles-example.expected.tsv next to this
+# file: a principle that stops reporting, or starts reporting
+# something new, turns the preset red. The cases are those of the
+# 4.0 example, in 3.2's element types.
+#
+# The principles are advice, so a model is expected to break some
+# of them. A clean report is not the aim; reporting what each
+# principle should, and nothing else, is.
+#
+# The relationships are ones the ArchiMate 3.2 relationship tables
+# permit: the preset validates this model against the relationship
+# shapes too, and any result of theirs would be unexpected.
+#
+# No owl:Ontology header: this is preset data, not a published
+# asset.
+#################################################################
+
+## Ownership and performers ──────────────────────────────────────
+# Order Handling is performed by the Order Desk role, which the
+# Sales department fills. Billing Run has no performer.
+
+:Sales          a am:BusinessActor ;   skos:prefLabel "Sales"@en .
+:OrderDesk      a am:BusinessRole ;    skos:prefLabel "Order Desk"@en .
+:OrderHandling  a am:BusinessProcess ; skos:prefLabel "Order Handling"@en .
+:BillingRun     a am:BusinessProcess ; skos:prefLabel "Billing Run"@en .
+
+:Sales     am:assignedTo :OrderDesk .
+:OrderDesk am:assignedTo :OrderHandling .
+:BillingRun am:triggers :OrderHandling .
+
+# Order Entry is part of both Order Handling and Billing Run.
+:OrderEntry a am:BusinessProcess ; skos:prefLabel "Order Entry"@en .
+:OrderHandling am:composedOf :OrderEntry .
+:BillingRun    am:composedOf :OrderEntry .
+:OrderDesk     am:assignedTo :OrderEntry .
+
+## Services and the components that realize them ────────────────
+# Order Management realizes the Order Service. Pricing Engine and
+# Discount Engine both realize the Pricing Service (redundant). The
+# Shipping Service is realized by nothing. The Invoicing Service, a
+# business service, is realized by the Billing Run process and by
+# Order Management alone among components, which is no single point
+# of failure: that rule looks at technology. The Delivery Service is
+# realized by nothing.
+
+:OrderService     a am:ApplicationService ; skos:prefLabel "Order Service"@en .
+:PricingService   a am:ApplicationService ; skos:prefLabel "Pricing Service"@en .
+:ShippingService  a am:ApplicationService ; skos:prefLabel "Shipping Service"@en .
+:InvoicingService a am:BusinessService ;    skos:prefLabel "Invoicing Service"@en .
+:DeliveryService  a am:BusinessService ;    skos:prefLabel "Delivery Service"@en .
+
+:OrderManagement  a am:ApplicationComponent ; skos:prefLabel "Order Management"@en .
+:PricingEngine    a am:ApplicationComponent ; skos:prefLabel "Pricing Engine"@en .
+:DiscountEngine   a am:ApplicationComponent ; skos:prefLabel "Discount Engine"@en .
+:Reporting        a am:ApplicationComponent ; skos:prefLabel "Reporting"@en .
+
+:OrderDesk        am:associatedWith :OrderManagement , :PricingEngine , :DiscountEngine .
+:OrderManagement  am:realizes :OrderService , :InvoicingService .
+:PricingEngine    am:realizes :PricingService .
+:DiscountEngine   am:realizes :PricingService .
+:BillingRun       am:realizes :InvoicingService .
+:OrderService     am:serves :OrderHandling .
+:ShippingService  am:serves :OrderHandling .
+:DeliveryService  am:serves :OrderHandling .
+
+# Reporting has no owner and realizes no service, and it is served
+# directly by Order Management rather than through a service.
+:OrderManagement  am:serves :Reporting .
+
+# Two components that expose the Order Service without realizing it,
+# near misses: Order Tracking performs the function that realizes it,
+# and Partner Portal's interface is assigned to it.
+:OrderTracking  a am:ApplicationComponent ; skos:prefLabel "Order Tracking"@en .
+:OrderLookup    a am:ApplicationFunction ;  skos:prefLabel "Order Lookup"@en .
+:PartnerPortal  a am:ApplicationComponent ; skos:prefLabel "Partner Portal"@en .
+:PartnerApi     a am:ApplicationInterface ; skos:prefLabel "Partner API"@en .
+
+:OrderDesk     am:associatedWith :OrderTracking , :PartnerPortal .
+:OrderTracking am:assignedTo :OrderLookup .
+:OrderLookup   am:realizes :OrderService .
+:PartnerPortal am:composedOf :PartnerApi .
+:PartnerApi    am:assignedTo :OrderService .
+
+## Automation ────────────────────────────────────────────────────
+# Order Management and Pricing Engine both serve, and both realize,
+# Order Handling; both realize the Price Calculation function. Both
+# also serve the Order Capture function, a near miss: serving a
+# function is using it, not automating it.
+
+:OrderCapture     a am:BusinessFunction ; skos:prefLabel "Order Capture"@en .
+:PriceCalculation a am:BusinessFunction ; skos:prefLabel "Price Calculation"@en .
+
+:OrderManagement am:serves :OrderHandling , :OrderCapture .
+:PricingEngine   am:serves :OrderHandling , :OrderCapture .
+:OrderManagement am:realizes :OrderHandling , :PriceCalculation .
+:PricingEngine   am:realizes :OrderHandling , :PriceCalculation .
+:OrderDesk       am:assignedTo :OrderCapture , :PriceCalculation .
+
+## Deployment ────────────────────────────────────────────────────
+# Order Management runs on one node, through an artifact; it also
+# uses three pieces of system software, four in all behind the Order
+# Service. Pricing Engine runs on a node and a device, two hosts.
+
+:AppServer     a am:Node ;           skos:prefLabel "App Server"@en .
+:OrderWar      a am:Artifact ;       skos:prefLabel "order.war"@en .
+:Runtime       a am:SystemSoftware ; skos:prefLabel "Runtime"@en .
+:Database      a am:SystemSoftware ; skos:prefLabel "Database"@en .
+:MessageBroker a am:SystemSoftware ; skos:prefLabel "Message Broker"@en .
+:PricingNodeA  a am:Node ;           skos:prefLabel "Pricing Node A"@en .
+:PricingNodeB  a am:Device ;         skos:prefLabel "Pricing Appliance B"@en .
+
+:AppServer     am:assignedTo :OrderWar .
+:OrderWar      am:realizes :OrderManagement .
+:Runtime       am:serves :OrderManagement .
+:Database      am:serves :OrderManagement .
+:MessageBroker am:serves :OrderManagement .
+:PricingNodeA  am:realizes :PricingEngine .
+:PricingNodeB  am:realizes :PricingEngine .
+
+## Infrastructure services ─────────────────────────────────────────
+# The Backup Service is provided by one node only (a single point of
+# failure). The Messaging Service is provided by two brokers: the
+# redundancy that rule asks for. The Printing Service is provided by
+# one spooler, on the device it runs on: one provider, not two.
+
+:BackupServer     a am:Node ;              skos:prefLabel "Backup Server"@en .
+:BackupService    a am:TechnologyService ; skos:prefLabel "Backup Service"@en .
+:MessagingService a am:TechnologyService ; skos:prefLabel "Messaging Service"@en .
+:MessageBrokerB   a am:SystemSoftware ;    skos:prefLabel "Message Broker B"@en .
+:OfficePrinter    a am:Device ;            skos:prefLabel "Office Printer"@en .
+:PrintSpooler     a am:SystemSoftware ;    skos:prefLabel "Print Spooler"@en .
+:PrintingService  a am:TechnologyService ; skos:prefLabel "Printing Service"@en .
+
+:BackupServer     am:realizes :BackupService .
+:MessageBroker    am:realizes :MessagingService .
+:MessageBrokerB   am:realizes :MessagingService .
+:BackupService    am:serves :OrderManagement .
+:MessagingService am:serves :OrderManagement .
+:OfficePrinter    am:assignedTo :PrintSpooler .
+:PrintSpooler     am:realizes :PrintingService .
+
+## Technology reaching the business directly ─────────────────────
+# A node serves the Sales department, a device the Order Desk role,
+# and system software the Order Capture function: each reported from
+# the technology element. Runtime serves Order Handling, a business
+# process: reported from the process, by the business process rule,
+# and not a second time from Runtime.
+
+:PrintServer a am:Node ;           skos:prefLabel "Print Server"@en .
+:Kiosk       a am:Device ;         skos:prefLabel "Kiosk"@en .
+:Scheduler   a am:SystemSoftware ; skos:prefLabel "Scheduler"@en .
+
+:PrintServer am:serves :Sales .
+:Kiosk       am:serves :OrderDesk .
+:Scheduler   am:serves :OrderCapture .
+:Runtime     am:serves :OrderHandling .
+
+## Data ──────────────────────────────────────────────────────────
+# Order Management and Pricing Engine both write the Order Record;
+# Reporting only reads it, which does not make it a writer. The
+# Price List is read by two components, so it is not written twice.
+# The Archive Record is reached by no component. The Customer
+# Record, a business object, is written by two components; the
+# Product Catalogue, another, is only read by two.
+
+:OrderRecord    a am:DataObject ;     skos:prefLabel "Order Record"@en .
+:PriceList      a am:DataObject ;     skos:prefLabel "Price List"@en .
+:ArchiveRecord  a am:DataObject ;     skos:prefLabel "Archive Record"@en .
+:CustomerRecord a am:BusinessObject ; skos:prefLabel "Customer Record"@en .
+:ProductCatalogue a am:BusinessObject ; skos:prefLabel "Product Catalogue"@en .
+
+:OrderManagement am:accesses :ProductCatalogue .
+:DiscountEngine  am:accesses :ProductCatalogue .
+:OrderManagementReadsCatalogue a am:ReadAccess ;
+    arch:source :OrderManagement ;
+    arch:target :ProductCatalogue .
+:DiscountEngineReadsCatalogue a am:ReadAccess ;
+    arch:source :DiscountEngine ;
+    arch:target :ProductCatalogue .
+
+:OrderManagement am:accesses :OrderRecord .
+:PricingEngine   am:accesses :OrderRecord .
+:Reporting       am:accesses :OrderRecord , :PriceList .
+:DiscountEngine  am:accesses :PriceList .
+:OrderManagement am:accesses :CustomerRecord .
+:PricingEngine   am:accesses :CustomerRecord .
+
+:ReportingReadsOrders a am:ReadAccess ;
+    arch:source :Reporting ;
+    arch:target :OrderRecord .
+:ReportingReadsPrices a am:ReadAccess ;
+    arch:source :Reporting ;
+    arch:target :PriceList .
+:DiscountEngineReadsPrices a am:ReadAccess ;
+    arch:source :DiscountEngine ;
+    arch:target :PriceList .
+
+:ArchiveRecord am:associatedWith :OrderRecord .
+
+## Strategy and motivation ───────────────────────────────────────
+# Order Fulfilment is realized by Order Handling and realizes the
+# Fast Delivery goal. Partner Management is realized by nothing and
+# has no goal. Pricing, realized by Price Calculation, influences
+# Fast Delivery: a link to a goal, a near miss. The Traceability
+# requirement is realized by the Order Service; the Audit Trail
+# requirement by nothing.
+
+:Pricing           a am:Capability ;  skos:prefLabel "Pricing"@en .
+:PriceCalculation  am:realizes :Pricing .
+:Pricing           am:influences :FastDelivery .
+
+:OrderFulfilment   a am:Capability ;  skos:prefLabel "Order Fulfilment"@en .
+:PartnerManagement a am:Capability ;  skos:prefLabel "Partner Management"@en .
+:FastDelivery      a am:Goal ;        skos:prefLabel "Fast Delivery"@en .
+:Traceability      a am:Requirement ; skos:prefLabel "Traceability"@en .
+:AuditTrail        a am:Requirement ; skos:prefLabel "Audit Trail"@en .
+
+:OrderHandling     am:realizes :OrderFulfilment .
+:OrderFulfilment   am:realizes :FastDelivery .
+:OrderService      am:realizes :Traceability .
+:PartnerManagement am:associatedWith :Sales .
+:AuditTrail        am:associatedWith :Traceability .
+
+## An element with no relationships ──────────────────────────────
+
+:Warehouse a am:Facility ; skos:prefLabel "Warehouse"@en .

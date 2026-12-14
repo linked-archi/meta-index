@@ -1,0 +1,14 @@
+# title: Data to Knowledge Spectrum
+# desc: Progression showing the spectrum from raw data (spreadsheets) through structured data (CMDB/catalogue), typed models (ArchiMate/UML), annotated models (with decisions and assessments), to a full knowledge graph (with inference, rationale, and governance rules). Each step adds semantic richness and is independently valuable.
+direction: right
+
+A: "Raw Data\nSpreadsheets" {style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 13}}
+B: "Structured Data\nCMDB / Catalogue" {style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 13}}
+C: "Typed Model\nArchiMate / UML" {style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 13}}
+D: "Annotated Model\n+ Decisions\n+ Assessments" {style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 13}}
+E: "Knowledge Graph\nInference, Rationale,\nGovernance Rules" {style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 13; bold: true}}
+
+A -> B: {style.stroke: "#1565c0"}
+B -> C: {style.stroke: "#f9a825"}
+C -> D: {style.stroke: "#00897b"}
+D -> E: {style.stroke: "#2e7d32"; style.stroke-width: 2}

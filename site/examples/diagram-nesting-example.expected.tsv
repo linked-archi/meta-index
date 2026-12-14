@@ -1,0 +1,7 @@
+# What core-vis-shapes.ttl (with core-shapes.ttl) reports on diagram-nesting-example.ttl:
+# the shape, then the node it reports, one result per line. The core-vis-nesting
+# preset (.scripts/validate.sh) passes when the report is exactly this.
+NestedNodeShape	CycleOne
+NestedNodeShape	CycleTwo
+NestedNodeShape	InvoicingInOtherView
+NestedNodeShape	ShippingInItself

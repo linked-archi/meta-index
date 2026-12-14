@@ -1,0 +1,13 @@
+# title: Two-Layer Classification
+# desc: How an architecture work product is classified in EA on a Page — an OWL class for the CSVLOD type, a SKOS concept for the specific artifact type, and a process link.
+
+direction: down
+
+wp: "ex:TechRefModel" { style.fill: "#4A90D9"; style.font-color: "#ffffff"; style.border-radius: 8; style.font-size: 15 }
+owl: "a eaop:Standard\n(OWL class — enables relationships)" { style.fill: "#7BC67B"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 15 }
+skos: "eaop:classifiedByType\neaoptax:TechnologyReferenceModel\n(SKOS concept — finer classification)" { style.fill: "#E8A838"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 15 }
+pr: "eaop:usedInProcess\neaop:TechnologyOptimization" { style.fill: "#95A5A6"; style.font-color: "#000000"; style.border-radius: 8; style.font-size: 15 }
+
+wp -> owl { style.stroke-width: 2 }
+wp -> skos { style.stroke-width: 2 }
+wp -> pr { style.stroke-width: 2 }

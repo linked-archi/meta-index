@@ -1,0 +1,84 @@
+# title: Part 5 — Metamodel File Structure
+# desc: How the ACME metamodel TTL files (manifest, ontology, taxonomy, viewpoints, shapes, templates) relate to each other and import the upstream ArchiMate and Architecture Decision ontologies.
+
+direction: right
+
+manifest: acme-metamodel.ttl {
+  shape: document
+  style.fill: "#E8F4FD"
+  label: |md
+    **acme-metamodel.ttl**
+    Entry point
+  |
+}
+
+onto: acme-onto.ttl {
+  shape: document
+  style.fill: "#F0FFF0"
+  label: |md
+    **acme-onto.ttl**
+    8 element types
+    11 relationships
+  |
+}
+
+tax: acme-tax.ttl {
+  shape: document
+  style.fill: "#FFFFF0"
+  label: |md
+    **acme-tax.ttl**
+    3 concept schemes
+    13 concepts
+  |
+}
+
+viewpoints: acme-viewpoints.ttl {
+  shape: document
+  style.fill: "#FFF0F5"
+  label: |md
+    **acme-viewpoints.ttl**
+    5 viewpoints
+    Viewpoint catalogue
+  |
+}
+
+shapes: acme-shapes.ttl {
+  shape: document
+  style.fill: "#FDF5E6"
+  label: |md
+    **acme-shapes.ttl**
+    SHACL shapes
+    (Part 6)
+  |
+}
+
+templates: acme-deliverable-templates.ttl {
+  shape: document
+  style.fill: "#F5F0FF"
+  label: |md
+    **acme-deliverable-templates.ttl**
+    SPARQL queries
+    (Part 7)
+  |
+}
+
+archimate: ArchiMate 4 Ontology {
+  shape: package
+  style.fill: "#F7F7F7"
+  style.stroke-dash: 3
+}
+
+arch-decision: Architecture Decision Ontology {
+  shape: package
+  style.fill: "#F7F7F7"
+  style.stroke-dash: 3
+}
+
+manifest -> onto: arch:modelConcepts
+manifest -> tax: arch:conceptClassification
+manifest -> viewpoints: arch:architectureViewpoints
+manifest -> shapes: arch:formalRules
+manifest -> templates: arch:hasDeliverableTemplate
+
+onto -> archimate: owl:imports
+onto -> arch-decision: owl:imports

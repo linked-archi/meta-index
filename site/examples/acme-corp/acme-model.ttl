@@ -1,0 +1,978 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+@prefix am4:     <https://meta.linked.archi/archimate4/onto#> .
+@prefix ad:      <https://meta.linked.archi/arch-decision#> .
+@prefix ap:      <https://meta.linked.archi/arch-processes#> .
+@prefix acme:    <https://example.com/acme/onto#> .
+@prefix acmetax: <https://example.com/acme/tax#> .
+@prefix :        <https://example.com/acme/model#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix arch:    <https://meta.linked.archi/core#> .
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## ACME Corp Architecture Model — Instance Data
+##
+## Fictional mid-size enterprise: 2,000 staff, 150 applications, 3 business units.
+## This file contains the actual architecture instances that the SPARQL queries
+## in acme-deliverable-templates.ttl operate against.
+##
+## Scope: representative subset — not all 150 applications, but enough to
+## demonstrate every viewpoint, relationship type, and governance concept.
+## ═══════════════════════════════════════════════════════════════════════════════
+
+<https://example.com/acme/model#>
+    a                             owl:Ontology ;
+    owl:imports                   <https://example.com/acme/onto#>,
+                                  <https://example.com/acme/tax#>,
+                                  <https://meta.linked.archi/arch-decision#>,
+                                  <https://meta.linked.archi/arch-processes#> ;
+    vann:preferredNamespaceUri    "https://example.com/acme/model#" ;
+    vann:preferredNamespacePrefix "acmemod" ;
+    dcterms:title                 "ACME Corp Architecture Model"@en ;
+    dcterms:description           '''Instance data for ACME Corp's architecture practice.
+Contains applications, technologies, capabilities, data objects, teams,
+integration points, and governance metadata.'''@en ;
+    dcterms:created               "2026-06-16"^^xsd:date ;
+    dcterms:modified              "2026-10-11"^^xsd:date ;
+    owl:versionInfo               "0.1.0"@en ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Teams (Organizational Units)
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:PaymentsTeam
+    a               acme:Team ;
+    skos:prefLabel  "Payments Team"@en ;
+    skos:definition "Responsible for all payment processing systems."@en ;
+.
+
+:PlatformEngineering
+    a               acme:Team ;
+    skos:prefLabel  "Platform Engineering"@en ;
+    skos:definition "Maintains shared infrastructure, CI/CD, and developer tooling."@en ;
+.
+
+:CustomerExperience
+    a               acme:Team ;
+    skos:prefLabel  "Customer Experience"@en ;
+    skos:definition "Owns the customer-facing web and mobile applications."@en ;
+.
+
+:DataPlatform
+    a               acme:Team ;
+    skos:prefLabel  "Data Platform"@en ;
+    skos:definition "Manages data pipelines, analytics infrastructure, and data governance tooling."@en ;
+.
+
+:OrderManagement
+    a               acme:Team ;
+    skos:prefLabel  "Order Management"@en ;
+    skos:definition "Owns the order lifecycle from placement through fulfillment."@en ;
+.
+
+:IdentityTeam
+    a               acme:Team ;
+    skos:prefLabel  "Identity & Access"@en ;
+    skos:definition "Manages authentication, authorization, and user identity services."@en ;
+.
+
+:FinanceIT
+    a               acme:Team ;
+    skos:prefLabel  "Finance IT"@en ;
+    skos:definition "Supports financial systems including ERP, billing, and reporting."@en ;
+.
+
+:HRSystems
+    a               acme:Team ;
+    skos:prefLabel  "HR Systems"@en ;
+    skos:definition "Manages human resources information systems and employee self-service."@en ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Technology Components (Technology Radar)
+##
+## Typed am4:SystemSoftware — ArchiMate has no TechnologyComponent element, and every
+## entry below is a platform, runtime, middleware or database manager.
+##
+## Lifecycle stage uses ap:atLifecycleStage from the Architecture Processes
+## extension, pointing at ACME's own stage vocabulary in acme-tax.ttl. The
+## governing ap:LifecycleModel is reachable through the stage
+## (acmetax:Current ap:partOfLifecycle acmetax:AssetLifecycle), so
+## ap:followsLifecycle is not repeated on every element here.
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:Kubernetes
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "Kubernetes 1.29"@en ;
+    skos:definition "Container orchestration platform — primary compute runtime."@en ;
+    acme:hasRecommendation acmetax:Adopt ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-03-15"^^xsd:date ;
+.
+
+:PostgreSQL
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "PostgreSQL 16"@en ;
+    skos:definition "Primary relational database for transactional workloads."@en ;
+    acme:hasRecommendation acmetax:Adopt ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-02-10"^^xsd:date ;
+.
+
+:Kafka
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "Apache Kafka 3.7"@en ;
+    skos:definition "Event streaming platform for asynchronous inter-service communication."@en ;
+    acme:hasRecommendation acmetax:Adopt ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-04-01"^^xsd:date ;
+.
+
+:Redis
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "Redis 7"@en ;
+    skos:definition "In-memory data store for caching and session management."@en ;
+    acme:hasRecommendation acmetax:Adopt ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-01-20"^^xsd:date ;
+.
+
+:JavaRuntime
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "Java 21 (LTS)"@en ;
+    skos:definition "Primary JVM runtime for backend services."@en ;
+    acme:hasRecommendation acmetax:Adopt ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-01-05"^^xsd:date ;
+.
+
+:NodeRuntime
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "Node.js 22"@en ;
+    skos:definition "JavaScript runtime for BFF services and lightweight APIs."@en ;
+    acme:hasRecommendation acmetax:Trial ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-05-01"^^xsd:date ;
+.
+
+:OracleDB
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "Oracle Database 19c"@en ;
+    skos:definition "Legacy relational database supporting the ERP system."@en ;
+    acme:hasRecommendation acmetax:Hold ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2025-11-01"^^xsd:date ;
+.
+
+:LegacyESB
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "MuleSoft ESB 3.x"@en ;
+    skos:definition "Legacy enterprise service bus — being replaced by Kafka-based event mesh."@en ;
+    acme:hasRecommendation acmetax:Retire ;
+    ap:atLifecycleStage acmetax:PhaseOut ;
+    dcterms:modified "2026-01-15"^^xsd:date ;
+.
+
+:MongoDB
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "MongoDB 7"@en ;
+    skos:definition "Document store for catalog and content management workloads."@en ;
+    acme:hasRecommendation acmetax:Trial ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-04-20"^^xsd:date ;
+.
+
+:Terraform
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "Terraform 1.8"@en ;
+    skos:definition "Infrastructure-as-code tool for cloud provisioning."@en ;
+    acme:hasRecommendation acmetax:Adopt ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-02-28"^^xsd:date ;
+.
+
+:MSSQL
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "SQL Server 2016"@en ;
+    skos:definition "Legacy database for HR system. End of extended support 2026-07."@en ;
+    acme:hasRecommendation acmetax:Retire ;
+    ap:atLifecycleStage acmetax:PhaseOut ;
+    dcterms:modified "2026-06-01"^^xsd:date ;
+.
+
+:ArgoCD
+    a               am4:SystemSoftware ;
+    skos:prefLabel  "Argo CD 2.11"@en ;
+    skos:definition "GitOps continuous delivery tool for Kubernetes."@en ;
+    acme:hasRecommendation acmetax:Adopt ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-03-01"^^xsd:date ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Application Components (Application Landscape)
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:PaymentGateway
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Payment Gateway"@en ;
+    skos:definition "Processes card and bank transfer payments. Integrates with Stripe and internal ledger."@en ;
+    acme:ownedBy    :PaymentsTeam ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-05-12"^^xsd:date ;
+.
+
+:PaymentLedger
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Payment Ledger"@en ;
+    skos:definition "Internal double-entry ledger recording all financial transactions."@en ;
+    acme:ownedBy    :PaymentsTeam ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-04-28"^^xsd:date ;
+.
+
+:CustomerPortal
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Customer Portal"@en ;
+    skos:definition "Self-service web application for customers to manage orders, payments, and account settings."@en ;
+    acme:ownedBy    :CustomerExperience ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-06-01"^^xsd:date ;
+.
+
+:MobileApp
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "ACME Mobile App"@en ;
+    skos:definition "iOS and Android mobile application for customers."@en ;
+    acme:ownedBy    :CustomerExperience ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-05-20"^^xsd:date ;
+.
+
+:OrderService
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Order Service"@en ;
+    skos:definition "Manages the order lifecycle from placement through fulfillment."@en ;
+    acme:ownedBy    :OrderManagement ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-05-15"^^xsd:date ;
+.
+
+:InventoryService
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Inventory Service"@en ;
+    skos:definition "Tracks product stock levels and warehouse allocation."@en ;
+    acme:ownedBy    :OrderManagement ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-04-10"^^xsd:date ;
+.
+
+:IdentityProvider
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Identity Provider (IdP)"@en ;
+    skos:definition "Centralized authentication and authorization service (OAuth 2.0 / OIDC)."@en ;
+    acme:ownedBy    :IdentityTeam ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-03-22"^^xsd:date ;
+.
+
+:NotificationService
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Notification Service"@en ;
+    skos:definition "Sends transactional emails, SMS, and push notifications."@en ;
+    acme:ownedBy    :PlatformEngineering ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-02-18"^^xsd:date ;
+.
+
+:DataWarehouse
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Data Warehouse"@en ;
+    skos:definition "Central analytical store aggregating data from operational systems."@en ;
+    acme:ownedBy    :DataPlatform ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-04-05"^^xsd:date ;
+.
+
+:ERPSystem
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "ERP System (SAP)"@en ;
+    skos:definition "Enterprise resource planning — finance, procurement, and supply chain modules."@en ;
+    acme:ownedBy    :FinanceIT ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2025-12-15"^^xsd:date ;
+.
+
+:HRISSystem
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "HRIS (PeopleSoft)"@en ;
+    skos:definition "Human resources information system — employee records, payroll, benefits."@en ;
+    acme:ownedBy    :HRSystems ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2025-10-01"^^xsd:date ;
+.
+
+:ProductCatalog
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Product Catalog"@en ;
+    skos:definition "Manages product definitions, pricing, and catalog content."@en ;
+    acme:ownedBy    :OrderManagement ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-03-10"^^xsd:date ;
+.
+
+:FraudDetection
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Fraud Detection Engine"@en ;
+    skos:definition "Real-time transaction scoring and fraud alerting."@en ;
+    acme:ownedBy    :PaymentsTeam ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-05-30"^^xsd:date ;
+.
+
+:APIGateway
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "API Gateway"@en ;
+    skos:definition "Central entry point for external API consumers. Handles rate limiting, auth, and routing."@en ;
+    acme:ownedBy    :PlatformEngineering ;
+    ap:atLifecycleStage acmetax:Current ;
+    dcterms:modified "2026-04-18"^^xsd:date ;
+.
+
+:LegacyPayments
+    a               am4:ApplicationComponent ;
+    skos:prefLabel  "Legacy Payments (COBOL)"@en ;
+    skos:definition "Mainframe-based payment batch processor. Being replaced by Payment Gateway."@en ;
+    acme:ownedBy    :PaymentsTeam ;
+    ap:atLifecycleStage acmetax:PhaseOut ;
+    dcterms:modified "2025-09-01"^^xsd:date ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Technology an Application Runs On (serves)
+##
+## The system software serves the application: technology serves application in
+## ArchiMate 4.0 (system software may also realize a component, not the reverse).
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:JavaRuntime am4:serves :PaymentGateway .
+:JavaRuntime am4:qualifiedServing :qr-JavaRuntime-serves-PaymentGateway .
+:qr-JavaRuntime-serves-PaymentGateway a am4:Serving ;
+    arch:source :JavaRuntime ; arch:target :PaymentGateway ;
+    rdf:reifies <<( :JavaRuntime am4:serves :PaymentGateway )>> .
+:JavaRuntime am4:serves :PaymentLedger .
+:JavaRuntime am4:qualifiedServing :qr-JavaRuntime-serves-PaymentLedger .
+:qr-JavaRuntime-serves-PaymentLedger a am4:Serving ;
+    arch:source :JavaRuntime ; arch:target :PaymentLedger ;
+    rdf:reifies <<( :JavaRuntime am4:serves :PaymentLedger )>> .
+:NodeRuntime am4:serves :CustomerPortal .
+:NodeRuntime am4:qualifiedServing :qr-NodeRuntime-serves-CustomerPortal .
+:qr-NodeRuntime-serves-CustomerPortal a am4:Serving ;
+    arch:source :NodeRuntime ; arch:target :CustomerPortal ;
+    rdf:reifies <<( :NodeRuntime am4:serves :CustomerPortal )>> .
+:JavaRuntime am4:serves :OrderService .
+:JavaRuntime am4:qualifiedServing :qr-JavaRuntime-serves-OrderService .
+:qr-JavaRuntime-serves-OrderService a am4:Serving ;
+    arch:source :JavaRuntime ; arch:target :OrderService ;
+    rdf:reifies <<( :JavaRuntime am4:serves :OrderService )>> .
+:JavaRuntime am4:serves :InventoryService .
+:JavaRuntime am4:qualifiedServing :qr-JavaRuntime-serves-InventoryService .
+:qr-JavaRuntime-serves-InventoryService a am4:Serving ;
+    arch:source :JavaRuntime ; arch:target :InventoryService ;
+    rdf:reifies <<( :JavaRuntime am4:serves :InventoryService )>> .
+:JavaRuntime am4:serves :IdentityProvider .
+:JavaRuntime am4:qualifiedServing :qr-JavaRuntime-serves-IdentityProvider .
+:qr-JavaRuntime-serves-IdentityProvider a am4:Serving ;
+    arch:source :JavaRuntime ; arch:target :IdentityProvider ;
+    rdf:reifies <<( :JavaRuntime am4:serves :IdentityProvider )>> .
+:JavaRuntime am4:serves :NotificationService .
+:JavaRuntime am4:qualifiedServing :qr-JavaRuntime-serves-NotificationService .
+:qr-JavaRuntime-serves-NotificationService a am4:Serving ;
+    arch:source :JavaRuntime ; arch:target :NotificationService ;
+    rdf:reifies <<( :JavaRuntime am4:serves :NotificationService )>> .
+:PostgreSQL  am4:serves :DataWarehouse .
+:PostgreSQL am4:qualifiedServing :qr-PostgreSQL-serves-DataWarehouse .
+:qr-PostgreSQL-serves-DataWarehouse a am4:Serving ;
+    arch:source :PostgreSQL ; arch:target :DataWarehouse ;
+    rdf:reifies <<( :PostgreSQL am4:serves :DataWarehouse )>> .
+:OracleDB    am4:serves :ERPSystem .
+:OracleDB am4:qualifiedServing :qr-OracleDB-serves-ERPSystem .
+:qr-OracleDB-serves-ERPSystem a am4:Serving ;
+    arch:source :OracleDB ; arch:target :ERPSystem ;
+    rdf:reifies <<( :OracleDB am4:serves :ERPSystem )>> .
+:MSSQL       am4:serves :HRISSystem .
+:MSSQL am4:qualifiedServing :qr-MSSQL-serves-HRISSystem .
+:qr-MSSQL-serves-HRISSystem a am4:Serving ;
+    arch:source :MSSQL ; arch:target :HRISSystem ;
+    rdf:reifies <<( :MSSQL am4:serves :HRISSystem )>> .
+:MongoDB     am4:serves :ProductCatalog .
+:MongoDB am4:qualifiedServing :qr-MongoDB-serves-ProductCatalog .
+:qr-MongoDB-serves-ProductCatalog a am4:Serving ;
+    arch:source :MongoDB ; arch:target :ProductCatalog ;
+    rdf:reifies <<( :MongoDB am4:serves :ProductCatalog )>> .
+:JavaRuntime am4:serves :FraudDetection .
+:JavaRuntime am4:qualifiedServing :qr-JavaRuntime-serves-FraudDetection .
+:qr-JavaRuntime-serves-FraudDetection a am4:Serving ;
+    arch:source :JavaRuntime ; arch:target :FraudDetection ;
+    rdf:reifies <<( :JavaRuntime am4:serves :FraudDetection )>> .
+:Kubernetes  am4:serves :APIGateway .
+:Kubernetes am4:qualifiedServing :qr-Kubernetes-serves-APIGateway .
+:qr-Kubernetes-serves-APIGateway a am4:Serving ;
+    arch:source :Kubernetes ; arch:target :APIGateway ;
+    rdf:reifies <<( :Kubernetes am4:serves :APIGateway )>> .
+:LegacyESB   am4:serves :LegacyPayments .
+:LegacyESB am4:qualifiedServing :qr-LegacyESB-serves-LegacyPayments .
+:qr-LegacyESB-serves-LegacyPayments a am4:Serving ;
+    arch:source :LegacyESB ; arch:target :LegacyPayments ;
+    rdf:reifies <<( :LegacyESB am4:serves :LegacyPayments )>> .
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Integration Points
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:PaymentAPI
+    a               acme:IntegrationPoint ;
+    skos:prefLabel  "Payment API (REST)"@en ;
+    skos:definition "RESTful API for initiating and querying payments. Used by Customer Portal and Order Service."@en ;
+    acme:exposedBy  :PaymentGateway ;
+    acme:carriesData :PaymentTransaction ;
+.
+
+:OrderEventsStream
+    a               acme:IntegrationPoint ;
+    skos:prefLabel  "Order Events (Kafka topic: order.*)"@en ;
+    skos:definition "Event stream for order lifecycle events — created, confirmed, shipped, delivered."@en ;
+    acme:exposedBy  :OrderService ;
+    acme:carriesData :OrderRecord ;
+.
+
+:PaymentEventsStream
+    a               acme:IntegrationPoint ;
+    skos:prefLabel  "Payment Events (Kafka topic: payment.*)"@en ;
+    skos:definition "Event stream for payment state changes — initiated, authorized, settled, refunded."@en ;
+    acme:exposedBy  :PaymentGateway ;
+    acme:carriesData :PaymentTransaction ;
+.
+
+:IdentityTokenEndpoint
+    a               acme:IntegrationPoint ;
+    skos:prefLabel  "Identity Token Endpoint (OIDC)"@en ;
+    skos:definition "OpenID Connect token endpoint for authentication."@en ;
+    acme:exposedBy  :IdentityProvider ;
+    acme:carriesData :CustomerRecord ;
+.
+
+:InventoryAPI
+    a               acme:IntegrationPoint ;
+    skos:prefLabel  "Inventory API (gRPC)"@en ;
+    skos:definition "gRPC service for real-time stock queries and reservation."@en ;
+    acme:exposedBy  :InventoryService ;
+.
+
+:ERPIntegration
+    a               acme:IntegrationPoint ;
+    skos:prefLabel  "ERP Integration (SOAP/ESB)"@en ;
+    skos:definition "Legacy SOAP interface via ESB for finance and procurement data."@en ;
+    acme:exposedBy  :ERPSystem ;
+    acme:carriesData :FinancialTransaction ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Application Integrations
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:CustomerPortal acme:integratesWith :PaymentGateway .
+:CustomerPortal acme:integratesWith :OrderService .
+:CustomerPortal acme:integratesWith :IdentityProvider .
+:OrderService   acme:integratesWith :PaymentGateway .
+:OrderService   acme:integratesWith :InventoryService .
+:OrderService   acme:integratesWith :NotificationService .
+:PaymentGateway acme:integratesWith :FraudDetection .
+:PaymentGateway acme:integratesWith :PaymentLedger .
+:PaymentLedger  acme:integratesWith :ERPSystem .
+:DataWarehouse  acme:integratesWith :OrderService .
+:DataWarehouse  acme:integratesWith :PaymentLedger .
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Data Objects
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:CustomerRecord
+    a               am4:DataObject ;
+    skos:prefLabel  "Customer Record"@en ;
+    skos:definition "Personal profile data — name, email, address, phone, preferences."@en ;
+    acme:hasClassification acmetax:Personal ;
+    acme:processedFor :ContractFulfilment ;
+    dcterms:modified "2026-05-01"^^xsd:date ;
+.
+
+:PaymentTransaction
+    a               am4:DataObject ;
+    skos:prefLabel  "Payment Transaction"@en ;
+    skos:definition "Individual payment record — amount, currency, card details (tokenized), status."@en ;
+    acme:hasClassification acmetax:Personal ;
+    acme:processedFor :ContractFulfilment ;
+    dcterms:modified "2026-05-12"^^xsd:date ;
+.
+
+:OrderRecord
+    a               am4:DataObject ;
+    skos:prefLabel  "Order Record"@en ;
+    skos:definition "Order details — items, quantities, delivery address, status."@en ;
+    acme:hasClassification acmetax:Personal ;
+    acme:processedFor :ContractFulfilment ;
+    dcterms:modified "2026-05-15"^^xsd:date ;
+.
+
+:EmployeeRecord
+    a               am4:DataObject ;
+    skos:prefLabel  "Employee Record"@en ;
+    skos:definition "HR data — name, role, salary, benefits, performance reviews."@en ;
+    acme:hasClassification acmetax:SpecialCategory ;
+    acme:processedFor :LegalObligation ;
+    dcterms:modified "2025-10-01"^^xsd:date ;
+.
+
+:FinancialTransaction
+    a               am4:DataObject ;
+    skos:prefLabel  "Financial Transaction"@en ;
+    skos:definition "General ledger entries, invoices, and reconciliation records."@en ;
+    acme:hasClassification acmetax:Internal ;
+    dcterms:modified "2025-12-15"^^xsd:date ;
+.
+
+:ProductData
+    a               am4:DataObject ;
+    skos:prefLabel  "Product Data"@en ;
+    skos:definition "Product descriptions, pricing, images, and availability."@en ;
+    acme:hasClassification acmetax:Public ;
+    dcterms:modified "2026-03-10"^^xsd:date ;
+.
+
+:AnalyticsEvent
+    a               am4:DataObject ;
+    skos:prefLabel  "Analytics Event"@en ;
+    skos:definition "Clickstream and behavioral events from web and mobile (pseudonymized)."@en ;
+    acme:hasClassification acmetax:Personal ;
+    acme:processedFor :LegitimateInterest ;
+    dcterms:modified "2026-04-05"^^xsd:date ;
+.
+
+:FraudSignal
+    a               am4:DataObject ;
+    skos:prefLabel  "Fraud Signal"@en ;
+    skos:definition "Risk scores, anomaly indicators, and fraud alert metadata."@en ;
+    acme:hasClassification acmetax:Internal ;
+    dcterms:modified "2026-05-30"^^xsd:date ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Processing Purposes & Legal Bases (GDPR)
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:ContractFulfilment
+    a               acme:ProcessingPurpose ;
+    skos:prefLabel  "Contract Fulfilment"@en ;
+    skos:definition "Processing necessary to fulfil a contract with the data subject."@en ;
+    acme:hasLegalBasis :GDPR6_1_b ;
+.
+
+:LegalObligation
+    a               acme:ProcessingPurpose ;
+    skos:prefLabel  "Legal Obligation"@en ;
+    skos:definition "Processing necessary for compliance with employment and tax law."@en ;
+    acme:hasLegalBasis :GDPR6_1_c ;
+.
+
+:LegitimateInterest
+    a               acme:ProcessingPurpose ;
+    skos:prefLabel  "Legitimate Interest"@en ;
+    skos:definition "Processing for business analytics and service improvement."@en ;
+    acme:hasLegalBasis :GDPR6_1_f ;
+.
+
+:GDPR6_1_b
+    a               acme:LegalBasis ;
+    skos:prefLabel  "GDPR Art. 6(1)(b) — Contract"@en ;
+    skos:definition "Processing is necessary for the performance of a contract."@en ;
+.
+
+:GDPR6_1_c
+    a               acme:LegalBasis ;
+    skos:prefLabel  "GDPR Art. 6(1)(c) — Legal Obligation"@en ;
+    skos:definition "Processing is necessary for compliance with a legal obligation."@en ;
+.
+
+:GDPR6_1_f
+    a               acme:LegalBasis ;
+    skos:prefLabel  "GDPR Art. 6(1)(f) — Legitimate Interest"@en ;
+    skos:definition "Processing is necessary for legitimate interests pursued by the controller."@en ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Data Flows (Application → Application via Data Object)
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:CustomerPortal am4:flowsTo :PaymentGateway .
+:CustomerPortal am4:qualifiedFlow :qr-CustomerPortal-flowsTo-PaymentGateway .
+:qr-CustomerPortal-flowsTo-PaymentGateway a am4:Flow ;
+    arch:source :CustomerPortal ; arch:target :PaymentGateway ;
+    rdf:reifies <<( :CustomerPortal am4:flowsTo :PaymentGateway )>> .
+:CustomerPortal am4:flowsTo :OrderService .
+:CustomerPortal am4:qualifiedFlow :qr-CustomerPortal-flowsTo-OrderService .
+:qr-CustomerPortal-flowsTo-OrderService a am4:Flow ;
+    arch:source :CustomerPortal ; arch:target :OrderService ;
+    rdf:reifies <<( :CustomerPortal am4:flowsTo :OrderService )>> .
+:OrderService   am4:flowsTo :PaymentGateway .
+:OrderService am4:qualifiedFlow :qr-OrderService-flowsTo-PaymentGateway .
+:qr-OrderService-flowsTo-PaymentGateway a am4:Flow ;
+    arch:source :OrderService ; arch:target :PaymentGateway ;
+    rdf:reifies <<( :OrderService am4:flowsTo :PaymentGateway )>> .
+:OrderService   am4:flowsTo :NotificationService .
+:OrderService am4:qualifiedFlow :qr-OrderService-flowsTo-NotificationService .
+:qr-OrderService-flowsTo-NotificationService a am4:Flow ;
+    arch:source :OrderService ; arch:target :NotificationService ;
+    rdf:reifies <<( :OrderService am4:flowsTo :NotificationService )>> .
+:PaymentGateway am4:flowsTo :FraudDetection .
+:PaymentGateway am4:qualifiedFlow :qr-PaymentGateway-flowsTo-FraudDetection .
+:qr-PaymentGateway-flowsTo-FraudDetection a am4:Flow ;
+    arch:source :PaymentGateway ; arch:target :FraudDetection ;
+    rdf:reifies <<( :PaymentGateway am4:flowsTo :FraudDetection )>> .
+:PaymentGateway am4:flowsTo :PaymentLedger .
+:PaymentGateway am4:qualifiedFlow :qr-PaymentGateway-flowsTo-PaymentLedger .
+:qr-PaymentGateway-flowsTo-PaymentLedger a am4:Flow ;
+    arch:source :PaymentGateway ; arch:target :PaymentLedger ;
+    rdf:reifies <<( :PaymentGateway am4:flowsTo :PaymentLedger )>> .
+:PaymentLedger  am4:flowsTo :ERPSystem .
+:PaymentLedger am4:qualifiedFlow :qr-PaymentLedger-flowsTo-ERPSystem .
+:qr-PaymentLedger-flowsTo-ERPSystem a am4:Flow ;
+    arch:source :PaymentLedger ; arch:target :ERPSystem ;
+    rdf:reifies <<( :PaymentLedger am4:flowsTo :ERPSystem )>> .
+:OrderService   am4:flowsTo :DataWarehouse .
+:OrderService am4:qualifiedFlow :qr-OrderService-flowsTo-DataWarehouse .
+:qr-OrderService-flowsTo-DataWarehouse a am4:Flow ;
+    arch:source :OrderService ; arch:target :DataWarehouse ;
+    rdf:reifies <<( :OrderService am4:flowsTo :DataWarehouse )>> .
+:PaymentLedger  am4:flowsTo :DataWarehouse .
+:PaymentLedger am4:qualifiedFlow :qr-PaymentLedger-flowsTo-DataWarehouse .
+:qr-PaymentLedger-flowsTo-DataWarehouse a am4:Flow ;
+    arch:source :PaymentLedger ; arch:target :DataWarehouse ;
+    rdf:reifies <<( :PaymentLedger am4:flowsTo :DataWarehouse )>> .
+:HRISSystem     am4:flowsTo :ERPSystem .
+:HRISSystem am4:qualifiedFlow :qr-HRISSystem-flowsTo-ERPSystem .
+:qr-HRISSystem-flowsTo-ERPSystem a am4:Flow ;
+    arch:source :HRISSystem ; arch:target :ERPSystem ;
+    rdf:reifies <<( :HRISSystem am4:flowsTo :ERPSystem )>> .
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Business Capabilities (Capability Heat Map)
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:PaymentProcessing
+    a               am4:Capability ;
+    skos:prefLabel  "Payment Processing"@en ;
+    skos:definition "Ability to accept, authorize, settle, and reconcile payments across channels."@en ;
+    acme:hasMaturity :PaymentProcessingMaturity ;
+.
+
+:CustomerOnboarding
+    a               am4:Capability ;
+    skos:prefLabel  "Customer Onboarding"@en ;
+    skos:definition "Ability to register, verify, and activate new customers across channels."@en ;
+    acme:hasMaturity :CustomerOnboardingMaturity ;
+.
+
+:OrderFulfilment
+    a               am4:Capability ;
+    skos:prefLabel  "Order Fulfilment"@en ;
+    skos:definition "Ability to receive, process, pick, pack, and deliver customer orders."@en ;
+    acme:hasMaturity :OrderFulfilmentMaturity ;
+.
+
+:FraudManagement
+    a               am4:Capability ;
+    skos:prefLabel  "Fraud Management"@en ;
+    skos:definition "Ability to detect, prevent, and respond to fraudulent transactions in real time."@en ;
+    acme:hasMaturity :FraudManagementMaturity ;
+.
+
+:DataAnalytics
+    a               am4:Capability ;
+    skos:prefLabel  "Data Analytics"@en ;
+    skos:definition "Ability to collect, process, and derive insights from operational and behavioral data."@en ;
+    acme:hasMaturity :DataAnalyticsMaturity ;
+.
+
+:IdentityManagement
+    a               am4:Capability ;
+    skos:prefLabel  "Identity & Access Management"@en ;
+    skos:definition "Ability to authenticate users, manage access rights, and enforce security policies."@en ;
+    acme:hasMaturity :IdentityManagementMaturity ;
+.
+
+:SupplyChainManagement
+    a               am4:Capability ;
+    skos:prefLabel  "Supply Chain Management"@en ;
+    skos:definition "Ability to manage procurement, inventory, warehousing, and logistics."@en ;
+    acme:hasMaturity :SupplyChainMaturity ;
+.
+
+:FinancialManagement
+    a               am4:Capability ;
+    skos:prefLabel  "Financial Management"@en ;
+    skos:definition "Ability to manage accounts, budgeting, reporting, and regulatory compliance."@en ;
+.
+
+:TalentManagement
+    a               am4:Capability ;
+    skos:prefLabel  "Talent Management"@en ;
+    skos:definition "Ability to recruit, develop, retain, and manage employee lifecycle."@en ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Maturity Assessments
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:PaymentProcessingMaturity
+    a               acme:MaturityAssessment ;
+    skos:prefLabel  "Payment Processing — Level 3 (Target: 4)"@en ;
+    skos:definition "Standardized payment flows. Target: data-driven optimization with real-time monitoring."@en ;
+    dcterms:date    "2026-01-15"^^xsd:date ;
+.
+
+:CustomerOnboardingMaturity
+    a               acme:MaturityAssessment ;
+    skos:prefLabel  "Customer Onboarding — Level 2 (Target: 4)"@en ;
+    skos:definition "Basic process in place but inconsistent across channels. Target: automated, data-driven."@en ;
+    dcterms:date    "2026-01-15"^^xsd:date ;
+.
+
+:OrderFulfilmentMaturity
+    a               acme:MaturityAssessment ;
+    skos:prefLabel  "Order Fulfilment — Level 3 (Target: 4)"@en ;
+    skos:definition "Defined process with tracking. Target: predictive logistics and automated exception handling."@en ;
+    dcterms:date    "2026-01-15"^^xsd:date ;
+.
+
+:FraudManagementMaturity
+    a               acme:MaturityAssessment ;
+    skos:prefLabel  "Fraud Management — Level 4 (Target: 5)"@en ;
+    skos:definition "Real-time scoring with ML models. Target: continuous model improvement with feedback loops."@en ;
+    dcterms:date    "2026-01-15"^^xsd:date ;
+.
+
+:DataAnalyticsMaturity
+    a               acme:MaturityAssessment ;
+    skos:prefLabel  "Data Analytics — Level 2 (Target: 4)"@en ;
+    skos:definition "Basic reporting. Target: self-service analytics with governed data products."@en ;
+    dcterms:date    "2026-01-15"^^xsd:date ;
+.
+
+:IdentityManagementMaturity
+    a               acme:MaturityAssessment ;
+    skos:prefLabel  "Identity & Access Management — Level 4 (Target: 4)"@en ;
+    skos:definition "Centralized OIDC with MFA. At target maturity."@en ;
+    dcterms:date    "2026-01-15"^^xsd:date ;
+.
+
+:SupplyChainMaturity
+    a               acme:MaturityAssessment ;
+    skos:prefLabel  "Supply Chain Management — Level 2 (Target: 3)"@en ;
+    skos:definition "Manual procurement with partial ERP integration. Target: end-to-end visibility."@en ;
+    dcterms:date    "2026-01-15"^^xsd:date ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Application → Capability Mappings (realizes)
+##
+## An application component realizes the capabilities it supports; ArchiMate 4.0 does
+## not let it serve one.
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:PaymentGateway   am4:realizes :PaymentProcessing .
+:PaymentGateway am4:qualifiedRealization :qr-PaymentGateway-realizes-PaymentProcessing .
+:qr-PaymentGateway-realizes-PaymentProcessing a am4:Realization ;
+    arch:source :PaymentGateway ; arch:target :PaymentProcessing ;
+    rdf:reifies <<( :PaymentGateway am4:realizes :PaymentProcessing )>> .
+:PaymentLedger    am4:realizes :PaymentProcessing .
+:PaymentLedger am4:qualifiedRealization :qr-PaymentLedger-realizes-PaymentProcessing .
+:qr-PaymentLedger-realizes-PaymentProcessing a am4:Realization ;
+    arch:source :PaymentLedger ; arch:target :PaymentProcessing ;
+    rdf:reifies <<( :PaymentLedger am4:realizes :PaymentProcessing )>> .
+:LegacyPayments   am4:realizes :PaymentProcessing .
+:LegacyPayments am4:qualifiedRealization :qr-LegacyPayments-realizes-PaymentProcessing .
+:qr-LegacyPayments-realizes-PaymentProcessing a am4:Realization ;
+    arch:source :LegacyPayments ; arch:target :PaymentProcessing ;
+    rdf:reifies <<( :LegacyPayments am4:realizes :PaymentProcessing )>> .
+:CustomerPortal   am4:realizes :CustomerOnboarding .
+:CustomerPortal am4:qualifiedRealization :qr-CustomerPortal-realizes-CustomerOnboarding .
+:qr-CustomerPortal-realizes-CustomerOnboarding a am4:Realization ;
+    arch:source :CustomerPortal ; arch:target :CustomerOnboarding ;
+    rdf:reifies <<( :CustomerPortal am4:realizes :CustomerOnboarding )>> .
+:IdentityProvider am4:realizes :CustomerOnboarding .
+:IdentityProvider am4:qualifiedRealization :qr-IdentityProvider-realizes-CustomerOnboarding .
+:qr-IdentityProvider-realizes-CustomerOnboarding a am4:Realization ;
+    arch:source :IdentityProvider ; arch:target :CustomerOnboarding ;
+    rdf:reifies <<( :IdentityProvider am4:realizes :CustomerOnboarding )>> .
+:IdentityProvider am4:realizes :IdentityManagement .
+:IdentityProvider am4:qualifiedRealization :qr-IdentityProvider-realizes-IdentityManagement .
+:qr-IdentityProvider-realizes-IdentityManagement a am4:Realization ;
+    arch:source :IdentityProvider ; arch:target :IdentityManagement ;
+    rdf:reifies <<( :IdentityProvider am4:realizes :IdentityManagement )>> .
+:OrderService     am4:realizes :OrderFulfilment .
+:OrderService am4:qualifiedRealization :qr-OrderService-realizes-OrderFulfilment .
+:qr-OrderService-realizes-OrderFulfilment a am4:Realization ;
+    arch:source :OrderService ; arch:target :OrderFulfilment ;
+    rdf:reifies <<( :OrderService am4:realizes :OrderFulfilment )>> .
+:InventoryService am4:realizes :OrderFulfilment .
+:InventoryService am4:qualifiedRealization :qr-InventoryService-realizes-OrderFulfilment .
+:qr-InventoryService-realizes-OrderFulfilment a am4:Realization ;
+    arch:source :InventoryService ; arch:target :OrderFulfilment ;
+    rdf:reifies <<( :InventoryService am4:realizes :OrderFulfilment )>> .
+:InventoryService am4:realizes :SupplyChainManagement .
+:InventoryService am4:qualifiedRealization :qr-InventoryService-realizes-SupplyChainManagement .
+:qr-InventoryService-realizes-SupplyChainManagement a am4:Realization ;
+    arch:source :InventoryService ; arch:target :SupplyChainManagement ;
+    rdf:reifies <<( :InventoryService am4:realizes :SupplyChainManagement )>> .
+:FraudDetection   am4:realizes :FraudManagement .
+:FraudDetection am4:qualifiedRealization :qr-FraudDetection-realizes-FraudManagement .
+:qr-FraudDetection-realizes-FraudManagement a am4:Realization ;
+    arch:source :FraudDetection ; arch:target :FraudManagement ;
+    rdf:reifies <<( :FraudDetection am4:realizes :FraudManagement )>> .
+:DataWarehouse    am4:realizes :DataAnalytics .
+:DataWarehouse am4:qualifiedRealization :qr-DataWarehouse-realizes-DataAnalytics .
+:qr-DataWarehouse-realizes-DataAnalytics a am4:Realization ;
+    arch:source :DataWarehouse ; arch:target :DataAnalytics ;
+    rdf:reifies <<( :DataWarehouse am4:realizes :DataAnalytics )>> .
+:ERPSystem        am4:realizes :FinancialManagement .
+:ERPSystem am4:qualifiedRealization :qr-ERPSystem-realizes-FinancialManagement .
+:qr-ERPSystem-realizes-FinancialManagement a am4:Realization ;
+    arch:source :ERPSystem ; arch:target :FinancialManagement ;
+    rdf:reifies <<( :ERPSystem am4:realizes :FinancialManagement )>> .
+:ERPSystem        am4:realizes :SupplyChainManagement .
+:ERPSystem am4:qualifiedRealization :qr-ERPSystem-realizes-SupplyChainManagement .
+:qr-ERPSystem-realizes-SupplyChainManagement a am4:Realization ;
+    arch:source :ERPSystem ; arch:target :SupplyChainManagement ;
+    rdf:reifies <<( :ERPSystem am4:realizes :SupplyChainManagement )>> .
+:HRISSystem       am4:realizes :TalentManagement .
+:HRISSystem am4:qualifiedRealization :qr-HRISSystem-realizes-TalentManagement .
+:qr-HRISSystem-realizes-TalentManagement a am4:Realization ;
+    arch:source :HRISSystem ; arch:target :TalentManagement ;
+    rdf:reifies <<( :HRISSystem am4:realizes :TalentManagement )>> .
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Gaps & Strategic Initiatives
+##
+## Typed am4:Assessment — ArchiMate 4.0 removed the Gap element, and a gap statement is
+## the result of analysing the current state, which is what Assessment records.
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:RealTimePaymentGap
+    a               am4:Assessment ;
+    skos:prefLabel  "No real-time payment capability"@en ;
+    skos:definition "Current batch-based legacy system cannot process instant payments. Competitive disadvantage."@en ;
+.
+
+:OnboardingFrictionGap
+    a               am4:Assessment ;
+    skos:prefLabel  "High onboarding friction"@en ;
+    skos:definition "Customer onboarding requires manual steps across multiple channels. 40% drop-off rate."@en ;
+.
+
+:DataSilosGap
+    a               am4:Assessment ;
+    skos:prefLabel  "Data silos across business units"@en ;
+    skos:definition "No unified view of customer or operational data. Analytics limited to per-system reports."@en ;
+.
+
+:PaymentModernization
+    a               am4:WorkPackage ;
+    skos:prefLabel  "Payment Modernization Programme"@en ;
+    skos:definition "Replace legacy COBOL payment batch with real-time Payment Gateway. 18-month programme."@en ;
+    acme:closesGap  :RealTimePaymentGap ;
+    dcterms:date    "2025-07-01"^^xsd:date ;
+.
+
+:OnboardingRevamp
+    a               am4:WorkPackage ;
+    skos:prefLabel  "Customer Onboarding Revamp"@en ;
+    skos:definition "Unified digital onboarding flow with eKYC and progressive profiling."@en ;
+    acme:closesGap  :OnboardingFrictionGap ;
+    dcterms:date    "2026-03-01"^^xsd:date ;
+.
+
+:DataPlatformInit
+    a               am4:WorkPackage ;
+    skos:prefLabel  "Enterprise Data Platform Initiative"@en ;
+    skos:definition "Build a governed data mesh with domain-owned data products and centralized discovery."@en ;
+    acme:closesGap  :DataSilosGap ;
+    dcterms:date    "2026-06-01"^^xsd:date ;
+.
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Architecture Decision — Payment Platform (using arch-decision ontology)
+## ═══════════════════════════════════════════════════════════════════════════════
+
+:PaymentPlatformDecision
+    a               ad:Decision ;
+    skos:prefLabel  "Payment Platform Technology Decision"@en ;
+    skos:definition '''Architecture decision for the Payment Modernization Programme.
+Evaluates three options: SaaS payment processor, build on open-source,
+hybrid approach.'''@en ;
+    ad:hasIssue     :PaymentPlatformIssue ;
+    ad:hasAlternative :OptionSaaS, :OptionBuild, :OptionHybrid ;
+    ad:hasSelectedOption :OptionHybrid ;
+    ad:decisionState ad:Accepted ;
+    dcterms:modified "2026-02-15"^^xsd:date ;
+.
+
+:PaymentPlatformIssue
+    a               ad:Issue ;
+    skos:prefLabel  "Legacy payment system cannot support real-time processing"@en ;
+    skos:definition '''The COBOL-based batch payment system is end-of-life and cannot meet
+market demand for instant payments. A replacement strategy is needed.'''@en ;
+.
+
+:OptionSaaS
+    a               ad:Option ;
+    skos:prefLabel  "Option A: SaaS Payment Processor (Stripe)"@en ;
+    skos:definition "Adopt Stripe as sole payment processor. Fastest time-to-market, highest per-transaction cost."@en ;
+    ad:addsConcept  :PaymentGateway ;
+    ad:removesConcept :LegacyPayments ;
+.
+
+:OptionBuild
+    a               ad:Option ;
+    skos:prefLabel  "Option B: Build In-House"@en ;
+    skos:definition "Build payment processing on open-source stack. Lowest per-transaction cost, highest build investment."@en ;
+    ad:addsConcept  :PaymentGateway ;
+    ad:removesConcept :LegacyPayments ;
+.
+
+:OptionHybrid
+    a               ad:Option ;
+    skos:prefLabel  "Option C: Hybrid (Stripe + Internal Ledger)"@en ;
+    skos:definition "Use Stripe for card processing, build internal ledger for reconciliation. Balanced cost and control."@en ;
+    ad:addsConcept  :PaymentGateway, :PaymentLedger ;
+    ad:removesConcept :LegacyPayments ;
+.

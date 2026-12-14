@@ -1,0 +1,179 @@
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix refa:     <https://meta.linked.archi/ref-arch#> .
+@prefix iso25010: <https://meta.linked.archi/iso25010#> .
+@prefix am:       <https://meta.linked.archi/archimate3/onto#> .
+@prefix :         <https://model.example.com/refarch#> .
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Reference Architecture Example — Microservices with Resilience Patterns
+##
+## Demonstrates: Reference Architecture, Patterns, Tactics, Building Blocks,
+##               Quality Attribute links, Pattern-Tactic interactions
+## Extensions used: refa:ref-arch, iso25010 quality attributes
+## ═══════════════════════════════════════════════════════════════════════════════
+
+
+## ─── Reference Architecture ─────────────────────────────────────────────────
+
+:MicroservicesRefArch a refa:ReferenceArchitecture ;
+    skos:prefLabel "Microservices Reference Architecture"@en ;
+    dcterms:description "Reference architecture example demonstrating microservices with resilience patterns, tactics, and building blocks."@en ;
+    dcterms:creator "Kalin Maldzhanski"^^xsd:string ;
+    skos:definition """Reference architecture for building distributed systems as a
+    collection of independently deployable services communicating via APIs
+    and asynchronous messaging. Addresses scalability, resilience, and
+    team autonomy concerns."""@en ;
+    refa:applicableTactic :CircuitBreakerTactic, :RetryTactic, :BulkheadTactic,
+                          :ServiceDiscoveryTactic, :LoadBalancingTactic .
+
+
+## ─── Architectural Patterns ─────────────────────────────────────────────────
+
+:APIGatewayPattern a refa:IntegrationPattern ;
+    skos:prefLabel "API Gateway"@en ;
+    skos:definition """Single entry point for all client requests. Routes requests to
+    appropriate microservices, handles cross-cutting concerns (auth, rate limiting,
+    logging), and aggregates responses."""@en ;
+    refa:patternContext "Microservices architecture with multiple client types (web, mobile, IoT)."@en ;
+    refa:patternProblemOverview "Clients need a unified API surface without coupling to internal service topology."@en ;
+    refa:patternSolutionOverview "A reverse proxy that routes, transforms, and aggregates API calls."@en ;
+    refa:appliedTactic :LoadBalancingTactic, :RateLimitingTactic ;
+    refa:containsPattern :BackendForFrontendPattern .
+
+:BackendForFrontendPattern a refa:IntegrationPattern ;
+    skos:prefLabel "Backend for Frontend (BFF)"@en ;
+    skos:definition "A specialized API gateway per client type (web BFF, mobile BFF)."@en ;
+    refa:basedOnPattern :APIGatewayPattern ;
+    refa:partOfPattern :APIGatewayPattern .
+
+:CircuitBreakerPattern a refa:IntegrationPattern ;
+    skos:prefLabel "Circuit Breaker"@en ;
+    skos:definition """Prevents cascading failures by wrapping remote calls in a circuit
+    that opens (fails fast) when error rates exceed a threshold, and closes
+    (resumes calls) after a recovery period."""@en ;
+    refa:patternContext "Distributed system with synchronous inter-service calls."@en ;
+    refa:patternProblemOverview "A failing downstream service causes cascading timeouts and resource exhaustion."@en ;
+    refa:patternSolutionOverview "A state machine (closed → open → half-open) that short-circuits failing calls."@en ;
+    refa:realizesTactic :CircuitBreakerTactic ;
+    refa:appliedTactic :RetryTactic .
+
+:BulkheadPattern a refa:IntegrationPattern ;
+    skos:prefLabel "Bulkhead"@en ;
+    skos:definition """Isolates components into pools so that a failure in one pool
+    does not drain resources from others. Named after ship bulkheads that
+    prevent flooding from spreading."""@en ;
+    refa:realizesTactic :BulkheadTactic ;
+    refa:relatedPattern :CircuitBreakerPattern .
+
+:SagaPattern a refa:IntegrationPattern ;
+    skos:prefLabel "Saga"@en ;
+    skos:definition """Manages distributed transactions across microservices using a
+    sequence of local transactions with compensating actions for rollback.
+    Avoids distributed locks and two-phase commit."""@en ;
+    refa:patternContext "Microservices that need transactional consistency across service boundaries."@en ;
+    refa:patternProblemOverview "No distributed ACID transactions in a microservices architecture."@en ;
+    refa:patternSolutionOverview "Choreography or orchestration of local transactions with compensations."@en .
+
+
+## ─── Tactics ────────────────────────────────────────────────────────────────
+
+:CircuitBreakerTactic a refa:Tactic ;
+    skos:prefLabel "Circuit Breaker"@en ;
+    skos:definition "Detect failures and prevent cascading by failing fast when a service is unavailable."@en ;
+    refa:addressedQA iso25010:Availability, iso25010:FaultTolerance ;
+    refa:impactedQA iso25010:TimeBehaviour .
+
+:RetryTactic a refa:Tactic ;
+    skos:prefLabel "Retry with Backoff"@en ;
+    skos:definition "Retry failed requests with exponential backoff and jitter."@en ;
+    refa:addressedQA iso25010:FaultTolerance ;
+    refa:impactedQA iso25010:TimeBehaviour ;
+    refa:appliedWithTactic :CircuitBreakerTactic .
+
+:BulkheadTactic a refa:Tactic ;
+    skos:prefLabel "Bulkhead Isolation"@en ;
+    skos:definition "Isolate resource pools (thread pools, connection pools) per dependency."@en ;
+    refa:addressedQA iso25010:Availability ;
+    refa:impactedQA iso25010:ResourceUtilization ;
+    refa:relatedTactic :CircuitBreakerTactic .
+
+:LoadBalancingTactic a refa:Tactic ;
+    skos:prefLabel "Load Balancing"@en ;
+    skos:definition "Distribute requests across multiple service instances."@en ;
+    refa:addressedQA iso25010:Availability, iso25010:Capacity ;
+    refa:broaderTactic :RedundancyTactic .
+
+:RedundancyTactic a refa:Tactic ;
+    skos:prefLabel "Active Redundancy"@en ;
+    skos:definition "Run multiple instances of a service so that failure of one does not affect availability."@en ;
+    refa:addressedQA iso25010:Availability .
+
+:ServiceDiscoveryTactic a refa:Tactic ;
+    skos:prefLabel "Service Discovery"@en ;
+    skos:definition "Dynamically locate service instances at runtime instead of hardcoding endpoints."@en ;
+    refa:addressedQA iso25010:Modifiability ;
+    refa:appliedWithTactic :LoadBalancingTactic .
+
+:RateLimitingTactic a refa:Tactic ;
+    skos:prefLabel "Rate Limiting"@en ;
+    skos:definition "Throttle incoming requests to prevent overload and protect downstream services from saturation."@en ;
+    refa:addressedQA iso25010:Capacity ;
+    refa:impactedQA iso25010:Availability .
+
+
+## ─── Building Blocks ────────────────────────────────────────────────────────
+
+## Architecture Building Blocks (abstract — what capability is needed)
+
+:APIGatewayABB a refa:ABB ;
+    skos:prefLabel "API Gateway"@en ;
+    skos:definition "Capability: unified API entry point with routing, auth, and rate limiting."@en ;
+    refa:implementsPattern :APIGatewayPattern .
+
+:ServiceMeshABB a refa:ABB ;
+    skos:prefLabel "Service Mesh"@en ;
+    skos:definition "Capability: transparent inter-service communication with observability and resilience."@en ;
+    refa:implementsTactic :CircuitBreakerTactic, :RetryTactic, :LoadBalancingTactic .
+
+:MessageBrokerABB a refa:ABB ;
+    skos:prefLabel "Message Broker"@en ;
+    skos:definition "Capability: asynchronous messaging between services."@en .
+
+## Solution Building Blocks (concrete — what product implements it)
+
+:KongGateway a refa:SBB ;
+    skos:prefLabel "Kong API Gateway"@en ;
+    skos:definition "Open-source API gateway with a rich plugin ecosystem for authentication, rate limiting, and observability."@en ;
+    refa:implementsPattern :APIGatewayPattern .
+
+:IstioMesh a refa:SBB ;
+    skos:prefLabel "Istio Service Mesh"@en ;
+    skos:definition "Kubernetes-native service mesh with Envoy sidecar proxies."@en ;
+    refa:implementsTactic :CircuitBreakerTactic, :RetryTactic, :LoadBalancingTactic .
+
+:KafkaBroker a refa:SBB ;
+    skos:prefLabel "Apache Kafka"@en ;
+    skos:definition "Distributed event streaming platform for high-throughput, fault-tolerant message processing."@en .
+
+
+## ─── Tactic Impact Analysis ─────────────────────────────────────────────────
+## How does applying the Circuit Breaker tactic affect the API Gateway pattern?
+
+:CircuitBreakerImpactOnGateway a refa:ImpactOfTactic ;
+    skos:prefLabel "Circuit Breaker impact on API Gateway"@en ;
+    refa:impactOfTactic :CircuitBreakerTactic ;
+    refa:impactMeasure "medium"^^xsd:string ;
+    refa:implementedAlreadyInElement :KongGateway ;
+    refa:addsNewElement :CircuitBreakerSidecar .
+
+:APIGatewayPattern refa:hasImpactOfTactic :CircuitBreakerImpactOnGateway .
+
+:CircuitBreakerSidecar a am:ApplicationComponent ;
+    skos:prefLabel "Circuit Breaker Sidecar"@en ;
+    skos:definition "Envoy sidecar proxy implementing circuit breaker logic."@en .
+

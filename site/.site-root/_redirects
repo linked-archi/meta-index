@@ -1,0 +1,524 @@
+# ─────────────────────────────────────────────────────────────────
+# Linked.Archi — GitLab Pages Rewrite Rules
+#
+# Netlify-style redirects for dereferenceable namespace URIs.
+# When a browser or RDF tool resolves https://meta.linked.archi/core#
+# it GETs https://meta.linked.archi/core — these rules serve the
+# generated documentation.
+#
+# Syntax:  <from>  <to>  <status>
+#   200 = rewrite (URL stays the same, content served from target)
+#   301 = permanent redirect
+#
+# Reference: https://docs.gitlab.com/user/project/pages/redirects/
+# ─────────────────────────────────────────────────────────────────
+
+# ── LLM Discovery ────────────────────────────────────────────
+
+/llms.txt                       /llms.txt                                  200
+/llms-full.txt                  /llms-full.txt                             200
+
+# ── Core ──────────────────────────────────────────────────────
+
+/core                           /core/index-en.html              200
+/core-vis                       /core-vis/index-en.html          200
+/core-vis-shapes                /core-vis-shapes/index.html      200
+/core-notation                  /core-notation/index.html        200
+/core-shapes                    /core-shapes/index.html          200
+/core-viewpoints                /core-viewpoints/index.html      200
+/core-deliverable-templates     /core-deliverable-templates/index.html     200
+/core-questions                 /core-questions/index.html                 200
+
+# Version IRIs
+/core-vis-shapes/0.1.0          /core-vis-shapes/index.html      301
+/core-vis-shapes/0.2.0          /core-vis-shapes/index.html      301
+/core-vis-shapes/0.3.0          /core-vis-shapes/index.html      301
+/core-vis-shapes/0.4.0          /core-vis-shapes/index.html      301
+/core-vis-shapes/0.5.0          /core-vis-shapes/index.html      301
+/core-vis-shapes/0.6.0          /core-vis-shapes/index.html      301
+/core-vis-shapes/0.6.1          /core-vis-shapes/index.html      301
+/core-vis-shapes/0.7.0          /core-vis-shapes/index.html      301
+/core-vis-shapes/0.8.0          /core-vis-shapes/index.html      301
+/core-notation/0.1.0            /core-notation/index.html        301
+
+# ── ArchiMate (version-neutral) ──────────────────────────────
+#
+# The single arch:Framework IRI for ArchiMate the language. Deliberately
+# not under /archimate3 or /archimate4 — both releases point at it.
+
+/archimate/framework            /archimate/framework/index-en.html          200
+
+# Version IRIs
+/archimate/framework/0.1.0      /archimate/framework/index-en.html          301
+
+# ── ArchiMate 3.2 ────────────────────────────────────────────
+
+/archimate3                      /archimate3/metamodel/index.html                200
+/archimate3/onto                 /archimate3/onto/index-en.html              200
+/archimate3/tax                  /archimate3/tax/index.html                  200
+/archimate3/shapes               /archimate3/shapes/index.html               200
+/archimate3/relationship-tables  /archimate3/relationship-tables/index.html 200
+/archimate3/element-shapes       /archimate3/element-shapes/index.html       200
+/archimate3/principle-shapes     /archimate3/principle-shapes/index.html     200
+/archimate3/viewpoint-shapes     /archimate3/viewpoint-shapes/index.html     200
+/archimate3/viewpoints           /archimate3/viewpoints/index.html           200
+/archimate3/metamodel            /archimate3/metamodel/index.html            200
+/archimate3/derivation           /archimate3/derivation/index.html           200
+/archimate3/deliverable-templates /archimate3/deliverable-templates/index.html    200
+/archimate3/questions            /archimate3/questions/index.html            200
+/archimate3/reference-data       /archimate3/reference-data/index.html       200
+/archimate3/reference-models     /archimate3/reference-models/index.html     200
+/archimate3/presentation-contexts /archimate3/presentation-contexts/index.html    200
+/archimate3/notation             /archimate3/notation/index.html            200
+
+# ── BPMN 2.0.2 ───────────────────────────────────────────────
+
+/bpmn                           /bpmn/metamodel/index.html                     200
+/bpmn/onto                      /bpmn/onto/index-en.html                   200
+/bpmn/infra                     /bpmn/infra/index-en.html                  200
+/bpmn/di                        /bpmn/di/index-en.html                     200
+/bpmn/di-core                   /bpmn/di-core/index-en.html                200
+/bpmn/dc                        /bpmn/dc/index-en.html                     200
+/bpmn/suite                     /bpmn/suite/index-en.html                  200
+/bpmn/suite-shapes              /bpmn/suite-shapes/index-en.html           200
+/bpmn/tax                       /bpmn/tax/index.html                       200
+/bpmn/notation                  /bpmn/notation/index.html                  200
+/bpmn/viewpoints                /bpmn/viewpoints/index.html                200
+/bpmn/metamodel                 /bpmn/metamodel/index.html                 200
+/bpmn/deliverable-templates     /bpmn/deliverable-templates/index.html     200
+# SHACL shapes — one document per ontology module
+/bpmn/onto-shapes               /bpmn/onto-shapes/index.html               200
+/bpmn/infra-shapes              /bpmn/infra-shapes/index.html              200
+/bpmn/di-shapes                 /bpmn/di-shapes/index.html                 200
+/bpmn/di-core-shapes            /bpmn/di-core-shapes/index.html            200
+/bpmn/dc-shapes                 /bpmn/dc-shapes/index.html                 200
+
+# ── BPMN Lite ─────────────────────────────────────────────────
+
+/bpmn-lite                      /bpmn-lite/metamodel/index.html            200
+/bpmn-lite/onto                 /bpmn-lite/onto/index-en.html              200
+/bpmn-lite/metamodel            /bpmn-lite/metamodel/index.html            200
+/bpmn-lite/shapes               /bpmn-lite/shapes/index.html               200
+
+# Version IRIs
+/bpmn-lite/onto/0.1.0           /bpmn-lite/onto/index-en.html              301
+/bpmn-lite/metamodel/0.1.0      /bpmn-lite/metamodel/index.html            301
+/bpmn-lite/shapes/0.1.0         /bpmn-lite/shapes/index.html               301
+
+# ── C4 / Structurizr ─────────────────────────────────────────
+
+/c4                             /c4/metamodel/index.html                       200
+/c4/onto                        /c4/onto/index-en.html                     200
+/c4/shapes                      /c4/shapes/index.html                      200
+/c4/tax                         /c4/tax/index.html                         200
+/c4/viewpoints                  /c4/viewpoints/index.html                  200
+/c4/metamodel                   /c4/metamodel/index.html                   200
+/c4/deliverable-templates       /c4/deliverable-templates/index.html       200
+/c4/reference-data              /c4/reference-data/index.html              200
+/c4/presentation-contexts       /c4/presentation-contexts/index.html       200
+/c4/notation                    /c4/notation/index.html                    200
+/c4/structurizr                 /c4/structurizr/index-en.html              200
+/c4/structurizr-shapes          /c4/structurizr-shapes/index.html          200
+
+# ── Backstage ────────────────────────────────────────────────
+
+/backstage                      /backstage/metamodel/index.html                200
+/backstage/onto                 /backstage/onto/index-en.html              200
+/backstage/shapes               /backstage/shapes/index.html               200
+/backstage/tax                  /backstage/tax/index.html                  200
+/backstage/notation             /backstage/notation/index.html             200
+/backstage/viewpoints           /backstage/viewpoints/index.html           200
+/backstage/metamodel            /backstage/metamodel/index.html            200
+/backstage/deliverable-templates /backstage/deliverable-templates/index.html    200
+/backstage/reference-data       /backstage/reference-data/index.html       200
+/backstage/presentation-contexts /backstage/presentation-contexts/index.html    200
+
+# ── LeanIX ───────────────────────────────────────────────────
+
+/leanix                         /leanix/metamodel/index.html                   200
+/leanix/onto                    /leanix/onto/index-en.html                 200
+/leanix/tax                     /leanix/tax/index.html                     200
+/leanix/notation                /leanix/notation/index.html                200
+/leanix/shapes                  /leanix/shapes/index.html                  200
+/leanix/viewpoints              /leanix/viewpoints/index.html              200
+/leanix/metamodel               /leanix/metamodel/index.html               200
+/leanix/deliverable-templates   /leanix/deliverable-templates/index.html    200
+/leanix/v3/metamodel            /leanix/v3/metamodel/index.html            200
+/leanix/v3/tax                  /leanix/v3/tax/index.html                  200
+/leanix/v3/notation             /leanix/v3/notation/index.html             200
+
+# ── BMC ──────────────────────────────────────────────────────
+
+/bmc                            /bmc/metamodel/index.html                      200
+/bmc/onto                       /bmc/onto/index.html                       200
+/bmc/metamodel                  /bmc/metamodel/index.html                  200
+
+# ── TOGAF ────────────────────────────────────────────────────
+
+/togaf/onto                     /togaf/onto/index-en.html                  200
+/togaf/tax                      /togaf/tax/index.html                      200
+/togaf/viewpoints               /togaf/viewpoints/index.html               200
+/togaf/metamodel                /togaf/metamodel/index.html                200
+/togaf/shapes                   /togaf/shapes/index.html                   200
+/togaf/deliverable-templates    /togaf/deliverable-templates/index.html    200
+
+# TOGAF 9.2 — separate published namespace from TOGAF 10
+/togaf9/onto                    /togaf9/onto/index-en.html                 200
+/togaf9/tax                     /togaf9/tax/index.html                     200
+
+# ── ADMIT ─────────────────────────────────────────────────────
+
+/admit/onto                     /admit/onto/index-en.html                  200
+/admit/metamodel                /admit/metamodel/index.html                200
+/admit/tax                      /admit/tax/index.html                      200
+
+# ── Zachman ──────────────────────────────────────────────────
+
+/zachman                        /zachman/metamodel/index.html              200
+/zachman/onto                   /zachman/onto/index-en.html                200
+/zachman/tax                    /zachman/tax/index.html                    200
+/zachman/metamodel              /zachman/metamodel/index.html              200
+/zachman/shapes                 /zachman/shapes/index.html                 200
+/zachman/viewpoints             /zachman/viewpoints/index.html             200
+/zachman/deliverable-templates  /zachman/deliverable-templates/index.html    200
+
+# ── TIME Framework ───────────────────────────────────────────
+
+/time-framework/onto            /time-framework/onto/index-en.html         200
+/time-framework/metamodel       /time-framework/metamodel/index.html       200
+/time-framework/tax             /time-framework/tax/index.html             200
+/time-framework/shapes          /time-framework/shapes/index.html          200
+
+# ── Platform Design ──────────────────────────────────────────
+
+/platform-design                /platform-design/index.html                200
+
+# ── EA on a Page ─────────────────────────────────────────────
+
+/eaonapage/onto                 /eaonapage/onto/index-en.html              200
+/eaonapage/metamodel            /eaonapage/metamodel/index.html            200
+/eaonapage/tax                  /eaonapage/tax/index.html                  200
+/eaonapage/shapes               /eaonapage/shapes/index.html               200
+/eaonapage/viewpoints           /eaonapage/viewpoints/index.html           200
+/eaonapage/deliverable-templates /eaonapage/deliverable-templates/index.html    200
+
+# ── EDGY ─────────────────────────────────────────────────────
+
+/edgy/onto                      /edgy/onto/index-en.html                   200
+/edgy/notation                  /edgy/notation/index.html                  200
+/edgy/notation-v1               /edgy/notation-v1/index.html               200
+/edgy/metamodel                 /edgy/metamodel/index.html                 200
+/edgy/tax                       /edgy/tax/index.html                       200
+/edgy/shapes                    /edgy/shapes/index.html                    200
+/edgy/viewpoints                /edgy/viewpoints/index.html                200
+/edgy/reference-data            /edgy/reference-data/index.html            200
+/edgy/deliverable-templates     /edgy/deliverable-templates/index.html     200
+/edgy/presentation-contexts     /edgy/presentation-contexts/index.html     200
+
+# ── Basic ────────────────────────────────────────────────────
+#
+# /basic is the WIDOCO ontology page itself (index-en.html), like /core.
+# Every other basic asset is a docgen page (index.html).
+
+/basic                          /basic/index-en.html                       200
+/basic/metamodel                /basic/metamodel/index.html                200
+/basic/tax                      /basic/tax/index.html                      200
+/basic/notation                 /basic/notation/index.html                 200
+/basic/notation-bubble          /basic/notation-bubble/index.html          200
+/basic/presentation-contexts    /basic/presentation-contexts/index.html    200
+
+# ── ATAM ─────────────────────────────────────────────────────
+
+/atam/onto                      /atam/onto/index-en.html                   200
+/atam/metamodel                 /atam/metamodel/index.html                 200
+/atam/tax                       /atam/tax/index.html                       200
+/atam/shapes                    /atam/shapes/index.html                    200
+
+# ── DoDAF 2.02 ───────────────────────────────────────────────
+
+/dodaf/onto                     /dodaf/onto/index-en.html                  200
+/dodaf/metamodel                /dodaf/metamodel/index.html                200
+/dodaf/shapes                   /dodaf/shapes/index.html                   200
+
+# ── UAF 1.2 ──────────────────────────────────────────────────
+
+/uaf/onto                       /uaf/onto/index-en.html                    200
+/uaf/metamodel                  /uaf/metamodel/index.html                  200
+/uaf/tax                        /uaf/tax/index.html                        200
+/uaf/viewpoints                 /uaf/viewpoints/index.html                 200
+/uaf/shapes                     /uaf/shapes/index.html                     200
+
+# ── UML 2.5.1 ────────────────────────────────────────────────
+
+/uml/onto                       /uml/onto/index-en.html                    200
+/uml/metamodel                  /uml/metamodel/index.html                  200
+/uml/tax                        /uml/tax/index.html                        200
+/uml/viewpoints                 /uml/viewpoints/index.html                 200
+/uml/shapes                     /uml/shapes/index.html                     200
+/uml/publication-shapes         /uml/publication-shapes/index.html         200
+
+# Version IRIs
+/uml/onto/0.3.0                 /uml/onto/index-en.html                    301
+/uml/onto/0.4.0                 /uml/onto/index-en.html                    301
+/uml/shapes/0.3.0               /uml/shapes/index.html                     301
+/uml/publication-shapes/0.1.0   /uml/publication-shapes/index.html         301
+
+# ── Technology Radar ─────────────────────────────────────────
+
+/tech-radar/onto                /tech-radar/onto/index-en.html             200
+/tech-radar/metamodel           /tech-radar/metamodel/index.html           200
+/tech-radar/tax                 /tech-radar/tax/index.html                 200
+/tech-radar/shapes              /tech-radar/shapes/index.html              200
+
+# ── Examples ─────────────────────────────────────────────────
+#
+# Only the extensionless asset paths need a rule. The worked-model namespaces
+# (/examples/meridian/, /examples/nordfreight/, /examples/atlas-bank/,
+# /examples/payflow/, /examples/cloudplatform/model/) end in a slash and are
+# served as directory indexes, so they resolve without one.
+#
+# Note the differing targets: WIDOCO emits index-en.html for OWL ontologies,
+# while metamodel manifests and model pages get index.html.
+
+/examples/cloudplatform/onto      /examples/cloudplatform/onto/index-en.html   200
+/examples/cloudplatform/metamodel /examples/cloudplatform/metamodel/index.html 200
+/examples/cloudplatform/notation  /examples/cloudplatform/notation/index.html  200
+/examples/cloudplatform/notation-board /examples/cloudplatform/notation-board/index.html 200
+/examples/cloudplatform/presentation-contexts /examples/cloudplatform/presentation-contexts/index.html 200
+
+# The basic example became the Basic asset set: its ontology moved from
+# examples/basic/ to modelingLanguages/basic/ and publishes at /basic/ontology.ttl.
+/examples/basic/basic-onto.ttl    /basic/ontology.ttl                          301
+
+# ── Extensions ───────────────────────────────────────────────
+
+/arch-decision                  /arch-decision/index-en.html               200
+/arch-decision-shapes           /arch-decision-shapes/index.html           200
+/arch-decision/metamodel        /arch-decision/metamodel/index.html        200
+/arch-decision/tax              /arch-decision/tax/index.html              200
+/arch-processes                 /arch-processes/index-en.html              200
+/arch-processes-shapes          /arch-processes-shapes/index.html          200
+/arch-processes/metamodel       /arch-processes/metamodel/index.html       200
+/arch-processes/tax             /arch-processes/tax/index.html             200
+/ref-arch                       /ref-arch/index-en.html                    200
+/ref-arch/metamodel             /ref-arch/metamodel/index.html             200
+/ref-arch/tax                   /ref-arch/tax/index.html                   200
+/tactics                        /tactics/index-en.html                     200
+/tactics/tax                    /tactics/tax/index.html                    200
+/quality-attributes             /quality-attributes/index-en.html          200
+/cloud-services/onto            /cloud-services/onto/index-en.html         200
+/cloud-services/tax             /cloud-services/tax/index.html             200
+
+# ── Version IRIs ─────────────────────────────────────────────
+# owl:versionIRI and owl:priorVersion paths redirect to the
+# current ontology documentation page.
+
+# Core
+/core/0.3.1                     /core/index-en.html                        301
+/core/0.5.0                     /core/index-en.html                        301
+/core/0.6.0                     /core/index-en.html                        301
+
+# ArchiMate — version IRIs serve actual versioned content (TTL deployed by copy-ttl-sources)
+# Old versions without generated HTML docs serve the Turtle file directly.
+/archimate3/3.0                /archimate3/onto/3.0/ontology.ttl         200
+/archimate3/3.1                /archimate3/onto/3.1/ontology.ttl         200
+/archimate3/3.2                /archimate3/onto/index-en.html              301
+/archimate3/onto/3.0           /archimate3/onto/3.0/ontology.ttl         200
+/archimate3/onto/3.1           /archimate3/onto/3.1/ontology.ttl         200
+/archimate3/onto/3.2           /archimate3/onto/index-en.html              301
+/archimate3/metamodel/3.2      /archimate3/metamodel/index.html            301
+/archimate3/shapes/3.0         /archimate3/shapes/index.html            301
+/archimate3/shapes/3.2         /archimate3/shapes/index.html               301
+/archimate3/element-shapes/3.2 /archimate3/element-shapes/index.html       301
+/archimate3/principle-shapes/0.1.0 /archimate3/principle-shapes/index.html    301
+/archimate3/viewpoint-shapes/3.2 /archimate3/viewpoint-shapes/index.html    301
+/archimate3/viewpoints/3.2     /archimate3/viewpoints/index.html           301
+/archimate3/tax/3.0            /archimate3/tax/3.0/ontology.ttl          200
+/archimate3/tax/3.1            /archimate3/tax/3.1/ontology.ttl          200
+/archimate3/tax/3.2            /archimate3/tax/index.html                  301
+/archimate3/derivation/3.2     /archimate3/derivation/index.html           301
+/archimate3/relationship-tables/3.2 /archimate3/relationship-tables/index.html 301
+
+# BPMN
+/bpmn/metamodel/0.1.0           /bpmn/metamodel/index.html                 301
+/bpmn/viewpoints/0.1.0          /bpmn/viewpoints/index.html                301
+
+# C4
+/c4/onto/0.2.0                  /c4/onto/index-en.html                     301
+/c4/onto/0.3.0                  /c4/onto/index-en.html                     301
+/c4/metamodel/0.1.0             /c4/metamodel/index.html                   301
+/c4/shapes/0.2.0                /c4/shapes/index.html                      301
+/c4/viewpoints/0.1.0            /c4/viewpoints/index.html                  301
+/c4/structurizr/0.1.0           /c4/structurizr/index-en.html              301
+/c4/structurizr-shapes/0.1.0    /c4/structurizr-shapes/index.html          301
+
+# Structurizr convenience aliases. Structurizr is part of the C4 suite, so its
+# canonical namespaces are c4/structurizr# and c4/structurizr-shapes#. These 301s
+# exist only because /structurizr/... is an easy path to guess wrong; they are not
+# namespace IRIs and must not be used as such.
+/structurizr                    /c4/structurizr/index-en.html              301
+/structurizr/onto               /c4/structurizr/index-en.html              301
+/structurizr/shapes             /c4/structurizr-shapes/index.html          301
+
+# Backstage
+/backstage/onto/0.2.0           /backstage/onto/index-en.html              301
+/backstage/onto/0.3.0           /backstage/onto/index-en.html              301
+/backstage/onto/0.4.0           /backstage/onto/index-en.html              301
+/backstage/onto/0.5.0           /backstage/onto/index-en.html              301
+/backstage/onto/0.6.0           /backstage/onto/index-en.html              301
+/backstage/metamodel/0.1.0      /backstage/metamodel/index.html            301
+/backstage/metamodel/0.2.0      /backstage/metamodel/index.html            301
+/backstage/shapes/0.1.0         /backstage/shapes/index.html               301
+/backstage/shapes/0.2.0         /backstage/shapes/index.html               301
+/backstage/notation/0.1.0       /backstage/notation/index.html             301
+/backstage/notation/0.2.0       /backstage/notation/index.html             301
+/backstage/viewpoints/0.1.0     /backstage/viewpoints/index.html           301
+
+# LeanIX
+/leanix/onto/v4                 /leanix/onto/index-en.html                 301
+/leanix/v3                      /leanix/v3/metamodel/index.html            301
+/leanix/v3/onto                 /leanix/v3/onto/index-en.html              200
+/leanix/v3/onto/3.0.0           /leanix/v3/onto/index-en.html              301
+/leanix/v3-onto/3.0           /leanix/v3/onto/index-en.html              301
+/leanix/v3/metamodel/0.1.0      /leanix/v3/metamodel/index.html            301
+/leanix/metamodel/0.1.0         /leanix/metamodel/index.html               301
+/leanix/shapes/0.2.0            /leanix/shapes/index.html                  301
+/leanix/viewpoints/0.1.0        /leanix/viewpoints/index.html              301
+
+# BMC
+/bmc/onto/0.2.0                 /bmc/onto/index.html                       301
+/bmc/metamodel/0.1.0            /bmc/metamodel/index.html                  301
+
+# UML
+/uml/onto/0.1.0                 /uml/onto/index-en.html                    301
+/uml/onto/0.2.0                 /uml/onto/index-en.html                    301
+/uml/shapes/0.1.0               /uml/shapes/index.html                     301
+/uml/shapes/0.2.0               /uml/shapes/index.html                     301
+# The reference-data namespace was retired in 0.2.0: its nine enumerations became
+# named individuals in uml/onto and are grouped under uml/tax (UML-DD-12).
+/uml/reference-data             /uml/onto/index-en.html                    301
+/uml/reference-data/0.2.0       /uml/onto/index-en.html                    301
+
+# TOGAF
+/togaf/10.0                     /togaf/onto/index-en.html                  301
+/togaf/metamodel/10.0           /togaf/metamodel/index.html                301
+/togaf/viewpoints/10.0          /togaf/viewpoints/index.html               301
+/togaf/viewpoints/9.2.0         /togaf/viewpoints/index.html               301
+
+# Core modules
+/core-shapes/0.1.0              /core-shapes/index.html                    301
+/core-viewpoints/0.1.0          /core-viewpoints/index.html                301
+/core-deliverable-templates/0.1.0 /core-deliverable-templates/index.html    301
+
+# Extensions
+/arch-decision/0.0.5            /arch-decision/index-en.html               301
+/arch-decision/0.0.6            /arch-decision/index-en.html               301
+/arch-decision/0.0.7            /arch-decision/index-en.html               301
+/arch-decision/metamodel/0.1.0  /arch-decision/metamodel/index.html        301
+# The relationship types moved into the ontology (0.0.8): its own page serves the retired namespace.
+/arch-decision/relationships    /arch-decision/index-en.html               301
+/arch-decision/relationships/0.1.0 /arch-decision/index-en.html            301
+/arch-decision/0.0.8            /arch-decision/index-en.html               301
+/arch-decision/0.0.9            /arch-decision/index-en.html               301
+/arch-decision/0.0.10           /arch-decision/index-en.html               301
+/arch-decision-shapes/0.1.0     /arch-decision-shapes/index.html           301
+/arch-decision-shapes/0.2.0     /arch-decision-shapes/index.html           301
+/arch-processes/0.0.5           /arch-processes/index-en.html              301
+/arch-processes/0.1.0           /arch-processes/index-en.html              301
+/arch-processes/0.2.0           /arch-processes/index-en.html              301
+/arch-processes/metamodel/0.1.0 /arch-processes/metamodel/index.html       301
+# The relationship types moved into the ontology (0.3.0): its own page serves the retired namespace.
+/arch-processes/relationships   /arch-processes/index-en.html              301
+/arch-processes/relationships/0.1.0 /arch-processes/index-en.html          301
+/arch-processes/0.3.0           /arch-processes/index-en.html              301
+/arch-processes/0.4.0           /arch-processes/index-en.html              301
+/arch-processes-shapes/0.1.0    /arch-processes-shapes/index.html          301
+/ref-arch/0.0.5                 /ref-arch/index-en.html                    301
+/ref-arch/metamodel/0.1.0       /ref-arch/metamodel/index.html             301
+/tactics/0.1.0                  /tactics/index-en.html                     301
+/quality-attributes/0.1.0       /quality-attributes/index-en.html          301
+/cloud-services/onto/0.1.0      /cloud-services/onto/index-en.html         301
+
+# ADMIT
+/admit/onto/0.1.0               /admit/onto/index-en.html                  301
+/admit/metamodel/0.1.0          /admit/metamodel/index.html                301
+/admit/tax/0.1.0                /admit/tax/index.html                      301
+
+# Zachman
+/zachman/0.1.0                  /zachman/metamodel/index.html              301
+/zachman/0.2.0                  /zachman/metamodel/index.html              301
+/zachman/0.3.0                  /zachman/metamodel/index.html              301
+/zachman/0.4.0                  /zachman/metamodel/index.html              301
+/zachman/metamodel/0.1.0        /zachman/metamodel/index.html              301
+/zachman/metamodel/0.2.0        /zachman/metamodel/index.html              301
+/zachman/shapes/0.1.0           /zachman/shapes/index.html                 301
+/zachman/deliverable-templates/0.1.0  /zachman/deliverable-templates/index.html    301
+/zachman/deliverable-templates/0.2.0  /zachman/deliverable-templates/index.html    301
+
+# TIME
+/time-framework/onto/0.1.1      /time-framework/onto/index-en.html         301
+/time-framework/metamodel/0.1.0 /time-framework/metamodel/index.html       301
+/time-framework/tax/0.1.1       /time-framework/tax/index.html             301
+/time-framework/shapes/0.1.0    /time-framework/shapes/index.html          301
+
+# Platform Design
+/platform-design/0.1.0          /platform-design/index.html                301
+/platform-design/0.2.0          /platform-design/index.html                301
+
+# EA on a Page
+/eaonapage/onto/0.1.0           /eaonapage/onto/index-en.html              301
+/eaonapage/metamodel/0.1.0      /eaonapage/metamodel/index.html            301
+/eaonapage/tax/0.1.0            /eaonapage/tax/index.html                  301
+
+# EDGY
+/edgy/onto/23                   /edgy/onto/index-en.html                   301
+/edgy/metamodel/23              /edgy/metamodel/index.html                 301
+/edgy/tax/23                    /edgy/tax/index.html                       301
+/edgy/notation/23               /edgy/notation/index.html                  301
+/edgy/notation-v1/23            /edgy/notation-v1/index.html               301
+
+# Basic
+/basic/0.1.0                    /basic/index-en.html                       301
+/basic/metamodel/0.1.0          /basic/metamodel/index.html                301
+/basic/notation/0.1.0           /basic/notation/index.html                 301
+/basic/notation-bubble/0.1.0    /basic/notation-bubble/index.html          301
+
+# ATAM
+/atam/onto/0.1.0                /atam/onto/index-en.html                   301
+/atam/metamodel/0.1.0           /atam/metamodel/index.html                 301
+# The relationship types moved into the ontology (0.2.0): its own page serves the retired namespace.
+/atam/relationships             /atam/onto/index-en.html                   301
+/atam/relationships/0.1.0       /atam/onto/index-en.html                   301
+/atam/onto/0.2.0                /atam/onto/index-en.html                   301
+
+# ── ArchiMate 4.0 ────────────────────────────────────────────
+
+/archimate4                     /archimate4/metamodel/index.html           200
+/archimate4/onto                /archimate4/onto/index-en.html             200
+/archimate4/tax                 /archimate4/tax/index.html                 200
+/archimate4/shapes              /archimate4/shapes/index.html              200
+/archimate4/relationship-tables /archimate4/relationship-tables/index.html 200
+/archimate4/element-shapes      /archimate4/element-shapes/index.html      200
+/archimate4/principle-shapes    /archimate4/principle-shapes/index.html    200
+/archimate4/viewpoint-shapes    /archimate4/viewpoint-shapes/index.html    200
+/archimate4/viewpoints          /archimate4/viewpoints/index.html          200
+/archimate4/metamodel           /archimate4/metamodel/index.html           200
+/archimate4/derivation          /archimate4/derivation/index.html          200
+/archimate4/deliverable-templates /archimate4/deliverable-templates/index.html    200
+/archimate4/questions           /archimate4/questions/index.html           200
+/archimate4/reference-data      /archimate4/reference-data/index.html      200
+/archimate4/reference-models    /archimate4/reference-models/index.html    200
+/archimate4/presentation-contexts /archimate4/presentation-contexts/index.html    200
+/archimate4/notation            /archimate4/notation/index.html            200
+/archimate4/onto/4.0            /archimate4/onto/index-en.html             301
+/archimate4/relationship-tables/4.0 /archimate4/relationship-tables/index.html 301
+
+# ── Standards Alignment ──────────────────────────────────────
+
+/iso42010                       /iso42010/index-en.html                    200
+/iso42020                       /iso42020/index-en.html                    200
+/iso12207                       /iso12207/index-en.html                    200
+/iso15288                       /iso15288/index-en.html                    200
+/iso25010                       /iso25010/index-en.html                    200
+/iso25011                       /iso25011/index-en.html                    200
+/iso25012                       /iso25012/index-en.html                    200

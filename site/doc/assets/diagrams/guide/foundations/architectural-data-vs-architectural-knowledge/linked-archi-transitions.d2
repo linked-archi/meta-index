@@ -1,0 +1,36 @@
+# title: Linked.Archi DIKW Transitions — Raw Data to Wisdom
+# desc: Flow diagram showing how Linked.Archi's semantic assets drive each DIKW transition: raw data (ArchiMate XML, Backstage YAML, Excel, ADR files) becomes information through SKOS taxonomies and OWL typing, then knowledge through OWL classification (open-world) and SPARQL+SHACL consequence (closed-world), and finally wisdom through architecture decisions and governance SHACL.
+direction: right
+
+data_state: "Raw Data" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}
+  RD1: ArchiMate XML export {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  RD2: "Backstage catalog-info.yaml" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  RD3: Excel inventory {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  RD4: ADR markdown files {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+info_state: "Information" {
+  style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 14; bold: true}
+  IF1: "Typed elements\nam:ApplicationComponent" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  IF2: "Classified concepts\nskos:broader/narrower" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  IF3: "Named relationships\nam:realizes, am:serves" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+know_state: "Knowledge" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}
+  KN1: "OWL classification (open-world)\nsubsumption, type inference,\nTIME quadrant via equivalentClass" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 11}
+  KN2: "SPARQL traversal (closed-world)\nproperty paths across layers,\nchain-following via am:realizes+" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 11}
+  KN3: "SHACL + negation (closed-world)\nsingle-point-of-failure detection,\ngovernance constraint violations" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 11}
+}
+
+wisdom_state: "Wisdom" {
+  style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 8; font-size: 14; bold: true}
+  WS1: "Encoded principles\nSHACL governance shapes" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  WS2: "Decision patterns\nad:Decision with rationale" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  WS3: "Reusable tactics\nref-arch patterns" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+data_state -> info_state: "SKOS taxonomies\n+ OWL type declarations" {style.stroke: "#1565c0"; style.font-size: 11}
+info_state -> know_state: "OWL classification\n+ SPARQL/SHACL consequence" {style.stroke: "#f9a825"; style.font-size: 11}
+know_state -> wisdom_state: "ad: decisions\n+ governance SHACL" {style.stroke: "#00897b"; style.font-size: 11}

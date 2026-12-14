@@ -1,0 +1,90 @@
+# title: Core Ontology Import Architecture
+# desc: Diagram showing how arch:core (aligned with ISO 42010) serves as the shared foundation imported by all modelling languages, extensions, and frameworks — enabling cross-domain queries and shared validation.
+
+grid-rows: 4
+grid-columns: 1
+grid-gap: 8
+
+core: "arch:core — Element · Relationship · View · Viewpoint — ISO 42010 aligned" {
+  style: {
+    fill: "#e0f2f1"
+    stroke: "#00897b"
+    border-radius: 8
+    font-size: 16
+    bold: true
+  }
+}
+
+languages: "Modelling Languages (all import arch:core)" {
+  style: {
+    fill: "#e3f2fd"
+    stroke: "#1565c0"
+    border-radius: 8
+    font-size: 15
+    bold: true
+  }
+
+  grid-rows: 1
+  grid-columns: 10
+  grid-gap: 4
+
+  AM32: "ArchiMate\n3.2" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  AM40: "ArchiMate\n4.0" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  C4: "C4" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  BPMN: "BPMN" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  UML: "UML" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  EDGY: "EDGY" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  BS: "Backstage" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  LX: "LeanIX" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  BMC: "BMC" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  BL: "BPMN-Lite" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+extensions: "Extensions (all import arch:core)" {
+  style: {
+    fill: "#fff8e1"
+    stroke: "#f9a825"
+    border-radius: 8
+    font-size: 15
+    bold: true
+  }
+
+  grid-rows: 1
+  grid-columns: 9
+  grid-gap: 4
+
+  AD: "Decisions" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  QA: "Quality\nAttrs" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  TA: "Tactics" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  RA: "Ref Arch" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  PR: "Processes" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  FA: "Financial" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  AI: "AI Gov" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  ML: "ML Systems" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  EA: "EA-as-a-\nService" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+frameworks: "Frameworks (all import arch:core)" {
+  style: {
+    fill: "#ede7f6"
+    stroke: "#5e35b1"
+    border-radius: 8
+    font-size: 15
+    bold: true
+  }
+
+  grid-rows: 1
+  grid-columns: 10
+  grid-gap: 4
+
+  TOGAF: "TOGAF" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  DODAF: "DoDAF" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  UAF: "UAF" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  TIME: "TIME" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  ATAM: "ATAM" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  ZACH: "Zachman" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  EOAP: "EA on a\nPage" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  ADMIT: "ADMIT" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  PD: "Platform\nDesign" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  FP: "4+1" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}

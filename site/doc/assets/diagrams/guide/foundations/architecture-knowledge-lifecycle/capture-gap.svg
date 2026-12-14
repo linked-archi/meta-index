@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?><svg role="img" aria-label="The Capture Gap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 792 119"><svg class="d2-3178627987 d2-svg" width="792" height="119" viewBox="-9 -9 792 119"><rect x="-9.000000" y="-9.000000" width="792.000000" height="119.000000" rx="0.000000" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><title>The Capture Gap</title><desc>How architectural knowledge is progressively lost between emergence and structured capture — from 100% that occurs in conversations and decisions to roughly 5% materialised as linked, typed, queryable knowledge.</desc><style type="text/css"><![CDATA[
+.d2-3178627987 .text-bold {
+	font-family: "d2-3178627987-font-bold";
+}
+@font-face {
+	font-family: d2-3178627987-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-3178627987 .fill-N1{fill:#0A0F25;}
+		.d2-3178627987 .fill-N2{fill:#676C7E;}
+		.d2-3178627987 .fill-N3{fill:#9499AB;}
+		.d2-3178627987 .fill-N4{fill:#CFD2DD;}
+		.d2-3178627987 .fill-N5{fill:#DEE1EB;}
+		.d2-3178627987 .fill-N6{fill:#EEF1F8;}
+		.d2-3178627987 .fill-N7{fill:#FFFFFF;}
+		.d2-3178627987 .fill-B1{fill:#0D32B2;}
+		.d2-3178627987 .fill-B2{fill:#0D32B2;}
+		.d2-3178627987 .fill-B3{fill:#E3E9FD;}
+		.d2-3178627987 .fill-B4{fill:#E3E9FD;}
+		.d2-3178627987 .fill-B5{fill:#EDF0FD;}
+		.d2-3178627987 .fill-B6{fill:#F7F8FE;}
+		.d2-3178627987 .fill-AA2{fill:#4A6FF3;}
+		.d2-3178627987 .fill-AA4{fill:#EDF0FD;}
+		.d2-3178627987 .fill-AA5{fill:#F7F8FE;}
+		.d2-3178627987 .fill-AB4{fill:#EDF0FD;}
+		.d2-3178627987 .fill-AB5{fill:#F7F8FE;}
+		.d2-3178627987 .stroke-N1{stroke:#0A0F25;}
+		.d2-3178627987 .stroke-N2{stroke:#676C7E;}
+		.d2-3178627987 .stroke-N3{stroke:#9499AB;}
+		.d2-3178627987 .stroke-N4{stroke:#CFD2DD;}
+		.d2-3178627987 .stroke-N5{stroke:#DEE1EB;}
+		.d2-3178627987 .stroke-N6{stroke:#EEF1F8;}
+		.d2-3178627987 .stroke-N7{stroke:#FFFFFF;}
+		.d2-3178627987 .stroke-B1{stroke:#0D32B2;}
+		.d2-3178627987 .stroke-B2{stroke:#0D32B2;}
+		.d2-3178627987 .stroke-B3{stroke:#E3E9FD;}
+		.d2-3178627987 .stroke-B4{stroke:#E3E9FD;}
+		.d2-3178627987 .stroke-B5{stroke:#EDF0FD;}
+		.d2-3178627987 .stroke-B6{stroke:#F7F8FE;}
+		.d2-3178627987 .stroke-AA2{stroke:#4A6FF3;}
+		.d2-3178627987 .stroke-AA4{stroke:#EDF0FD;}
+		.d2-3178627987 .stroke-AA5{stroke:#F7F8FE;}
+		.d2-3178627987 .stroke-AB4{stroke:#EDF0FD;}
+		.d2-3178627987 .stroke-AB5{stroke:#F7F8FE;}
+		.d2-3178627987 .background-color-N1{background-color:#0A0F25;}
+		.d2-3178627987 .background-color-N2{background-color:#676C7E;}
+		.d2-3178627987 .background-color-N3{background-color:#9499AB;}
+		.d2-3178627987 .background-color-N4{background-color:#CFD2DD;}
+		.d2-3178627987 .background-color-N5{background-color:#DEE1EB;}
+		.d2-3178627987 .background-color-N6{background-color:#EEF1F8;}
+		.d2-3178627987 .background-color-N7{background-color:#FFFFFF;}
+		.d2-3178627987 .background-color-B1{background-color:#0D32B2;}
+		.d2-3178627987 .background-color-B2{background-color:#0D32B2;}
+		.d2-3178627987 .background-color-B3{background-color:#E3E9FD;}
+		.d2-3178627987 .background-color-B4{background-color:#E3E9FD;}
+		.d2-3178627987 .background-color-B5{background-color:#EDF0FD;}
+		.d2-3178627987 .background-color-B6{background-color:#F7F8FE;}
+		.d2-3178627987 .background-color-AA2{background-color:#4A6FF3;}
+		.d2-3178627987 .background-color-AA4{background-color:#EDF0FD;}
+		.d2-3178627987 .background-color-AA5{background-color:#F7F8FE;}
+		.d2-3178627987 .background-color-AB4{background-color:#EDF0FD;}
+		.d2-3178627987 .background-color-AB5{background-color:#F7F8FE;}
+		.d2-3178627987 .color-N1{color:#0A0F25;}
+		.d2-3178627987 .color-N2{color:#676C7E;}
+		.d2-3178627987 .color-N3{color:#9499AB;}
+		.d2-3178627987 .color-N4{color:#CFD2DD;}
+		.d2-3178627987 .color-N5{color:#DEE1EB;}
+		.d2-3178627987 .color-N6{color:#EEF1F8;}
+		.d2-3178627987 .color-N7{color:#FFFFFF;}
+		.d2-3178627987 .color-B1{color:#0D32B2;}
+		.d2-3178627987 .color-B2{color:#0D32B2;}
+		.d2-3178627987 .color-B3{color:#E3E9FD;}
+		.d2-3178627987 .color-B4{color:#E3E9FD;}
+		.d2-3178627987 .color-B5{color:#EDF0FD;}
+		.d2-3178627987 .color-B6{color:#F7F8FE;}
+		.d2-3178627987 .color-AA2{color:#4A6FF3;}
+		.d2-3178627987 .color-AA4{color:#EDF0FD;}
+		.d2-3178627987 .color-AA5{color:#F7F8FE;}
+		.d2-3178627987 .color-AB4{color:#EDF0FD;}
+		.d2-3178627987 .color-AB5{color:#F7F8FE;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-darker-d2-3178627987);mix-blend-mode:lighten}.sketch-overlay-B2{fill:url(#streaks-darker-d2-3178627987);mix-blend-mode:lighten}.sketch-overlay-B3{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-B4{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-B5{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-B6{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-AA2{fill:url(#streaks-dark-d2-3178627987);mix-blend-mode:overlay}.sketch-overlay-AA4{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-AA5{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-AB4{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-AB5{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-N1{fill:url(#streaks-darker-d2-3178627987);mix-blend-mode:lighten}.sketch-overlay-N2{fill:url(#streaks-dark-d2-3178627987);mix-blend-mode:overlay}.sketch-overlay-N3{fill:url(#streaks-normal-d2-3178627987);mix-blend-mode:color-burn}.sketch-overlay-N4{fill:url(#streaks-normal-d2-3178627987);mix-blend-mode:color-burn}.sketch-overlay-N5{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-N6{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.sketch-overlay-N7{fill:url(#streaks-bright-d2-3178627987);mix-blend-mode:darken}.light-code{display: block}.dark-code{display: none}]]></style><g class="ZW1lcmdlcw=="><g class="shape" ><rect x="12.000000" y="12.000000" width="99.000000" height="77.000000" rx="8.000000" stroke="#2e7d32" fill="#e8f5e9" style="stroke-width:2;" /></g><text x="61.500000" y="48.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px"><tspan x="61.500000" dy="0.000000">Emerges</tspan><tspan x="61.500000" dy="16.000000">100%</tspan></text></g><g class="aW5mb3JtYWw="><g class="shape" ><rect x="181.000000" y="12.000000" width="169.000000" height="77.000000" rx="8.000000" stroke="#f9a825" fill="#fff8e1" style="stroke-width:2;" /></g><text x="265.500000" y="48.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px"><tspan x="265.500000" dy="0.000000">Retained informally</tspan><tspan x="265.500000" dy="16.000000">~60%</tspan></text></g><g class="Zm9ybWFs"><g class="shape" ><rect x="420.000000" y="12.000000" width="159.000000" height="77.000000" rx="8.000000" stroke="#e65100" fill="#fff3e0" style="stroke-width:2;" /></g><text x="499.500000" y="48.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px"><tspan x="499.500000" dy="0.000000">Captured formally</tspan><tspan x="499.500000" dy="16.000000">~25%</tspan></text></g><g class="c3RydWN0dXJlZA=="><g class="shape" ><rect x="649.000000" y="12.000000" width="113.000000" height="77.000000" rx="8.000000" stroke="#c62828" fill="#fce4ec" style="stroke-width:2;" /></g><text x="705.500000" y="48.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px"><tspan x="705.500000" dy="0.000000">Structured</tspan><tspan x="705.500000" dy="16.000000">~5%</tspan></text></g><g class="KGVtZXJnZXMgLSZndDsgaW5mb3JtYWwpWzBd"><marker id="mk-d2-3178627987-3488378134" markerWidth="10.000000" markerHeight="12.000000" refX="7.000000" refY="6.000000" viewBox="0.000000 0.000000 10.000000 12.000000" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0.000000,0.000000 10.000000,6.000000 0.000000,12.000000" fill="#0D32B2" class="connection fill-B1" stroke-width="2" /> </marker><path d="M 113.000000 50.500000 L 177.000000 50.500000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3178627987-3488378134)" mask="url(#d2-3178627987)" /></g><g class="KGluZm9ybWFsIC0mZ3Q7IGZvcm1hbClbMF0="><path d="M 352.000000 50.500000 L 416.000000 50.500000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3178627987-3488378134)" mask="url(#d2-3178627987)" /></g><g class="KGZvcm1hbCAtJmd0OyBzdHJ1Y3R1cmVkKVswXQ=="><path d="M 581.000000 50.500000 L 645.000000 50.500000" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-3178627987-3488378134)" mask="url(#d2-3178627987)" /></g><mask id="d2-3178627987" maskUnits="userSpaceOnUse" x="-9" y="-9" width="792" height="119">
+<rect x="-9" y="-9" width="792" height="119" fill="white"></rect>
+
+</mask></svg></svg>

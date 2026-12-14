@@ -1,0 +1,22 @@
+# title: The Consideration Hierarchy — Concerns, Aspects, Perspectives
+# desc: ISO 42010 Viewpoints frame Considerations. Linked.Archi extends this into three levels: Concern (specific interest), Aspect (structural dimension), and Perspective (stakeholder abstraction level).
+
+grid-rows: 2
+grid-columns: 1
+grid-gap: 8
+
+base: "arch:Consideration (abstract base)" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 16; bold: true}
+}
+
+subtypes: "" {
+  style: {fill: transparent; stroke: transparent}
+
+  grid-rows: 1
+  grid-columns: 3
+  grid-gap: 8
+
+  concern: "arch:Concern\nA specific interest in the system" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 8; style.font-size: 14}
+  aspect: "arch:Aspect\nA structural dimension\nof the architecture" {style.fill: "#fff8e1"; style.stroke: "#f9a825"; style.border-radius: 8; style.font-size: 14}
+  perspective: "arch:Perspective\nA stakeholder\nabstraction level" {style.fill: "#ede7f6"; style.stroke: "#5e35b1"; style.border-radius: 8; style.font-size: 14}
+}

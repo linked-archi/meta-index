@@ -1,0 +1,131 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix am4:     <https://meta.linked.archi/archimate4/onto#> .
+@prefix acme:    <https://example.com/acme/onto#> .
+@prefix :        <https://example.com/acme/viewpoints#> .
+
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## ACME Corp Viewpoint Definitions
+## ═══════════════════════════════════════════════════════════════════════════════
+
+<https://example.com/acme/viewpoints#>
+    a                             owl:Ontology ;
+    owl:imports                   <https://meta.linked.archi/core#> ;
+    vann:preferredNamespaceUri    "https://example.com/acme/viewpoints#" ;
+    vann:preferredNamespacePrefix "acmevp" ;
+    dcterms:title                 "ACME Corp Viewpoints"@en ;
+    dcterms:description           "5 viewpoints across 3 EA processes for the ACME Corp architecture practice."@en ;
+    dcterms:created               "2026-06-16"^^xsd:date ;
+.
+
+:ViewpointCatalog
+    a                skos:ConceptScheme ;
+    skos:prefLabel   "ACME Corp Viewpoint Catalog"@en ;
+    skos:hasTopConcept :StrategicViewpoints, :OptimizationViewpoints, :DeliveryViewpoints ;
+.
+
+:StrategicViewpoints
+    a                 skos:Concept ;
+    skos:topConceptOf :ViewpointCatalog ;
+    skos:inScheme     :ViewpointCatalog ;
+    skos:prefLabel    "Strategic Viewpoints"@en ;
+    skos:narrower     :CapabilityHeatMapVP ;
+.
+
+:OptimizationViewpoints
+    a                 skos:Concept ;
+    skos:topConceptOf :ViewpointCatalog ;
+    skos:inScheme     :ViewpointCatalog ;
+    skos:prefLabel    "Optimization Viewpoints"@en ;
+    skos:narrower     :TechnologyRadarVP, :ApplicationLandscapeVP, :DataFlowMapVP ;
+.
+
+:DeliveryViewpoints
+    a                 skos:Concept ;
+    skos:topConceptOf :ViewpointCatalog ;
+    skos:inScheme     :ViewpointCatalog ;
+    skos:prefLabel    "Delivery Viewpoints"@en ;
+    skos:narrower     :SolutionOverviewVP ;
+.
+
+
+## ─── Viewpoint Definitions ─────────────────────────────────────────────────
+
+:TechnologyRadarVP
+    a                       arch:Viewpoint ;
+    skos:prefLabel          "Technology Radar"@en ;
+    skos:definition         '''Shows approved, trialled, held, and retiring technologies.
+Used to govern the technology stack and guide technology selection in new initiatives.'''@en ;
+    arch:includesConcept    am4:SystemSoftware, acme:AdoptionRecommendation ;
+    arch:viewpointHasPurpose :Governing, :Deciding ;
+    skos:inScheme           :ViewpointCatalog ;
+    skos:broader            :OptimizationViewpoints ;
+    arch:viewType           arch:Matrix, arch:Catalog ;
+.
+
+:ApplicationLandscapeVP
+    a                       arch:Viewpoint ;
+    skos:prefLabel          "Application Landscape"@en ;
+    skos:definition         '''Shows all application components, their integrations, ownership,
+and technology dependencies. The factual baseline for rationalization decisions.'''@en ;
+    arch:includesConcept    am4:ApplicationComponent, am4:Service,
+                            acme:IntegrationPoint, acme:Team, am4:SystemSoftware ;
+    arch:viewpointHasPurpose :Informing, :Deciding ;
+    skos:inScheme           :ViewpointCatalog ;
+    skos:broader            :OptimizationViewpoints ;
+    arch:viewType           arch:Diagram, arch:Catalog ;
+.
+
+:DataFlowMapVP
+    a                       arch:Viewpoint ;
+    skos:prefLabel          "Data Flow Map"@en ;
+    skos:definition         '''Shows personal data flows between applications — source, destination,
+data classification, processing purpose, and legal basis. Used for GDPR compliance.'''@en ;
+    arch:includesConcept    am4:ApplicationComponent, am4:DataObject,
+                            acme:DataClassification, acme:ProcessingPurpose,
+                            acme:LegalBasis, acme:IntegrationPoint ;
+    arch:viewpointHasPurpose :Informing, :Governing ;
+    skos:inScheme           :ViewpointCatalog ;
+    skos:broader            :OptimizationViewpoints ;
+    arch:viewType           arch:Diagram, arch:Catalog ;
+.
+
+:CapabilityHeatMapVP
+    a                       arch:Viewpoint ;
+    skos:prefLabel          "Capability Heat Map"@en ;
+    skos:definition         '''Shows business capabilities with maturity assessments, gaps,
+and strategic initiatives. Used for investment prioritization.'''@en ;
+    arch:includesConcept    am4:Capability, acme:MaturityAssessment,
+                            am4:Assessment, am4:WorkPackage ;
+    arch:viewpointHasPurpose :Deciding, :Informing ;
+    skos:inScheme           :ViewpointCatalog ;
+    skos:broader            :StrategicViewpoints ;
+    arch:viewType           arch:Diagram, arch:Matrix ;
+.
+
+:SolutionOverviewVP
+    a                       arch:Viewpoint ;
+    skos:prefLabel          "Solution Overview"@en ;
+    skos:definition         '''Shows a proposed initiative's architecture — options, integration
+context, standards compliance, and cost/risk trade-offs.'''@en ;
+    arch:includesConcept    am4:ApplicationComponent, am4:SystemSoftware,
+                            am4:Capability, acme:Option, am4:WorkPackage ;
+    arch:viewpointHasPurpose :Deciding ;
+    skos:inScheme           :ViewpointCatalog ;
+    skos:broader            :DeliveryViewpoints ;
+    arch:viewType           arch:Diagram ;
+.
+
+
+## ─── Purpose Individuals ───────────────────────────────────────────────────
+
+:Deciding    a arch:Purpose ; skos:prefLabel "Deciding"@en .
+:Designing   a arch:Purpose ; skos:prefLabel "Designing"@en .
+:Informing   a arch:Purpose ; skos:prefLabel "Informing"@en .
+:Governing   a arch:Purpose ; skos:prefLabel "Governing"@en .

@@ -1,0 +1,73 @@
+# title: Part 3 — ACME Corp Concept Map
+# desc: Cross-domain concept map linking the Common, Application, Technology, Strategy, Motivation, Implementation, and Compliance domains through their relationships.
+
+direction: right
+
+common: "Common Domain" {
+  style.fill: "#F5F0E8"
+  do: "DataObject" { style.fill: "#E5DFD3"; style.font-color: "#000"; style.bold: true }
+  svc: "Service" { style.fill: "#E5DFD3"; style.font-color: "#000" }
+  proc: "Process" { style.fill: "#E5DFD3"; style.font-color: "#000" }
+}
+
+application: "Application Domain" {
+  style.fill: "#DFFFFF"
+  ac: "ApplicationComponent" { style.fill: "#AFFFFF"; style.font-color: "#000"; style.bold: true }
+  ip: "IntegrationPoint" { style.fill: "#AFFFFF"; style.font-color: "#000"; style.stroke-dash: 3 }
+}
+
+technology: "Technology Domain" {
+  style.fill: "#DFFFDF"
+  tc: "TechnologyComponent" { style.fill: "#AFFFAF"; style.font-color: "#000"; style.bold: true }
+  ar: "AdoptionRecommendation" { style.fill: "#AFFFAF"; style.font-color: "#000"; style.stroke-dash: 3 }
+}
+
+strategy: "Strategy Domain" {
+  style.fill: "#FBF0D8"
+  bc: "BusinessCapability" { style.fill: "#F5DEAA"; style.font-color: "#000"; style.bold: true }
+  ma: "MaturityAssessment" { style.fill: "#F5DEAA"; style.font-color: "#000"; style.stroke-dash: 3 }
+  si: "StrategicInitiative" { style.fill: "#F5DEAA"; style.font-color: "#000" }
+}
+
+motivation: "Motivation / Organization" {
+  style.fill: "#EBEBFF"
+  team: "Team" { style.fill: "#CBCBFF"; style.font-color: "#000"; style.stroke-dash: 3 }
+}
+
+impl: "Implementation & Migration" {
+  style.fill: "#FFF0F0"
+  gap: "Gap" { style.fill: "#FFE0E0"; style.font-color: "#000" }
+  opt: "Option" { style.fill: "#FFE0E0"; style.font-color: "#000"; style.stroke-dash: 3 }
+}
+
+compliance: "Compliance Extension" {
+  style.fill: "#FFF8F0"
+  style.stroke-dash: 3
+  dc: "DataClassification" { style.fill: "#FFEEDD"; style.font-color: "#000"; style.stroke-dash: 3 }
+  pp: "ProcessingPurpose" { style.fill: "#FFEEDD"; style.font-color: "#000"; style.stroke-dash: 3 }
+  lb: "LegalBasis" { style.fill: "#FFEEDD"; style.font-color: "#000"; style.stroke-dash: 3 }
+}
+
+# Core relationships
+application.ac -> strategy.bc: serves
+application.ac -> application.ac: flowsTo
+application.ac -> technology.tc: runsOn
+application.ac -> application.ac: integratesWith {style.stroke-dash: 3}
+application.ac -> motivation.team: ownedBy
+application.ac -> common.svc: realizes {style.stroke: "#888"}
+application.ip -> application.ac: exposedBy
+application.ip -> common.do: carriesData
+
+common.svc -> common.proc: triggeredBy {style.stroke: "#888"}
+
+technology.tc -> technology.ar: hasRecommendation
+
+strategy.bc -> strategy.ma: hasMaturity
+strategy.si -> impl.gap: closesGap
+
+impl.opt -> strategy.si: addresses
+
+# Compliance relationships
+common.do -> compliance.dc: hasClassification
+common.do -> compliance.pp: processedFor
+compliance.pp -> compliance.lb: hasLegalBasis

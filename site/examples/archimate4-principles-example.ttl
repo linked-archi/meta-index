@@ -1,0 +1,250 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix am4:     <https://meta.linked.archi/archimate4/onto#> .
+@prefix :        <https://meta.linked.archi/examples/archimate4-principles/> .
+
+#################################################################
+# ArchiMate 4.0 principle shapes reference example
+#
+# The data the `archimate4-principles` preset validates. Each
+# principle in archimate4-principle-shapes.ttl has a block below
+# that breaks it, and some blocks hold a near miss that must not
+# be reported. The results the preset expects, one per line, are
+# in archimate4-principles-example.expected.tsv next to this file:
+# a principle that stops reporting, or starts reporting something
+# new, turns the preset red.
+#
+# The principles are advice, so a model is expected to break some
+# of them. A clean report is not the aim here, as it is for the
+# viewpoint example; reporting what each principle should, and
+# nothing else, is.
+#
+# The relationships are ones the ArchiMate 4.0 relationship tables
+# permit: the `archimate4` preset validates this model too.
+#
+# No owl:Ontology header, following
+# examples/archimate4-viewpoint-example.ttl: this is preset data,
+# not a published asset.
+#################################################################
+
+## Ownership and performers ──────────────────────────────────────
+# Order Handling is performed by the Order Desk role, which the
+# Sales department fills. Billing Run has no performer.
+
+:Sales          a am4:BusinessActor ;   skos:prefLabel "Sales"@en .
+:OrderDesk      a am4:Role ;            skos:prefLabel "Order Desk"@en .
+:OrderHandling  a am4:Process ;         skos:prefLabel "Order Handling"@en .
+:BillingRun     a am4:Process ;         skos:prefLabel "Billing Run"@en .
+
+:Sales     am4:assignedTo :OrderDesk .
+:OrderDesk am4:assignedTo :OrderHandling .
+:BillingRun am4:triggers :OrderHandling .
+
+# Order Entry is part of both Order Handling and Billing Run.
+:OrderEntry a am4:Process ; skos:prefLabel "Order Entry"@en .
+:OrderHandling am4:composedOf :OrderEntry .
+:BillingRun    am4:composedOf :OrderEntry .
+:OrderDesk     am4:assignedTo :OrderEntry .
+
+## Services and the components that realize them ────────────────
+# Order Management realizes the Order Service on its own, which is
+# no single point of failure: that rule looks at technology. Pricing
+# Engine and Discount Engine both realize the Pricing Service
+# (redundant). The Shipping Service is realized by nothing. The
+# Invoicing Service is realized by a process, not by a component.
+
+:OrderService     a am4:Service ;   skos:prefLabel "Order Service"@en .
+:PricingService   a am4:Service ;   skos:prefLabel "Pricing Service"@en .
+:ShippingService  a am4:Service ;   skos:prefLabel "Shipping Service"@en .
+:InvoicingService a am4:Service ;   skos:prefLabel "Invoicing Service"@en .
+
+:OrderManagement  a am4:ApplicationComponent ; skos:prefLabel "Order Management"@en .
+:PricingEngine    a am4:ApplicationComponent ; skos:prefLabel "Pricing Engine"@en .
+:DiscountEngine   a am4:ApplicationComponent ; skos:prefLabel "Discount Engine"@en .
+:Reporting        a am4:ApplicationComponent ; skos:prefLabel "Reporting"@en .
+
+:OrderDesk        am4:associatedWith :OrderManagement , :PricingEngine , :DiscountEngine .
+:OrderManagement  am4:realizes :OrderService .
+:PricingEngine    am4:realizes :PricingService .
+:DiscountEngine   am4:realizes :PricingService .
+:BillingRun       am4:realizes :InvoicingService .
+:OrderService     am4:serves :OrderHandling .
+:ShippingService  am4:serves :OrderHandling .
+
+# Reporting has no owner and realizes no service, and it is served
+# directly by Order Management rather than through a service.
+:OrderManagement  am4:serves :Reporting .
+
+# Two components that expose a service without realizing it, near
+# misses: Catalogue performs the function that realizes the Catalogue
+# Service, and Partner Portal's interface is assigned to it.
+:Catalogue        a am4:ApplicationComponent ; skos:prefLabel "Catalogue"@en .
+:CatalogueLookup  a am4:Function ;             skos:prefLabel "Catalogue Lookup"@en .
+:CatalogueService a am4:Service ;              skos:prefLabel "Catalogue Service"@en .
+:PartnerPortal    a am4:ApplicationComponent ; skos:prefLabel "Partner Portal"@en .
+:PartnerApi       a am4:ApplicationInterface ; skos:prefLabel "Partner API"@en .
+
+:OrderDesk       am4:associatedWith :Catalogue , :PartnerPortal .
+:Catalogue       am4:assignedTo :CatalogueLookup .
+:CatalogueLookup am4:realizes :CatalogueService .
+:PartnerPortal   am4:composedOf :PartnerApi .
+:PartnerApi      am4:assignedTo :CatalogueService .
+
+## Automation ────────────────────────────────────────────────────
+# Order Management and Pricing Engine both automate Order Handling
+# and Price Calculation. Both also serve the Order Capture function,
+# a near miss: serving a function is using it, not automating it.
+
+:OrderCapture     a am4:Function ; skos:prefLabel "Order Capture"@en .
+:PriceCalculation a am4:Function ; skos:prefLabel "Price Calculation"@en .
+
+:OrderManagement am4:assignedTo :OrderHandling .
+:PricingEngine   am4:assignedTo :OrderHandling .
+:OrderManagement am4:assignedTo :PriceCalculation .
+:PricingEngine   am4:assignedTo :PriceCalculation .
+:OrderManagement am4:serves :OrderCapture .
+:PricingEngine   am4:serves :OrderCapture .
+:OrderDesk       am4:assignedTo :OrderCapture .
+
+## Deployment ────────────────────────────────────────────────────
+# Order Management runs on one node, through an artifact; it also
+# uses three more pieces of technology, four in all behind the Order
+# Service. Pricing Engine runs on a node and a device, two hosts.
+
+:AppServer     a am4:Node ;           skos:prefLabel "App Server"@en .
+:OrderWar      a am4:Artifact ;       skos:prefLabel "order.war"@en .
+:Runtime       a am4:SystemSoftware ; skos:prefLabel "Runtime"@en .
+:Database      a am4:SystemSoftware ; skos:prefLabel "Database"@en .
+:MessageBroker a am4:SystemSoftware ; skos:prefLabel "Message Broker"@en .
+:PricingNodeA  a am4:Node ;           skos:prefLabel "Pricing Node A"@en .
+:PricingNodeB  a am4:Device ;         skos:prefLabel "Pricing Appliance B"@en .
+
+:AppServer     am4:assignedTo :OrderWar .
+:OrderWar      am4:realizes :OrderManagement .
+:Runtime       am4:serves :OrderManagement .
+:Database      am4:serves :OrderManagement .
+:MessageBroker am4:serves :OrderManagement .
+:PricingNodeA  am4:realizes :PricingEngine .
+:PricingNodeB  am4:realizes :PricingEngine .
+
+## Infrastructure services ─────────────────────────────────────────
+# The Backup Service is provided by one node only (a single point of
+# failure). The Messaging Service is provided by two brokers: the
+# redundancy that rule asks for, and no duplication. The Printing
+# Service is provided by one spooler, on the device it runs on: one
+# provider, not two.
+
+:BackupServer     a am4:Node ;    skos:prefLabel "Backup Server"@en .
+:BackupService    a am4:Service ; skos:prefLabel "Backup Service"@en .
+:MessagingService a am4:Service ; skos:prefLabel "Messaging Service"@en .
+:MessageBrokerB   a am4:SystemSoftware ; skos:prefLabel "Message Broker B"@en .
+
+:BackupServer   am4:realizes :BackupService .
+:MessageBroker  am4:realizes :MessagingService .
+:MessageBrokerB am4:realizes :MessagingService .
+:BackupService    am4:serves :OrderManagement .
+:MessagingService am4:serves :OrderManagement .
+
+:OfficePrinter   a am4:Device ;         skos:prefLabel "Office Printer"@en .
+:PrintSpooler    a am4:SystemSoftware ; skos:prefLabel "Print Spooler"@en .
+:PrintingService a am4:Service ;        skos:prefLabel "Printing Service"@en .
+
+:OfficePrinter am4:assignedTo :PrintSpooler .
+:PrintSpooler  am4:realizes :PrintingService .
+
+## Technology reaching the business directly ─────────────────────
+# A node serves the Sales department, a device the Order Desk role
+# Sales fills, system software the Order Capture function the Order
+# Desk performs, and the Batch Runner the Invoicing function Sales
+# performs itself: each reported from the technology element.
+# Runtime serves Order Handling, a process the business performs:
+# reported from the process, by the business process rule, and not
+# a second time from Runtime.
+
+:PrintServer a am4:Node ;           skos:prefLabel "Print Server"@en .
+:Kiosk       a am4:Device ;         skos:prefLabel "Kiosk"@en .
+:Scheduler   a am4:SystemSoftware ; skos:prefLabel "Scheduler"@en .
+:BatchRunner a am4:SystemSoftware ; skos:prefLabel "Batch Runner"@en .
+:Invoicing   a am4:Function ;       skos:prefLabel "Invoicing"@en .
+
+:Sales       am4:assignedTo :Invoicing .
+:PrintServer am4:serves :Sales .
+:Kiosk       am4:serves :OrderDesk .
+:Scheduler   am4:serves :OrderCapture .
+:BatchRunner am4:serves :Invoicing .
+:Runtime     am4:serves :OrderHandling .
+
+## Data ──────────────────────────────────────────────────────────
+# Order Management and Pricing Engine both write the Order Record;
+# Reporting only reads it, which does not make it a writer. The
+# Price List is read by two components, so it is not written twice.
+# The Archive Record is reached by no component; the Invoice Record
+# has Order Management assigned to it, its system of record, which
+# is stewardship enough. The Customer Record, a business object, is
+# written by two components; the Product Catalogue, another, is only
+# read by two.
+
+:OrderRecord    a am4:DataObject ;     skos:prefLabel "Order Record"@en .
+:PriceList      a am4:DataObject ;     skos:prefLabel "Price List"@en .
+:ArchiveRecord  a am4:DataObject ;     skos:prefLabel "Archive Record"@en .
+:CustomerRecord a am4:BusinessObject ; skos:prefLabel "Customer Record"@en .
+:InvoiceRecord  a am4:DataObject ;     skos:prefLabel "Invoice Record"@en .
+:ProductCatalogue a am4:BusinessObject ; skos:prefLabel "Product Catalogue"@en .
+
+:OrderManagement am4:assignedTo :InvoiceRecord .
+:OrderManagement am4:accesses :ProductCatalogue .
+:DiscountEngine  am4:accesses :ProductCatalogue .
+:OrderManagementReadsCatalogue a am4:ReadAccess ;
+    arch:source :OrderManagement ;
+    arch:target :ProductCatalogue .
+:DiscountEngineReadsCatalogue a am4:ReadAccess ;
+    arch:source :DiscountEngine ;
+    arch:target :ProductCatalogue .
+
+:OrderManagement am4:accesses :OrderRecord .
+:PricingEngine   am4:accesses :OrderRecord .
+:Reporting       am4:accesses :OrderRecord , :PriceList .
+:DiscountEngine  am4:accesses :PriceList .
+:OrderManagement am4:accesses :CustomerRecord .
+:PricingEngine   am4:accesses :CustomerRecord .
+
+:ReportingReadsOrders a am4:ReadAccess ;
+    arch:source :Reporting ;
+    arch:target :OrderRecord .
+:ReportingReadsPrices a am4:ReadAccess ;
+    arch:source :Reporting ;
+    arch:target :PriceList .
+:DiscountEngineReadsPrices a am4:ReadAccess ;
+    arch:source :DiscountEngine ;
+    arch:target :PriceList .
+
+:ArchiveRecord am4:associatedWith :OrderRecord .
+
+## Strategy and motivation ───────────────────────────────────────
+# Order Fulfilment is realized by Order Handling and realizes the
+# Fast Delivery goal. Partner Management is realized by nothing and
+# has no goal. Pricing, realized by Price Calculation, influences
+# Fast Delivery: a link to a goal, a near miss. The Traceability
+# requirement is realized by the Order Service; the Audit Trail
+# requirement by nothing.
+
+:OrderFulfilment   a am4:Capability ;  skos:prefLabel "Order Fulfilment"@en .
+:PartnerManagement a am4:Capability ;  skos:prefLabel "Partner Management"@en .
+:FastDelivery      a am4:Goal ;        skos:prefLabel "Fast Delivery"@en .
+:Traceability      a am4:Requirement ; skos:prefLabel "Traceability"@en .
+:AuditTrail        a am4:Requirement ; skos:prefLabel "Audit Trail"@en .
+
+:Pricing          a am4:Capability ; skos:prefLabel "Pricing"@en .
+
+:OrderHandling   am4:realizes :OrderFulfilment .
+:OrderFulfilment am4:realizes :FastDelivery .
+:PriceCalculation am4:realizes :Pricing .
+:Pricing         am4:influences :FastDelivery .
+:OrderService    am4:realizes :Traceability .
+:PartnerManagement am4:associatedWith :Sales .
+:AuditTrail      am4:associatedWith :Traceability .
+
+## An element with no relationships ──────────────────────────────
+
+:Warehouse a am4:Facility ; skos:prefLabel "Warehouse"@en .

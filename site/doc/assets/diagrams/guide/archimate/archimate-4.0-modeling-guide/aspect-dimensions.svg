@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?><svg role="img" aria-label="ArchiMate 4 Aspect Dimensions" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 814 105"><svg class="d2-2518020436 d2-svg" width="814" height="105" viewBox="-21 -21 814 105"><rect x="-21.000000" y="-21.000000" width="814.000000" height="105.000000" rx="0.000000" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><title>ArchiMate 4 Aspect Dimensions</title><desc>The six aspect dimensions of ArchiMate 4: Behaviour, Active Structure, Passive Structure, Motivation, Composite, and Strategy.</desc><style type="text/css"><![CDATA[
+.d2-2518020436 .text-bold {
+	font-family: "d2-2518020436-font-bold";
+}
+@font-face {
+	font-family: d2-2518020436-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-2518020436 .fill-N1{fill:#0A0F25;}
+		.d2-2518020436 .fill-N2{fill:#676C7E;}
+		.d2-2518020436 .fill-N3{fill:#9499AB;}
+		.d2-2518020436 .fill-N4{fill:#CFD2DD;}
+		.d2-2518020436 .fill-N5{fill:#DEE1EB;}
+		.d2-2518020436 .fill-N6{fill:#EEF1F8;}
+		.d2-2518020436 .fill-N7{fill:#FFFFFF;}
+		.d2-2518020436 .fill-B1{fill:#0D32B2;}
+		.d2-2518020436 .fill-B2{fill:#0D32B2;}
+		.d2-2518020436 .fill-B3{fill:#E3E9FD;}
+		.d2-2518020436 .fill-B4{fill:#E3E9FD;}
+		.d2-2518020436 .fill-B5{fill:#EDF0FD;}
+		.d2-2518020436 .fill-B6{fill:#F7F8FE;}
+		.d2-2518020436 .fill-AA2{fill:#4A6FF3;}
+		.d2-2518020436 .fill-AA4{fill:#EDF0FD;}
+		.d2-2518020436 .fill-AA5{fill:#F7F8FE;}
+		.d2-2518020436 .fill-AB4{fill:#EDF0FD;}
+		.d2-2518020436 .fill-AB5{fill:#F7F8FE;}
+		.d2-2518020436 .stroke-N1{stroke:#0A0F25;}
+		.d2-2518020436 .stroke-N2{stroke:#676C7E;}
+		.d2-2518020436 .stroke-N3{stroke:#9499AB;}
+		.d2-2518020436 .stroke-N4{stroke:#CFD2DD;}
+		.d2-2518020436 .stroke-N5{stroke:#DEE1EB;}
+		.d2-2518020436 .stroke-N6{stroke:#EEF1F8;}
+		.d2-2518020436 .stroke-N7{stroke:#FFFFFF;}
+		.d2-2518020436 .stroke-B1{stroke:#0D32B2;}
+		.d2-2518020436 .stroke-B2{stroke:#0D32B2;}
+		.d2-2518020436 .stroke-B3{stroke:#E3E9FD;}
+		.d2-2518020436 .stroke-B4{stroke:#E3E9FD;}
+		.d2-2518020436 .stroke-B5{stroke:#EDF0FD;}
+		.d2-2518020436 .stroke-B6{stroke:#F7F8FE;}
+		.d2-2518020436 .stroke-AA2{stroke:#4A6FF3;}
+		.d2-2518020436 .stroke-AA4{stroke:#EDF0FD;}
+		.d2-2518020436 .stroke-AA5{stroke:#F7F8FE;}
+		.d2-2518020436 .stroke-AB4{stroke:#EDF0FD;}
+		.d2-2518020436 .stroke-AB5{stroke:#F7F8FE;}
+		.d2-2518020436 .background-color-N1{background-color:#0A0F25;}
+		.d2-2518020436 .background-color-N2{background-color:#676C7E;}
+		.d2-2518020436 .background-color-N3{background-color:#9499AB;}
+		.d2-2518020436 .background-color-N4{background-color:#CFD2DD;}
+		.d2-2518020436 .background-color-N5{background-color:#DEE1EB;}
+		.d2-2518020436 .background-color-N6{background-color:#EEF1F8;}
+		.d2-2518020436 .background-color-N7{background-color:#FFFFFF;}
+		.d2-2518020436 .background-color-B1{background-color:#0D32B2;}
+		.d2-2518020436 .background-color-B2{background-color:#0D32B2;}
+		.d2-2518020436 .background-color-B3{background-color:#E3E9FD;}
+		.d2-2518020436 .background-color-B4{background-color:#E3E9FD;}
+		.d2-2518020436 .background-color-B5{background-color:#EDF0FD;}
+		.d2-2518020436 .background-color-B6{background-color:#F7F8FE;}
+		.d2-2518020436 .background-color-AA2{background-color:#4A6FF3;}
+		.d2-2518020436 .background-color-AA4{background-color:#EDF0FD;}
+		.d2-2518020436 .background-color-AA5{background-color:#F7F8FE;}
+		.d2-2518020436 .background-color-AB4{background-color:#EDF0FD;}
+		.d2-2518020436 .background-color-AB5{background-color:#F7F8FE;}
+		.d2-2518020436 .color-N1{color:#0A0F25;}
+		.d2-2518020436 .color-N2{color:#676C7E;}
+		.d2-2518020436 .color-N3{color:#9499AB;}
+		.d2-2518020436 .color-N4{color:#CFD2DD;}
+		.d2-2518020436 .color-N5{color:#DEE1EB;}
+		.d2-2518020436 .color-N6{color:#EEF1F8;}
+		.d2-2518020436 .color-N7{color:#FFFFFF;}
+		.d2-2518020436 .color-B1{color:#0D32B2;}
+		.d2-2518020436 .color-B2{color:#0D32B2;}
+		.d2-2518020436 .color-B3{color:#E3E9FD;}
+		.d2-2518020436 .color-B4{color:#E3E9FD;}
+		.d2-2518020436 .color-B5{color:#EDF0FD;}
+		.d2-2518020436 .color-B6{color:#F7F8FE;}
+		.d2-2518020436 .color-AA2{color:#4A6FF3;}
+		.d2-2518020436 .color-AA4{color:#EDF0FD;}
+		.d2-2518020436 .color-AA5{color:#F7F8FE;}
+		.d2-2518020436 .color-AB4{color:#EDF0FD;}
+		.d2-2518020436 .color-AB5{color:#F7F8FE;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-darker-d2-2518020436);mix-blend-mode:lighten}.sketch-overlay-B2{fill:url(#streaks-darker-d2-2518020436);mix-blend-mode:lighten}.sketch-overlay-B3{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-B4{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-B5{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-B6{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-AA2{fill:url(#streaks-dark-d2-2518020436);mix-blend-mode:overlay}.sketch-overlay-AA4{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-AA5{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-AB4{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-AB5{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-N1{fill:url(#streaks-darker-d2-2518020436);mix-blend-mode:lighten}.sketch-overlay-N2{fill:url(#streaks-dark-d2-2518020436);mix-blend-mode:overlay}.sketch-overlay-N3{fill:url(#streaks-normal-d2-2518020436);mix-blend-mode:color-burn}.sketch-overlay-N4{fill:url(#streaks-normal-d2-2518020436);mix-blend-mode:color-burn}.sketch-overlay-N5{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-N6{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.sketch-overlay-N7{fill:url(#streaks-bright-d2-2518020436);mix-blend-mode:darken}.light-code{display: block}.dark-code{display: none}]]></style><g class="QkU="><g class="shape" ><rect x="0.000000" y="0.000000" width="108.000000" height="63.000000" rx="8.000000" stroke="#333" fill="#FFFFCC" style="stroke-width:2;" /></g><text x="54.000000" y="36.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Behaviour</text></g><g class="QVNF"><g class="shape" ><rect x="116.000000" y="0.000000" width="147.000000" height="63.000000" rx="8.000000" stroke="#333" fill="#CCE5FF" style="stroke-width:2;" /></g><text x="189.500000" y="36.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Active Structure</text></g><g class="UFNF"><g class="shape" ><rect x="271.000000" y="0.000000" width="153.000000" height="63.000000" rx="8.000000" stroke="#333" fill="#CCE5FF" style="stroke-width:2;" /></g><text x="347.500000" y="36.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Passive Structure</text></g><g class="TUU="><g class="shape" ><rect x="432.000000" y="0.000000" width="112.000000" height="63.000000" rx="8.000000" stroke="#333" fill="#E8D5F5" style="stroke-width:2;" /></g><text x="488.000000" y="36.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Motivation</text></g><g class="Q0U="><g class="shape" ><rect x="552.000000" y="0.000000" width="112.000000" height="63.000000" rx="8.000000" stroke="#333" fill="#D5E8D4" style="stroke-width:2;" /></g><text x="608.000000" y="36.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Composite</text></g><g class="U0U="><g class="shape" ><rect x="672.000000" y="0.000000" width="100.000000" height="63.000000" rx="8.000000" stroke="#333" fill="#FFE6CC" style="stroke-width:2;" /></g><text x="722.000000" y="36.500000" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:14px">Strategy</text></g><mask id="d2-2518020436" maskUnits="userSpaceOnUse" x="-21" y="-21" width="814" height="105">
+<rect x="-21" y="-21" width="814" height="105" fill="white"></rect>
+
+</mask></svg></svg>

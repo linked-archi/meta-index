@@ -1,0 +1,12 @@
+# title: Migration Option 1 — Direct Conversion
+# desc: Convert layer-specific behaviour elements into generic equivalents. Use specialization to indicate the original layer relationship where needed.
+direction: right
+
+BA: "Business Actor" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+AC: "Application Component" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 14}
+P1: "Process\n(was: Business Process)" {style.fill: "#e0f2f1"; style.stroke: "#00897b"; style.border-radius: 5; style.font-size: 13}
+P2: "Process\n(was: Application Process)" {style.fill: "#e0f2f1"; style.stroke: "#00897b"; style.border-radius: 5; style.font-size: 13}
+
+BA -> P1: assignment {style.stroke: "#1565c0"; style.font-size: 12}
+AC -> P2: assignment {style.stroke: "#1565c0"; style.font-size: 12}
+P2 -> P1: specialization {style.stroke: "#5e35b1"; style.font-size: 12}

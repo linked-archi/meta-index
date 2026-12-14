@@ -1,0 +1,31 @@
+# title: Knowledge Application Patterns
+# desc: How different types of architectural knowledge are applied in practice — principles in design reviews, decisions in technology selection, patterns in architecture work, assessments in portfolio planning.
+
+direction: right
+
+knowledge: "Available Knowledge" {
+  style: {fill: "#e8f5e9"; stroke: "#2e7d32"; border-radius: 8; font-size: 14; bold: true}
+
+  p: "Principles" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  d: "Decisions" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  pa: "Patterns" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  a: "Assessments" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+}
+
+contexts: "Application Contexts" {
+  style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 8; font-size: 14; bold: true}
+
+  a1: "Design review" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  a4: "Incident response" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  a2: "Technology selection" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  a5: "Onboarding" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  a3: "Portfolio planning" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+}
+
+knowledge.p -> contexts.a1: {style.stroke-width: 2}
+knowledge.p -> contexts.a4: {style.stroke-width: 2}
+knowledge.d -> contexts.a4: {style.stroke-width: 2}
+knowledge.d -> contexts.a2: {style.stroke-width: 2}
+knowledge.d -> contexts.a5: {style.stroke-width: 2}
+knowledge.pa -> contexts.a2: {style.stroke-width: 2}
+knowledge.a -> contexts.a3: {style.stroke-width: 2}

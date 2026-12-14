@@ -1,0 +1,86 @@
+# title: Part 6 — SHACL Validation Pipeline
+# desc: How SHACL shapes validate the architecture model within a CI/CD pipeline — blocking or allowing merges and feeding a governance dashboard and ARB agenda.
+
+direction: down
+
+architect: Architect {
+  shape: person
+}
+
+ttl: TTL Files {
+  shape: cylinder
+  label: |md
+    **Architecture Model**
+    acme-model.ttl
+  |
+}
+
+shapes: SHACL Shapes {
+  shape: document
+  style.fill: "#FDF5E6"
+  label: |md
+    **acme-shapes.ttl**
+    Violation · Warning · Info
+  |
+}
+
+commit: Git Commit {
+  shape: step
+}
+
+ci: CI/CD Pipeline {
+  shape: hexagon
+  style.fill: "#E8F4FD"
+}
+
+validation: SHACL Validation {
+  shape: rectangle
+}
+
+results: Validation Results {
+  shape: document
+}
+
+pass: "✓ Merge Allowed" {
+  shape: step
+  style.fill: "#C6F6D5"
+}
+
+block: "✗ Merge Blocked" {
+  shape: step
+  style.fill: "#FED7D7"
+}
+
+dashboard: Governance Dashboard {
+  shape: rectangle
+  style.fill: "#F5F0FF"
+}
+
+sparql: SPARQL Queries {
+  shape: document
+  label: |md
+    **Governance Queries**
+    Staleness · Coverage
+    Compliance · Orphans
+  |
+}
+
+arb: ARB Agenda {
+  shape: document
+  style.fill: "#FFFFF0"
+}
+
+architect -> ttl: authors
+architect -> commit: pushes
+commit -> ci: triggers
+ci -> validation: runs
+shapes -> validation: loaded
+ttl -> validation: validated against
+validation -> results: produces
+results -> pass: no violations
+results -> block: sh:Violation found
+results -> dashboard: warnings reported
+
+sparql -> ttl: queries
+sparql -> dashboard: feeds
+dashboard -> arb: flags for review

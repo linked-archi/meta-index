@@ -1,0 +1,90 @@
+direction: down
+
+title: "Review Cadences by Artifact Lifecycle" {
+  style.font-size: 18
+  near: top-center
+}
+
+permanent: "Permanent (Rules)" {
+  style.fill: "#E8F4FD"
+  style.font-size: 14
+
+  considerations: "Considerations" {
+    style.fill: "#FF0000"
+    style.font-color: "#000"
+    style.font-size: 12
+  }
+  standards: "Standards" {
+    style.fill: "#00FF00"
+    style.font-color: "#000"
+    style.font-size: 12
+  }
+
+  cadence: "Annual / Quarterly" {
+    style.fill: "#E8F4FD"
+    style.font-size: 11
+    style.stroke-dash: 3
+  }
+}
+
+longlived: "Long-Lived (Structures)" {
+  style.fill: "#E8F8E8"
+  style.font-size: 14
+
+  visions: "Visions" {
+    style.fill: "#FF5000"
+    style.font-color: "#000"
+    style.font-size: 12
+  }
+  landscapes: "Landscapes" {
+    style.fill: "#91FF00"
+    style.font-color: "#000"
+    style.font-size: 12
+  }
+
+  cadence: "Annual / Quarterly" {
+    style.fill: "#E8F8E8"
+    style.font-size: 11
+    style.stroke-dash: 3
+  }
+}
+
+shortlived: "Short-Lived (Changes)" {
+  style.fill: "#FDF3E8"
+  style.font-size: 14
+
+  outlines: "Outlines" {
+    style.fill: "#FFAA00"
+    style.font-color: "#000"
+    style.font-size: 12
+  }
+  designs: "Designs" {
+    style.fill: "#FFFF00"
+    style.font-color: "#000"
+    style.font-size: 12
+  }
+
+  cadence: "Gate-based\n(archive on closure)" {
+    style.fill: "#FDF3E8"
+    style.font-size: 11
+    style.stroke-dash: 3
+  }
+}
+
+# Staleness indicators
+stale_perm: "Stale if: annual review missed" {
+  style.fill: "#FED7D7"
+  style.font-size: 10
+}
+stale_long: "Stale if: quarterly missed\nor 6 months no update" {
+  style.fill: "#FED7D7"
+  style.font-size: 10
+}
+stale_short: "Auto-archive:\n30 days after closure" {
+  style.fill: "#FED7D7"
+  style.font-size: 10
+}
+
+permanent -> stale_perm {style.stroke-dash: 3; style.stroke: "#D94A4A"}
+longlived -> stale_long {style.stroke-dash: 3; style.stroke: "#D94A4A"}
+shortlived -> stale_short {style.stroke-dash: 3; style.stroke: "#D94A4A"}

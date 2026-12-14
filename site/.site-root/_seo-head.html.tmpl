@@ -1,0 +1,63 @@
+<!-- Canonical URL — meta.linked.archi is the official source -->
+<link rel="canonical" href="https://meta.linked.archi/" />
+
+<!-- LLM discovery (informal convention — some retrieval pipelines look for this) -->
+<link rel="llms" href="/llms.txt" />
+
+<!-- SEO Meta -->
+<meta name="description" content="Linked.Archi semantic assets — OWL ontologies, SHACL shapes, SKOS taxonomies, and metamodels for enterprise architecture knowledge graphs. ArchiMate, BPMN, C4, Backstage, TOGAF, LeanIX." />
+<meta name="keywords" content="ontology, enterprise architecture, ArchiMate, BPMN, C4, TOGAF, Backstage, LeanIX, OWL, SHACL, SKOS, RDF, knowledge graph, semantic web" />
+<meta name="author" content="Kalin Maldzhanski" />
+<meta name="robots" content="index, follow" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Linked.Archi" />
+<meta property="og:title" content="Linked.Archi — Semantic Assets for Enterprise Architecture" />
+<meta property="og:description" content="OWL ontologies, SHACL shapes, SKOS taxonomies, and metamodels for building architectural knowledge graphs. Covers ArchiMate, BPMN, C4, Backstage, TOGAF, and LeanIX." />
+<meta property="og:url" content="https://meta.linked.archi/" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Linked.Archi — Semantic Assets" />
+<meta name="twitter:description" content="OWL ontologies, SHACL shapes, and metamodels for enterprise architecture knowledge graphs." />
+
+<!-- JSON-LD: Organization + Dataset catalog -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Linked.Archi",
+      "url": "https://linked.archi",
+      "sameAs": [
+        "https://meta.linked.archi"
+      ]
+    },
+    {
+      "@type": "DataCatalog",
+      "name": "Linked.Archi Semantic Assets",
+      "url": "https://meta.linked.archi/",
+      "description": "Ontologies, metamodels, and vocabularies for architectural knowledge graphs",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "dateModified": "{{TODAY}}",
+      "inLanguage": "en",
+      "sameAs": "https://meta.linked.archi",
+      "creator": {
+        "@type": "Person",
+        "name": "Kalin Maldzhanski",
+        "url": "https://linked.zone#me"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Linked.Archi",
+        "url": "https://linked.archi"
+      },
+      "dataset": [
+{{DATASETS}}
+      ]
+    }
+  ]
+}
+</script>

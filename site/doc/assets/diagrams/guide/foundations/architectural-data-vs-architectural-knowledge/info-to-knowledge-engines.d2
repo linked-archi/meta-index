@@ -1,0 +1,37 @@
+# title: Information to Knowledge — Which Engine Does What
+# desc: Worked example showing a realization chain (CRM → Service → Capability) and the distinct roles of each semantic engine: OWL classifies nodes by type (open-world), SPARQL follows property paths (closed-world), and SHACL/SPARQL detects single points of failure via negation as failure (closed-world). OWL cannot draw the SPOF conclusion.
+direction: down
+
+chain: "Realization Chain — Stated Facts" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 14; bold: true}
+
+  crm: "CRM System\nApplicationComponent" {style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 6; font-size: 13}}
+  svc: "Customer-mgmt\nApplicationService" {style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 6; font-size: 13}}
+  cap: "Customer Onboarding\nBusinessCapability" {style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 6; font-size: 13}}
+
+  crm -> svc: "am:realizes" {style.stroke: "#1565c0"; style.font-size: 11}
+  svc -> cap: "am:realizes" {style.stroke: "#1565c0"; style.font-size: 11}
+}
+
+engines: "Which Engine Does What" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 14; bold: true}
+
+  owl_work: "OWL — open-world\nClassifies each node by type\nCRM is an arch:Element\nTIME quadrant if fit scores present" {
+    style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 6; font-size: 12}
+  }
+  sparql_work: "SPARQL — closed-world\nFollows am:realizes+ property path\nCRM supports Customer Onboarding" {
+    style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 6; font-size: 12}
+  }
+  neg: "Negation as failure\nNo other component realizes the service\nOWL cannot conclude this —\nabsence means 'unknown', not 'none'" {
+    style: {fill: "#fff3e0"; stroke: "#e65100"; border-radius: 6; font-size: 12}
+  }
+  spof: "SPARQL NOT EXISTS + SHACL\nCRM is a single point of failure\nDecided by closed-world reasoning" {
+    style: {fill: "#fce4ec"; stroke: "#c62828"; border-radius: 6; font-size: 12}
+  }
+
+  sparql_work -> neg: {style.stroke: "#5e35b1"; style.font-size: 11}
+  neg -> spof: {style.stroke: "#e65100"; style.font-size: 11}
+}
+
+chain -> engines.owl_work: "classification" {style.stroke: "#00897b"; style.font-size: 11}
+chain -> engines.sparql_work: "traversal" {style.stroke: "#5e35b1"; style.font-size: 11}

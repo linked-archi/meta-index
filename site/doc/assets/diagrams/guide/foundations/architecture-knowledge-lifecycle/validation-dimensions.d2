@@ -1,0 +1,33 @@
+# title: Validation Dimensions and Mechanisms
+# desc: The five dimensions of architecture knowledge validation — consistency, completeness, conformance, currency, and coherence — mapped to their validation mechanisms.
+
+direction: right
+
+dimensions: "Validation Dimensions" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 14; bold: true}
+
+  v1: "Consistency" {style.fill: "#ffffff"; style.stroke: "#e65100"; style.border-radius: 5; style.font-size: 13}
+  v2: "Completeness" {style.fill: "#ffffff"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 13}
+  v3: "Conformance" {style.fill: "#ffffff"; style.stroke: "#5e35b1"; style.border-radius: 5; style.font-size: 13}
+  v4: "Currency" {style.fill: "#ffffff"; style.stroke: "#00897b"; style.border-radius: 5; style.font-size: 13}
+  v5: "Coherence" {style.fill: "#ffffff"; style.stroke: "#c62828"; style.border-radius: 5; style.font-size: 13}
+}
+
+mechanisms: "Validation Mechanisms" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 14; bold: true}
+
+  m1: "SHACL shapes" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  m2: "SPARQL queries" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  m3: "Runtime reconciliation" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  m4: "Peer review" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+  m5: "Automated discovery" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 13}
+}
+
+dimensions.v1 -> mechanisms.m1: {style.stroke-width: 2; style.stroke: "#e65100"}
+dimensions.v1 -> mechanisms.m2: {style.stroke-width: 2; style.stroke: "#e65100"}
+dimensions.v2 -> mechanisms.m1: {style.stroke-width: 2; style.stroke: "#1565c0"}
+dimensions.v3 -> mechanisms.m1: {style.stroke-width: 2; style.stroke: "#5e35b1"}
+dimensions.v4 -> mechanisms.m3: {style.stroke-width: 2; style.stroke: "#00897b"}
+dimensions.v4 -> mechanisms.m5: {style.stroke-width: 2; style.stroke: "#00897b"}
+dimensions.v5 -> mechanisms.m2: {style.stroke-width: 2; style.stroke: "#c62828"}
+dimensions.v5 -> mechanisms.m4: {style.stroke-width: 2; style.stroke: "#c62828"}

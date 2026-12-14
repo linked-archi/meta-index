@@ -1,0 +1,103 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am:       <https://meta.linked.archi/archimate3/onto#> .
+@prefix am3mm:    <https://meta.linked.archi/archimate3/metamodel#> .
+@prefix vann:     <http://purl.org/vocab/vann/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix amderiv:  <https://meta.linked.archi/archimate3/derivation#> .
+@prefix amvp:     <https://meta.linked.archi/archimate3/viewpoints#> .
+@prefix :         <https://meta.linked.archi/examples/nordfreight-3.2-derivation/> .
+@base             <https://meta.linked.archi/examples/nordfreight-3.2-derivation/> .
+
+##  Model — shows asserted relationships plus the derived one
+
+:model a arch:Model ;
+    vann:preferredNamespaceUri "https://meta.linked.archi/examples/nordfreight-3.2-derivation/" ;
+    arch:modelConformsToMetamodel am3mm:ArchiMate3.2 .
+
+##  Elements
+
+:tms a am:ApplicationComponent ;
+    skos:prefLabel "Transport Mgmt System"@en .
+
+:fn-tracking a am:ApplicationFunction ;
+    skos:prefLabel "Tracking Function"@en .
+
+:svc-tracking a am:BusinessService ;
+    skos:prefLabel "Tracking Service"@en .
+
+##  Relationships — asserted: each its triple, qualified predicate and resource
+
+:tms am:assignedTo :fn-tracking .
+:tms am:qualifiedAssignment :qr-tms-assignedTo-fn-tracking .
+:qr-tms-assignedTo-fn-tracking a am:Assignment ;
+    arch:source :tms ; arch:target :fn-tracking ;
+    rdf:reifies <<( :tms am:assignedTo :fn-tracking )>> .
+
+:fn-tracking am:realizes :svc-tracking .
+:fn-tracking am:qualifiedRealization :qr-fn-tracking-realizes-svc-tracking .
+:qr-fn-tracking-realizes-svc-tracking a am:Realization ;
+    arch:source :fn-tracking ; arch:target :svc-tracking ;
+    rdf:reifies <<( :fn-tracking am:realizes :svc-tracking )>> .
+
+##  Relationship — derived by DR2, valid: a statement — its triple, qualified predicate and
+##  resource — and the derivation activity that generated it, whose plan is DR2. The rules
+##  name the resource relationship/{digest}, and the activity and its association as its parts.
+
+:tms am:realizes :svc-tracking .
+:tms am:qualifiedRealization <relationship/2298584246b2274b9535> .
+<relationship/2298584246b2274b9535> a am:Realization ;
+    arch:source :tms ; arch:target :svc-tracking ;
+    rdf:reifies <<( :tms am:realizes :svc-tracking )>> ;
+    amderiv:derivationCertainty amderiv:Valid ;
+    prov:wasDerivedFrom :qr-tms-assignedTo-fn-tracking , :qr-fn-tracking-realizes-svc-tracking ;
+    prov:wasGeneratedBy <relationship/2298584246b2274b9535/activity> .
+
+<relationship/2298584246b2274b9535/activity> a prov:Activity ;
+    prov:qualifiedAssociation <relationship/2298584246b2274b9535/activity/association> .
+<relationship/2298584246b2274b9535/activity/association> a prov:Association ;
+    prov:hadPlan amderiv:DR2 .
+
+##  View
+
+:view a arch:Diagram ;
+    arch:inModel :model ;
+    skos:prefLabel "NordFreight — Derivation Example (3.2)"@en ;
+    arch:viewConformsToViewpoint amvp:ServiceRealizationViewpoint .
+
+##  Diagram Nodes — triangle layout: Function top-center, Component bottom-left, Service bottom-right
+
+:n-tms a arch-vis:ArchNode ;
+    arch-vis:archElement :tms ; arch-vis:view :view ;
+    arch-vis:bounds-x "20.0"^^xsd:double ; arch-vis:bounds-y "100.0"^^xsd:double ;
+    arch-vis:bounds-w "160.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-fn a arch-vis:ArchNode ;
+    arch-vis:archElement :fn-tracking ; arch-vis:view :view ;
+    arch-vis:bounds-x "220.0"^^xsd:double ; arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+:n-svc a arch-vis:ArchNode ;
+    arch-vis:archElement :svc-tracking ; arch-vis:view :view ;
+    arch-vis:bounds-x "420.0"^^xsd:double ; arch-vis:bounds-y "100.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ; arch-vis:bounds-h "50.0"^^xsd:double .
+
+##  Diagram Links — asserted edges (go via the Function node on top)
+
+:l-tms-fn a arch-vis:Link ;
+    arch-vis:source :n-tms ; arch-vis:target :n-fn ;
+    arch-vis:view :view .
+
+:l-fn-svc a arch-vis:Link ;
+    arch-vis:source :n-fn ; arch-vis:target :n-svc ;
+    arch-vis:view :view .
+
+##  Diagram Link — the derived edge (goes directly across the bottom, in red)
+
+:l-tms-svc a arch-vis:Link ;
+    arch-vis:source :n-tms ; arch-vis:target :n-svc ;
+    arch-vis:view :view ;
+    arch-vis:strokeColor "#c62828" .

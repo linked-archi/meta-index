@@ -1,0 +1,189 @@
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix ad:       <https://meta.linked.archi/arch-decision#> .
+@prefix ap:       <https://meta.linked.archi/arch-processes#> .
+@prefix :         <https://model.example.com/governance#> .
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Architecture Process Example — Architecture Review Board Governance
+##
+## Demonstrates: Process → Activities → Tasks, Roles, Milestones, Deliverables
+## Extensions used: ap:arch-processes, ad:arch-decision (for outputs)
+## Aligned with: ISO/IEC/IEEE 42020 Architecture Governance
+## ═══════════════════════════════════════════════════════════════════════════════
+
+
+## ─── Process Roles ──────────────────────────────────────────────────────────
+
+:ChiefArchitect a ap:ProcessRole ;
+    skos:prefLabel "Chief Architect"@en ;
+    dcterms:description "Architecture process example demonstrating Architecture Review Board governance."@en ;
+    dcterms:creator "Kalin Maldzhanski"^^xsd:string ;
+    skos:definition "Senior architect responsible for architecture governance across the organization."@en ;
+    ap:responsibleFor :ArchReviewProcess .
+
+:SolutionArchitect a ap:ProcessRole ;
+    skos:prefLabel "Solution Architect"@en ;
+    skos:definition "Architect responsible for a specific solution domain."@en .
+
+:SecurityArchitect a ap:ProcessRole ;
+    skos:prefLabel "Security Architect"@en ;
+    skos:definition "Specialist reviewing security aspects of architecture proposals."@en .
+
+:EnterpriseArchitect a ap:ProcessRole ;
+    skos:prefLabel "Enterprise Architect"@en ;
+    skos:definition "Architect ensuring alignment with enterprise standards and roadmap."@en .
+
+
+## ─── The Governance Process ─────────────────────────────────────────────────
+
+:ArchReviewProcess a ap:ArchitectureProcess ;
+    skos:prefLabel "Architecture Review Board Process"@en ;
+    skos:definition """Formal governance process for evaluating architecture proposals
+    against enterprise standards, quality attributes, and strategic alignment.
+    Triggered when a project reaches the design phase or proposes significant
+    architectural changes."""@en ;
+    ap:hasActivity :RequestSubmission, :ReviewPreparation, :ReviewExecution, :ReviewFollowUp ;
+    rdfs:seeAlso <https://meta.linked.archi/iso42020#ArchitectureGovernance> .
+
+
+## ─── Activity 1: Request Submission ─────────────────────────────────────────
+
+:RequestSubmission a ap:ProcessActivity ;
+    skos:prefLabel "1. Request Submission"@en ;
+    skos:definition "Solution architect submits an architecture proposal for review."@en ;
+    ap:activityOfProcess :ArchReviewProcess ;
+    ap:hasTask :PrepareProposal, :SubmitRequest ;
+    ap:performedBy :SolutionArchitect ;
+    ap:precedes :ReviewPreparation .
+
+:PrepareProposal a ap:ProcessTask ;
+    skos:prefLabel "Prepare architecture proposal"@en ;
+    skos:definition """Document the proposed architecture including context, requirements,
+    options considered, selected option with rationale, and quality attribute analysis."""@en ;
+    ap:taskOfActivity :RequestSubmission .
+
+:SubmitRequest a ap:ProcessTask ;
+    skos:prefLabel "Submit review request"@en ;
+    skos:definition "Submit the proposal to the Architecture Review Board queue."@en ;
+    ap:taskOfActivity :RequestSubmission .
+
+
+## ─── Activity 2: Review Preparation ─────────────────────────────────────────
+
+:ReviewPreparation a ap:ProcessActivity ;
+    skos:prefLabel "2. Review Preparation"@en ;
+    skos:definition "Chief architect triages the request and assigns reviewers."@en ;
+    ap:activityOfProcess :ArchReviewProcess ;
+    ap:hasTask :TriageRequest, :AssignReviewers, :DistributeMaterials ;
+    ap:performedBy :ChiefArchitect ;
+    ap:follows :RequestSubmission ;
+    ap:precedes :ReviewExecution .
+
+:TriageRequest a ap:ProcessTask ;
+    skos:prefLabel "Triage review request"@en ;
+    skos:definition "Assess scope and urgency. Determine if full board review or lightweight review."@en ;
+    ap:taskOfActivity :ReviewPreparation .
+
+:AssignReviewers a ap:ProcessTask ;
+    skos:prefLabel "Assign reviewers"@en ;
+    skos:definition "Select domain experts based on the proposal's technology stack and concerns."@en ;
+    ap:taskOfActivity :ReviewPreparation .
+
+:DistributeMaterials a ap:ProcessTask ;
+    skos:prefLabel "Distribute review materials"@en ;
+    skos:definition "Share the proposal, relevant standards, and review checklist with assigned reviewers."@en ;
+    ap:taskOfActivity :ReviewPreparation .
+
+
+## ─── Activity 3: Review Execution ───────────────────────────────────────────
+
+:ReviewExecution a ap:ProcessActivity ;
+    skos:prefLabel "3. Review Execution"@en ;
+    skos:definition "The review board evaluates the proposal against standards and quality attributes."@en ;
+    ap:activityOfProcess :ArchReviewProcess ;
+    ap:hasTask :IndividualReview, :BoardDiscussion, :RecordFindings ;
+    ap:follows :ReviewPreparation ;
+    ap:precedes :ReviewFollowUp .
+
+:IndividualReview a ap:ProcessTask ;
+    skos:prefLabel "Individual review"@en ;
+    skos:definition "Each reviewer evaluates the proposal against their domain expertise."@en ;
+    ap:taskOfActivity :ReviewExecution ;
+    ap:performedBy :SecurityArchitect, :EnterpriseArchitect .
+
+:BoardDiscussion a ap:ProcessTask ;
+    skos:prefLabel "Board discussion"@en ;
+    skos:definition "Reviewers discuss findings, raise concerns, and reach consensus."@en ;
+    ap:taskOfActivity :ReviewExecution .
+
+:RecordFindings a ap:ProcessTask ;
+    skos:prefLabel "Record findings and decision"@en ;
+    skos:definition "Document the review outcome: approved, conditionally approved, or rejected."@en ;
+    ap:taskOfActivity :ReviewExecution .
+
+
+## ─── Activity 4: Review Follow-Up ──────────────────────────────────────────
+
+:ReviewFollowUp a ap:ProcessActivity ;
+    skos:prefLabel "4. Review Follow-Up"@en ;
+    skos:definition "Track remediation of conditions and publish the review report."@en ;
+    ap:activityOfProcess :ArchReviewProcess ;
+    ap:hasTask :PublishReport, :TrackRemediation ;
+    ap:follows :ReviewExecution .
+
+:PublishReport a ap:ProcessTask ;
+    skos:prefLabel "Publish review report"@en ;
+    skos:definition "Distribute the final review report to stakeholders."@en ;
+    ap:taskOfActivity :ReviewFollowUp .
+
+:TrackRemediation a ap:ProcessTask ;
+    skos:prefLabel "Track remediation items"@en ;
+    skos:definition "Monitor that conditional approval items are addressed before implementation."@en ;
+    ap:taskOfActivity :ReviewFollowUp .
+
+
+## ─── Milestones ─────────────────────────────────────────────────────────────
+
+:SubmissionDeadline a ap:ProcessMilestone ;
+    skos:prefLabel "Submission Deadline"@en ;
+    skos:definition "Proposals must be submitted at least 5 business days before the review session."@en ;
+    ap:milestoneOfProcess :ArchReviewProcess .
+
+:ReviewGate a ap:ProcessMilestone ;
+    skos:prefLabel "Architecture Review Gate"@en ;
+    skos:definition "Formal gate — implementation may not proceed without board approval."@en ;
+    ap:milestoneOfProcess :ArchReviewProcess ;
+    ap:approvedBy :ChiefArchitect .
+
+
+## ─── Process Inputs ─────────────────────────────────────────────────────────
+
+:ArchProposal a ap:InformationItem ;
+    skos:prefLabel "Architecture Proposal Document"@en ;
+    skos:definition "The solution architect's proposal including context, options, and rationale."@en ;
+    ap:consumedBy :ArchReviewProcess .
+
+:EnterpriseStandards a ap:InformationItem ;
+    skos:prefLabel "Enterprise Architecture Standards"@en ;
+    skos:definition "Current enterprise standards, principles, and technology radar."@en ;
+    ap:consumedBy :ArchReviewProcess .
+
+
+## ─── Process Outputs ────────────────────────────────────────────────────────
+
+:ReviewReport a ap:ProcessDeliverable ;
+    skos:prefLabel "Architecture Review Report"@en ;
+    skos:definition """Formal report documenting the review outcome, findings, conditions,
+    and recommendations. Includes the board's decision (approved/conditional/rejected)."""@en ;
+    ap:producedBy :ArchReviewProcess ;
+    ap:approvedBy :ChiefArchitect .
+
+:ReviewDecision a ad:Decision ;
+    skos:prefLabel "Architecture Review Board Decision"@en ;
+    skos:definition "The formal decision recorded by the review board approving, conditionally approving, or rejecting a proposal."@en .
+

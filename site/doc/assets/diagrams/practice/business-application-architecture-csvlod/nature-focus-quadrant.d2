@@ -1,0 +1,38 @@
+# title: Nature × Focus Quadrant for Architecture Content
+# desc: Where business and application architecture content lands in CSVLOD — Nature (standing structures vs scoped changes) across the columns and Focus (business vs IT) down the rows, giving Visions, Landscapes, Outlines, and Designs, coloured with Kotusev's CSVLOD gradient.
+
+grid: {
+  label: ""
+  grid-rows: 3
+  grid-columns: 3
+  grid-gap: 12
+  style.fill: "#ffffff"
+  style.stroke: "#e2e8f0"
+  style.border-radius: 8
+
+  corner: "Nature →\nFocus ↓" {
+    style.fill: "#f7fafc"; style.font-color: "#000000"; style.italic: true; style.font-size: 14
+  }
+  hStructures: "Structures\n(standing, long-lived)" { style.fill: "#f7fafc"; style.font-color: "#000000"; style.font-size: 16; style.bold: true }
+  hChanges: "Changes\n(scoped, short-lived)" { style.fill: "#f7fafc"; style.font-color: "#000000"; style.font-size: 16; style.bold: true }
+
+  lBusiness: "Business-\nfocused" { style.fill: "#f7fafc"; style.font-color: "#000000"; style.font-size: 16; style.bold: true }
+  visions: "Visions" {
+    style.fill: "#FF5000"; style.font-color: "#000000"; style.font-size: 16; style.bold: true; style.border-radius: 8
+    ex: "Capability maps\nBusiness functional maps" { style.fill: "#ffffff"; style.font-color: "#000000"; style.font-size: 14; style.border-radius: 5 }
+  }
+  outlines: "Outlines" {
+    style.fill: "#FFAA00"; style.font-color: "#000000"; style.font-size: 16; style.bold: true; style.border-radius: 8
+    ex: "Solution Overview\n(initiative-scoped)" { style.fill: "#ffffff"; style.font-color: "#000000"; style.font-size: 14; style.border-radius: 5 }
+  }
+
+  lIT: "IT-\nfocused" { style.fill: "#f7fafc"; style.font-color: "#000000"; style.font-size: 16; style.bold: true }
+  landscapes: "Landscapes" {
+    style.fill: "#91FF00"; style.font-color: "#000000"; style.font-size: 16; style.bold: true; style.border-radius: 8
+    ex: "Application decomposition\nApplication / technology landscape" { style.fill: "#ffffff"; style.font-color: "#000000"; style.font-size: 14; style.border-radius: 5 }
+  }
+  designs: "Designs" {
+    style.fill: "#FFFF00"; style.font-color: "#000000"; style.font-size: 16; style.bold: true; style.border-radius: 8
+    ex: "Solution Design\n(project-scoped)" { style.fill: "#ffffff"; style.font-color: "#000000"; style.font-size: 14; style.border-radius: 5 }
+  }
+}

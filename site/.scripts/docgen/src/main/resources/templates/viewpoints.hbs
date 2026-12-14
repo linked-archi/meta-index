@@ -1,0 +1,35 @@
+        <div class="toc">
+            <h2>Contents</h2>
+            <ul>
+                {{#each groups}}
+                <li><a href="#{{anchor}}">{{concern}}</a>
+                    <ul>
+                        {{#each viewpoints}}
+                        <li><a href="#{{anchor}}">{{label}}</a></li>
+                        {{/each}}
+                    </ul>
+                </li>
+                {{/each}}
+            </ul>
+        </div>
+        {{#each groups}}
+        <div class="section" id="{{anchor}}">
+            <h2>{{concern}}</h2>
+            <div class="card-grid" style="grid-template-columns: 1fr;">
+                {{#each viewpoints}}
+                <div class="card" id="{{anchor}}">
+                    <h3>{{label}}</h3>
+                    {{#if definition}}<div class="desc">{{definition}}</div>{{/if}}
+                    {{#if purposes}}<div style="margin-top:0.5rem;"><strong>Purpose:</strong> {{purposes}}</div>{{/if}}
+                    {{#if concerns}}<div style="margin-top:0.3rem;"><strong>Concerns:</strong> {{concerns}}</div>{{/if}}
+                    {{#if viewType}}<div style="margin-top:0.3rem;"><strong>View type:</strong> {{viewType}}</div>{{/if}}
+                    {{#if concepts}}
+                    <div style="margin-top:0.5rem;"><strong>Included concepts:</strong><br>
+                        {{#each conceptLinks}}<span class="tag">{{{this}}}</span> {{/each}}
+                    </div>
+                    {{/if}}
+                </div>
+                {{/each}}
+            </div>
+        </div>
+        {{/each}}

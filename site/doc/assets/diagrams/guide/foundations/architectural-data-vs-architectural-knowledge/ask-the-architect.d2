@@ -1,0 +1,29 @@
+# title: The Ask the Architect Problem
+# desc: Diagram illustrating the gap between the knowledge required to answer a decommissioning question (capability dependencies, alternative providers, migration cost, regulatory constraints, risk profile) and the data actually available in repositories (platform exists, uses Java 11, owned by Team X, 3 integrations). The available data is insufficient to answer the question without an architect's tacit knowledge.
+direction: right
+
+Q: "Can we decommission\nPlatform Y?" {
+  style: {fill: "#fff3e0"; stroke: "#e65100"; border-radius: 8; font-size: 14; bold: true}
+}
+
+knowledge_needed: "Knowledge Required" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}
+  A: "Capability dependencies\nWhat breaks?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  B: "Alternative providers\nWho else serves this?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  C: "Migration cost\nWhat's the effort?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  D: "Regulatory constraints\nAre we allowed?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  E: "Risk profile\nWhat could go wrong?" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+}
+
+data_available: "Data Available" {
+  style: {fill: "#e3f2fd"; stroke: "#1565c0"; border-radius: 8; font-size: 14; bold: true}
+  F: Platform Y exists {style.fill: "#ffffff"; style.border-radius: 5}
+  G: Uses Java 11 {style.fill: "#ffffff"; style.border-radius: 5}
+  H: Owned by Team X {style.fill: "#ffffff"; style.border-radius: 5}
+  I: 3 integrations {style.fill: "#ffffff"; style.border-radius: 5}
+}
+
+Q -> knowledge_needed: {style.stroke: "#00897b"; style.stroke-width: 2}
+data_available -> Q: insufficient {
+  style: {stroke-dash: 3; stroke: "#c62828"; font-size: 12}
+}

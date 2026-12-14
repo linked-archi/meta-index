@@ -1,0 +1,24 @@
+# title: Sharing — Audiences and Formats
+# desc: How a single knowledge graph serves each stakeholder in their preferred format — executives get capability maps and dashboards, architects SPARQL and the model questions, developers Markdown and ADRs, compliance SHACL reports from CI and PROV-O audit trails, and AI agents the agent skills, which answer with the evidence attached.
+
+direction: down
+
+kg: "Knowledge Graph · Single source of truth" {
+  style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 16; bold: true}
+}
+
+audiences: "Stakeholder Views" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8; font-size: 15; bold: true}
+
+  grid-rows: 1
+  grid-columns: 5
+  grid-gap: 8
+
+  g1: "Executives\nCapability maps\nDashboards" {style.fill: "#e3f2fd"; style.stroke: "#1565c0"; style.border-radius: 5; style.font-size: 12}
+  g2: "Architects\nSPARQL\nModel questions" {style.fill: "#fff8e1"; style.stroke: "#f9a825"; style.border-radius: 5; style.font-size: 12}
+  g3: "Developers\nMarkdown\nADRs" {style.fill: "#e8f5e9"; style.stroke: "#2e7d32"; style.border-radius: 5; style.font-size: 12}
+  g4: "Compliance\nSHACL reports in CI\nPROV-O audit trails" {style.fill: "#ede7f6"; style.stroke: "#5e35b1"; style.border-radius: 5; style.font-size: 12}
+  g5: "AI Agents\nAgent skills\nAnswers with evidence" {style.fill: "#fff3e0"; style.stroke: "#e65100"; style.border-radius: 5; style.font-size: 12}
+}
+
+kg -> audiences: {style.stroke-width: 2}

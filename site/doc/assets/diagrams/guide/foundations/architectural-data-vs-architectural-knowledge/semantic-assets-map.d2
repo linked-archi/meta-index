@@ -1,0 +1,28 @@
+# title: Linked.Archi Semantic Assets Mapped to DIKW
+# desc: Map of Linked.Archi's semantic assets organized by their role in the DIKW progression: Data to Information (SKOS taxonomies, OWL type declarations), Information to Knowledge (OWL ontologies, SHACL shapes, arch:core cross-language connectivity), and Knowledge to Wisdom (ad: decisions, ref-arch patterns, governance SHACL, TIME OWL auto-classification).
+direction: right
+
+assets_map: "Linked.Archi Semantic Assets Mapped to DIKW" {
+  style: {fill: "#fafafa"; stroke: "#bdbdbd"; border-radius: 8}
+
+  d_to_i: "Data → Information" {
+    style: {fill: "#fff8e1"; stroke: "#f9a825"; border-radius: 8; font-size: 14; bold: true}
+    TAX: "SKOS Taxonomies\n*-tax.ttl" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    TYPE: "OWL Type Declarations\n*-onto.ttl (classes)" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  }
+
+  i_to_k: "Information → Knowledge" {
+    style: {fill: "#e0f2f1"; stroke: "#00897b"; border-radius: 8; font-size: 14; bold: true}
+    ONT: "OWL Ontologies\nformal semantics, inference" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    SH: "SHACL Shapes\nvalidation, quality gate" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    CORE: "arch:core\ncross-language connectivity" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  }
+
+  k_to_w: "Knowledge → Wisdom" {
+    style: {fill: "#ede7f6"; stroke: "#5e35b1"; border-radius: 8; font-size: 14; bold: true}
+    AD: "ad: Decisions\nrationale, forces, options" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    REF: "ref-arch: Patterns\nreusable tactics" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    GOV: "Governance SHACL\nprinciples as rules" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+    TIME: "TIME OWL\nauto-classification" {style.fill: "#ffffff"; style.border-radius: 5; style.font-size: 12}
+  }
+}

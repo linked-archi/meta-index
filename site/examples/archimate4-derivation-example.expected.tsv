@@ -1,0 +1,52 @@
+# What archimate4-derivation-rules.ttl derives from archimate4-derivation-example.ttl, one
+# derivation per line: the rule, its certainty, the relationship derived and, after <-, its two
+# premises (sorted). A relationship derived in more than one way has a line for each. The
+# archimate4-derivation preset (.scripts/validate.sh) passes when DeriveRules derives exactly this.
+# The cases the relationship tables stop (blueprint, toolkit) derive nothing.
+
+# DR1–DR8: valid
+DR1 Valid s1 specializes s3 <- s1 specializes s2 ; s2 specializes s3
+DR1 Valid invoice specializes document <- bill specializes document ; invoice specializes bill
+DR2 Valid portal realizes shipTracking <- portal assignedTo track ; track realizes shipTracking
+DR2 Valid fin realizes paySvc <- fin aggregates pay ; pay realizes paySvc
+DR2 Valid finApp assignedTo pay <- fin aggregates pay ; finApp assignedTo fin
+# … along either chain, each through a valid derivation
+DR2 Valid finApp realizes paySvc <- fin realizes paySvc ; finApp assignedTo fin
+DR2 Valid finApp realizes paySvc <- finApp assignedTo pay ; pay realizes paySvc
+DR2 Valid gw realizes out <- gw realizes req ; req realizes out
+DR2 Valid privacy realizes customerTrust <- both realizes customerTrust ; privacy realizes both
+DR3 Valid node serves order <- hosting serves order ; node assignedTo hosting
+DR4 Valid auth serves crm <- auth serves sell ; crm assignedTo sell
+DR5 Valid team triggers p2 <- p1 triggers p2 ; team assignedTo p1
+DR5 Valid team flowsTo p3 <- p1 flowsTo p3 ; team assignedTo p1
+DR6 Valid booking flowsTo courierTeam <- booking flowsTo pickUp ; courierTeam assignedTo pickUp
+DR7 Valid intake triggers scoring <- assess composedOf scoring ; intake triggers assess
+DR8 Valid receive triggers ship <- pick triggers ship ; receive triggers pick
+
+# PDR1–PDR12: potential
+PDR1 Potential webShop serves checkout <- shop serves checkout ; webShop specializes shop
+PDR2 Potential courier assignedTo expressDelivery <- courier assignedTo delivery ; expressDelivery specializes delivery
+PDR3 Potential clientApp serves fieldWork <- mobileApp serves fieldWork ; mobileApp specializes clientApp
+PDR4 Potential fleetPortal serves tracker <- fleetPortal serves gpsTracker ; gpsTracker specializes tracker
+PDR5 Potential reporting serves erpLedger <- erp composedOf erpLedger ; reporting serves erp
+PDR7 Potential billing associatedWith cashFlow <- billing serves invoicing ; invoicing associatedWith cashFlow
+PDR8 Potential loading flowsTo dispatchCheck <- dispatch composedOf dispatchCheck ; loading flowsTo dispatch
+PDR9 Potential claimCheck triggers payout <- claims composedOf claimCheck ; claims triggers payout
+PDR10 Potential quote flowsTo billingRun <- contracting flowsTo billingRun ; quote flowsTo contracting
+PDR11 Potential escalate triggers incident <- escalate triggers incidentStep ; incident composedOf incidentStep
+PDR12 Potential api realizes apiService <- platform aggregates api ; platform realizes apiService
+
+# A potential relationship is not a premise: DR3 takes the platform's asserted realization, not
+# api realizes apiService; from its result, PDR6 gives api serves orderEntry — potential.
+DR3 Valid platform serves orderEntry <- apiService serves orderEntry ; platform realizes apiService
+PDR6 Potential api serves orderEntry <- platform aggregates api ; platform serves orderEntry
+
+# A relationship potential first (PDR12) is valid once DR2 derives it — along both of lead's chains.
+PDR12 Potential lead realizes leadSvc <- leads aggregates lead ; leads realizes leadSvc
+DR2 Valid lead realizes leadSvc <- lead assignedTo leadFn ; leadFn realizes leadSvc
+DR2 Valid lead realizes leadSvc <- lead assignedTo leadSub ; leadSub realizes leadSvc
+DR2 Valid lead assignedTo leadSub <- lead assignedTo leadFn ; leadFn aggregates leadSub
+DR2 Valid leadFn realizes leadSvc <- leadFn aggregates leadSub ; leadSub realizes leadSvc
+DR2 Valid leads assignedTo leadFn <- lead assignedTo leadFn ; leads aggregates lead
+DR2 Valid leads assignedTo leadSub <- lead assignedTo leadSub ; leads aggregates lead
+DR2 Valid leads assignedTo leadSub <- leadFn aggregates leadSub ; leads assignedTo leadFn
