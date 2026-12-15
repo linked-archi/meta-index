@@ -1,8 +1,9 @@
 ---
 title: "Architecture Processes Modelling Guide — Governance Workflows and Lifecycle Stages (ISO 42020/12207/15288)"
-description: "How to use the architecture processes extension (ap:) and related ISO standards to describe governance workflows, lifecycle stages, and their relationship to architecture elements. Covers process/activity/task decomposition, ISO/IEC/IEEE 42020, 12207, and 15288 alignment, architecture state (baseline/target/transitional), and SPARQL queries for governance gaps."
+description: "How to use the architecture processes extension (ap:) and related ISO standards to describe governance workflows, lifecycle stages, and their relationship to architecture elements. Covers process/activity/task decomposition, ISO/IEC/IEEE 42020, 12207, and 15288 alignment, architecture state (baseline/target/transitional), approval state (proposed/approved), and SPARQL queries for governance gaps."
 author: "Linked.Archi"
 date: 2026-06-27
+date_modified: 2026-12-14
 tags: [arch-processes, governance, lifecycle, ISO-42020, ISO-12207, ISO-15288, process-modeling]
 mainEntity: "https://meta.linked.archi/arch-processes#"
 about:
@@ -11,6 +12,7 @@ about:
   - "https://meta.linked.archi/iso12207#"
   - "https://meta.linked.archi/iso15288#"
   - "https://meta.linked.archi/core#ArchitectureState"
+  - "https://meta.linked.archi/core#ApprovalState"
 ---
 
 # Architecture Processes — Modelling Guide
@@ -152,6 +154,47 @@ Architecture state and lifecycle are independent dimensions:
 | `ap:atLifecycleStage` | Where is this entity in its lifecycle? | Plan, Build, Run, Retire |
 
 An application can be `ap:atLifecycleStage timefw:Run` in the baseline model and `ap:atLifecycleStage timefw:Retire` in the target model.
+
+---
+
+## Approval state (proposed / approved)
+
+A third question is independent of both: has anyone with the authority to do so agreed to what the model says? `arch:approvalState` (defined in core) answers it for a whole model or for one concept in it. It describes the description, never the thing described.
+
+```turtle
+ex:CurrentPaymentArch a arch:Model ;
+    arch:architectureState arch:Baseline ;
+    arch:approvalState     arch:Approved .        # the accepted record
+
+ex:PaymentGateway a am:ApplicationComponent ;
+    arch:inModel        ex:CurrentPaymentArch ;   # Approved, as its model is
+    ap:atLifecycleStage ap:Active .
+
+ex:TargetPaymentArch a arch:Model ;
+    arch:architectureState arch:Target ;
+    arch:approvalState     arch:Proposed .        # put forward, not yet endorsed
+```
+
+A state on a model applies to every concept in it that carries none of its own, and a concept's own state takes precedence. Where neither is stated, the standing is unknown, not proposed.
+
+| Question | Property | Values |
+|---|---|---|
+| Where is the thing in its own life? | `ap:atLifecycleStage` | Plan, Phase In, Active, Phase Out, Retired |
+| Which temporal reality does the model describe? | `arch:architectureState` | Baseline, Target, Transitional |
+| Has the accountable authority endorsed what the model states? | `arch:approvalState` | Proposed, Approved |
+| Is a decision settled? | `ad:decisionState` | Proposed, Accepted, Rejected, Deprecated, Superseded |
+
+Approval and lifecycle stage combine freely:
+
+| Approval | Stage | Reads as |
+|---|---|---|
+| Proposed | Plan | Put forward; nobody has agreed to it yet |
+| Approved | Plan | Agreed, not built yet |
+| Approved | Active | Running, and accepted as recorded |
+| Proposed | Active | Running, but its entry has not been reviewed: found by discovery, or imported |
+| Approved | Retired | Gone; the record of it still stands |
+
+A proposal to retire an application does not make the application proposed. Its record in the baseline stays `arch:Approved` and `ap:Active`; the target model that shows it retired carries `arch:Proposed` until it is endorsed. The evidence for an approval is an accepted decision that names the concept with `ad:relatedConcept`. Being approved for use — a sanctioned technology, a mandated standard — is a classification of the thing itself, not an approval state. [DD-50](../design-decisions.md#dd-50-approval-state-describes-the-description-lifecycle-stage-describes-the-subject) gives the reasons.
 
 ---
 

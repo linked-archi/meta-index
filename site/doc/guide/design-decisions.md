@@ -2,7 +2,7 @@
 title: "Design Decisions — Why Linked.Archi Models Architecture the Way It Does"
 description: "Architecture decision records for the Linked.Archi core ontology — rationale for representing metamodels in OWL, the minimal OWL profile, qualified relationships, no punning, SKOS taxonomies, the metamodel-as-manifest pattern, and the provenance and named-graph architecture for converted models."
 date: 2025-05-07
-date_modified: 2026-12-09
+date_modified: 2026-12-15
 tags: [design-decisions, architecture-decisions, ontology-design, provenance, named-graphs, linked-archi]
 mainEntity: "https://meta.linked.archi/core#"
 about:
@@ -1182,7 +1182,7 @@ it belongs in a shape a consumer can replace.
 - The TIME framework diverges on two of the three points above. It is internally consistent and validated, so it is left
   as-is rather than migrated; new state vocabularies follow this record.
 
-**References:** `arch:ArchitectureState` (`core/core-onto.ttl`) and `ad:DecisionState`
+**References:** `arch:ArchitectureState` and `arch:ApprovalState` (`core/core-onto.ttl`), and `ad:DecisionState`
 (`extensions/arch-decision/arch-decision-onto.ttl`) are the reference implementations. The
 SHACL side of this record lives in `extensions/arch-decision/arch-decision-shapes.ttl`, where
 `adsh:DecisionShape` closes the state vocabulary with `sh:maxCount 1` and `sh:in`. See
@@ -3315,6 +3315,137 @@ one based on none is drawn as it is written.
   each element type's descriptor is based on its ArchiMate 4.0 parent type's. Its set for the board,
   [`https://meta.linked.archi/examples/cloudplatform/notation-board#`](https://meta.linked.archi/examples/cloudplatform/notation-board),
   gives application components, and the Cloud Platform kinds of them, another look.
+
+---
+
+## DD-50: Approval State Describes the Description; Lifecycle Stage Describes the Subject
+
+**Decision:** [`arch:approvalState`](https://meta.linked.archi/core#approvalState) says whether the accountable
+authority has endorsed a statement in a model: the model as a whole, or one concept in it. It says nothing about the
+thing described. Its values are `arch:Proposed` and `arch:Approved`, instances of
+[`arch:ApprovalState`](https://meta.linked.archi/core#ApprovalState) in the core. Where the thing is in its own life
+is [`ap:atLifecycleStage`](https://meta.linked.archi/arch-processes#atLifecycleStage), in the Architecture Processes
+extension. The two are stated independently, and neither implies the other.
+
+- `arch:Approved` on a description of what exists means the accepted record; on a description of what is intended,
+  the agreed direction. `arch:Proposed` means put forward, without authority, and open to change or withdrawal.
+- A state on an `arch:Model` applies to every concept in that model (`arch:inModel`) that carries none of its own. A
+  concept's own state takes precedence. Where neither is stated, the standing is unknown; it is not `arch:Proposed`.
+- A proposal to change an approved concept leaves that concept `arch:Approved` where it is. The model that describes
+  the change carries `arch:Proposed` until the change is endorsed.
+- Being approved for use — a sanctioned technology, a mandated standard — is a classification of the thing, and is not
+  an approval state.
+
+```turtle
+# The accepted record: a running application in an approved baseline.
+ex:CurrentPaymentArch a arch:Model ;
+    arch:architectureState arch:Baseline ;
+    arch:approvalState     arch:Approved .
+
+ex:PaymentGateway a am4:ApplicationComponent ;
+    arch:inModel        ex:CurrentPaymentArch ;    # no state of its own: Approved, as its model is
+    ap:atLifecycleStage ap:Active .
+
+# Found running, entered, not yet accepted: the concept says so itself.
+ex:LegacyReporting a am4:ApplicationComponent ;
+    arch:inModel        ex:CurrentPaymentArch ;
+    arch:approvalState  arch:Proposed ;
+    ap:atLifecycleStage ap:Active .
+
+# A proposal to retire the gateway is a target model that is not endorsed yet.
+# The gateway's record in the baseline stays Approved.
+ex:TargetPaymentArch a arch:Model ;
+    arch:architectureState arch:Target ;
+    arch:approvalState     arch:Proposed .
+
+# The evidence for an approval is an accepted decision that names the concept.
+ex:adr-12 a ad:Decision ;
+    ad:decisionState  ad:Accepted ;
+    ad:relatedConcept ex:PaymentGateway .
+```
+
+**Rationale:** A model is read by people and by programs that act on it, and both need to tell what has been agreed
+from what somebody has put forward. Neither neighbouring classification says it. A target model is a proposal or the
+agreed plan; the record of a running application is reviewed or merely imported.
+
+*Why the description, and not the thing.* Proposed and Approved were first listed among the lifecycle states of the
+ArchiMate reference data, before Active. Listed there they read as stages an application passes through, and one value
+had to answer two questions: where the application is in its life, and whether anyone has agreed to what the model
+says of it. An approved application that had been retired had no value to carry, and a stage of an organization's own
+that implied sign-off could be matched to either. The two questions have different subjects. A stage is true of the
+application whatever any model says; an approval is true of a statement, and a second model of the same application
+may well not have it.
+
+*Why in the core.* The core describes descriptions: models, the concepts in them, and views. Approval is a property
+of a description, as architecture state is, so it stands beside `arch:architectureState`. Lifecycle stages describe
+the subject, come from no notation, and are in the Architecture Processes extension.
+
+*Why a model's state covers its concepts.* Governance endorses a body of work — an architecture, a roadmap — more
+often than one element. A state on every concept would repeat the model's and would have to be kept in step with it.
+It would also leave no way to put a change to an approved concept forward: marking the concept `arch:Proposed` would
+withdraw the authority of the record that still holds. Stated on the model, a proposal is a model of its own, and the
+approved record stays as it is until the proposal replaces it. A concept's own state is for the exception: one entry
+in an approved model that is still awaiting review.
+
+*Why unknown when unstated.* Most models state no approval. Reading them as proposals would turn every imported model
+into a list of open proposals, and reading them as approved would give authority to data nobody has reviewed.
+
+*Why being approved for use is left out.* "This technology is approved" is a statement about the technology: what may
+be built with it. It holds whether or not a model describes the technology well, and it changes with the technology's
+standing, not with a review of the model. It is classified as the thing's other standings are, with a lifecycle stage,
+a ring of a technology radar or a class of the organization's own. Carried by approval state as well, `arch:Approved`
+would again have two meanings.
+
+*Why two states, and an open list.* The list follows
+[DD-23](#dd-23-enumerated-state-vocabularies-as-named-individuals): named individuals, no `owl:oneOf`, and the
+cardinality in a shape. An organization adds the states its governance has (`UnderReview`, `Delegated`) as instances
+of `arch:ApprovalState`, and closes the list with `sh:in` in its own shapes. A rejection is not a third standing of
+the model's statement: it is the outcome of a decision, and `ad:Rejected` records it there.
+
+*Why no property for who approved, and when.* An approval has a decision behind it. An `ad:Decision` in state
+`ad:Accepted` names the concepts it concerns with `ad:relatedConcept`, and carries the justification, the options
+weighed and the forces that influenced it. `arch:approvalState` holds the current standing only; an earlier one is a
+revision (`prov:wasRevisionOf`). A property for the approver would be a second, thinner record of the same decision.
+
+**Alternatives rejected:**
+
+| Alternative | Why not |
+|---|---|
+| Proposed and Approved as lifecycle stages | One value answers two questions. An approved application that is retired has none to carry, and a proposed one that is already running has none either. |
+| Approval derived from accepted decisions alone | Every approval needs a decision record, and a model that does not use the decision extension can say nothing. The decision is the evidence, not the statement. |
+| Approval left to the review of changes where the model is kept | A review accepts an edit into a model; it does not say that the architecture the model states is endorsed, and a reviewed model can be a proposal. What the review decided stays where it was held: the model, exported or published, carries no trace of it. |
+| A state on every concept, and none on the model | Repeats the model's state on each concept, and leaves no way to propose a change to an approved concept without withdrawing its standing. |
+| Approval state for a sanctioned technology or standard | A second meaning for `arch:Approved`, about the thing and not about the description. |
+| A closed list, or `Rejected` and `Withdrawn` added to it | Closes the vocabulary against an organization's own states (DD-23); rejection belongs to the decision. |
+
+**Consequences:**
+
+- `archsh:ApprovalStateShape` in [`core-shapes`](https://meta.linked.archi/core-shapes) checks a subject's own state:
+  at most one value, an IRI typed `arch:ApprovalState`. It does not close the list.
+- A reader that needs a concept's standing reads the concept's own state first, then its model's. The core question
+  *What is baseline, target or still awaiting approval?* reads it so: a concept that states no approval has its
+  model's, and the `approvalFrom` column names the concept or the model it is stated on. Concepts that carry a state
+  themselves come first; in a model approved as a whole, every concept in it is listed, views included.
+- `ap:Plan` is "planned", and says nothing of approval. A stage of an organization's own that bundles the two, such as
+  a "Planned" that implies sign-off, is matched to `ap:Plan`; what it implies of approval is stated with
+  `arch:Approved`.
+- `ad:Accepted` carries the alternative label "Approved". It is the state of the decision record; the standing of what
+  the decision concerns is `arch:approvalState`.
+- In a modelling language with no approval attribute of its own, a tool records the state as an attribute added to
+  the concept, and an import maps that attribute to `arch:approvalState`. For ArchiMate, adding an attribute is the
+  language's own customization mechanism: see
+  [Adding Attributes to ArchiMate Concepts](https://pubs.opengroup.org/architecture/archimate4-doc/chap14.html#sec-Adding-Attributes-to-ArchiMate-Concepts)
+  in the ArchiMate 4 Specification.
+- Who the accountable authority is, and how it reviews, is the organization's governance to define. The TOGAF Standard
+  treats it in
+  [Architecture Governance](https://pubs.opengroup.org/togaf-standard/ea-capability-and-governance/chap03.html), a
+  chapter of *Enterprise Architecture Capability and Governance*, followed by chapters on the Architecture Board,
+  Architecture Contracts and Architecture Compliance.
+
+**References:** [Architecture Processes modelling guide — Approval state](processes/modeling-guide.md#approval-state-proposed-approved)
+has the combinations with lifecycle stage. See also
+[DD-23](#dd-23-enumerated-state-vocabularies-as-named-individuals) for the pattern the list follows, and
+[DD-30](#dd-30-membership-is-stated-by-the-member-archinview-and-archinmodel) for `arch:inModel`.
 
 ---
 

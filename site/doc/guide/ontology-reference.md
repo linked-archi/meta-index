@@ -2,7 +2,7 @@
 title: "Ontology Reference — Complete OWL Class and Property Catalogue"
 description: "Complete reference catalogue of all Linked.Archi ontology modules — namespaces, OWL class hierarchies, properties, SHACL shapes, and inter-module dependencies for enterprise architecture knowledge graphs."
 date: 2025-05-07
-date_modified: 2026-12-09
+date_modified: 2026-12-14
 tags: [ontology-reference, OWL, namespaces, linked-archi, catalog]
 mainEntity: "https://meta.linked.archi/core#"
 about:
@@ -732,7 +732,7 @@ The extension defines the shared, notation-agnostic stage set as instances of `a
 
 Mappings are asserted from the ISO 12207 and TIME files, which already import this extension, so the dependency direction stays consistent. `ap:PhaseOut` and `ap:Retired` are deliberately distinct where ISO 12207 and TIME each collapse withdrawal into a single stage.
 
-Lifecycle stage is orthogonal to two neighbouring vocabularies: `arch:ArchitectureState` (baseline / target / transitional) classifies which temporal reality a model describes, and `arch:ApprovalState` (`arch:Proposed`, `arch:Approved`) classifies governance standing. An application can be `arch:Approved` and `ap:Retired` at the same time.
+Lifecycle stage is orthogonal to two neighbouring vocabularies: `arch:ArchitectureState` (baseline / target / transitional) classifies which temporal reality a model describes, and `arch:ApprovalState` (`arch:Proposed`, `arch:Approved`) says whether the accountable authority has endorsed what a model states — a property of the description, not of the thing described ([DD-50](design-decisions.md#dd-50-approval-state-describes-the-description-lifecycle-stage-describes-the-subject)). An application can be `arch:Approved` and `ap:Retired` at the same time.
 
 ### SHACL Shapes (`arch-processes-shapes.ttl`)
 

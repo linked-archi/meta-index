@@ -2,6 +2,7 @@
 title: "Extensions Guide — Composable Architecture Modules (Decisions, Processes, Reference Architecture)"
 description: "How to extend the Linked.Archi core ontology with composable domain-specific modules — architecture decisions, governance processes, reference architectures, quality attributes, AI governance, financial architecture, and custom metamodels."
 date: 2025-05-07
+date_modified: 2026-12-14
 tags: [extensions, ontology-design, linked-archi, modularity, architecture-decisions]
 mainEntity: "https://meta.linked.archi/core#"
 about:
@@ -235,7 +236,7 @@ ex:ADR-042 a ad:Decision ;
 | `ad:Deprecated` | Was accepted, no longer applies, no replacement. | Historical |
 | `ad:Superseded` | Was accepted, replaced by a later decision. | Historical; name the replacement with `ad:supersededBy` |
 
-State classifies the decision *record*, not the architecture it describes. A decision can be `ad:Accepted` while the change it mandates is still absent from the baseline — that distinction belongs to `arch:architectureState` on the affected model or element.
+State classifies the decision *record*, not the architecture it describes. A decision can be `ad:Accepted` while the change it mandates is still absent from the baseline — that distinction belongs to `arch:architectureState` on the affected model or element. Whether what a model states about those concepts is endorsed is `arch:approvalState` on the model or the concept; an accepted decision that names a concept with `ad:relatedConcept` is the evidence for its approval ([DD-50](design-decisions.md#dd-50-approval-state-describes-the-description-lifecycle-stage-describes-the-subject)).
 
 ```turtle
 # Open — options still live, nothing selected
