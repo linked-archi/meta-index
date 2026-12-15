@@ -30,7 +30,10 @@ public class ModelDocRenderer {
                          CrossReferenceResolver xref, String ttlFileName, String ttlContent) throws IOException {
         String g = graphIRI.stringValue();
 
-        // Query the arch:Model individual
+        // Query the arch:Model individual. The metamodel's label is in the metamodel's
+        // own graph, so it is looked up in any graph, but only for a metamodel the model
+        // states: outside that group an unbound ?conformsTo would match any labelled
+        // resource of the store.
         String modelQuery = "SELECT ?model ?label ?def ?creator ?created ?conformsTo ?conformsToLabel WHERE { GRAPH <" + g + "> { "
                 + "?model a <" + ARCH + "Model> . "
                 + "OPTIONAL { ?model <" + SKOS + "prefLabel> ?label } "
@@ -39,9 +42,9 @@ public class ModelDocRenderer {
                 + "OPTIONAL { ?model <" + SKOS + "definition> ?defFallback } "
                 + "OPTIONAL { ?model <" + DCTERMS + "creator> ?creator } "
                 + "OPTIONAL { ?model <" + DCTERMS + "created> ?created } "
-                + "OPTIONAL { ?model <" + ARCH + "modelConformsToMetamodel> ?conformsTo } "
                 + "} "
-                + "OPTIONAL { ?conformsTo <" + SKOS + "prefLabel> ?conformsToLabel } "
+                + "OPTIONAL { GRAPH <" + g + "> { ?model <" + ARCH + "modelConformsToMetamodel> ?conformsTo } "
+                + "OPTIONAL { ?conformsTo <" + SKOS + "prefLabel> ?conformsToLabel } } "
                 + "} LIMIT 1";
 
         String modelUri = "";
@@ -230,14 +233,16 @@ public class ModelDocRenderer {
 
     /**
      * Build views list — arch:View instances with their conforming viewpoint.
+     * The viewpoint's label is looked up in any graph, like the metamodel's, but only
+     * for a viewpoint the view states.
      */
     private List<Map<String, String>> buildViews(RepositoryConnection conn, String g) {
         String query = "SELECT ?view ?viewLabel ?viewpoint ?vpLabel WHERE { GRAPH <" + g + "> { "
                 + "?view a <" + ARCH + "View> . "
                 + "OPTIONAL { ?view <" + SKOS + "prefLabel> ?viewLabel } "
-                + "OPTIONAL { ?view <" + ARCH + "conformsToViewpoint> ?viewpoint } "
                 + "} "
-                + "OPTIONAL { ?viewpoint <" + SKOS + "prefLabel> ?vpLabel } "
+                + "OPTIONAL { GRAPH <" + g + "> { ?view <" + ARCH + "viewConformsToViewpoint> ?viewpoint } "
+                + "OPTIONAL { ?viewpoint <" + SKOS + "prefLabel> ?vpLabel } } "
                 + "}";
 
         List<Map<String, String>> views = new ArrayList<>();
