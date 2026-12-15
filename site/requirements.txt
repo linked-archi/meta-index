@@ -1,4 +1,6 @@
-mkdocs-material>=9.5
+# The documentation's theme, pinned so that two builds of the same commits use the same one;
+# 9.8.2 built meta-v1.0.0 and meta-v1.0.1.
+mkdocs-material==9.8.2
 mkdocs-glightbox
 # .scripts/build-webmcp.py parses the published Turtle into the WebMCP index
 rdflib==7.5.0
