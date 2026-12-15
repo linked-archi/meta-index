@@ -1,7 +1,38 @@
-# The documentation's theme, pinned so that two builds of the same commits use the same one;
-# 9.8.2 built meta-v1.0.0 and meta-v1.0.1.
+# The documentation's packages, all pinned so that two builds of the same commits use the same
+# ones: the versions that built meta-v1.0.0 and meta-v1.0.1. To update, install the theme and
+# glightbox at the versions wanted into an empty environment and copy what pip freeze lists.
 mkdocs-material==9.8.2
-mkdocs-glightbox
+mkdocs-glightbox==0.5.3
+# What those two need, directly or not
+babel==2.19.0
+backrefs==8.3.2
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6
+ghp-import==2.1.0
+idna==3.22
+jinja2==3.1.6
+markdown==3.11.4
+markupsafe==3.0.4
+mergedeep==1.3.4
+mkdocs==1.6.1
+mkdocs-get-deps==0.2.2
+mkdocs-material-extensions==1.3.1
+packaging==26.4
+paginate==0.5.7
+pathspec==1.1.1
+platformdirs==4.15.0
+pygments==2.21.0
+pymdown-extensions==14.0
+python-dateutil==4.0.0
+pyyaml==6.0.4
+pyyaml-env-tag==1.1
+requests==2.34.2
+selectolax==1.0.2
+tzdata==2026.6
+urllib3==2.8.0
+watchdog==7.1.1
 # .scripts/build-webmcp.py parses the published Turtle into the WebMCP index
 rdflib==7.5.0
 # .scripts/render-model-diagrams.py reads the doc diagram models, RDF 1.2 Turtle once a relationship reifies
