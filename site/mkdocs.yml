@@ -13,12 +13,10 @@ docs_dir: doc
 exclude_docs: |
   _drafts/
 
+# Folders of this repository only: MkDocs stops when a watched folder is missing, and the
+# modules' folders exist only in the build's tree.
 watch:
   - doc
-  - modelingLanguages
-  - core
-  - frameworks
-  - extensions
   - examples
   - .site-assets
 

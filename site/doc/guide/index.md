@@ -74,19 +74,20 @@ Linked.Archi solves this with a shared semantic layer — OWL ontologies, SHACL 
 
 ## Building the Documentation Locally
 
-The documentation is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/). Run these commands to serve the site on your machine:
+The documentation is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) from the `site` folder of the [Meta site repository](https://github.com/linked-archi/meta-index). Run these commands in a checkout of that repository to serve it on your machine:
 
 ```bash
-pip install mkdocs-material
-mkdocs serve
+python3 -m venv .venv
+.venv/bin/python -m pip install -r site/requirements.txt
+.venv/bin/mkdocs serve -f site/mkdocs.yml
 ```
 
-Then open `http://127.0.0.1:8000/`.
+Then open `http://127.0.0.1:8000/docs/`. The pages reload when you change a file under `site/doc`. `site/requirements.txt` pins the versions that build the published site. MkDocs warns about the links to the demos, which this preview leaves out.
 
-To build a static site for deployment:
+To write the pages to `build/docs` instead of serving them:
 
 ```bash
-mkdocs build -d site
+.venv/bin/mkdocs build -f site/mkdocs.yml -d "$PWD/build/docs"
 ```
 
 For a preview that includes the metamodel pages and demos, follow the build instructions in the [Meta site repository](https://github.com/linked-archi/meta-index).
