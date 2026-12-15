@@ -3,21 +3,38 @@ package archi.docgen;
 import archi.docgen.renderer.*;
 import org.eclipse.rdf4j.model.IRI;
 import org.eclipse.rdf4j.model.Model;
+import org.eclipse.rdf4j.model.Namespace;
+import org.eclipse.rdf4j.model.Statement;
+import org.eclipse.rdf4j.model.impl.LinkedHashModel;
 import org.eclipse.rdf4j.model.impl.SimpleValueFactory;
+import org.eclipse.rdf4j.model.util.Models;
+import org.eclipse.rdf4j.model.vocabulary.DCTERMS;
+import org.eclipse.rdf4j.model.vocabulary.OWL;
+import org.eclipse.rdf4j.model.vocabulary.RDF;
 import org.eclipse.rdf4j.repository.Repository;
 import org.eclipse.rdf4j.repository.RepositoryConnection;
 import org.eclipse.rdf4j.repository.sail.SailRepository;
 import org.eclipse.rdf4j.rio.RDFFormat;
+import org.eclipse.rdf4j.rio.Rio;
+import org.eclipse.rdf4j.rio.WriterConfig;
+import org.eclipse.rdf4j.rio.helpers.BasicWriterSettings;
+import org.eclipse.rdf4j.rio.jsonld.JSONLDMode;
+import org.eclipse.rdf4j.rio.jsonld.JSONLDSettings;
 import org.eclipse.rdf4j.sail.memory.MemoryStore;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.StringReader;
+import java.io.StringWriter;
 import java.nio.file.*;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.*;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class DocGenerator {
 
@@ -383,12 +400,14 @@ public class DocGenerator {
             ));
             cmd.addAll(wc.flags);
 
-            // If excludeImports or directSubClassOnly is set, pre-process the ontology
+            // Pre-process the ontology if excludeImports or directSubClassOnly is set,
+            // or if it replaces a namespace
             Path effectiveOntFile = ttlFile.toAbsolutePath();
             Path tempOntFile = null;
-            if (wc.excludeImports || wc.directSubClassOnly) {
+            Replaces replaces = stripReplaces(ttlFile);
+            if (wc.excludeImports || wc.directSubClassOnly || !replaces.statements().isEmpty()) {
                 tempOntFile = Files.createTempFile("widoco-preprocessed-", ".ttl");
-                String content = Files.readString(ttlFile);
+                String content = replaces.turtle();
 
                 if (wc.excludeImports) {
                     // Remove lines containing owl:imports (prefixed or full URI form)
@@ -445,6 +464,9 @@ public class DocGenerator {
             Path indexEn = outputDir.resolve("index-en.html");
             if (Files.exists(indexEn)) {
                 LOG.info("WIDOCO completed for: " + ttlFile.getFileName());
+                if (!replaces.statements().isEmpty()) {
+                    showReplaces(outputDir, replaces);
+                }
             } else {
                 LOG.warning("WIDOCO did not produce index-en.html for: " + ttlFile.getFileName() + " (exit=" + exitCode + ")");
             }
@@ -453,6 +475,135 @@ public class DocGenerator {
             return generateOwlPlaceholder(ttlFile, e.getMessage());
         }
         return null;
+    }
+
+    /**
+     * The Turtle WIDOCO reads, without the ontology's {@code dcterms:replaces}
+     * statements; the statements, with the file's namespaces; and the namespaces
+     * the ontology itself replaces, for its page.
+     */
+    private record Replaces(String turtle, Model statements, List<String> head) {}
+
+    /**
+     * Take an ontology's {@code dcterms:replaces} statements out of what WIDOCO reads.
+     *
+     * <p>WIDOCO takes {@code dcterms:replaces} for the ontology's previous version: it
+     * links the replaced namespace under "Previous version", calls the ontology a
+     * revision of it on the provenance page, and fetches it from the site for a
+     * change log, which reads "null" when the fetch fails. A namespace that a file
+     * replaces is retired and answers 404, so the page linked to a missing address
+     * and every build asked the site for it. {@link #showReplaces} puts the
+     * statements back, into the page as text and into the serializations.
+     *
+     * <p>The property is removed where it starts a line and names its objects by
+     * IRI. Unless the Turtle left is the ontology without exactly those statements,
+     * WIDOCO is given the file as it is. The property stays declared, so the page
+     * still lists it among the annotation properties.
+     */
+    private Replaces stripReplaces(Path ttlFile) throws IOException {
+        String turtle = Files.readString(ttlFile);
+        Replaces none = new Replaces(turtle, new LinkedHashModel(), List.of());
+        if (!turtle.contains("replaces")) return none;
+        try {
+            Model all = Rio.parse(new StringReader(turtle), "", RDFFormat.TURTLE);
+            Model statements = new LinkedHashModel(all.filter(null, DCTERMS.REPLACES, null));
+            if (statements.isEmpty()) return none;
+            all.getNamespaces().forEach(statements::setNamespace);
+
+            List<String> names = new ArrayList<>(List.of(Pattern.quote("<" + DCTERMS.REPLACES.stringValue() + ">")));
+            for (Namespace ns : all.getNamespaces()) {
+                if (ns.getName().equals(DCTERMS.NAMESPACE)) names.add(Pattern.quote(ns.getPrefix() + ":replaces"));
+            }
+            Pattern property = Pattern.compile("(?m)^([ \\t]*)(?:" + String.join("|", names) + ")"
+                + "\\s+(?:<[^>\\s]*>\\s*,\\s*)*<[^>\\s]*>\\s*([;.])[ \\t]*(\\r?\\n)?");
+            // A ";" goes with the property; a "." that ends the subject stays,
+            // after the ";" of the line before, which Turtle allows
+            String stripped = property.matcher(turtle).replaceAll(m -> m.group(2).equals(";") ? ""
+                : Matcher.quoteReplacement(m.group(1) + "." + Objects.requireNonNullElse(m.group(3), "")));
+
+            Model expected = new LinkedHashModel(all);
+            expected.removeAll(statements);
+            Model left = Rio.parse(new StringReader(stripped), "", RDFFormat.TURTLE);
+            if (!Models.isomorphic(left, expected)) {
+                LOG.warning("Could not take dcterms:replaces out of " + ttlFile.getFileName()
+                    + "; WIDOCO links the replaced namespace as its previous version");
+                return none;
+            }
+
+            Set<org.eclipse.rdf4j.model.Resource> ontologies = all.filter(null, RDF.TYPE, OWL.ONTOLOGY).subjects();
+            List<String> head = statements.stream()
+                .filter(st -> ontologies.contains(st.getSubject()))
+                .map(st -> st.getObject().stringValue())
+                .distinct()
+                .toList();
+            LOG.info("Took dcterms:replaces out of " + ttlFile.getFileName() + " for WIDOCO");
+            String declared = stripped + "\n<" + DCTERMS.REPLACES.stringValue() + "> a <"
+                + OWL.ANNOTATIONPROPERTY.stringValue() + "> .\n";
+            return new Replaces(declared, statements, head);
+        } catch (Exception e) {
+            LOG.warning("Could not take dcterms:replaces out of " + ttlFile.getFileName() + ": " + e.getMessage());
+            return none;
+        }
+    }
+
+    /**
+     * Put back what {@link #stripReplaces} took out: into the page head, as text
+     * under "Replaces", since a replaced namespace is no longer served; and into the
+     * N-Triples, RDF/XML and JSON-LD that WIDOCO wrote. The Turtle needs nothing,
+     * as the source file replaces it.
+     */
+    private void showReplaces(Path outputDir, Replaces replaces) throws IOException {
+        Path page = outputDir.resolve("index-en.html");
+        if (!replaces.head().isEmpty()) {
+            String html = Files.readString(page);
+            String entry = "<dt>Replaces:</dt>\n" + replaces.head().stream()
+                .map(iri -> "<dd>" + HtmlTemplate.esc(iri) + "</dd>")
+                .collect(Collectors.joining()) + "\n";
+            // Where WIDOCO puts "Previous version": before the revision, or failing
+            // that the authors, the publisher, or the end of the head
+            Optional<String> anchor = Stream.of("<dt>Revision:</dt>", "<dt>Authors:</dt>", "<dt>Publisher:</dt>", "</dl>")
+                .filter(html::contains)
+                .findFirst();
+            if (anchor.isPresent()) {
+                int at = html.indexOf(anchor.get());
+                Files.writeString(page, html.substring(0, at) + entry + html.substring(at));
+            } else {
+                LOG.warning("No head to show dcterms:replaces in: " + page);
+            }
+        }
+
+        Path nt = outputDir.resolve("ontology.nt");
+        if (!Files.exists(nt)) {
+            LOG.warning("No " + nt + " to put dcterms:replaces back into");
+            return;
+        }
+        Model widoco;
+        try (var in = Files.newInputStream(nt)) {
+            widoco = Rio.parse(in, "", RDFFormat.NTRIPLES);
+        }
+        widoco.addAll(replaces.statements());
+        // Each subject's statements together, so the ontology stays one node in RDF/XML
+        Map<org.eclipse.rdf4j.model.Resource, List<Statement>> bySubject = new LinkedHashMap<>();
+        widoco.forEach(st -> bySubject.computeIfAbsent(st.getSubject(), s -> new ArrayList<>()).add(st));
+        Model model = new LinkedHashModel();
+        bySubject.values().forEach(model::addAll);
+        replaces.statements().getNamespaces().forEach(model::setNamespace);
+
+        WriterConfig config = new WriterConfig();
+        config.set(BasicWriterSettings.PRETTY_PRINT, true);
+        config.set(JSONLDSettings.JSONLD_MODE, JSONLDMode.EXPAND);
+        Map<String, RDFFormat> serializations = new LinkedHashMap<>();
+        serializations.put("ontology.nt", RDFFormat.NTRIPLES);
+        serializations.put("ontology.owl", RDFFormat.RDFXML);
+        serializations.put("ontology.jsonld", RDFFormat.JSONLD);
+        for (var serialization : serializations.entrySet()) {
+            Path file = outputDir.resolve(serialization.getKey());
+            if (!Files.exists(file)) continue;
+            StringWriter out = new StringWriter();
+            Rio.write(model, out, serialization.getValue(), config);
+            Files.writeString(file, out.toString());
+        }
+        LOG.info("Showed dcterms:replaces as text in " + page + " and put it back into its serializations");
     }
 
     private String generateOwlPlaceholder(Path ttlFile, String error) {

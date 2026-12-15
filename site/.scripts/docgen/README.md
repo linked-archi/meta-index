@@ -90,6 +90,12 @@ No generated file carries the path it was generated at: after a run, the generat
 output directory's absolute path with `https://meta.linked.archi/` wherever it appears — WIDOCO
 titles the provenance page of an ontology without `owl:versionIRI` with the folder it wrote to.
 
+WIDOCO reads `dcterms:replaces` as an ontology's previous version: it links the namespace, and
+fetches it from the site for a change log. A namespace that a file replaces is retired and no
+longer served, so the generator gives WIDOCO the file without those statements. Afterwards it
+shows each replaced namespace as text under "Replaces:" in the page head, and puts the statements
+back into `ontology.nt`, `ontology.owl` and `ontology.jsonld`.
+
 ## Index Page Configuration
 
 The index page layout is controlled by `docgen-index.yaml` in this directory. It defines sections (Core, Modeling Languages, Frameworks, Extensions), subsections per language, and which asset is the "featured" card.
