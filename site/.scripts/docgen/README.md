@@ -90,11 +90,48 @@ No generated file carries the path it was generated at: after a run, the generat
 output directory's absolute path with `https://meta.linked.archi/` wherever it appears — WIDOCO
 titles the provenance page of an ontology without `owl:versionIRI` with the folder it wrote to.
 
+With `excludeImports: true` (`docgen-index.yaml`), WIDOCO gets each ontology without its
+`owl:imports`: a page documents its own file, and WIDOCO loads nothing from the site, which
+would make the page depend on what the site serves while the build runs. The generator takes
+each `owl:imports` out where it starts a line, with its objects, IRIs in full or prefixed, over
+as many lines as they take, and checks by parsing that exactly those statements are gone. A file
+it cannot strip so fails the build: write each `owl:imports` at the start of a line, its objects
+IRIs, ending with `;` or `.`. Afterwards it puts them back into `ontology.nt`, `ontology.owl` and
+`ontology.jsonld`, so that every format states what the file imports.
+
 WIDOCO reads `dcterms:replaces` as an ontology's previous version: it links the namespace, and
 fetches it from the site for a change log. A namespace that a file replaces is retired and no
 longer served, so the generator gives WIDOCO the file without those statements. Afterwards it
 shows each replaced namespace as text under "Replaces:" in the page head, and puts the statements
 back into `ontology.nt`, `ontology.owl` and `ontology.jsonld`.
+
+WIDOCO also takes `owl:priorVersion`, `dc:replaces`, `pav:previousVersion` and
+`prov:wasRevisionOf` for the previous version, and downloads it over HTTP to write the change
+log. The generator gives it the version from this build instead, so the log compares the
+ontology with the version it names, whatever the site serves at the time. It serves that file
+on this computer, without its `owl:imports`, and gives WIDOCO that address. It is one of three
+kinds of file:
+
+- a namespace of the build (`archimate3/onto/3.1`);
+- a version IRI of the build (`archimate3/onto/3.2`, the current ArchiMate 3);
+- a kept previous version (`core/0.7.0`).
+
+Afterwards the generator puts the site's address back wherever WIDOCO wrote the local one, and
+fails if any is left. An `owl:priorVersion` on this site that the build does not hold is shown as
+text under "Previous version:", with no change log, and so are the other three properties.
+
+`--versions` names the previous versions the assembly keeps (`.versions/versions.json` in the
+assembled tree). The generator writes a page for each one into `--versions-output`
+(`.onto-docs-versions/` for `generate-docs.sh`), at the version's address, apart from the other
+pages. Each page is the one its kind gets, with these differences:
+
+- a note naming the version and linking the current one;
+- the kept file as its `ontology.ttl`;
+- no change log of its own, as the version before it is not kept: its previous version is shown
+  as text.
+
+A kept version is not on the index page or in the catalogue. `build-site.sh` adds the kept
+versions last, so neither `sitemap.xml`, `llms.txt` nor the WebMCP index lists them.
 
 ## Index Page Configuration
 
@@ -111,6 +148,8 @@ See [INDEX-CONFIG.md](INDEX-CONFIG.md) for the full configuration guide.
 | `--input <path>` | TTL file or directory (recursive) |
 | `--output <path>` | Output directory for HTML |
 | `--index <path>` | Index page structure config (YAML) |
+| `--versions <path>` | The kept previous versions, `.versions/versions.json` of the assembled tree |
+| `--versions-output <path>` | Output directory for the pages of the kept versions; with `--versions` |
 | `--no-filename-fallback` | Disable filename-based detection |
 | `-Dwidoco.jar=<path>` | Path to WIDOCO JAR (Java system property) |
 

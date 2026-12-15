@@ -1,6 +1,8 @@
 package archi.docgen;
 
 import archi.docgen.renderer.*;
+import com.sun.net.httpserver.HttpServer;
+import org.eclipse.rdf4j.model.BNode;
 import org.eclipse.rdf4j.model.IRI;
 import org.eclipse.rdf4j.model.Model;
 import org.eclipse.rdf4j.model.Namespace;
@@ -14,22 +16,30 @@ import org.eclipse.rdf4j.model.vocabulary.RDF;
 import org.eclipse.rdf4j.repository.Repository;
 import org.eclipse.rdf4j.repository.RepositoryConnection;
 import org.eclipse.rdf4j.repository.sail.SailRepository;
+import org.eclipse.rdf4j.rio.ParserConfig;
 import org.eclipse.rdf4j.rio.RDFFormat;
 import org.eclipse.rdf4j.rio.Rio;
 import org.eclipse.rdf4j.rio.WriterConfig;
+import org.eclipse.rdf4j.rio.helpers.BasicParserSettings;
 import org.eclipse.rdf4j.rio.helpers.BasicWriterSettings;
+import org.eclipse.rdf4j.rio.helpers.ParseErrorCollector;
 import org.eclipse.rdf4j.rio.jsonld.JSONLDMode;
 import org.eclipse.rdf4j.rio.jsonld.JSONLDSettings;
 import org.eclipse.rdf4j.sail.memory.MemoryStore;
+import org.yaml.snakeyaml.Yaml;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.StringReader;
 import java.io.StringWriter;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -41,10 +51,29 @@ public class DocGenerator {
     private static final Logger LOG = Logger.getLogger(DocGenerator.class.getName());
     private static final SimpleValueFactory VF = SimpleValueFactory.getInstance();
 
+    /** What WIDOCO takes for an ontology's previous version, besides dcterms:replaces. */
+    private static final List<IRI> PREVIOUS_VERSION_PROPERTIES = List.of(
+        OWL.PRIORVERSION,
+        VF.createIRI("http://purl.org/dc/elements/1.1/replaces"),
+        VF.createIRI("http://purl.org/pav/previousVersion"),
+        VF.createIRI("http://www.w3.org/ns/prov#wasRevisionOf"));
+
+    /** A version of an ontology that the build keeps, published at its address. */
+    private record KeptVersion(String address, String namespace, String version, Path file) {}
+
+    /** The kept versions, by address without its "#". */
+    private Map<String, KeptVersion> keptVersions = Map.of();
+    /** A file of this build for each namespace, version IRI and kept version, without "#". */
+    private final Map<String, Path> localVersions = new HashMap<>();
+    /** Serves WIDOCO the previous versions it compares with, from this build's files. */
+    private PreviousVersionServer previousVersionServer;
+
     public static void main(String[] args) {
         String inputPath = null;
         String outputPath = null;
         String indexConfig = null;
+        String versions = null;
+        String versionsOutput = null;
         boolean filenameFallback = true;
 
         // Parse CLI arguments
@@ -53,21 +82,38 @@ public class DocGenerator {
                 case "--input" -> { if (i + 1 < args.length) inputPath = args[++i]; }
                 case "--output" -> { if (i + 1 < args.length) outputPath = args[++i]; }
                 case "--index" -> { if (i + 1 < args.length) indexConfig = args[++i]; }
+                case "--versions" -> { if (i + 1 < args.length) versions = args[++i]; }
+                case "--versions-output" -> { if (i + 1 < args.length) versionsOutput = args[++i]; }
                 case "--no-filename-fallback" -> filenameFallback = false;
             }
         }
 
-        if (inputPath == null || outputPath == null) {
-            System.err.println("Usage: DocGenerator --input <path> --output <path> [--index <yaml>] [--no-filename-fallback]");
+        if (inputPath == null || outputPath == null || (versions == null) != (versionsOutput == null)) {
+            System.err.println("Usage: DocGenerator --input <path> --output <path> [--index <yaml>]"
+                + " [--versions <versions.json> --versions-output <path>] [--no-filename-fallback]");
             System.exit(1);
         }
 
-        int exitCode = new DocGenerator().run(Path.of(inputPath), Path.of(outputPath), filenameFallback, indexConfig);
+        int exitCode = new DocGenerator().run(Path.of(inputPath), Path.of(outputPath), filenameFallback, indexConfig,
+            versions == null ? null : Path.of(versions), versionsOutput == null ? null : Path.of(versionsOutput));
         System.exit(exitCode);
     }
 
     public int run(Path inputPath, Path outputPath, boolean filenameFallback, String indexConfigPath) {
+        return run(inputPath, outputPath, filenameFallback, indexConfigPath, null, null);
+    }
+
+    /**
+     * @param versionsManifest the kept versions, as the assembly lists them, or null
+     * @param versionsOutput where their pages go, apart from the others, or null
+     */
+    public int run(Path inputPath, Path outputPath, boolean filenameFallback, String indexConfigPath,
+                   Path versionsManifest, Path versionsOutput) {
         try {
+            if (versionsManifest != null) {
+                keptVersions = loadKeptVersions(versionsManifest);
+                LOG.info("Keeps " + keptVersions.size() + " previous versions, from " + versionsManifest);
+            }
             // 1. Discover TTL files
             List<Path> ttlFiles = discoverTtlFiles(inputPath);
             if (ttlFiles.isEmpty()) {
@@ -104,6 +150,7 @@ public class DocGenerator {
                 // Build output paths — detect namespace collisions and disambiguate
                 // Process metamodel manifests first so they get the primary namespace path
                 Map<String, Path> pathOwner = new LinkedHashMap<>();
+                Set<String> documented = new HashSet<>();
                 List<Map.Entry<Path, AssetType>> sorted = new ArrayList<>(classifications.entrySet());
                 sorted.sort((a, b) -> {
                     // Metamodel manifests first, then by path
@@ -134,8 +181,20 @@ public class DocGenerator {
                         }
 
                         outputPaths.put(file, relPath);
+                        documented.add(nsUri.get());
                     }
                 }
+
+                // A file of this build for each namespace and version IRI, and the kept
+                // versions: WIDOCO reads an ontology's previous version from these
+                for (var entry : graphMap.entrySet()) {
+                    nsResolver.resolveNamespaceUri(conn, entry.getValue())
+                        .ifPresent(ns -> localVersions.putIfAbsent(withoutHash(ns), entry.getKey()));
+                    for (String iri : versionIris(conn, entry.getValue())) {
+                        localVersions.putIfAbsent(withoutHash(iri), entry.getKey());
+                    }
+                }
+                keptVersions.values().forEach(kept -> localVersions.put(kept.address(), kept.file()));
 
                 // 5. Generate documentation for each file
                 // Load index config early — needed for WIDOCO parameters
@@ -150,16 +209,7 @@ public class DocGenerator {
 
                 TemplateEngine templateEngine = new TemplateEngine();
                 MetadataExtractor metaExtractor = new MetadataExtractor();
-                ShaclDocRenderer shaclRenderer = new ShaclDocRenderer(templateEngine);
-                SkosDocRenderer skosRenderer = new SkosDocRenderer(templateEngine);
-                MetamodelDocRenderer metamodelRenderer = new MetamodelDocRenderer(templateEngine);
-                ViewpointDocRenderer viewpointRenderer = new ViewpointDocRenderer(templateEngine);
-                TemplateDocRenderer templateRenderer = new TemplateDocRenderer(templateEngine);
-                QuestionSetDocRenderer questionRenderer = new QuestionSetDocRenderer(templateEngine);
-                RelationshipTablesDocRenderer tablesRenderer = new RelationshipTablesDocRenderer(templateEngine);
-                PresentationDocRenderer presentationRenderer = new PresentationDocRenderer(templateEngine);
-                NotationDocRenderer notationRenderer = new NotationDocRenderer(templateEngine);
-                ModelDocRenderer modelRenderer = new ModelDocRenderer(templateEngine);
+                Renderers renderers = new Renderers(templateEngine);
 
                 int errors = 0;
                 for (var entry : classifications.entrySet()) {
@@ -188,35 +238,10 @@ public class DocGenerator {
                         templateEngine.setCurrentPagePath(relPath);
                         templateEngine.setJsonLd(JsonLdGenerator.assetJsonLd(
                             type, meta, CatalogBuilder.BASE + relPath + "/", ttlFileName));
-                        String html = switch (type) {
-                            case OWL_ONTOLOGY -> {
-                                yield generateOwlDoc(file, outputPath.resolve(relPath), widocoConfig);
-                            }
-                            case SHACL_SHAPES, SHACL_DERIVATION_RULES -> shaclRenderer.render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
-                            case RELATIONSHIP_TABLES -> tablesRenderer.render(conn, graphIRI, meta, xref, ttlFileName);
-                            case SKOS_TAXONOMY, REFERENCE_DATA -> skosRenderer.render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
-                            case METAMODEL_MANIFEST -> metamodelRenderer.render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
-                            case VIEWPOINT_DEFINITIONS -> viewpointRenderer.render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
-                            case DELIVERABLE_TEMPLATES -> templateRenderer.render(conn, graphIRI, meta, xref, ttlFileName, file);
-                            case QUESTION_SET -> questionRenderer.render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
-                            case PRESENTATION_CONTEXTS -> presentationRenderer.render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
-                            case VISUAL_NOTATION -> notationRenderer.render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
-                            case MODEL -> modelRenderer.render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
-                            default -> null;
-                        };
-
+                        Path outDir = outputPath.resolve(relPath);
+                        String html = renderPage(type, file, conn, graphIRI, meta, xref, renderers, outDir, widocoConfig, null);
                         if (html != null) {
-                            Path outDir = outputPath.resolve(relPath);
-                            Files.createDirectories(outDir);
-                            // Copy source TTL file alongside the HTML
-                            Path ttlCopy = outDir.resolve(file.getFileName().toString());
-                            Files.copy(file, ttlCopy, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-                            // Copy associated template files (for deliverable templates)
-                            if (type == AssetType.DELIVERABLE_TEMPLATES) {
-                                copyTemplateFiles(conn, graphMap.get(file), file, outDir);
-                            }
-                            Files.writeString(outDir.resolve("index.html"), html);
-                            LOG.info("Generated: " + outDir.resolve("index.html"));
+                            writeRenderedPage(html, type, file, conn, graphIRI, outDir);
                         }
                     } catch (Exception e) {
                         LOG.severe("Error generating docs for " + file + ": " + e.getMessage());
@@ -230,22 +255,247 @@ public class DocGenerator {
                 // 6. Generate index page
                 generateIndexPage(outputPath, classifications, outputPaths, conn, graphMap, metaExtractor, nsResolver, idxConfig);
 
-                // 7. No page may carry the path it was generated at
+                // 7. The kept versions, each at its address, outside the index and the
+                //    catalogue, after the pages of the current versions
+                if (versionsOutput != null) {
+                    errors += generateKeptVersions(conn, new AssetRouter(filenameFallback), metaExtractor, xref,
+                        templateEngine, renderers, widocoConfig, versionsOutput, documented);
+                }
+
+                // 8. No page may carry the path it was generated at
                 replaceLocalPaths(outputPath);
 
-                // 8. Nor link back from its provenance with a Windows path
+                // 9. Nor link back from its provenance with a Windows path
                 fixProvenanceBackLinks(outputPath);
+
+                if (versionsOutput != null && Files.isDirectory(versionsOutput)) {
+                    replaceLocalPaths(versionsOutput);
+                    fixProvenanceBackLinks(versionsOutput);
+                }
 
                 return errors > 0 ? 1 : 0;
 
             } finally {
                 repo.shutDown();
+                if (previousVersionServer != null) previousVersionServer.stop();
             }
 
         } catch (Exception e) {
             LOG.severe("Fatal error: " + e.getMessage());
             e.printStackTrace();
             return 1;
+        }
+    }
+
+    /** The renderers of every asset type but OWL ontologies, which WIDOCO documents. */
+    private record Renderers(ShaclDocRenderer shacl, SkosDocRenderer skos, MetamodelDocRenderer metamodel,
+                             ViewpointDocRenderer viewpoint, TemplateDocRenderer template,
+                             QuestionSetDocRenderer question, RelationshipTablesDocRenderer tables,
+                             PresentationDocRenderer presentation, NotationDocRenderer notation,
+                             ModelDocRenderer model) {
+        Renderers(TemplateEngine engine) {
+            this(new ShaclDocRenderer(engine), new SkosDocRenderer(engine), new MetamodelDocRenderer(engine),
+                new ViewpointDocRenderer(engine), new TemplateDocRenderer(engine),
+                new QuestionSetDocRenderer(engine), new RelationshipTablesDocRenderer(engine),
+                new PresentationDocRenderer(engine), new NotationDocRenderer(engine),
+                new ModelDocRenderer(engine));
+        }
+    }
+
+    /**
+     * The page of an asset: WIDOCO writes an ontology's into {@code outDir} and this
+     * returns null; for the other types, the HTML of their renderer.
+     *
+     * @param kept the version the file is, if it is a kept one, else null
+     */
+    private String renderPage(AssetType type, Path file, RepositoryConnection conn, IRI graphIRI,
+                              MetadataExtractor.Metadata meta, CrossReferenceResolver xref, Renderers renderers,
+                              Path outDir, IndexConfig.WidocoConfig wc, KeptVersion kept) throws Exception {
+        String ttlFileName = file.getFileName().toString();
+        return switch (type) {
+            case OWL_ONTOLOGY -> generateOwlDoc(file, outDir, wc, kept);
+            case SHACL_SHAPES, SHACL_DERIVATION_RULES -> renderers.shacl().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
+            case RELATIONSHIP_TABLES -> renderers.tables().render(conn, graphIRI, meta, xref, ttlFileName);
+            case SKOS_TAXONOMY, REFERENCE_DATA -> renderers.skos().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
+            case METAMODEL_MANIFEST -> renderers.metamodel().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
+            case VIEWPOINT_DEFINITIONS -> renderers.viewpoint().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
+            case DELIVERABLE_TEMPLATES -> renderers.template().render(conn, graphIRI, meta, xref, ttlFileName, file);
+            case QUESTION_SET -> renderers.question().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
+            case PRESENTATION_CONTEXTS -> renderers.presentation().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
+            case VISUAL_NOTATION -> renderers.notation().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
+            case MODEL -> renderers.model().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
+            default -> null;
+        };
+    }
+
+    /** A renderer's page, with its source Turtle, and a template's files, beside it. */
+    private void writeRenderedPage(String html, AssetType type, Path file, RepositoryConnection conn,
+                                   IRI graphIRI, Path outDir) throws IOException {
+        Files.createDirectories(outDir);
+        Files.copy(file, outDir.resolve(file.getFileName().toString()), StandardCopyOption.REPLACE_EXISTING);
+        if (type == AssetType.DELIVERABLE_TEMPLATES) {
+            copyTemplateFiles(conn, graphIRI, file, outDir);
+        }
+        Files.writeString(outDir.resolve("index.html"), html);
+        LOG.info("Generated: " + outDir.resolve("index.html"));
+    }
+
+    /**
+     * The kept versions, as the assembly lists them in {@code .versions/versions.json}:
+     * each file's path is relative to the assembled tree, the folder above the list.
+     */
+    private Map<String, KeptVersion> loadKeptVersions(Path manifest) throws IOException {
+        Path tree = manifest.toAbsolutePath().getParent().getParent();
+        Map<String, Object> listing = new Yaml().load(Files.readString(manifest));
+        Map<String, KeptVersion> kept = new LinkedHashMap<>();
+        for (var entry : listing.entrySet()) {
+            if (!(entry.getValue() instanceof Map<?, ?> fields)) {
+                throw new IOException("Not a kept version in " + manifest + ": " + entry.getKey());
+            }
+            Path file = tree.resolve(String.valueOf(fields.get("file"))).normalize();
+            if (!file.startsWith(tree) || !Files.isRegularFile(file)) {
+                throw new IOException("No file for the kept version " + entry.getKey() + ": " + file);
+            }
+            kept.put(withoutHash(entry.getKey()), new KeptVersion(withoutHash(entry.getKey()),
+                String.valueOf(fields.get("namespace")), String.valueOf(fields.get("version")), file));
+        }
+        return kept;
+    }
+
+    /**
+     * A page for each kept version of an asset this run documents, at the version's
+     * address under {@code versionsOutput}: the page its renderer or WIDOCO writes,
+     * with a note that it is a kept version, and the file as kept for its RDF. Each
+     * file is in the store only while its page is made, so it reaches no other page.
+     */
+    private int generateKeptVersions(RepositoryConnection conn, AssetRouter router, MetadataExtractor metaExtractor,
+                                     CrossReferenceResolver xref, TemplateEngine templateEngine, Renderers renderers,
+                                     IndexConfig.WidocoConfig wc, Path versionsOutput, Set<String> documented)
+            throws IOException {
+        int generated = 0;
+        int errors = 0;
+        for (KeptVersion kept : keptVersions.values()) {
+            if (!documented.contains(kept.namespace())) continue;
+            String relPath = kept.address().substring(CatalogBuilder.BASE.length());
+            Path outDir = versionsOutput.resolve(relPath);
+            IRI graphIRI = VF.createIRI("file://" + kept.file().toAbsolutePath());
+            try {
+                try (var in = new FileInputStream(kept.file().toFile())) {
+                    conn.add(in, "", RDFFormat.TURTLE, graphIRI);
+                }
+                AssetType type = router.classifyAll(conn, Map.of(kept.file(), graphIRI)).get(kept.file());
+                MetadataExtractor.Metadata meta = metaExtractor.extract(conn, graphIRI);
+                if (meta.namespaceUri == null) meta.namespaceUri = kept.namespace();
+                String ttlFileName = kept.file().getFileName().toString();
+                xref.setCurrentPage(relPath);
+                templateEngine.setCurrentPagePath(relPath);
+                templateEngine.setJsonLd(JsonLdGenerator.assetJsonLd(
+                    type, meta, CatalogBuilder.BASE + relPath + "/", ttlFileName));
+                String html = renderPage(type, kept.file(), conn, graphIRI, meta, xref, renderers, outDir, wc, kept);
+                if (html != null) {
+                    writeRenderedPage(html, type, kept.file(), conn, graphIRI, outDir);
+                }
+                Path page = outDir.resolve(type == AssetType.OWL_ONTOLOGY ? "index-en.html" : "index.html");
+                if (!Files.isRegularFile(page)) {
+                    throw new IOException("no page for " + kept.file().getFileName() + " (" + type + ")");
+                }
+                // The RDF at the address is the file as kept, as for a current version
+                Files.copy(kept.file(), outDir.resolve("ontology.ttl"), StandardCopyOption.REPLACE_EXISTING);
+                markKeptVersion(page, kept, type == AssetType.OWL_ONTOLOGY ? relPath : null);
+                generated++;
+            } catch (Exception e) {
+                LOG.severe("Error generating the kept version " + kept.address() + ": " + e.getMessage());
+                errors++;
+            } finally {
+                conn.clear(graphIRI);
+            }
+        }
+        LOG.info("Kept versions: " + generated + " generated, " + errors + " failed.");
+        return errors;
+    }
+
+    /**
+     * Say on a kept version's page which version it is and where the current one is.
+     * Its WIDOCO page gets the canonical link that build-site.sh gives the current
+     * ones, which are in the site before the kept versions are.
+     */
+    private void markKeptVersion(Path page, KeptVersion kept, String canonicalRoute) throws IOException {
+        String html = Files.readString(page);
+        Matcher body = Pattern.compile("<body[^>]*>").matcher(html);
+        if (!body.find()) throw new IOException("No <body> in " + page);
+        String current = "/" + NamespaceResolver.namespaceToPath(kept.namespace());
+        String note = "\n<p class=\"kept-version\" style=\"margin:0;padding:.6em 1em;background:#fff4ce;"
+            + "border-bottom:1px solid #e3cf8a;font:15px/1.45 system-ui,sans-serif;color:#3d3200\">"
+            + "This is version " + HtmlTemplate.esc(kept.version()) + ", kept as it was published. "
+            + "The current version is at <a href=\"" + HtmlTemplate.esc(current) + "\">"
+            + HtmlTemplate.esc(kept.namespace()) + "</a>.</p>";
+        html = html.substring(0, body.end()) + note + html.substring(body.end());
+        if (canonicalRoute != null) {
+            int head = html.indexOf("</head>");
+            if (head < 0) throw new IOException("No </head> in " + page);
+            html = html.substring(0, head) + "<link rel=\"canonical\" href=\"" + CatalogBuilder.BASE
+                + canonicalRoute + "\">" + html.substring(head);
+        }
+        Files.writeString(page, html);
+    }
+
+    /** The version IRIs that a file's ontologies state. */
+    private List<String> versionIris(RepositoryConnection conn, IRI graphIRI) {
+        String query = "SELECT ?v WHERE { GRAPH <" + graphIRI + "> { ?o <" + OWL.VERSIONIRI + "> ?v } }";
+        List<String> iris = new ArrayList<>();
+        try (var result = conn.prepareTupleQuery(query).evaluate()) {
+            result.forEach(row -> iris.add(row.getValue("v").stringValue()));
+        }
+        return iris;
+    }
+
+    private static String withoutHash(String iri) {
+        return iri.endsWith("#") ? iri.substring(0, iri.length() - 1) : iri;
+    }
+
+    /**
+     * Serves WIDOCO the previous version it compares an ontology with, on this
+     * computer: WIDOCO downloads a previous version over HTTP and cannot read a file.
+     * Each address on the site maps to the same path here, so putting the site's
+     * address back in what WIDOCO wrote is one replacement of {@link #base()}.
+     */
+    private static final class PreviousVersionServer {
+        private final HttpServer server;
+        private final Map<String, byte[]> documents = new ConcurrentHashMap<>();
+
+        PreviousVersionServer() throws IOException {
+            server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+            server.createContext("/", exchange -> {
+                byte[] body = documents.get(exchange.getRequestURI().getPath());
+                if (body == null) {
+                    exchange.sendResponseHeaders(404, -1);
+                } else {
+                    exchange.getResponseHeaders().set("Content-Type", "text/turtle; charset=utf-8");
+                    exchange.sendResponseHeaders(200, body.length);
+                    try (var out = exchange.getResponseBody()) {
+                        out.write(body);
+                    }
+                }
+                exchange.close();
+            });
+            server.start();
+        }
+
+        /** Where the server's paths start, with its port: http://127.0.0.1:PORT/ */
+        String base() {
+            return "http://" + server.getAddress().getAddress().getHostAddress() + ":"
+                + server.getAddress().getPort() + "/";
+        }
+
+        /** Serve a document for a site address, and return its address here. */
+        String serve(String siteAddress, String turtle) {
+            String path = withoutHash(siteAddress).substring(CatalogBuilder.BASE.length() - 1);
+            documents.put(path, turtle.getBytes(StandardCharsets.UTF_8));
+            return base() + siteAddress.substring(CatalogBuilder.BASE.length());
+        }
+
+        void stop() {
+            server.stop(0);
         }
     }
 
@@ -361,7 +611,11 @@ public class DocGenerator {
         }
     }
 
-    private String generateOwlDoc(Path ttlFile, Path outputDir, IndexConfig.WidocoConfig wc) {
+    /**
+     * @param kept the version the file is, if it is a kept one, else null
+     * @throws IllegalStateException if the page would carry an address on this computer
+     */
+    private String generateOwlDoc(Path ttlFile, Path outputDir, IndexConfig.WidocoConfig wc, KeptVersion kept) {
         LOG.info("Running WIDOCO for: " + ttlFile.getFileName());
         try {
             Files.createDirectories(outputDir);
@@ -401,21 +655,21 @@ public class DocGenerator {
             cmd.addAll(wc.flags);
 
             // Pre-process the ontology if excludeImports or directSubClassOnly is set,
-            // or if it replaces a namespace
+            // or if it replaces a namespace or names a previous version
             Path effectiveOntFile = ttlFile.toAbsolutePath();
             Path tempOntFile = null;
+            Model imports = new LinkedHashModel();
             Replaces replaces = stripReplaces(ttlFile);
-            if (wc.excludeImports || wc.directSubClassOnly || !replaces.statements().isEmpty()) {
+            Previous previous = previousVersion(ttlFile.getFileName().toString(), replaces.turtle(), kept != null);
+            if (wc.excludeImports || wc.directSubClassOnly || !replaces.statements().isEmpty() || previous.changed()) {
                 tempOntFile = Files.createTempFile("widoco-preprocessed-", ".ttl");
-                String content = replaces.turtle();
+                String content = previous.turtle();
 
                 if (wc.excludeImports) {
-                    // Remove lines containing owl:imports (prefixed or full URI form)
-                    // These lines end with ; or . and may contain URIs with dots inside <...>
                     String before = content;
-                    content = content.replaceAll("(?m)^.*\\bowl:imports\\b.*[;.]\\s*$\\n?", "");
-                    content = content.replaceAll("(?m)^.*<http://www\\.w3\\.org/2002/07/owl#imports>.*[;.]\\s*$\\n?", "");
+                    content = withoutImports(content, ttlFile.getFileName().toString());
                     if (!content.equals(before)) {
+                        imports = importsOf(before, ttlFile.getFileName().toString());
                         LOG.info("Stripped owl:imports from: " + ttlFile.getFileName());
                     }
                 }
@@ -441,6 +695,7 @@ public class DocGenerator {
             pb.redirectErrorStream(true);
             Process proc = pb.start();
             // Consume output to prevent blocking
+            boolean changeLog = false;
             try (var reader = proc.inputReader()) {
                 String line;
                 while ((line = reader.readLine()) != null) {
@@ -449,6 +704,7 @@ public class DocGenerator {
                             LOG.warning("WIDOCO: " + line);
                         }
                     }
+                    changeLog |= line.contains("Changelog successfully created");
                 }
             }
             int exitCode = proc.waitFor();
@@ -464,17 +720,258 @@ public class DocGenerator {
             Path indexEn = outputDir.resolve("index-en.html");
             if (Files.exists(indexEn)) {
                 LOG.info("WIDOCO completed for: " + ttlFile.getFileName());
+                // The page documents the file alone; its RDF still says what it imports
+                if (!imports.isEmpty() && putBack(outputDir, "owl:imports", imports)) {
+                    LOG.info("Put owl:imports back into the serializations of " + ttlFile.getFileName());
+                }
                 if (!replaces.statements().isEmpty()) {
-                    showReplaces(outputDir, replaces);
+                    showAsText(outputDir, "Replaces:", replaces.head(), replaces.statements());
+                }
+                if (!previous.statements().isEmpty()) {
+                    showAsText(outputDir, "Previous version:", previous.head(), previous.statements());
+                }
+                if (previous.served() != null) {
+                    restoreSiteAddresses(outputDir);
+                    if (changeLog) {
+                        LOG.info("Compared " + ttlFile.getFileName() + " with " + previous.served() + " from this build");
+                    } else {
+                        LOG.warning("No change log for " + ttlFile.getFileName() + ": WIDOCO could not compare it with "
+                            + previous.served());
+                    }
                 }
             } else {
                 LOG.warning("WIDOCO did not produce index-en.html for: " + ttlFile.getFileName() + " (exit=" + exitCode + ")");
             }
+        } catch (IllegalStateException e) {
+            throw e;
         } catch (Exception e) {
             LOG.warning("WIDOCO failed for " + ttlFile.getFileName() + ": " + e.getMessage());
             return generateOwlPlaceholder(ttlFile, e.getMessage());
         }
         return null;
+    }
+
+    /**
+     * The {@code owl:imports} statements of a file, with its namespaces, to put back
+     * into the serializations of its page. One whose subject is a blank node has no
+     * name there to go back to, and is left out with a warning.
+     */
+    private static Model importsOf(String turtle, String name) throws IOException {
+        Model all = readInOrder(turtle);
+        Model imports = new LinkedHashModel();
+        for (Statement st : all.filter(null, OWL.IMPORTS, null)) {
+            if (st.getSubject() instanceof IRI) {
+                imports.add(st);
+            } else {
+                LOG.warning(name + ": an owl:imports of a blank node is not put back into its serializations");
+            }
+        }
+        all.getNamespaces().forEach(imports::setNamespace);
+        return imports;
+    }
+
+    /**
+     * Turtle read so that the same text gives the same blank nodes: labels as
+     * written, the others numbered in the order they are read. Text taken out that
+     * holds no blank node leaves every other one as it was, so what is left compares
+     * with what is expected as a set, where {@link Models#isomorphic} can take
+     * minutes on a file of many blank nodes.
+     */
+    private static Model readInOrder(String turtle) throws IOException {
+        SimpleValueFactory numbered = new SimpleValueFactory() {
+            private int next;
+
+            @Override
+            public BNode createBNode() {
+                // "#" is no part of a Turtle label, so a number is no label of the file
+                return createBNode("read#" + next++);
+            }
+        };
+        ParserConfig config = new ParserConfig();
+        config.set(BasicParserSettings.PRESERVE_BNODE_IDS, true);
+        return Rio.parse(new StringReader(turtle), "", RDFFormat.TURTLE, config, numbered, new ParseErrorCollector());
+    }
+
+    /** The same statements, blank nodes compared by name: see {@link #readInOrder}. */
+    private static boolean sameStatements(Model left, Model expected) {
+        return left.size() == expected.size() && left.containsAll(expected);
+    }
+
+    /** An object in Turtle that names an IRI: in full, or a prefixed name. */
+    private static final String TURTLE_IRI =
+        "(?:<[^>\\s]*>|(?:[A-Za-z](?:[\\w.-]*[\\w-])?)?:(?:[\\w:%-](?:[\\w.:%-]*[\\w:%-])?)?)";
+
+    /**
+     * The Turtle without its {@code owl:imports} statements. WIDOCO loads every
+     * import, and the modules' own from the site, so a page would depend on what
+     * the site serves while the build runs. With {@code excludeImports} the page
+     * documents the file alone, and a previous version is served without them.
+     *
+     * <p>The property is removed where it starts a line, with its objects, IRIs in
+     * full or prefixed, over as many lines as they take. A ";" goes with it; a "."
+     * that ends the subject stays, after the ";" of the line before.
+     *
+     * @throws IllegalStateException unless the Turtle left is the file without
+     *     exactly those statements
+     */
+    private static String withoutImports(String turtle, String name) {
+        if (!turtle.contains("imports")) return turtle;
+        try {
+            Model all = readInOrder(turtle);
+            Model imports = new LinkedHashModel(all.filter(null, OWL.IMPORTS, null));
+            if (imports.isEmpty()) return turtle;
+
+            List<String> names = new ArrayList<>(List.of(Pattern.quote("<" + OWL.IMPORTS.stringValue() + ">")));
+            for (Namespace ns : all.getNamespaces()) {
+                if (ns.getName().equals(OWL.NAMESPACE)) names.add(Pattern.quote(ns.getPrefix() + ":imports"));
+            }
+            Pattern property = Pattern.compile("(?m)^([ \\t]*)(?:" + String.join("|", names) + ")\\s+"
+                + TURTLE_IRI + "(?:\\s*,\\s*" + TURTLE_IRI + ")*\\s*([;.])[ \\t]*(\\r?\\n)?");
+            String stripped = property.matcher(turtle).replaceAll(m -> m.group(2).equals(";") ? ""
+                : Matcher.quoteReplacement(m.group(1) + "." + Objects.requireNonNullElse(m.group(3), "")));
+
+            Model expected = new LinkedHashModel(all);
+            expected.removeAll(imports);
+            if (sameStatements(readInOrder(stripped), expected)) {
+                return stripped;
+            }
+        } catch (IOException | RuntimeException e) {
+            throw new IllegalStateException("Could not take owl:imports out of " + name + ": " + e.getMessage(), e);
+        }
+        throw new IllegalStateException("Could not take owl:imports out of " + name + " for WIDOCO, which would"
+            + " load them from the site: start each owl:imports on a line of its own, its objects IRIs, and end"
+            + " it with ; or .");
+    }
+
+    /**
+     * What WIDOCO reads for an ontology's previous version: the Turtle; the
+     * statements taken out of it, with the IRIs to show as text on the page; and the
+     * site address of the previous version it is given from this build, or null.
+     */
+    private record Previous(String turtle, Model statements, List<String> head, String served) {
+        boolean changed() {
+            return !statements.isEmpty() || served != null;
+        }
+    }
+
+    /**
+     * WIDOCO takes {@code owl:priorVersion} and four other properties for an
+     * ontology's previous version, and downloads it for the change log. Asked of
+     * the site, the log compared the build with whatever the site served then.
+     *
+     * <p>A current ontology's {@code owl:priorVersion} on this site that the build
+     * holds, as a namespace, version IRI or kept version, is served from this computer
+     * ({@link PreviousVersionServer}); one the build does not hold is shown as text,
+     * with no change log. A kept version gets no change log: the version before it is
+     * not kept. The other properties are shown as text. An {@code owl:priorVersion}
+     * elsewhere is left to WIDOCO.
+     *
+     * @throws IllegalStateException if the Turtle left is not the ontology less, or
+     *     with the address changed in, exactly those statements
+     */
+    private Previous previousVersion(String name, String turtle, boolean kept) throws IOException {
+        Previous none = new Previous(turtle, new LinkedHashModel(), List.of(), null);
+        if (PREVIOUS_VERSION_PROPERTIES.stream().noneMatch(p -> turtle.contains(p.getLocalName()))) return none;
+        Model all = readInOrder(turtle);
+        Set<org.eclipse.rdf4j.model.Resource> ontologies = all.filter(null, RDF.TYPE, OWL.ONTOLOGY).subjects();
+
+        Model strip = new LinkedHashModel();
+        Statement serve = null;
+        for (IRI property : PREVIOUS_VERSION_PROPERTIES) {
+            for (Statement st : all.filter(null, property, null)) {
+                if (!ontologies.contains(st.getSubject())) continue;
+                boolean prior = property.equals(OWL.PRIORVERSION);
+                boolean ours = st.getObject() instanceof IRI iri && iri.stringValue().startsWith(CatalogBuilder.BASE);
+                if (!kept && prior && ours && serve == null
+                        && localVersions.containsKey(withoutHash(st.getObject().stringValue()))) {
+                    serve = st;
+                } else if (kept || !prior || ours) {
+                    if (!kept && prior) {
+                        LOG.warning(name + " names " + st.getObject() + " as its previous version, which this build"
+                            + " does not hold: shown as text, with no change log");
+                    }
+                    strip.add(st);
+                }
+            }
+        }
+        if (strip.isEmpty() && serve == null) return none;
+        all.getNamespaces().forEach(strip::setNamespace);
+
+        String edited = turtle;
+        if (!strip.isEmpty()) {
+            List<String> names = new ArrayList<>();
+            for (IRI property : strip.predicates()) {
+                names.add(Pattern.quote("<" + property.stringValue() + ">"));
+                for (Namespace ns : all.getNamespaces()) {
+                    if (ns.getName().equals(property.getNamespace())) {
+                        names.add(Pattern.quote(ns.getPrefix() + ":" + property.getLocalName()));
+                    }
+                }
+            }
+            // As in stripReplaces: a ";" goes with the property; a "." that ends the
+            // subject stays, after the ";" of the line before
+            Pattern line = Pattern.compile("(?m)^([ \\t]*)(?:" + String.join("|", names) + ")"
+                + "\\s+(?:<[^>\\s]*>\\s*,\\s*)*<[^>\\s]*>\\s*([;.])[ \\t]*(\\r?\\n)?");
+            edited = line.matcher(edited).replaceAll(m -> m.group(2).equals(";") ? ""
+                : Matcher.quoteReplacement(m.group(1) + "." + Objects.requireNonNullElse(m.group(3), "")));
+        }
+        Model expected = new LinkedHashModel(all);
+        expected.removeAll(strip);
+        String served = null;
+        if (serve != null) {
+            served = serve.getObject().stringValue();
+            Path file = localVersions.get(withoutHash(served));
+            if (previousVersionServer == null) previousVersionServer = new PreviousVersionServer();
+            // Served without its imports, so that loading it fetches nothing either
+            String local = previousVersionServer.serve(served,
+                withoutImports(Files.readString(file), file.getFileName().toString()));
+            edited = edited.replace("<" + served + ">", "<" + local + ">");
+            expected.remove(serve);
+            expected.add(serve.getSubject(), serve.getPredicate(), VF.createIRI(local));
+            LOG.info(name + ": WIDOCO compares it with " + served + " from " + file.getFileName());
+        }
+        if (!sameStatements(readInOrder(edited), expected)) {
+            throw new IllegalStateException("Could not give WIDOCO the previous version of " + name
+                + " without asking the site");
+        }
+        List<String> head = strip.stream()
+            .map(st -> st.getObject().stringValue())
+            .distinct()
+            .toList();
+        return new Previous(edited, strip, head, served);
+    }
+
+    /**
+     * Put the site's addresses back where WIDOCO wrote the address of the
+     * previous version on this computer: in the page, the change log, the
+     * provenance and the serializations.
+     *
+     * @throws IllegalStateException if an address on this computer is left
+     */
+    private void restoreSiteAddresses(Path outputDir) throws IOException {
+        String local = previousVersionServer.base();
+        String escaped = local.replace("/", "\\/");
+        String site = CatalogBuilder.BASE;
+        String host = local.substring("http://".length(), local.length() - 1);
+        String encodedHost = host.replace(":", "%3A");
+        List<Path> left = new ArrayList<>();
+        try (var files = Files.walk(outputDir)) {
+            for (Path file : files.filter(Files::isRegularFile).toList()) {
+                String text;
+                try {
+                    text = Files.readString(file);
+                } catch (java.nio.charset.MalformedInputException e) {
+                    continue; // not UTF-8 text
+                }
+                if (!text.contains(host) && !text.contains(encodedHost)) continue;
+                String restored = text.replace(local, site).replace(escaped, site.replace("/", "\\/"));
+                if (!restored.equals(text)) Files.writeString(file, restored);
+                if (restored.contains(host) || restored.contains(encodedHost)) left.add(file);
+            }
+        }
+        if (!left.isEmpty()) {
+            throw new IllegalStateException("An address on this computer is left in " + left);
+        }
     }
 
     /**
@@ -492,7 +989,7 @@ public class DocGenerator {
      * revision of it on the provenance page, and fetches it from the site for a
      * change log, which reads "null" when the fetch fails. A namespace that a file
      * replaces is retired and answers 404, so the page linked to a missing address
-     * and every build asked the site for it. {@link #showReplaces} puts the
+     * and every build asked the site for it. {@link #showAsText} puts the
      * statements back, into the page as text and into the serializations.
      *
      * <p>The property is removed where it starts a line and names its objects by
@@ -547,16 +1044,16 @@ public class DocGenerator {
     }
 
     /**
-     * Put back what {@link #stripReplaces} took out: into the page head, as text
-     * under "Replaces", since a replaced namespace is no longer served; and into the
-     * N-Triples, RDF/XML and JSON-LD that WIDOCO wrote. The Turtle needs nothing,
-     * as the source file replaces it.
+     * Put back what {@link #stripReplaces} or {@link #previousVersion} took out: into
+     * the page head, as text under {@code label} ("Replaces:", "Previous version:"),
+     * since what it names is not served, or not as it was; and with {@link #putBack}
+     * into the serializations that WIDOCO wrote.
      */
-    private void showReplaces(Path outputDir, Replaces replaces) throws IOException {
+    private void showAsText(Path outputDir, String label, List<String> head, Model statements) throws IOException {
         Path page = outputDir.resolve("index-en.html");
-        if (!replaces.head().isEmpty()) {
+        if (!head.isEmpty()) {
             String html = Files.readString(page);
-            String entry = "<dt>Replaces:</dt>\n" + replaces.head().stream()
+            String entry = "<dt>" + label + "</dt>\n" + head.stream()
                 .map(iri -> "<dd>" + HtmlTemplate.esc(iri) + "</dd>")
                 .collect(Collectors.joining()) + "\n";
             // Where WIDOCO puts "Previous version": before the revision, or failing
@@ -568,26 +1065,38 @@ public class DocGenerator {
                 int at = html.indexOf(anchor.get());
                 Files.writeString(page, html.substring(0, at) + entry + html.substring(at));
             } else {
-                LOG.warning("No head to show dcterms:replaces in: " + page);
+                LOG.warning("No head to show " + label + " in: " + page);
             }
         }
+        if (putBack(outputDir, label, statements)) {
+            LOG.info("Showed " + label + " as text in " + page + " and put it back into its serializations");
+        }
+    }
 
+    /**
+     * Put statements taken out for WIDOCO back into the N-Triples, RDF/XML and
+     * JSON-LD it wrote, so that each says what the source file says. The Turtle
+     * needs nothing, as the source file replaces it.
+     *
+     * @return false if WIDOCO wrote no N-Triples to put them into
+     */
+    private boolean putBack(Path outputDir, String what, Model statements) throws IOException {
         Path nt = outputDir.resolve("ontology.nt");
         if (!Files.exists(nt)) {
-            LOG.warning("No " + nt + " to put dcterms:replaces back into");
-            return;
+            LOG.warning("No " + nt + " to put " + what + " back into");
+            return false;
         }
         Model widoco;
         try (var in = Files.newInputStream(nt)) {
             widoco = Rio.parse(in, "", RDFFormat.NTRIPLES);
         }
-        widoco.addAll(replaces.statements());
+        widoco.addAll(statements);
         // Each subject's statements together, so the ontology stays one node in RDF/XML
         Map<org.eclipse.rdf4j.model.Resource, List<Statement>> bySubject = new LinkedHashMap<>();
         widoco.forEach(st -> bySubject.computeIfAbsent(st.getSubject(), s -> new ArrayList<>()).add(st));
         Model model = new LinkedHashModel();
         bySubject.values().forEach(model::addAll);
-        replaces.statements().getNamespaces().forEach(model::setNamespace);
+        statements.getNamespaces().forEach(model::setNamespace);
 
         WriterConfig config = new WriterConfig();
         config.set(BasicWriterSettings.PRETTY_PRINT, true);
@@ -603,7 +1112,7 @@ public class DocGenerator {
             Rio.write(model, out, serialization.getValue(), config);
             Files.writeString(file, out.toString());
         }
-        LOG.info("Showed dcterms:replaces as text in " + page + " and put it back into its serializations");
+        return true;
     }
 
     private String generateOwlPlaceholder(Path ttlFile, String error) {

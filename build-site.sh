@@ -48,7 +48,20 @@ bash .scripts/copy-ttl-sources.sh "$public/"
 cp -R "$build_directory/static/." "$public/"
 "$python" .scripts/build-webmcp.py "$public/"
 
-for relative in index.html docs/index.html core/index-en.html catalog.ttl catalog.jsonld \
+# The kept previous versions come last, at their own addresses, so that the sitemap,
+# llms.txt and the WebMCP index list only the current ones. None may replace a file.
+if [ -d .onto-docs-versions ]; then
+    (cd .onto-docs-versions && find . -type f) | while IFS= read -r file; do
+        if [ -e "$public/$file" ]; then
+            printf 'A kept version would replace %s\n' "${file#./}" >&2
+            exit 1
+        fi
+    done
+    cp -R .onto-docs-versions/. "$public/"
+fi
+
+for relative in index.html docs/index.html core/index-en.html core/0.7.0/index-en.html \
+    core/0.7.0/ontology.ttl catalog.ttl catalog.jsonld \
     favicon.svg _redirects sitemap.xml llms.txt llms-full.txt docs/demos/time-framework-demo.html \
     webmcp/index.json webmcp/tools.js; do
     test -s "$public/$relative" || { printf 'Missing site output %s\n' "$relative" >&2; exit 1; }

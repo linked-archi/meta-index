@@ -36,6 +36,10 @@ JAR_DIR="$SCRIPT_DIR/.lib/docgen"
 CLASSES="$BUILD_DIR/docgen"
 OUTPUT_DIR="$REPO_DIR/.onto-docs"
 INDEX_CONFIG="$DOCGEN_DIR/docgen-index.yaml"
+# The previous versions the assembly keeps (assemble.py) and where their pages go:
+# apart from the others, so that the site's indexes leave them out.
+VERSIONS="$REPO_DIR/.versions/versions.json"
+VERSIONS_OUTPUT_DIR="$REPO_DIR/.onto-docs-versions"
 
 # The path of a pinned jar, downloaded unless a copy with its SHA-256 is there.
 docgen_jar() {
@@ -96,7 +100,11 @@ echo "Input:  $INPUT"
 echo "Output: $OUTPUT_DIR"
 echo ""
 
-rm -rf "$OUTPUT_DIR"
+rm -rf "$OUTPUT_DIR" "$VERSIONS_OUTPUT_DIR"
+VERSION_ARGS=()
+if [ -f "$VERSIONS" ]; then
+    VERSION_ARGS=(--versions "$VERSIONS" --versions-output "$VERSIONS_OUTPUT_DIR")
+fi
 
 # For the whole repository, stage the asset directories only, without their
 # .reference/ folders, so nothing else reaches the generator or WIDOCO.
@@ -127,7 +135,8 @@ java $RDF4J_LOGGING \
     archi.docgen.DocGenerator \
     --input "$INPUT" \
     --output "$OUTPUT_DIR" \
-    --index "$INDEX_CONFIG"
+    --index "$INDEX_CONFIG" \
+    ${VERSION_ARGS[@]+"${VERSION_ARGS[@]}"}
 
 # ── Check the catalogue ───────────────────────────────────────
 # catalog-shapes.ttl states what catalog.ttl must hold, so a generator change

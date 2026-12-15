@@ -37,7 +37,6 @@
 /core-vis-shapes/0.5.0          /core-vis-shapes/index.html      301
 /core-vis-shapes/0.6.0          /core-vis-shapes/index.html      301
 /core-vis-shapes/0.6.1          /core-vis-shapes/index.html      301
-/core-vis-shapes/0.7.0          /core-vis-shapes/index.html      301
 /core-vis-shapes/0.8.0          /core-vis-shapes/index.html      301
 /core-notation/0.1.0            /core-notation/index.html        301
 
@@ -259,7 +258,6 @@
 
 # Version IRIs
 /uml/onto/0.3.0                 /uml/onto/index-en.html                    301
-/uml/onto/0.4.0                 /uml/onto/index-en.html                    301
 /uml/shapes/0.3.0               /uml/shapes/index.html                     301
 /uml/publication-shapes/0.1.0   /uml/publication-shapes/index.html         301
 
@@ -344,7 +342,6 @@
 /bpmn/viewpoints/0.1.0          /bpmn/viewpoints/index.html                301
 
 # C4
-/c4/onto/0.2.0                  /c4/onto/index-en.html                     301
 /c4/onto/0.3.0                  /c4/onto/index-en.html                     301
 /c4/metamodel/0.1.0             /c4/metamodel/index.html                   301
 /c4/shapes/0.2.0                /c4/shapes/index.html                      301
@@ -364,13 +361,9 @@
 /backstage/onto/0.2.0           /backstage/onto/index-en.html              301
 /backstage/onto/0.3.0           /backstage/onto/index-en.html              301
 /backstage/onto/0.4.0           /backstage/onto/index-en.html              301
-/backstage/onto/0.5.0           /backstage/onto/index-en.html              301
 /backstage/onto/0.6.0           /backstage/onto/index-en.html              301
-/backstage/metamodel/0.1.0      /backstage/metamodel/index.html            301
 /backstage/metamodel/0.2.0      /backstage/metamodel/index.html            301
-/backstage/shapes/0.1.0         /backstage/shapes/index.html               301
 /backstage/shapes/0.2.0         /backstage/shapes/index.html               301
-/backstage/notation/0.1.0       /backstage/notation/index.html             301
 /backstage/notation/0.2.0       /backstage/notation/index.html             301
 /backstage/viewpoints/0.1.0     /backstage/viewpoints/index.html           301
 
@@ -382,7 +375,6 @@
 /leanix/v3-onto/3.0           /leanix/v3/onto/index-en.html              301
 /leanix/v3/metamodel/0.1.0      /leanix/v3/metamodel/index.html            301
 /leanix/metamodel/0.1.0         /leanix/metamodel/index.html               301
-/leanix/shapes/0.2.0            /leanix/shapes/index.html                  301
 /leanix/viewpoints/0.1.0        /leanix/viewpoints/index.html              301
 
 # BMC
@@ -393,7 +385,6 @@
 /uml/onto/0.1.0                 /uml/onto/index-en.html                    301
 /uml/onto/0.2.0                 /uml/onto/index-en.html                    301
 /uml/shapes/0.1.0               /uml/shapes/index.html                     301
-/uml/shapes/0.2.0               /uml/shapes/index.html                     301
 # The reference-data namespace was retired in 0.2.0: its nine enumerations became
 # named individuals in uml/onto and are grouped under uml/tax (UML-DD-12).
 /uml/reference-data             /uml/onto/index-en.html                    301
@@ -403,7 +394,6 @@
 /togaf/10.0                     /togaf/onto/index-en.html                  301
 /togaf/metamodel/10.0           /togaf/metamodel/index.html                301
 /togaf/viewpoints/10.0          /togaf/viewpoints/index.html               301
-/togaf/viewpoints/9.2.0         /togaf/viewpoints/index.html               301
 
 # Core modules
 /core-shapes/0.1.0              /core-shapes/index.html                    301
@@ -419,9 +409,7 @@
 /arch-decision/relationships    /arch-decision/index-en.html               301
 /arch-decision/relationships/0.1.0 /arch-decision/index-en.html            301
 /arch-decision/0.0.8            /arch-decision/index-en.html               301
-/arch-decision/0.0.9            /arch-decision/index-en.html               301
 /arch-decision/0.0.10           /arch-decision/index-en.html               301
-/arch-decision-shapes/0.1.0     /arch-decision-shapes/index.html           301
 /arch-decision-shapes/0.2.0     /arch-decision-shapes/index.html           301
 /arch-processes/0.0.5           /arch-processes/index-en.html              301
 /arch-processes/0.1.0           /arch-processes/index-en.html              301
@@ -430,7 +418,6 @@
 # The relationship types moved into the ontology (0.3.0): its own page serves the retired namespace.
 /arch-processes/relationships   /arch-processes/index-en.html              301
 /arch-processes/relationships/0.1.0 /arch-processes/index-en.html          301
-/arch-processes/0.3.0           /arch-processes/index-en.html              301
 /arch-processes/0.4.0           /arch-processes/index-en.html              301
 /arch-processes-shapes/0.1.0    /arch-processes-shapes/index.html          301
 /ref-arch/0.0.5                 /ref-arch/index-en.html                    301
@@ -462,7 +449,6 @@
 /time-framework/shapes/0.1.0    /time-framework/shapes/index.html          301
 
 # Platform Design
-/platform-design/0.1.0          /platform-design/index.html                301
 /platform-design/0.2.0          /platform-design/index.html                301
 
 # EA on a Page
@@ -484,7 +470,6 @@
 /basic/notation-bubble/0.1.0    /basic/notation-bubble/index.html          301
 
 # ATAM
-/atam/onto/0.1.0                /atam/onto/index-en.html                   301
 /atam/metamodel/0.1.0           /atam/metamodel/index.html                 301
 # The relationship types moved into the ontology (0.2.0): its own page serves the retired namespace.
 /atam/relationships             /atam/onto/index-en.html                   301

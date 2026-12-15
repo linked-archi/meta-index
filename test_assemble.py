@@ -86,3 +86,62 @@ class AssemblyTest(TestCase):
         module = self.module("example", {"example": ""}, files=["../other.txt"])
         with self.assertRaisesRegex(ValueError, "Invalid relative path"):
             collect([module])
+
+    def keep(self, module, version, content, **entry):
+        """Keep a previous version of the module's first asset."""
+        directory, _name = module
+        file = directory / "versions" / version / "model.ttl"
+        file.parent.mkdir(parents=True)
+        file.write_text(content)
+        manifest = json.loads((directory / "module.json").read_text())
+        manifest["assets"][0]["previousVersions"] = [
+            {"version": version, "file": f"versions/{version}/model.ttl", **entry},
+        ]
+        (directory / "module.json").write_text(json.dumps(manifest))
+
+    def test_previous_version_is_staged_beside_the_sources(self):
+        model = self.module("model", {"model": PRIOR.format(site=SITE, version="0.1.0")})
+        self.keep(model, "0.1.0", ontology("model", INFO.format(site=SITE, version="0.1.0")))
+
+        lock, files = collect([model])
+        target = "tree/.versions/model/0.1.0/model.ttl"
+        self.assertEqual(lock["routes"]["/model/0.1.0"], target)
+        self.assertEqual(lock["previousVersions"], {SITE + "/model/0.1.0": {
+            "file": target, "namespace": SITE + "/model#", "version": "0.1.0",
+        }})
+        listing = json.loads(files[Path("tree/.versions/versions.json")])
+        self.assertEqual(listing[SITE + "/model/0.1.0"]["file"], ".versions/model/0.1.0/model.ttl")
+        self.assertIn(target, lock["files"])
+
+    def test_previous_version_under_its_own_namespace(self):
+        model = self.module("model", {"model": PRIOR.format(site=SITE, version="0.1.0")})
+        former = f"{SITE}/old-model#"
+        self.keep(model, "0.1.0", (
+            f'<{former}> <http://purl.org/vocab/vann/preferredNamespaceUri> "{former}" ;\n'
+            f'  <http://www.w3.org/2002/07/owl#versionInfo> "0.1.0"@en .\n'
+        ), namespace=former)
+        lock, _files = collect([model])
+        self.assertEqual(set(lock["previousVersions"]), {SITE + "/model/0.1.0"})
+
+    def test_previous_version_must_be_kept(self):
+        model = self.module("model", {"model": PRIOR.format(site=SITE, version="0.1.0")})
+        with self.assertRaisesRegex(ValueError, "no module keeps"):
+            collect([model])
+
+    def test_previous_version_must_state_its_version(self):
+        model = self.module("model", {"model": PRIOR.format(site=SITE, version="0.1.0")})
+        self.keep(model, "0.1.0", ontology("model", INFO.format(site=SITE, version="0.0.9")))
+        with self.assertRaisesRegex(ValueError, "does not state owl:versionInfo '0.1.0'"):
+            collect([model])
+
+    def test_previous_version_cannot_be_the_current_one(self):
+        model = self.module("model", {"model": (
+            f"<{SITE}/model#> <http://www.w3.org/2002/07/owl#versionIRI> <{SITE}/model/0.2.0#> ."
+        )})
+        self.keep(model, "0.2.0", ontology("model", INFO.format(site=SITE, version="0.2.0")))
+        with self.assertRaisesRegex(ValueError, "Previous versions that are current"):
+            collect([model])
+
+
+PRIOR = "<{site}/model#> <http://www.w3.org/2002/07/owl#priorVersion> <{site}/model/{version}#> .\n"
+INFO = '<{site}/model#> <http://www.w3.org/2002/07/owl#versionInfo> "{version}"@en .\n'
