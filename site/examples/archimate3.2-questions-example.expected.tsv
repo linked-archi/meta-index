@@ -6,6 +6,7 @@
 # agree and every case holds.
 @prefix	ex	https://meta.linked.archi/examples/archimate3.2-questions/
 @prefix	archq	https://meta.linked.archi/core-questions#
+@prefix	arch	https://meta.linked.archi/core#
 @prefix	amq	https://meta.linked.archi/archimate3/questions#
 @prefix	am	https://meta.linked.archi/archimate3/onto#
 @prefix	amvp	https://meta.linked.archi/archimate3/viewpoints#
@@ -36,7 +37,10 @@ archq:views-showing	focus=ex:customer	view	ex:orgView
 archq:view-contents	-	concept	ex:customer ex:clerk ex:server
 archq:viewpoint-scope	-	element	ex:customer ex:clerk ex:bankActor ex:bankRole
 archq:viewpoint-scope	viewpoint=amvp:TechnologyViewpoint	element	ex:server ex:cloudServer
-archq:architecture-state	-	element	ex:newApp
+# The model is approved as a whole. The Claims Portal, a target, states its own approval: proposed.
+archq:architecture-state	-	state	arch:Target
+archq:architecture-state	-	approval	arch:Approved arch:Proposed
+archq:architecture-state	-	approvalFrom	ex:model ex:newApp
 
 # ArchiMate 3.2: findings. The broker portal runs on the specialised device; the regulatory constraint is a
 # requirement and the strategic capability a capability, through the model's own subclasses.

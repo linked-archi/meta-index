@@ -6,6 +6,7 @@
 # agree and every case holds.
 @prefix	ex	https://meta.linked.archi/examples/archimate4-questions/
 @prefix	archq	https://meta.linked.archi/core-questions#
+@prefix	arch	https://meta.linked.archi/core#
 @prefix	am4q	https://meta.linked.archi/archimate4/questions#
 @prefix	am4	https://meta.linked.archi/archimate4/onto#
 @prefix	am4vp	https://meta.linked.archi/archimate4/viewpoints#
@@ -40,7 +41,10 @@ archq:views-showing	focus=ex:customer	view	ex:orgView
 archq:view-contents	-	concept	ex:customer ex:clerk ex:server
 archq:viewpoint-scope	-	element	ex:customer ex:clerk ex:bankActor ex:bankRole
 archq:viewpoint-scope	viewpoint=am4vp:TechnologyViewpoint	element	ex:server ex:cloudServer ex:handleClaim ex:registerClaim ex:claimService ex:orphanService
-archq:architecture-state	-	element	ex:newApp
+# The model is approved as a whole. The Claims Portal, a target, states its own approval: proposed.
+archq:architecture-state	-	state	arch:Target
+archq:architecture-state	-	approval	arch:Approved arch:Proposed
+archq:architecture-state	-	approvalFrom	ex:model ex:newApp
 
 # ArchiMate 4.0: findings. The broker portal runs on the specialised node: technology under it. The strategic
 # capability and the regulatory requirement count as a capability and a requirement, through the model's subclasses.

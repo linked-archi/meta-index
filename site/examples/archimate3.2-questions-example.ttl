@@ -26,7 +26,9 @@
 # a strategic capability a capability.
 #################################################################
 
-:model a arch:Model ; skos:prefLabel "Claims handling"@en .
+# Approved as a whole: each concept in it is approved unless it states otherwise, as the Claims
+# Portal, a target still awaiting approval, does.
+:model a arch:Model ; skos:prefLabel "Claims handling"@en ; arch:approvalState arch:Approved .
 
 :CloudServer a owl:Class ; rdfs:subClassOf am:Device ; skos:prefLabel "Cloud Server"@en .
 :RegulatoryConstraint a owl:Class ; rdfs:subClassOf am:Constraint ; skos:prefLabel "Regulatory Constraint"@en .
