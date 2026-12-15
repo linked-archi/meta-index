@@ -820,8 +820,6 @@ Icon URIs in the notation files reference the published site (e.g., `https://met
 | `modelingLanguages/basic/icons/` | `public/basic/icons/` | `https://meta.linked.archi/basic/icons/` |
 | `modelingLanguages/basic/notation-bubble/icons/` | `public/basic/notation-bubble/icons/` | `https://meta.linked.archi/basic/notation-bubble/icons/` |
 
-This applies to both GitLab Pages and the server deployment (both use the same `public/` artifact).
-
 For local/offline use, resolve `https://meta.linked.archi/` to the repo root — e.g., `https://meta.linked.archi/archimate4/icons/business-actor.svg` maps to `modelingLanguages/archimate/4.0/icons/business-actor.svg`.
 
 ---

@@ -134,7 +134,7 @@ public final class CatalogJsonLd {
         organisation.put("@id", "https://linked.archi/#org");
         organisation.put("name", "Linked.Archi");
         organisation.put("url", "https://linked.archi");
-        organisation.put("sameAs", List.of("https://gitlab.com/linked-archi", CatalogBuilder.BASE));
+        organisation.put("sameAs", List.of("https://github.com/linked-archi", CatalogBuilder.BASE));
 
         Map<String, Object> dataCatalog = new LinkedHashMap<>();
         dataCatalog.put("@type", "DataCatalog");

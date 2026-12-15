@@ -290,7 +290,7 @@ WHERE {
 An IDREF, by contrast, is checked within its own file. A sequence flow whose `sourceRef` names nothing in the file is
 a defect, not a link. So is a QName whose prefix no `<bpmn:import>` declares. The lifting contract is written down on
 [`infra:Import`](https://meta.linked.archi/bpmn/infra#Import). The
-[BPMN converter](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/converters/bpmn/#references-into-other-bpmn-files)
+[BPMN converter](https://linked-archi.github.io/converters/converters/bpmn/#references-into-other-bpmn-files)
 implements it, and joins the files it converts together in one run itself.
 
 ---

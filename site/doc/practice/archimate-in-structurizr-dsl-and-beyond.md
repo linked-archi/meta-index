@@ -399,7 +399,7 @@ elements:
 ### Option A: Structurizr DSL + Converter (pragmatic, limited)
 
 **How it works today:** Teams write Structurizr DSL, export it to workspace JSON, and run
-[`structurizr2linkedarchi`](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/converters/structurizr/)
+[`structurizr2linkedarchi`](https://linked-archi.github.io/converters/converters/structurizr/)
 to produce RDF typed with C4 and Structurizr classes. A separate, custom projection could interpret
 ArchiMate archetypes and tags as ArchiMate classes, but the current converter deliberately does not make
 that cross-language inference.
@@ -583,7 +583,7 @@ flowchart TD
     RDF --> SHACL & SPARQL & MCP & Docs & Nav
 ```
 
-The [current converter](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/converters/structurizr/):
+The [current converter](https://linked-archi.github.io/converters/converters/structurizr/):
 
 1. **Reads** Structurizr workspace JSON, not DSL directly.
 2. **Maps** C4 people, software systems, containers, components, relationships, deployment structures,

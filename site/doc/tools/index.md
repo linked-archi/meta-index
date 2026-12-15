@@ -58,7 +58,7 @@ emit no RDF themselves. The other four notations are read straight from the file
 
 **3 · Convert.** Six command-line converters lift each notation into RDF against the ontologies published on
 this site. What each source construct becomes is declared in a [type-mapping
-YAML](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/config/type-mapping/){:target="_blank"},
+YAML](https://linked-archi.github.io/converters/config/type-mapping/){:target="_blank"},
 not in converter code — which is why a [custom metamodel](../practice/build-your-own-metamodel.md) needs no
 converter change. The alignment target is a whole [semantic set](../guide/architecture-and-approach.md),
 not just an ontology: the `arch:` [core ontology](https://meta.linked.archi/core), the notation ontology,

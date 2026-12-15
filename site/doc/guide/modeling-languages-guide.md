@@ -431,12 +431,12 @@ Write `.ttl` files directly. See [Semantic Architecture as Code](semantic-archit
 
 | Source Tool | Converter | Output |
 |-------------|-----------|--------|
-| Archi, Sparx EA, BiZZdesign (ArchiMate) | [`archimate2linkedarchi`](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/converters/archimate/) | RDF typed with `am:` classes |
-| Camunda, Signavio (BPMN) | [`bpmn2linkedarchi`](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/converters/bpmn/) | RDF typed with `bpmn:` classes |
-| PlantUML (class, component, sequence, use case, state) | [`plantuml2linkedarchi`](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/converters/plantuml/) | RDF typed with `uml:` classes |
-| Structurizr workspace JSON (C4) | [`structurizr2linkedarchi`](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/converters/structurizr/) | RDF typed with `c4:` and Structurizr extension classes |
-| Backstage catalogue YAML | [`backstage2linkedarchi`](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/converters/backstage/) | RDF typed with `bs:` classes |
-| SAP LeanIX fact sheet export, optionally with a diagram export | [`leanix2linkedarchi`](https://linked-archi.gitlab.io/linked-archi-tools/converters/converters/converters/leanix/) | RDF typed with `lmm:` classes |
+| Archi, Sparx EA, BiZZdesign (ArchiMate) | [`archimate2linkedarchi`](https://linked-archi.github.io/converters/converters/archimate/) | RDF typed with `am:` classes |
+| Camunda, Signavio (BPMN) | [`bpmn2linkedarchi`](https://linked-archi.github.io/converters/converters/bpmn/) | RDF typed with `bpmn:` classes |
+| PlantUML (class, component, sequence, use case, state) | [`plantuml2linkedarchi`](https://linked-archi.github.io/converters/converters/plantuml/) | RDF typed with `uml:` classes |
+| Structurizr workspace JSON (C4) | [`structurizr2linkedarchi`](https://linked-archi.github.io/converters/converters/structurizr/) | RDF typed with `c4:` and Structurizr extension classes |
+| Backstage catalogue YAML | [`backstage2linkedarchi`](https://linked-archi.github.io/converters/converters/backstage/) | RDF typed with `bs:` classes |
+| SAP LeanIX fact sheet export, optionally with a diagram export | [`leanix2linkedarchi`](https://linked-archi.github.io/converters/converters/leanix/) | RDF typed with `lmm:` classes |
 
 The converters share a graph contract, not an identical graph inventory. Each model has semantic and curated
 model content plus provenance when enabled; view content is emitted only when the source supplies it.

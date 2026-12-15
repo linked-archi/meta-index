@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────
-# Linked.Archi — GitLab Pages Rewrite Rules
+# Linked.Archi — redirect rules of meta.linked.archi
 #
 # Netlify-style redirects for dereferenceable namespace URIs.
 # When a browser or RDF tool resolves https://meta.linked.archi/core#
@@ -10,7 +10,8 @@
 #   200 = rewrite (URL stays the same, content served from target)
 #   301 = permanent redirect
 #
-# Reference: https://docs.gitlab.com/user/project/pages/redirects/
+# nginx does not read this file: .scripts/nginx-meta.conf implements
+# the rules, and .scripts/check-site.py checks nginx against each one.
 # ─────────────────────────────────────────────────────────────────
 
 # ── LLM Discovery ────────────────────────────────────────────

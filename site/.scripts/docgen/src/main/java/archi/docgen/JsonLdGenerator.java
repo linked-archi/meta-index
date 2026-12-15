@@ -32,7 +32,7 @@ public class JsonLdGenerator {
         sb.append("      \"name\": \"Linked.Archi\",\n");
         sb.append("      \"url\": \"https://linked.archi\",\n");
         sb.append("      \"logo\": \"https://linked.archi/img/la-logo-v1.png\",\n");
-        sb.append("      \"sameAs\": [\"https://gitlab.com/linked-archi\", \"https://meta.linked.archi\"]\n");
+        sb.append("      \"sameAs\": [\"https://github.com/linked-archi\", \"https://meta.linked.archi\"]\n");
         sb.append("    },\n");
 
         // 2. WebSite block with SearchAction (site-wide)

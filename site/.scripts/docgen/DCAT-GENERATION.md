@@ -199,7 +199,7 @@ as its download, and `isPartOf` the catalogue (`https://meta.linked.archi/catalo
       "name": "Linked.Archi",
       "url": "https://linked.archi",
       "sameAs": [
-        "https://gitlab.com/linked-archi",
+        "https://github.com/linked-archi",
         "https://meta.linked.archi"
       ]
     },
