@@ -40,7 +40,7 @@ This document provides the cross-extension view — how the three compose with e
 
 **Namespace:** `https://meta.linked.archi/ai-governance/onto#`
 **Imports:** `arch:core`
-**Artifacts:** [`extensions/ai-governance/`](https://meta.linked.archi/ai-governance/) — [`onto`](https://meta.linked.archi/ai-governance/ai-governance-onto.ttl) · [`tax`](https://meta.linked.archi/ai-governance/ai-governance-tax.ttl) · [`shapes`](https://meta.linked.archi/ai-governance/ai-governance-shapes.ttl) · [`metamodel`](https://meta.linked.archi/ai-governance/ai-governance-metamodel.ttl) · [`reference-data`](https://meta.linked.archi/ai-governance/ai-governance-reference-data.ttl)
+**Artifacts:** [`extensions/ai-governance/`](https://meta.linked.archi/ai-governance/) — [`onto`](https://meta.linked.archi/ai-governance/onto/ontology.ttl) · [`tax`](https://meta.linked.archi/ai-governance/tax/ontology.ttl) · [`shapes`](https://meta.linked.archi/ai-governance/shapes/ontology.ttl) · [`metamodel`](https://meta.linked.archi/ai-governance/metamodel/ontology.ttl) · [`reference-data`](https://meta.linked.archi/ai-governance/reference-data/ontology.ttl)
 
 Provides vocabulary for managing AI system governance — risk classification (EU AI Act), conformity assessment, bias assessment, explainability documentation, human oversight plans, governance policies, incident tracking, and transparency records.
 
@@ -54,7 +54,7 @@ Provides vocabulary for managing AI system governance — risk classification (E
 
 **Namespace:** `https://meta.linked.archi/financial-architecture/onto#`
 **Imports:** `arch:core`
-**Artifacts:** [`extensions/financial-architecture/`](https://meta.linked.archi/financial-architecture/) — [`onto`](https://meta.linked.archi/financial-architecture/financial-architecture-onto.ttl) · [`tax`](https://meta.linked.archi/financial-architecture/financial-architecture-tax.ttl) · [`shapes`](https://meta.linked.archi/financial-architecture/financial-architecture-shapes.ttl) · [`metamodel`](https://meta.linked.archi/financial-architecture/financial-architecture-metamodel.ttl) · [`reference-data`](https://meta.linked.archi/financial-architecture/financial-architecture-reference-data.ttl)
+**Artifacts:** [`extensions/financial-architecture/`](https://meta.linked.archi/financial-architecture/) — [`onto`](https://meta.linked.archi/financial-architecture/onto/ontology.ttl) · [`tax`](https://meta.linked.archi/financial-architecture/tax/ontology.ttl) · [`shapes`](https://meta.linked.archi/financial-architecture/shapes/ontology.ttl) · [`metamodel`](https://meta.linked.archi/financial-architecture/metamodel/ontology.ttl) · [`reference-data`](https://meta.linked.archi/financial-architecture/reference-data/ontology.ttl)
 
 Makes cost a queryable dimension of the architecture knowledge graph. Provides TCO models, cost allocation to capabilities and value streams, investment case tracking (Run/Grow/Transform), cost-benefit analysis for decision options, budgets, and FinOps cloud cost management.
 
@@ -68,7 +68,7 @@ Makes cost a queryable dimension of the architecture knowledge graph. Provides T
 
 **Namespace:** `https://meta.linked.archi/ea-service/onto#`
 **Imports:** `arch:core`
-**Artifacts:** [`extensions/ea-service/`](https://meta.linked.archi/ea-service/) — [`onto`](https://meta.linked.archi/ea-service/ea-service-onto.ttl) · [`tax`](https://meta.linked.archi/ea-service/ea-service-tax.ttl) · [`shapes`](https://meta.linked.archi/ea-service/ea-service-shapes.ttl) · [`metamodel`](https://meta.linked.archi/ea-service/ea-service-metamodel.ttl) · [`reference-data`](https://meta.linked.archi/ea-service/ea-service-reference-data.ttl)
+**Artifacts:** [`extensions/ea-service/`](https://meta.linked.archi/ea-service/) — [`onto`](https://meta.linked.archi/ea-service/onto/ontology.ttl) · [`tax`](https://meta.linked.archi/ea-service/tax/ontology.ttl) · [`shapes`](https://meta.linked.archi/ea-service/shapes/ontology.ttl) · [`metamodel`](https://meta.linked.archi/ea-service/metamodel/ontology.ttl) · [`reference-data`](https://meta.linked.archi/ea-service/reference-data/ontology.ttl)
 **Worked example:** [`examples/ea-service/ea-service-example.ttl`](https://meta.linked.archi/examples/ea-service/ea-service-example.ttl)
 
 Models the EA function as an internal management consultancy. Provides service catalogues, service requests, engagement tracking, outcome measurement, stakeholder satisfaction, EA capability portfolios, and maturity assessment.
@@ -401,7 +401,7 @@ the core shapes (`core/core-shapes.ttl`):
 - [EA-as-a-Service Practice Guide](ea-service-practice-guide.md) — Service catalogue, engagements, maturity
 
 ### Worked Examples
-- [`examples/ea-service/`](https://meta.linked.archi/examples/ea-service/) — Acme Corp EA function (EA-as-a-Service)
+- [`examples/ea-service/ea-service-example.ttl`](https://meta.linked.archi/examples/ea-service/ea-service-example.ttl) — Acme Corp EA function (EA-as-a-Service)
 
 ### External References
 - [EU AI Act — Regulation 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)

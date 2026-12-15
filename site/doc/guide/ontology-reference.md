@@ -1639,7 +1639,7 @@ Includes OWL class expressions for automatic TIME quadrant classification based 
 
 ## 17. Platform Design Taxonomy (`frameworks/platform-design/pd-tax.ttl`)
 
-**Namespace:** [`https://meta.linked.archi/vocab/platformdesign#`](https://meta.linked.archi/vocab/platformdesign#){:target="_blank"}
+**Namespace:** [`https://meta.linked.archi/platform-design#`](https://meta.linked.archi/platform-design#){:target="_blank"}
 
 SKOS taxonomy for platform design concepts: stakeholder roles (consumer, producer, enabler, keystone), assets, capabilities, stories, needs, solutions, touchpoints, value, compensation, and channels.
 

@@ -161,7 +161,7 @@ When a tool opens a "Service Dependency View", it queries `arch:includesConcept`
 
 ## Step 6: Deliverable Templates — Generate Documents from the Graph
 
-**Files:** [`cloudplatform-deliverable-templates.ttl`](https://meta.linked.archi/examples/custom-metamodel/cloudplatform-deliverable-templates.ttl), [`templates/*.md.hbs`](https://meta.linked.archi/examples/custom-metamodel/templates/)
+**Files:** [`cloudplatform-deliverable-templates.ttl`](https://meta.linked.archi/examples/custom-metamodel/cloudplatform-deliverable-templates.ttl), [`templates/deployment-guide.md.hbs`](https://meta.linked.archi/examples/cloudplatform/deliverable-templates/templates/deployment-guide.md.hbs), [`templates/service-catalog.md.hbs`](https://meta.linked.archi/examples/cloudplatform/deliverable-templates/templates/service-catalog.md.hbs)
 
 Two documents, each with SPARQL queries that extract data from the model:
 
@@ -305,4 +305,4 @@ The patterns are the same — subclass ArchiMate elements, add domain-specific p
 - [Design Decisions](../guide/design-decisions.md) — DD-10 (relationships), DD-7 (SKOS), DD-8 (domainIncludes), DD-13 (metamodel manifest), DD-49 (a notation based on another)
 - [Visual Notation Guide](../guide/visual-notation-guide.md#a-notation-based-on-another) — How a notation based on another is drawn
 - [ArchiMate 4.0 files](https://meta.linked.archi/archimate4/metamodel) — The reference implementation
-- [Example files](https://meta.linked.archi/examples/custom-metamodel/) — The complete Cloud Platform example
+- [Example files](https://github.com/linked-archi/meta-index/tree/main/site/examples/custom-metamodel) — The complete Cloud Platform example

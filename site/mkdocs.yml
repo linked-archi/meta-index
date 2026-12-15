@@ -8,10 +8,12 @@ repo_name: ← Ontology Index
 
 docs_dir: doc
 
-# Working notes kept beside the pages they concern, never published.
-# Gitignore syntax: matches a `_drafts/` folder at any depth under `doc/`.
+# Working notes kept beside the pages they concern, never published, and the theme's overrides
+# (custom_dir above), which are templates, not pages. Gitignore syntax: `_drafts/` matches a
+# folder at any depth under `doc/`, `/overrides/` only the one at its top.
 exclude_docs: |
   _drafts/
+  /overrides/
 
 # Folders of this repository only: MkDocs stops when a watched folder is missing, and the
 # modules' folders exist only in the build's tree.

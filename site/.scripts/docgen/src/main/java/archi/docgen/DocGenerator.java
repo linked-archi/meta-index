@@ -216,6 +216,9 @@ public class DocGenerator {
                 // 7. No page may carry the path it was generated at
                 replaceLocalPaths(outputPath);
 
+                // 8. Nor link back from its provenance with a Windows path
+                fixProvenanceBackLinks(outputPath);
+
                 return errors > 0 ? 1 : 0;
 
             } finally {
@@ -254,6 +257,32 @@ public class DocGenerator {
             }
         }
         if (replaced > 0) LOG.info("Replaced the local output path with " + CatalogBuilder.BASE + " in " + replaced + " files");
+    }
+
+    /**
+     * WIDOCO links an ontology's provenance page, and the page's Turtle, back to
+     * the ontology's page with a Windows path, {@code ..\index-en.html}. A browser
+     * reads the backslash as a slash; a crawler or a link checker asks for the
+     * path as written and gets a 404, and the Turtle is not valid with it.
+     */
+    private void fixProvenanceBackLinks(Path outputPath) throws IOException {
+        int fixed = 0;
+        try (var files = Files.walk(outputPath)) {
+            for (Path file : files.filter(Files::isRegularFile).toList()) {
+                if (!file.getFileName().toString().matches("provenance-[a-z]{2}\\.(html|ttl)")) continue;
+                String text;
+                try {
+                    text = Files.readString(file);
+                } catch (java.nio.charset.MalformedInputException e) {
+                    continue; // not UTF-8 text, so not WIDOCO's page
+                }
+                String slashed = text.replaceAll("\\.\\.\\\\(index-[a-z]{2}\\.html)", "../$1");
+                if (slashed.equals(text)) continue;
+                Files.writeString(file, slashed);
+                fixed++;
+            }
+        }
+        if (fixed > 0) LOG.info("Linked the provenance back to its ontology with a slash in " + fixed + " files");
     }
 
     private List<Path> discoverTtlFiles(Path inputPath) throws IOException {
