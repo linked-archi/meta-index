@@ -12,7 +12,7 @@
 #
 # Pages are skipped when they carry <meta name="robots" content="noindex">,
 # when any path component starts with "_" (internal/authoring pages), and for
-# known non-content files (404.html, WIDOCO provenance pages, theme partials).
+# known non-content files (404.html, 50x.html, WIDOCO provenance pages, theme partials).
 #
 # Usage: .scripts/generate-sitemap.sh <public-dir>
 # ─────────────────────────────────────────────────────────────────
@@ -119,7 +119,7 @@ while read -r f; do
     base=$(basename "$f")
     case "$base" in
         index.html|index-en.html) continue ;;   # pass 1
-        404.html)                 continue ;;   # error page
+        404.html|50x.html)        continue ;;   # error pages
         provenance-en.html)       continue ;;   # WIDOCO provenance stub
     esac
 
