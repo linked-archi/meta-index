@@ -246,4 +246,3 @@ ex:svc1 a mm:Service ;
 - Read [Design Decisions](design-decisions.md) for the rationale behind each pattern
 - Read [Relationship Modelling Guide](relationship-modeling-guide.md) for the qualified relationship pattern
 - Read [Ontology Reference](ontology-reference.md) for the complete class and property catalogue
-- Explore the `.ai/skills/` directory for AI-assisted scaffolding

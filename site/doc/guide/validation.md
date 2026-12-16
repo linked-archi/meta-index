@@ -193,8 +193,8 @@ too.
 A document that declares SHACL shapes types an `owl:Ontology` in itself, as an ontology does. Tools load
 a shapes document into the graph its header names: la-gram, and `la-gram-git --shapes`, refuse a shapes
 file without one, and the documentation and the catalogue read the document's metadata there. The check
-reads the asset trees and the metamodel skill's templates, which become assets; a syntax check cannot see
-a missing header, since the file is valid Turtle without it.
+reads the asset trees; a syntax check cannot see a missing header, since the file is valid Turtle without
+it.
 
 ## Asset Registration — `--registration`
 

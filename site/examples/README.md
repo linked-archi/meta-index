@@ -34,5 +34,5 @@ conventions. They use patterns that have since been replaced:
 - OWL 2 punning on relationships — replaced by clean separation of predicates and
   `QualifiedRelationship` subclasses.
 
-These examples are preserved as historical references. For current patterns, see the
-`create-metamodel` skill assets at `.ai/skills/create-metamodel/assets/`.
+These examples are preserved as historical references. For current patterns, see
+`custom-metamodel/` and `simple-onto.ttl`.
