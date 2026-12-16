@@ -27,7 +27,8 @@ Usage:
 --local needs Docker and a generated site (.scripts/docgen/generate-docs.sh). It
 serves nginx-meta.conf with nginx 1.24, the host's version, without its
 subs_filter lines (a module the image lacks; they only touch HTML). Files only
-CI creates (sitemap.xml, robots.txt, favicon.svg, /docs/) are not checked there.
+CI creates (sitemap.xml, robots.txt, favicon.svg, llms.txt, llms-full.txt, /docs/)
+are not checked there.
 
 Exit status: 0 when every check passes, 1 otherwise, 2 when the check could not run.
 """
@@ -51,7 +52,7 @@ import urllib.request
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLISHED = 'https://meta.linked.archi'
 NGINX_IMAGE = 'nginx:1.24-alpine'
-CI_ONLY = {'/sitemap.xml', '/robots.txt', '/favicon.svg', '/docs/'}
+CI_ONLY = {'/sitemap.xml', '/robots.txt', '/favicon.svg', '/docs/', '/llms.txt', '/llms-full.txt'}
 METAMODEL = 'arch:Metamodel'
 ONTOLOGY = 'owl:Ontology'
 
