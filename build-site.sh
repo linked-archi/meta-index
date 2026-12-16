@@ -40,7 +40,6 @@ for page in public.rglob('index-en.html'):
     page.write_text(page.read_text(encoding='utf-8').replace('</head>', canonical + '</head>', 1), encoding='utf-8')
 PY
 
-bash .scripts/inject-jsonld.sh "$public/"
 bash .scripts/generate-sitemap.sh "$public/"
 bash .scripts/generate-llms-txt.sh "$public/"
 bash .scripts/copy-ttl-sources.sh "$public/"
