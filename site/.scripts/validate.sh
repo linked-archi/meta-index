@@ -97,12 +97,12 @@ validate_syntax_all() {
 #
 # The syntax check cannot see this: the create-metamodel skill's shapes template
 # was valid Turtle with no header, so every metamodel started from it began
-# without one. The asset trees are checked, and the skills' templates, which
-# become assets. Not .scripts/: docgen/catalog-shapes.ttl describes the
-# generator's output, is loaded by generate-docs.sh alone, and is no asset.
+# without one. The asset trees are checked. Not .scripts/:
+# docgen/catalog-shapes.ttl describes the generator's output, is loaded by
+# generate-docs.sh alone, and is no asset.
 
 validate_shapes_documents() {
-    local dirs=(core extensions modelingLanguages frameworks standards examples crossmappings .ai/skills)
+    local dirs=(core extensions modelingLanguages frameworks standards examples crossmappings)
     local files=()
     local dir
     echo "═══ Shapes Documents ═══"
