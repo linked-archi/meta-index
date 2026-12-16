@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Site routing changed",
+  "description": "After an edit to a file that decides what meta.linked.archi serves, check what the site serves before the work is done.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "site/.scripts/nginx-meta.conf",
+      "site/.site-root/_redirects",
+      "site/.scripts/copy-ttl-sources.sh",
+      "site/.scripts/docgen/**",
+      "site/.scripts/check-site.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file that decides what meta.linked.archi serves was edited. Run .ai/hooks/site-routing-changed.sh with the edited file's path as its argument, and follow what it prints before you call the work done."
+  }
+}
