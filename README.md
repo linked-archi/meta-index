@@ -64,4 +64,4 @@ An asset keeps the versions before its current one under `previousVersions`. Eac
 
 ## Licence
 
-The build, validation and deployment code in this repository is licensed under the [Apache License 2.0](LICENSE). An RDF file under `site/` that declares its own licence keeps it.
+The build, validation and deployment code in this repository is licensed under the [Apache License 2.0](LICENSE). An RDF file under `site/` that declares its own licence keeps it. An example under `site/examples/` that declares none is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
