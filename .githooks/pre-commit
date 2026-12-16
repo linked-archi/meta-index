@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Stops a commit that changes an input of the ArchiMate derivation table check — a generator,
+# DeriveRules, the check, the documented differences — before the check has passed on it
+# (site/.scripts/derivation-tables-due.sh). The build does not run the check; this is where it is not
+# forgotten.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# Commit anyway:           git commit --no-verify
+due=$("$(git rev-parse --show-toplevel)/site/.scripts/derivation-tables-due.sh" --staged) && exit 0
+echo "$due" >&2
+echo "  Or commit anyway: git commit --no-verify" >&2
+exit 1
