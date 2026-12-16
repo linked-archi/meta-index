@@ -58,6 +58,10 @@ Each input checkout supplies `module.json`. Set `id` to the module ID and `requi
 
 An asset keeps the versions before its current one under `previousVersions`. Each entry has a `version` and a `file`, by convention `versions/<version>/<file name>` beside the current file. It adds a `namespace` only if that version declared another namespace. The file states the version in `owl:versionInfo`. Assembly publishes it at the asset's namespace followed by the version, `https://meta.linked.archi/core/0.7.0` for core 0.7.0, and keeps it out of the sources the site scripts scan, under `tree/.versions/`. The documentation compares an ontology with the version that its `owl:priorVersion` names, from the assembly, so that version must be a namespace, a version IRI or a kept version of the assembled modules: assembly fails otherwise. So a commit that raises a version keeps the file of the version before it, as published, and adds it to `previousVersions`. If `site/.site-root/_redirects` has a rule for that version's address, the rule goes: the address now serves the kept version, and `check-site.py` holds nginx to every rule in the file.
 
+## Contributing
+
+[AGENTS.md](AGENTS.md) holds the rules for working on the semantic assets and the site, for people and for coding agents: which repository holds what, the modelling and Turtle conventions, the steps to add an asset set, and validation. The files in [`contributing/`](contributing/) give the long form: the [data rule](contributing/sensitive-data.md), the [ontology](contributing/ontology-conventions.md) and [documentation](contributing/documentation-conventions.md) conventions, the [writing style](contributing/writing-style.md) and the [D2 diagram conventions](contributing/d2-diagram-conventions.md).
+
 ## Licence
 
 The build, validation and deployment code in this repository is licensed under the [Apache License 2.0](LICENSE). An RDF file under `site/` that declares its own licence keeps it.
