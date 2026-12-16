@@ -5,6 +5,7 @@
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
 @prefix arch:    <https://meta.linked.archi/core#> .
 @prefix togaf:   <https://meta.linked.archi/togaf/onto#> .
 @prefix togafvp: <https://meta.linked.archi/togaf/viewpoints#> .
@@ -20,6 +21,7 @@
     dcterms:title              "Atlas Global Bank — Enterprise Architecture Model"@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/examples/atlas-bank/" ;
     vann:preferredNamespacePrefix "atlasbank" ;
+    cc:license                 "http://creativecommons.org/licenses/by/4.0/" ;
     arch:modelConformsToMetamodel <https://meta.linked.archi/togaf/metamodel#TOGAF10> ;
     dcterms:created            "2025-06-27"^^xsd:date ;
     dcterms:creator            "Kalin Maldzhanski"^^xsd:string ;

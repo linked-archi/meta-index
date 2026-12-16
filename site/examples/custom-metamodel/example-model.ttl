@@ -2,6 +2,7 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
 @prefix arch:    <https://meta.linked.archi/core#> .
 @prefix am4:     <https://meta.linked.archi/archimate4/onto#> .
 @prefix cp:      <https://meta.linked.archi/examples/cloudplatform/onto#> .
@@ -22,6 +23,7 @@
     dcterms:title "Payment Platform"@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/examples/cloudplatform/model/" ;
     vann:preferredNamespacePrefix "cloudplatform" ;
+    cc:license "http://creativecommons.org/licenses/by/4.0/" ;
     dcterms:description "Example architecture model of a payment platform using the Cloud Platform metamodel."@en ;
     dcterms:creator "Kalin Maldzhanski"^^xsd:string ;
     arch:modelConformsToMetamodel cpmm:CloudPlatformMetamodel .

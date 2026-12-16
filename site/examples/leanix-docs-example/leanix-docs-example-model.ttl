@@ -6,6 +6,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
 @prefix schema:  <http://schema.org/> .
 
 @prefix arch:    <https://meta.linked.archi/core#> .
@@ -23,6 +24,8 @@
     dcterms:title                 "SAP LeanIX Meta Model v4 — Documentation Example Landscape"@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/examples/leanix-docs-example/" ;
     vann:preferredNamespacePrefix "lxdoc" ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    dcterms:rights                '''This document is not the official LeanIX documentation and is not endorsed by SAP; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
     arch:modelConformsToMetamodel <https://meta.linked.archi/leanix/metamodel#LeanIXv4> ;
     dcterms:created               "2026-08-16"^^xsd:date ;
     dcterms:modified              "2026-11-16"^^xsd:date ;
