@@ -1,0 +1,27 @@
+# {{meta.title}}
+
+{{meta.date}} · {{meta.status}}
+
+## Artifact counts by CSVLOD type
+
+{{#if artifactCounts}}
+| Type | Artifacts |
+|---|---|
+{{#each artifactCounts}}
+| {{this.label}} | {{this.count}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}
+
+## Viewpoints
+
+{{#if viewpoints}}
+| Viewpoint | Definition | Purpose |
+|---|---|---|
+{{#each viewpoints}}
+| {{this.label}} | {{md-text this.definition}} | {{this.purpose}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}

@@ -1,0 +1,27 @@
+# {{meta.title}}
+
+{{meta.date}} · {{meta.status}}
+
+## Data classification
+
+{{#if dataObjects}}
+| Data object | Classification |
+|---|---|
+{{#each dataObjects}}
+| {{this.label}} | {{this.classificationLabel}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}
+
+## Processing purposes and legal basis
+
+{{#if processingRegister}}
+| Data object | Purpose | Legal basis |
+|---|---|---|
+{{#each processingRegister}}
+| {{this.dataLabel}} | {{this.purposeLabel}} | {{this.basisLabel}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}

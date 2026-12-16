@@ -1,0 +1,27 @@
+# {{meta.title}}
+
+{{meta.date}} · {{meta.status}}
+
+## Capabilities and maturity
+
+{{#if capabilities}}
+| Capability | Maturity |
+|---|---|
+{{#each capabilities}}
+| {{this.label}} | {{this.maturityLabel}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}
+
+## Gaps and initiatives
+
+{{#if gapsAndInitiatives}}
+| Gap | Initiative |
+|---|---|
+{{#each gapsAndInitiatives}}
+| {{this.gapLabel}} | {{this.initiativeLabel}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}

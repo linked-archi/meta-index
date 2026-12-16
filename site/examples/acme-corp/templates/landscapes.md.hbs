@@ -1,0 +1,39 @@
+# {{meta.title}}
+
+{{meta.date}} · {{meta.status}}
+
+## Application inventory
+
+{{#if applications}}
+| Application | Team | Lifecycle | Modified |
+|---|---|---|---|
+{{#each applications}}
+| {{this.label}} | {{this.teamLabel}} | {{this.lifecycle}} | {{this.modified}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}
+
+## Integration points
+
+{{#if integrations}}
+| Integration | Application | Data |
+|---|---|---|
+{{#each integrations}}
+| {{this.ipLabel}} | {{this.appLabel}} | {{this.dataLabel}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}
+
+## Technology dependencies
+
+{{#if techDependencies}}
+| Application | Technology | Recommendation |
+|---|---|---|
+{{#each techDependencies}}
+| {{this.appLabel}} | {{this.techLabel}} | {{this.recommendation}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}

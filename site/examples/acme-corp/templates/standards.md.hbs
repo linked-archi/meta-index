@@ -1,0 +1,15 @@
+# {{meta.title}}
+
+{{meta.date}} · {{meta.status}}
+
+## Technologies by adoption level
+
+{{#if technologies}}
+| Technology | Recommendation |
+|---|---|
+{{#each technologies}}
+| {{this.label}} | {{this.recommendation}} |
+{{/each}}
+{{else}}
+No matching rows.
+{{/if}}
