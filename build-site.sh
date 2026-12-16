@@ -24,6 +24,8 @@ cp -R .onto-docs/. "$public/"
 # artifacts refuse a colon in a path.
 rm -rf "$public/https:"
 cp -R .site-root/. "$public/"
+# The templates are what generate-llms-txt.sh reads, not pages of the site.
+rm -f "$public"/*.tmpl
 cp .site-assets/favicon.svg "$public/favicon.svg"
 
 # Add index metadata and canonical URLs after the asset pages are in place.
