@@ -1,6 +1,6 @@
 # Linked.Archi Meta Index
 
-Build [meta.linked.archi](https://meta.linked.archi/) from checksum-locked modules. The repository owns the MkDocs guide, validation, cross-family mappings, generated site configuration and nginx routes. The module repositories own their RDF, templates and notation assets.
+Build [meta.linked.archi](https://meta.linked.archi/) from checksum-locked modules. The repository owns the MkDocs guide, validation, cross-family mappings and generated site configuration. The module repositories own their RDF, templates and notation assets.
 
 ## Build the complete site
 
@@ -16,11 +16,11 @@ mkdir -p build
 
 The build stages the locked module files and site sources in `build/review/tree`, runs the combined validation, then writes the site to `build/review/public`. The output contains the MkDocs guide, asset documentation, DCAT catalogue, RDF downloads, static files and discovery indexes. Use `build.py prepare` for a scratch tree without running the build. Both commands take a new output directory. Set `--modules-root` before the command to use another directory of module checkouts.
 
-For deployment, the server installs the approved GitHub Release and serves its `public/` with the [nginx resolver](site/.scripts/nginx-meta.conf); `/release.json` names the release it serves. See [pull deployment](ops/pull-deploy/README.md) for staging, release approval and rollback.
+For deployment, the server installs the approved GitHub Release and serves its `public/`; `/release.json` names the release it serves.
 
 ## Build a GitHub Actions artifact
 
-Run the **Build site artifact** workflow with a JSON object mapping every module ID in `module-layout.json` to its full commit SHA. The workflow verifies the checkouts, runs the same build and uploads the site, the module commit list and the checksum lock. Production promotion is a separate operation.
+Run the **Build site artifact** workflow with a JSON object mapping every module ID in `module-layout.json` to its full commit SHA. The workflow verifies the checkouts, runs the same build and uploads the site, the module commit list and the checksum lock. Production promotion is a separate operation: the **Publish Meta site release** workflow, run from a `meta-vX.Y.Z` tag with the run ID and attempt of an approved build, publishes that build as a GitHub Release with the site's archive, its checksum and its signed provenance.
 
 In a private staging repository, `MODULE_READ_TOKEN` can grant read access to private module repositories. A public workflow only accepts public module repositories and fetches them anonymously.
 

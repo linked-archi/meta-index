@@ -19,13 +19,14 @@ known, the path the answer must end at after redirects.
 
 Usage:
   python3 .scripts/check-site.py                 the live site
-  python3 .scripts/check-site.py --local         nginx-meta.conf over this checkout's last generated
-                                                 site (.onto-docs/), in Docker — before a deploy
-  python3 .scripts/check-site.py --base URL      another deployment of nginx-meta.conf, at a domain's root
+  python3 .scripts/check-site.py --local CONF    the nginx configuration CONF over this checkout's last
+                                                 generated site (.onto-docs/), in Docker — before a deploy
+  python3 .scripts/check-site.py --base URL      another deployment, at a domain's root
   python3 .scripts/check-site.py --report FILE   also write every check to FILE (TSV)
 
---local needs Docker and a generated site (.scripts/docgen/generate-docs.sh). It
-serves nginx-meta.conf with nginx 1.24, the host's version, without its
+--local needs Docker, a generated site (.scripts/docgen/generate-docs.sh) and the
+site's nginx configuration: the meta.linked.archi server block and the map it
+uses. It serves them with nginx 1.24, the host's version, without the
 subs_filter lines (a module the image lacks; they only touch HTML). Files only
 CI creates (sitemap.xml, robots.txt, favicon.svg, llms.txt, llms-full.txt, /docs/)
 are not checked there.
@@ -219,9 +220,9 @@ def local_site(work):
     return site
 
 
-def local_config(work):
-    """nginx-meta.conf as a plain-HTTP server on 8080 over /srv, with relative redirects."""
-    text = open(os.path.join(REPO, '.scripts/nginx-meta.conf'), encoding='utf-8').read()
+def local_config(work, source):
+    """The nginx configuration as a plain-HTTP server on 8080 over /srv, with relative redirects."""
+    text = open(source, encoding='utf-8').read()
     text = re.sub(r'^(\s*)(subs_filter)', r'\1# \2', text, flags=re.M)
     text = text.replace('listen 443 ssl http2;', 'listen 8080;\n    absolute_redirect off;')
     text = re.sub(r'root /var/www/[\w.-]+;', 'root /srv;', text)
@@ -248,15 +249,18 @@ def start_nginx(site, config):
             time.sleep(0.2)
     logs = subprocess.run(['docker', 'logs', name], capture_output=True, text=True)
     subprocess.run(['docker', 'stop', name], capture_output=True)
-    sys.exit(f'nginx did not start with nginx-meta.conf:\n{logs.stderr.strip()}')
+    sys.exit(f'nginx did not start with the configuration:\n{logs.stderr.strip()}')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0].strip())
     parser.add_argument('--base', default=PUBLISHED, help='the site to check (default: the live site)')
-    parser.add_argument('--local', action='store_true', help="nginx-meta.conf over this checkout's generated site, in Docker")
+    parser.add_argument('--local', metavar='CONF',
+                        help="the nginx configuration CONF over this checkout's generated site, in Docker")
     parser.add_argument('--report', help='write every check to this TSV file')
     args = parser.parse_args()
+    if args.local and not os.path.isfile(args.local):
+        parser.error(f'--local: no nginx configuration at {args.local}')
 
     work, container = None, None
     try:
@@ -265,9 +269,9 @@ def main():
             if not shutil.which('docker'):
                 sys.exit('--local needs Docker.')
             work = tempfile.mkdtemp(prefix='check-site-')
-            container, base = start_nginx(local_site(work), local_config(work))
+            container, base = start_nginx(local_site(work), local_config(work, args.local))
         try:
-            checks = checks_for(base, args.local)
+            checks = checks_for(base, bool(args.local))
         except Exception as e:  # noqa: BLE001
             print(f'Could not read the catalogue at {base}/catalog.jsonld: {e}', file=sys.stderr)
             return 2
@@ -285,7 +289,7 @@ def main():
             for r in results:
                 out.write('\t'.join(str(v) for v in r[:-1]) + '\t' + ('OK' if r[-1] else 'FAIL') + '\n')
 
-    print(f"{'local nginx-meta.conf' if args.local else base}: {len(results)} checks")
+    print(f"{'local ' + os.path.basename(args.local) if args.local else base}: {len(results)} checks")
     groups = {}
     for r in results:
         groups.setdefault(r[0], [0, 0])

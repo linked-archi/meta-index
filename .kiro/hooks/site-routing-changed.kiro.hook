@@ -6,7 +6,6 @@
   "when": {
     "type": "fileEdited",
     "patterns": [
-      "site/.scripts/nginx-meta.conf",
       "site/.site-root/_redirects",
       "site/.scripts/copy-ttl-sources.sh",
       "site/.scripts/docgen/**",

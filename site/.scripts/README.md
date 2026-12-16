@@ -176,24 +176,22 @@ error — and, where it is known, the path it must end at after redirects:
 
 ```bash
 python3 .scripts/check-site.py            # the live site
-python3 .scripts/check-site.py --local    # nginx-meta.conf over the tree's generated site, in Docker
-python3 .scripts/check-site.py --base http://localhost:8080   # another deployment of nginx-meta.conf, at a domain's root
+python3 .scripts/check-site.py --local CONF   # the nginx configuration CONF over the tree's generated site, in Docker
+python3 .scripts/check-site.py --base http://localhost:8080   # another deployment, at a domain's root
 python3 .scripts/check-site.py --report check.tsv   # also every check, as TSV
 ```
 
 It exits 1 when a check fails, and lists each failure with what came back. Run it with `--local`
-after changing `nginx-meta.conf`, `.site-root/_redirects`, `copy-ttl-sources.sh` or the generator,
-before the change is released, and without arguments after each release. `--local` needs Docker and
-the tree of a finished `build.py build`; it serves `nginx-meta.conf` with nginx 1.24, the host's
-version, minus its `subs_filter` lines (a module the image lacks; they only touch HTML), and skips the
-files the generator does not write (`sitemap.xml`, `robots.txt`, `favicon.svg`, `llms.txt`,
+after changing `.site-root/_redirects`, `copy-ttl-sources.sh`, the generator or the site's nginx
+configuration, before the change is released, and without arguments after each release. `--local`
+needs Docker, the tree of a finished `build.py build` and the site's nginx configuration, the
+meta.linked.archi server block and the map it uses; it serves them with nginx 1.24, the host's
+version, minus the `subs_filter` lines (a module the image lacks; they only touch HTML), and skips
+the files the generator does not write (`sitemap.xml`, `robots.txt`, `favicon.svg`, `llms.txt`,
 `llms-full.txt`, `/docs/`).
 
-`nginx-meta.conf` is the meta.linked.archi part of the host's site file
-(`/etc/nginx/sites-available/linked-archi`, which serves the other linked.archi sites too): a change
-here goes there as well, then `nginx -t` and a reload on the host.
-
-**AI hook.** An agent that edits one of those files is reminded to run the check:
+**AI hook.** An agent that edits `.site-root/_redirects`, `copy-ttl-sources.sh`, the generator or
+`check-site.py` is reminded to run the check:
 `.ai/hooks/site-routing-changed.sh` answers Claude Code after Edit and Write (`.claude/settings.json`)
 and Kiro after a file is edited (`.kiro/hooks/site-routing-changed.kiro.hook`); any other edit, it
 says nothing.

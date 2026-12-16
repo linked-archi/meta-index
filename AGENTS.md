@@ -403,11 +403,11 @@ the tree is a scratch copy: make the change in its repository.
   it in a generated block (DD-48). After adding, renaming or withdrawing a document, run
   `python3 .scripts/crossmappings.py` — never edit the block by hand. `.scripts/validate.sh --crossmappings` (part
   of `--ci`) checks the documents, the blocks, and that every mapped IRI is declared
-- After changing what the site serves — `.scripts/nginx-meta.conf`, `.site-root/_redirects`,
-  `.scripts/copy-ttl-sources.sh` or the generator (`.scripts/docgen/`) — run
-  `python3 .scripts/check-site.py --local` (Docker; a generated site, so after `build.py build`); after a
-  release, `python3 .scripts/check-site.py` checks the live site. A change to `nginx-meta.conf` also goes into
-  the host's site file. The `site-routing-changed` hook (`.ai/hooks/`) reminds agents; see `.scripts/README.md`
+- After changing what the site serves — `.site-root/_redirects`, `.scripts/copy-ttl-sources.sh`, the generator
+  (`.scripts/docgen/`) or the site's nginx configuration — run `python3 .scripts/check-site.py --local CONF`,
+  `CONF` being that configuration (Docker; a generated site, so after `build.py build`); after a release,
+  `python3 .scripts/check-site.py` checks the live site. The `site-routing-changed` hook (`.ai/hooks/`) reminds
+  agents; see `.scripts/README.md`
 - See `doc/guide/validation.md` for full documentation
 
 ## Turtle Style
@@ -465,6 +465,6 @@ Use `@prefix : <namespace#> .` for the ontology's own namespace.
 ## Finishing a Change
 
 - `build.py build` passes, with the checkouts of the modules the change touches (see *Validation*).
-- After a change to what the site serves, run `check-site.py --local` as well.
+- After a change to what the site serves, run `check-site.py --local CONF` as well.
 - New examples, documentation and imports pass the sweep of `contributing/sensitive-data.md`.
 - **No working notes.** Don't add `.agents/`, `todo/`, plan or proposal files to these repositories.

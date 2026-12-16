@@ -10,8 +10,9 @@
 #   200 = rewrite (URL stays the same, content served from target)
 #   301 = permanent redirect
 #
-# nginx does not read this file: .scripts/nginx-meta.conf implements
-# the rules, and .scripts/check-site.py checks nginx against each one.
+# nginx does not read this file: the site's nginx configuration
+# implements the rules, and .scripts/check-site.py checks nginx
+# against each one.
 # ─────────────────────────────────────────────────────────────────
 
 # ── LLM Discovery ────────────────────────────────────────────
