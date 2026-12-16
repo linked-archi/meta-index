@@ -78,7 +78,6 @@ extract_long_value() {
 NAMESPACE_TABLE_FILE=$(mktemp)
 ONTOLOGY_LIST_FILE=$(mktemp)
 FULL_CATALOG_FILE=$(mktemp)
-DATASETS_FILE=$(mktemp)
 
 # Write table header
 printf '| Prefix | Namespace | Version | Modified |\n' > "$NAMESPACE_TABLE_FILE"
@@ -162,26 +161,6 @@ sort -u "$CANDIDATES_FILE" | while IFS= read -r ttl_file; do
         printf '\n'
     } >> "$FULL_CATALOG_FILE"
 
-    # Build JSON-LD dataset entry for _seo-head.html
-    # Escape backslashes before quotes, or a value already containing an escaped
-    # quote turns into \\" — a literal backslash plus an unescaped quote, which
-    # makes the whole JSON-LD block unparseable.
-    json_title=$(echo "$title" | sed 's/\\/\\\\/g; s/"/\\"/g')
-    json_desc_escaped=$(echo "$short_desc" | sed 's/\\/\\\\/g; s/"/\\"/g')
-    {
-        printf '        {\n'
-        printf '          "@type": "Dataset",\n'
-        printf '          "name": "%s",\n' "$json_title"
-        [ -n "$json_desc_escaped" ] && printf '          "description": "%s",\n' "$json_desc_escaped"
-        printf '          "url": "%s%s",\n' "$SITE" "$dir_path"
-        printf '          "encodingFormat": "text/turtle",\n'
-        [ -n "$version" ] && printf '          "version": "%s",\n' "$version"
-        [ -n "$modified" ] && printf '          "dateModified": "%s",\n' "$modified"
-        printf '          "creator": {"@type": "Person", "name": "Kalin Maldzhanski", "url": "https://linked.zone#me"},\n'
-        printf '          "license": "https://creativecommons.org/licenses/by/4.0/"\n'
-        printf '        }\n'
-    } >> "$DATASETS_FILE"
-
 done
 
 rm -f "$CANDIDATES_FILE"
@@ -256,51 +235,7 @@ else
     echo "Warning: $TMPL_DIR/llms-full.txt.tmpl not found, skipping llms-full.txt"
 fi
 
-# ── Generate _seo-head.html ────────────────────────────────────
-if [ -f "$TMPL_DIR/_seo-head.html.tmpl" ]; then
-    TODAY=$(date +%Y-%m-%d)
-    # Add commas between dataset entries
-    DATASETS_COMMA_FILE=$(mktemp)
-    # Each entry ends with "        }\n". Add comma to all "}" lines except the last.
-    # Count total "}" lines, add comma to all but the last one.
-    total_entries=$(grep -c '^        }$' "$DATASETS_FILE" || echo 0)
-    count=0
-    while IFS= read -r line; do
-        if [[ "$line" == "        }" ]]; then
-            count=$((count + 1))
-            if [ "$count" -lt "$total_entries" ]; then
-                printf '%s,\n' "$line" >> "$DATASETS_COMMA_FILE"
-            else
-                printf '%s\n' "$line" >> "$DATASETS_COMMA_FILE"
-            fi
-        else
-            printf '%s\n' "$line" >> "$DATASETS_COMMA_FILE"
-        fi
-    done < "$DATASETS_FILE"
-
-    awk \
-        -v datasets_file="$DATASETS_COMMA_FILE" \
-        -v today="$TODAY" \
-    '
-    /\{\{TODAY\}\}/ {
-        gsub(/\{\{TODAY\}\}/, today)
-        print
-        next
-    }
-    /\{\{DATASETS\}\}/ {
-        while ((getline line < datasets_file) > 0) print line
-        close(datasets_file)
-        next
-    }
-    { print }
-    ' "$TMPL_DIR/_seo-head.html.tmpl" > "$PUBLIC/_seo-head.html"
-    rm -f "$DATASETS_COMMA_FILE"
-    echo "Generated: $PUBLIC/_seo-head.html"
-else
-    echo "Warning: $TMPL_DIR/_seo-head.html.tmpl not found, skipping _seo-head.html"
-fi
-
 # ── Cleanup ───────────────────────────────────────────────────
-rm -f "$NAMESPACE_TABLE_FILE" "$ONTOLOGY_LIST_FILE" "$FULL_CATALOG_FILE" "$DATASETS_FILE"
+rm -f "$NAMESPACE_TABLE_FILE" "$ONTOLOGY_LIST_FILE" "$FULL_CATALOG_FILE"
 
 echo "Done."

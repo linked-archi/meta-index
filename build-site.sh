@@ -28,15 +28,12 @@ cp -R .site-root/. "$public/"
 rm -f "$public"/*.tmpl
 cp .site-assets/favicon.svg "$public/favicon.svg"
 
-# Add index metadata and canonical URLs after the asset pages are in place.
+# Add canonical URLs after the asset pages are in place.
 "$python" - "$public" <<'PY'
 from pathlib import Path
 import sys
 
 public = Path(sys.argv[1])
-index = public / 'index.html'
-seo = (public / '_seo-head.html').read_text(encoding='utf-8')
-index.write_text(index.read_text(encoding='utf-8').replace('</head>', '</head>\n' + seo, 1), encoding='utf-8')
 for page in public.rglob('index-en.html'):
     route = page.parent.relative_to(public).as_posix()
     canonical = f'<link rel="canonical" href="https://meta.linked.archi/{route}">'
