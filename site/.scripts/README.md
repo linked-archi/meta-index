@@ -67,3 +67,104 @@ git config core.hooksPath .githooks
 git commit --no-verify                    # commit anyway
 site/.scripts/derivation-tables-due.sh    # which version is due, for the working tree
 ```
+
+## Diagram rendering (D2)
+
+Diagrams are authored as [D2](https://d2lang.com/) source files and rendered to SVG locally: the build
+does not render them. Both the `.d2` source and the generated `.svg` are committed together.
+`render-diagrams.sh` runs in the repository, not in a tree, because it writes each SVG beside its source
+under `site/doc/assets/diagrams/`:
+
+```bash
+site/.scripts/render-diagrams.sh           # render all, skipping SVGs newer than their source
+site/.scripts/render-diagrams.sh --force   # render everything again
+site/.scripts/render-diagrams.sh --watch   # render on save (needs fswatch)
+```
+
+It needs D2 (`brew install d2`) and macOS's `sed`, and uses the ELK layout, theme `0` (Neutral Default)
+and 20px of padding. [The D2 conventions](../../contributing/d2-diagram-conventions.md) give the palette,
+the two metadata lines and the directory layout. A `.d2` file edited and not rendered again leaves the
+stale SVG on the site.
+
+## Model diagram rendering (TTL → SVG)
+
+For notation-faithful ArchiMate diagrams, use TTL model files with `core-vis` coordinates.
+`render-model-diagrams.py` reads these models and renders SVG using the ArchiMate notation icons from
+the notation files. It reads the notation files and the icons from the tree it is in, so run the copy of
+an assembled tree, and give it the model's path in the repository to have the SVG written beside it:
+
+```bash
+# in build/<name>/tree
+python3 .scripts/render-model-diagrams.py ../../../site/doc/assets/diagrams/guide/archimate/archimate-3.2-vs-4.0/archimate-3.2-vs-4.0-model.ttl
+
+# the tree's own copies of the models under doc/assets/diagrams/: a scratch render
+python3 .scripts/render-model-diagrams.py --all
+```
+
+It needs rdflib and pyoxigraph, both pinned in `site/requirements.txt`. A model is RDF 1.2 Turtle as soon
+as a qualified relationship reifies its triple (`rdf:reifies <<( … )>>`), and rdflib cannot parse that:
+pyoxigraph reads the file, and the renderer works on its statements without a triple term. Without
+pyoxigraph, only RDF 1.1 Turtle renders. With `--all`, a model that fails is reported, the others are
+rendered, and the exit code is 1.
+
+### How it works
+
+1. Parses the TTL model (elements, relationships, view, diagram nodes with coordinates)
+2. Resolves visual notation from `archimate4-notation.ttl` via `arch-vis:notationFor`
+3. Embeds the ArchiMate icon SVGs as node shapes at the specified coordinates
+4. Draws relationship lines with proper ArchiMate arrowheads/decorations
+5. Outputs a self-contained SVG with embedded fonts and icons
+
+### Model file format
+
+Models use the `core-vis` ontology for explicit layout:
+
+- `arch-vis:ArchNode` — links a diagram node to an architecture element with bounds (x, y, w, h)
+- `arch-vis:Link` — connects two nodes (source → target), relationship type resolved from direct predicates
+- `arch:Diagram` — the view definition with a `skos:prefLabel` used as the SVG title
+
+```turtle
+:node-x a arch-vis:ArchNode ;
+    arch-vis:archElement :myElement ;
+    arch-vis:view :myView ;
+    arch-vis:bounds-x "20.0"^^xsd:double ;    # core-vis types bounds as xsd:double
+    arch-vis:bounds-y "20.0"^^xsd:double ;
+    arch-vis:bounds-w "140.0"^^xsd:double ;
+    arch-vis:bounds-h "55.0"^^xsd:double .
+
+:link-x a arch-vis:Link ;
+    arch-vis:source :node-a ;
+    arch-vis:target :node-b ;
+    arch-vis:view :myView ;
+    arch-vis:bendPoint-x 200.0 ;  # optional: orthogonal routing (90° turns at this x)
+    arch-vis:bendPoint-y 80.0 .
+```
+
+### When to use which renderer
+
+| Use case | Tool | Source format |
+| --- | --- | --- |
+| Conceptual/flow diagrams | `render-diagrams.sh` (D2) | `.d2` files |
+| Notation-faithful ArchiMate views | `render-model-diagrams.py` | `.ttl` model files |
+
+### Multi-view models
+
+A single TTL file can contain multiple views. The renderer produces one SVG per view,
+named `{model-stem}-{view-local-name}.svg`:
+
+```bash
+python3 .scripts/render-model-diagrams.py my-article-model.ttl
+# → my-article-model-view-overview.svg
+# → my-article-model-view-detail.svg
+```
+
+This keeps all elements and relationships in one place (DRY) while producing
+separate diagrams for different aspects of the same story.
+
+## Other tools
+
+| Tool | Purpose |
+| --- | --- |
+| `generate-archimate-tree.py` | Write an interactive tree and a full SKOS classification of ArchiMate 3.2 to `.generated/archimate/` of the tree; neither is published |
+| `test-presentation-metadata.py` | Unit checks of the display annotations of the ArchiMate 4.0 element shapes; needs rdflib |
+| `brit_convert.py FILE…` | Convert American to Oxford British spelling in the prose of Markdown files, leaving code, links, IRIs and paths as they are ([writing style](../../contributing/writing-style.md)) |
