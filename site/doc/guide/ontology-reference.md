@@ -2,7 +2,7 @@
 title: "Ontology Reference — Complete OWL Class and Property Catalogue"
 description: "Complete reference catalogue of all Linked.Archi ontology modules — namespaces, OWL class hierarchies, properties, SHACL shapes, and inter-module dependencies for enterprise architecture knowledge graphs."
 date: 2025-05-07
-date_modified: 2026-12-14
+date_modified: 2026-12-17
 tags: [ontology-reference, OWL, namespaces, linked-archi, catalog]
 mainEntity: "https://meta.linked.archi/core#"
 about:
@@ -29,7 +29,7 @@ Use this when you need to know: "what classes does the core ontology define?", "
 ## 1. Core Ontology (`core/core-onto.ttl`)
 
 **Namespace:** [`https://meta.linked.archi/core#`](https://meta.linked.archi/core#){:target="_blank"} (prefix: `arch:`)
-**Version:** 0.8.0
+**Version:** 0.9.0
 **Status:** Draft
 **Creator:** Kalin Maldzhanski
 **License:** CC BY 4.0
@@ -146,7 +146,7 @@ there ([DD-40](design-decisions.md#dd-40-the-core-has-four-relationship-types-fo
 
 | Class | Predicate | Direction |
 |---|---|---|
-| `arch:Association` | `arch:associatedWith`, symmetric | none |
+| `arch:Association` | `arch:associatedWith`, symmetric | none: the class is `arch:undirected` |
 | `arch:DependsOn` | `arch:dependsOn`, inverse `arch:dependencyOf` | from the dependent concept to the one it needs |
 | `arch:HasPart` | `arch:hasPart`, inverse `arch:partOf` | from the whole to the part |
 | `arch:Refines` | `arch:refines`, inverse `arch:refinedInto` | from the more concrete concept to the one it refines |
@@ -208,6 +208,7 @@ discovery, analysis, enrichment, quality and views.
 - `arch:source` / `arch:target` — Qualified relationship source and target elements
 - `arch:sourceMultiplicity` / `arch:targetMultiplicity` — How many concepts may be at each end of a qualified relationship: `n`, `*`, `n..m` or `n..*`, a plain string. A language that defines multiplicity declares its own as subproperties and narrows them in its shapes. Stated in a model as data; constraints on conforming data are generated from it — see [DD-46](design-decisions.md#dd-46-multiplicity-is-data-on-the-relationship-constraints-on-conforming-data-are-generated-from-it)
 - `arch:unqualifiedForm` — Schema-level mapping from qualified form to unqualified predicate
+- `arch:undirected` — On a qualified relationship class whose relationships have no direction: one from A to B is the same relationship as one from B to A. An annotation on the class, not inherited by its subclasses; a class without it has a direction — see [DD-51](design-decisions.md#dd-51-a-relationship-type-with-no-direction-says-so-on-its-class)
 - `arch:hasQualifiedRelationship` — Generic fallback qualified predicate
 - `arch:domainIncludes` / `arch:rangeIncludes` — Guidance for modelling tools (not validation constraints). See [Domain & Range Guide](domain-range-guide.md)
 
@@ -863,7 +864,7 @@ A complete OWL mapping of the ArchiMate modelling language using the three-decla
 | Other | Specialization | `am:specializes` | `am:Specialization` |
 | Other | Association | `am:associatedWith` | `am:Association` |
 
-The kind of access is a subclass of `am:Access` — `am:ReadAccess`, `am:WriteAccess`, `am:ReadWriteAccess` (a plain `am:Access` is unspecified) — and a directed association is an `am:DirectedAssociation`; each shares its class's predicates and has its own notation. `am:accessType` is deprecated in their favour. Influence has `am:influenceStrength` (+/++/-/--).
+The kind of access is a subclass of `am:Access` — `am:ReadAccess`, `am:WriteAccess`, `am:ReadWriteAccess` (a plain `am:Access` is unspecified) — and a directed association is an `am:DirectedAssociation`; each shares its class's predicates and has its own notation. `am:accessType` is deprecated in their favour. Influence has `am:influenceStrength` (+/++/-/--). `am:Association` is `arch:undirected` and `am:DirectedAssociation` is not, so the two are told apart by their class ([DD-51](design-decisions.md#dd-51-a-relationship-type-with-no-direction-says-so-on-its-class)).
 
 ### Taxonomy Organization
 

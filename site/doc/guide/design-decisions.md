@@ -2,7 +2,7 @@
 title: "Design Decisions — Why Linked.Archi Models Architecture the Way It Does"
 description: "Architecture decision records for the Linked.Archi core ontology — rationale for representing metamodels in OWL, the minimal OWL profile, qualified relationships, no punning, SKOS taxonomies, the metamodel-as-manifest pattern, and the provenance and named-graph architecture for converted models."
 date: 2025-05-07
-date_modified: 2026-12-15
+date_modified: 2026-12-17
 tags: [design-decisions, architecture-decisions, ontology-design, provenance, named-graphs, linked-archi]
 mainEntity: "https://meta.linked.archi/core#"
 about:
@@ -3446,6 +3446,49 @@ revision (`prov:wasRevisionOf`). A property for the approver would be a second, 
 has the combinations with lifecycle stage. See also
 [DD-23](#dd-23-enumerated-state-vocabularies-as-named-individuals) for the pattern the list follows, and
 [DD-30](#dd-30-membership-is-stated-by-the-member-archinview-and-archinmodel) for `arch:inModel`.
+
+---
+
+## DD-51: A Relationship Type With No Direction Says So on Its Class
+
+**Decision:** A qualified relationship class whose relationships have no direction carries
+[`arch:undirected`](https://meta.linked.archi/core#undirected) `true` (core 0.9.0). A relationship of that class from A
+to B is the same relationship as one from B to A, and a tool that compares relationships, to tell whether a model has
+one already or whether two statements of it are one, compares the ends either way round. The core's `arch:Association`,
+ArchiMate 3.2's and 4.0's `Association` and Basic's `Association` carry it. A class without it has a direction.
+
+```turtle
+am4:Association
+    rdfs:subClassOf      arch:QualifiedRelationship ;
+    arch:unqualifiedForm am4:associatedWith ;
+    arch:undirected      true .
+
+# Written with the same predicate, and directed: no annotation.
+am4:DirectedAssociation
+    rdfs:subClassOf      am4:Association ;
+    arch:unqualifiedForm am4:associatedWith .
+```
+
+**Rationale:** Whether the order of a relationship's ends means anything is a fact of its type, and a tool cannot guess
+it. Without it, an association entered once each way round is two associations, and a model that associates A with B
+does not appear to associate B with A.
+
+*Why not a symmetric predicate.* `owl:SymmetricProperty` on the unqualified predicate says it of the direct triple, and
+the core's `arch:associatedWith` is symmetric. But a language may write a directed class with the same predicate as an
+undirected one. In the ArchiMate ontologies `DirectedAssociation` is a subclass of `Association`, both are written
+`associatedWith`, and their class and notation tell them apart. A symmetric `associatedWith` would entail the reverse
+of every directed association. The class is where the two differ, so the class says it.
+
+*Why an annotation that is not inherited.* Like `arch:isAbstractClass`, `arch:undirected` is an
+`owl:AnnotationProperty`: it says how to read a class, takes no part in reasoning, and does not propagate through
+`rdfs:subClassOf`. A subclass with a direction, as `DirectedAssociation` has, needs nothing to undo it.
+
+*What it does not change.* A model states `arch:source`, `arch:target` and the direct triple as before
+([P-7](#p-7-always-emit-the-direct-triple)), in the order they were entered, and the notation decides how the line is
+drawn.
+
+**References:** [DD-40](#dd-40-the-core-has-four-relationship-types-for-elements-no-language-relates) for the core's
+`arch:Association`.
 
 ---
 
