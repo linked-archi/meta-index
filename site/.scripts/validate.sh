@@ -408,7 +408,7 @@ derive_rules() {
 
 # ── Presets ──────────────────────────────────────────────────────
 
-PROFILES="questions core-vis core-vis-styles core-vis-nesting core-vis-notation archimate archimate-derivation archimate-principles archimate-viewpoints archimate4 archimate4-derivation archimate4-derivation-check archimate4-principles archimate4-multiplicity archimate4-viewpoints c4 structurizr backstage leanix bpmn bpmn-lite bpmn-di uml uml-instances uml-publication arch-decision arch-processes"
+PROFILES="questions core-vis core-vis-styles core-vis-nesting core-vis-notation core-vis-overlays archimate archimate-derivation archimate-principles archimate-viewpoints archimate4 archimate4-derivation archimate4-derivation-check archimate4-principles archimate4-multiplicity archimate4-viewpoints c4 structurizr backstage leanix bpmn bpmn-lite bpmn-di uml uml-instances uml-publication arch-decision arch-processes"
 
 run_profile() {
     local profile="$1"
@@ -440,8 +440,9 @@ run_profile() {
             # So are the two notation sets and the presentation contexts of the Cloud Platform example
             # metamodel, whose descriptors are based on the ArchiMate 4.0 standard notation's (core-vis
             # 0.12) — and that notation with them: a notation's base is checked to be a VisualNotation.
+            # The overlay example (core-vis 0.13) is the valid cases of the core-vis-overlays preset.
             validate_shacl \
-                "$REPO_ROOT/core/core-vis-onto.ttl,$REPO_ROOT/modelingLanguages/archimate/3.2/archimate3.2-viewpoints.ttl,$REPO_ROOT/core/core-notation.ttl,$REPO_ROOT/modelingLanguages/archimate/4.0/archimate4-notation.ttl,$REPO_ROOT/examples/custom-metamodel/cloudplatform-notation.ttl,$REPO_ROOT/examples/custom-metamodel/notation-board/cloudplatform-notation-board.ttl,$REPO_ROOT/examples/custom-metamodel/cloudplatform-presentation-contexts.ttl,$REPO_ROOT/examples/diagram-example.ttl,$REPO_ROOT/examples/labels-per-presentation.ttl,$REPO_ROOT/examples/styles-example.ttl" \
+                "$REPO_ROOT/core/core-vis-onto.ttl,$REPO_ROOT/modelingLanguages/archimate/3.2/archimate3.2-viewpoints.ttl,$REPO_ROOT/core/core-notation.ttl,$REPO_ROOT/modelingLanguages/archimate/4.0/archimate4-notation.ttl,$REPO_ROOT/examples/custom-metamodel/cloudplatform-notation.ttl,$REPO_ROOT/examples/custom-metamodel/notation-board/cloudplatform-notation-board.ttl,$REPO_ROOT/examples/custom-metamodel/cloudplatform-presentation-contexts.ttl,$REPO_ROOT/examples/diagram-example.ttl,$REPO_ROOT/examples/labels-per-presentation.ttl,$REPO_ROOT/examples/styles-example.ttl,$REPO_ROOT/examples/overlay-example.ttl" \
                 "$core_shapes" \
                 "$REPO_ROOT/core/core-vis-shapes.ttl" \
                 "$REPO_ROOT/core/core-vis-onto.ttl" \
@@ -472,6 +473,21 @@ run_profile() {
             validate_shacl \
                 "--expect=$SCRIPT_DIR/fixtures/core-vis/notation-based-on-invalid.expected.tsv" \
                 "$REPO_ROOT/core/core-vis-onto.ttl,$REPO_ROOT/modelingLanguages/archimate/3.2/archimate3.2-notation.ttl,$SCRIPT_DIR/fixtures/core-vis/notation-based-on-invalid.ttl" \
+                "$core_shapes" \
+                "$REPO_ROOT/core/core-vis-shapes.ttl" \
+                "$REPO_ROOT/core/core-vis-onto.ttl" \
+                "$REPO_ROOT/core/core-onto.ttl" \
+                "$am_onto"
+            ;;
+        core-vis-overlays)
+            # What is in an overlay (core-vis 0.13): each resource of fixtures/core-vis/overlay-invalid.ttl
+            # that a comment names a shape for breaks one rule, the ones of its last section are valid,
+            # and the run passes when the report is exactly overlay-invalid.expected.tsv. More valid
+            # cases are examples/overlay-example.ttl, in the core-vis preset's data. The 3.2 viewpoint
+            # catalogue is data for the viewpoint the fixture's views declare. Shapes as core-vis's.
+            validate_shacl \
+                "--expect=$SCRIPT_DIR/fixtures/core-vis/overlay-invalid.expected.tsv" \
+                "$REPO_ROOT/core/core-vis-onto.ttl,$REPO_ROOT/modelingLanguages/archimate/3.2/archimate3.2-viewpoints.ttl,$SCRIPT_DIR/fixtures/core-vis/overlay-invalid.ttl" \
                 "$core_shapes" \
                 "$REPO_ROOT/core/core-vis-shapes.ttl" \
                 "$REPO_ROOT/core/core-vis-onto.ttl" \

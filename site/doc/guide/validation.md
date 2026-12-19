@@ -2,6 +2,7 @@
 title: "Validation Guide — SHACL Constraints and CI/CD Pipeline for Architecture Models"
 description: "How to validate OWL ontologies and architecture instance models using SHACL shapes — constraint types, severity levels, CI/CD integration, and how to add custom governance profiles."
 date: 2025-05-07
+date_modified: 2026-12-19
 tags: [validation, SHACL, constraints, quality-assurance, CI-CD]
 mainEntity: "https://meta.linked.archi/core-shapes#"
 about:
@@ -57,6 +58,7 @@ Run these commands to validate your Turtle files:
 ./validate.sh --shacl questions
 ./validate.sh --shacl core-vis
 ./validate.sh --shacl core-vis-nesting
+./validate.sh --shacl core-vis-overlays
 ./validate.sh --shacl archimate
 ./validate.sh --shacl archimate-derivation
 ./validate.sh --shacl archimate-principles
@@ -466,8 +468,9 @@ with nested nodes, in ArchiMate 4.0 and 3.2. Its timing tests fail when a rule t
 | Profile | Data File | Shapes |
 |---|---|---|
 | `questions` | `core-questions.ttl` + `archimate4-questions.ttl` + `archimate3.2-questions.ttl` | `core-shapes.ttl`: each model question has the question as its label, one query, a stage and well-formed parameters, and each finding its severity and focus |
-| `core-vis` | `core-vis-onto.ttl` + `archimate3.2-viewpoints.ttl` + `diagram-example.ttl` + `labels-per-presentation.ttl` | `core-shapes.ttl` + `core-vis-shapes.ttl` + `core-vis-onto.ttl` + `core-onto.ttl` + `archimate3.2-onto.ttl` (the last three for the subclass closure) |
+| `core-vis` | `core-vis-onto.ttl` + `archimate3.2-viewpoints.ttl` + `diagram-example.ttl` + `labels-per-presentation.ttl` + `overlay-example.ttl` | `core-shapes.ttl` + `core-vis-shapes.ttl` + `core-vis-onto.ttl` + `core-onto.ttl` + `archimate3.2-onto.ttl` (the last three for the subclass closure) |
 | `core-vis-nesting` | `core-vis-onto.ttl` + `archimate3.2-viewpoints.ttl` + `diagram-nesting-example.ttl` | as `core-vis`; passes on the expected results: a node in another view's node, in itself, and in a cycle of two |
+| `core-vis-overlays` | `core-vis-onto.ttl` + `archimate3.2-viewpoints.ttl` + `.scripts/fixtures/core-vis/overlay-invalid.ttl` | as `core-vis`; passes on the expected results: what may not be in an overlay, a line or a nested node that leaving an overlay out would break, and an overlay's style that names two diagram elements, none, a context, a style set, or is its diagram element's own |
 | `archimate` | `archimate3.2-onto.ttl` | `core-shapes.ttl` + `archimate3.2-relationship-shapes.ttl` (generated) + `archimate3.2-element-shapes.ttl` |
 | `archimate-derivation` | `core-onto.ttl` + `archimate3.2-onto.ttl` + `archimate3.2-relationship-tables.ttl` + `archimate3.2-derivation-example.ttl` | `archimate3.2-derivation-rules.ttl`, run by `DeriveRules`; passes on the expected derivations, then what they derive passes the validation shape for derivations and the relationship shapes |
 | `archimate-principles` | `core-onto.ttl` + `archimate3.2-onto.ttl` + `archimate3.2-principles-example.ttl` | `core-shapes.ttl` + `archimate3.2-principle-shapes.ttl` (23 principle shapes) + `archimate3.2-relationship-shapes.ttl` + `archimate3.2-onto.ttl` + `core-onto.ttl`; passes on the expected results |
@@ -595,6 +598,7 @@ in the scripts README, in the repository.
 | `examples/diagram-example.ttl` | Reference diagram instance, data graph of the `core-vis` profile |
 | `examples/labels-per-presentation.ttl` | Names and labels per presentation context, every case, with the label each element shows in each context; data graph of the `core-vis` profile |
 | `examples/diagram-nesting-example.ttl` | Nodes drawn inside other nodes, the cases NestedNodeShape reports and those it must not; data graph of the `core-vis-nesting` profile, with its expected results in `diagram-nesting-example.expected.tsv` |
+| `examples/overlay-example.ttl` | An overlay over a diagram: a post-it and its line, a note whose line ends on a relationship's line, a highlighter, a group of notes and two highlights, with what each highlighted diagram element is drawn with; data graph of the `core-vis` profile. What is reported is in the `core-vis-overlays` profile's fixture |
 | `examples/uml-example.ttl` | Reference UML instance, data graph of the `uml-instances` and `uml-publication` profiles |
 | `modelingLanguages/archimate/3.2/archimate3.2-relationship-shapes.ttl` | SHACL shapes for relationship source-target pairs, generated automatically from the relationship matrix |
 | `modelingLanguages/archimate/3.2/archimate3.2-relationship-tables.ttl` | The same tables as lookups, for the potential derivation rules — generated with the shapes |

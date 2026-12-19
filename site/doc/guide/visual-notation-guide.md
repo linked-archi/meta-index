@@ -2,7 +2,7 @@
 title: "Visual Notation Guide — Shapes, Colours, Icons, and Palette Generation in RDF"
 description: "How visual notation is modelled in Linked.Archi — element shapes, colours, icons, notation sets, and stakeholder-aware palette generation for architecture modelling tools, all defined as linked data."
 date: 2025-05-07
-date_modified: 2026-12-09
+date_modified: 2026-12-19
 tags: [visual-notation, modeling-tools, palette, icons, shapes]
 mainEntity: "https://meta.linked.archi/core-vis#"
 about:
@@ -10,6 +10,7 @@ about:
   - "https://meta.linked.archi/core-vis#NotationSet"
   - "https://meta.linked.archi/core-vis#VisualNotation"
   - "https://meta.linked.archi/core-vis#StyleSet"
+  - "https://meta.linked.archi/core-vis#Overlay"
   - "https://meta.linked.archi/core-notation#"
   - "https://meta.linked.archi/core#"
 ---
@@ -249,6 +250,9 @@ greys application components, and the Cloud Platform kinds of them with them.
 | `arch-vis:usesStyleSet` | Property | Links a Model → the StyleSets its diagrams take styles from, kept in it or published apart |
 | `arch-vis:basedOn` | Property | Links a diagram element's Style → the Style it takes its values from where it sets none: a set's style, or its element's look for every context. Links a VisualNotation → the VisualNotation it takes what it does not say from, such as its parent type's (core-vis 0.12) |
 | `arch-vis:conceptStyle` | Property | Links a model concept → its own look: one for every context, kept for its diagram elements to take, and one per context (`arch:inPresentationContext`), drawn wherever it is shown in that context |
+| `arch-vis:Overlay` | Class | A named set of what is drawn over a model's diagrams to present them, and may be left out: notes, shapes, groups, lines and highlights (core-vis 0.13) |
+| `arch-vis:inOverlay` | Property | Links a note, a shape, a group, a line that draws no relationship, or a highlight's Style → the Overlay it is in; what says it is drawn only where the overlay is |
+| `arch-vis:styleFor` | Property | Links an overlay's Style → the diagram element it is laid over: a highlight. The diagram element says nothing |
 
 ### Enumerations
 
@@ -341,6 +345,72 @@ is based on (its look for the context, then for every context); its own style fo
 one is based on, the same way; then the notation. A kind of element with a look of its own is still a subclass
 (below); one element with a look of its own is its `arch-vis:conceptStyle`
 ([DD-47](design-decisions.md#dd-47-shared-looks-are-named-styles-a-diagram-elements-style-is-based-on-a-concept-keeps-a-look-of-its-own)).
+
+### Overlays: what is drawn over a diagram to present it
+
+A diagram is presented with remarks on it: a post-it by a system, a note that points at a relationship, a
+highlighter over what the meeting is about, one line drawn heavier. They are for the occasion, and the diagram is
+wanted without them afterwards. An `arch-vis:Overlay` (core-vis 0.13) is a named set of such remarks, kept in the
+model:
+
+- **Notes, shapes, groups and lines.** A note (`arch-vis:LabelNode`), a plain shape or a group
+  (`arch-vis:ContainerNode`) and a line that draws no relationship (`arch-vis:Link`) are written as they are in a
+  diagram, placed on their view, and say `arch-vis:inOverlay`. Nothing that draws an element or a relationship, or
+  opens a view, may say it.
+- **Highlights.** An `arch-vis:Style` that says `arch-vis:inOverlay` and names the diagram element it is laid over
+  with `arch-vis:styleFor`. It is not one of that diagram element's `arch-vis:style` values, so the diagram's own
+  statements are the same with the overlay and without it. It may be based on one of the team's shared styles
+  (`arch-vis:basedOn`).
+
+```turtle
+ex:board a arch-vis:Overlay ; skos:prefLabel "Board, January"@en .
+
+ex:post-it a arch-vis:LabelNode ;                 # a post-it on the Landscape view
+    arch-vis:view      ex:landscape ;
+    arch-vis:inOverlay ex:board ;
+    skos:prefLabel     "Decision needed by March"@en ;
+    arch-vis:style     ex:post-it-style .         # its own colour, as any note's
+ex:post-it-style a arch-vis:Style ; arch-vis:fillColor "#fff59d" .
+
+ex:post-it-line a arch-vis:Link ;                 # its line to Billing's box
+    arch-vis:view      ex:landscape ;
+    arch-vis:inOverlay ex:board ;
+    arch-vis:source    ex:post-it ;
+    arch-vis:target    ex:billing-node .
+
+ex:serving-line-highlight a arch-vis:Style ;      # a relationship's line, heavier and red
+    arch-vis:inOverlay ex:board ;
+    arch-vis:styleFor  ex:serving-line ;
+    arch-vis:lineColor "#d0021b" ;
+    arch-vis:lineWidth 3 .
+```
+
+**Overlays are optional.** A model need have none, and no shape asks for one. A note, a group or a line that is part
+of a diagram, such as its legend or its title, is written as before and names no overlay: an overlay is for what
+should be possible to leave out. A tool need not offer overlays either. One that knows none reads a model that has
+them, as the next paragraph says.
+
+**What a reader does.** Whether an overlay is drawn is the reader's choice, and is not in the data: a modelling tool
+offers a switch, an export or a page that shows the diagram says which overlays it wants. Where an overlay is drawn:
+
+- its nodes and lines are above all that is in no overlay, lines included, and its nodes are ordered among
+  themselves by `arch-vis:zOrder`;
+- each of its styles comes first for its diagram element, value by value, before the looks listed under
+  [Shared looks](#shared-looks-and-an-elements-own-look); what the style does not say stays as the diagram element
+  is otherwise drawn.
+
+Where it is left out, the diagram is as if the overlay were not in the model. A reader that knows no overlays draws
+an overlay's notes and lines as the diagram's own, and no highlight.
+
+**What keeps the diagram whole either way.** A line with an end in an overlay is in that overlay. A node and the
+node it is drawn inside are in the same overlay, or in none. An overlay's style is laid over one node or line, is
+for every presentation context and is in no style set, and a diagram element has at most one in each overlay.
+`core-vis-shapes` checks each; `examples/overlay-example.ttl` has the cases.
+
+An overlay is not an audience. A presentation context changes how what is in the diagram is named and drawn, and an
+overlay adds to it, so a view is shown to executives with a meeting's remarks and without them. A line that draws no
+relationship may end on a relationship's line, in an overlay or not: a remark about a relationship points at its
+line ([DD-52](design-decisions.md#dd-52-an-overlay-is-a-set-of-its-own-beside-the-presentation-context-a-highlight-is-a-style-that-names-what-it-is-laid-over)).
 
 ### One look per class; another look for another audience
 

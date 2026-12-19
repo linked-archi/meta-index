@@ -2,7 +2,7 @@
 title: "Design Decisions — Why Linked.Archi Models Architecture the Way It Does"
 description: "Architecture decision records for the Linked.Archi core ontology — rationale for representing metamodels in OWL, the minimal OWL profile, qualified relationships, no punning, SKOS taxonomies, the metamodel-as-manifest pattern, and the provenance and named-graph architecture for converted models."
 date: 2025-05-07
-date_modified: 2026-12-17
+date_modified: 2026-12-19
 tags: [design-decisions, architecture-decisions, ontology-design, provenance, named-graphs, linked-archi]
 mainEntity: "https://meta.linked.archi/core#"
 about:
@@ -3489,6 +3489,112 @@ drawn.
 
 **References:** [DD-40](#dd-40-the-core-has-four-relationship-types-for-elements-no-language-relates) for the core's
 `arch:Association`.
+
+---
+
+## DD-52: An Overlay Is a Set of Its Own Beside the Presentation Context; a Highlight Is a Style That Names What It Is Laid Over
+
+**Decision:** What is drawn over a model's diagrams to present them is in an
+[`arch-vis:Overlay`](https://meta.linked.archi/core-vis#Overlay) (core-vis 0.13): a named set, kept in the model, of
+notes, plain shapes, groups, lines that draw no relationship, and highlights. Each member says it is in it with
+`arch-vis:inOverlay`, and none stands for a model concept: a member is an `arch-vis:ContainerNode`, an
+`arch-vis:LabelNode` that is no diagram element's label, an `arch-vis:Link` with no `arch-vis:archRelationship`, or
+an `arch-vis:Style`. A highlight is such a style. It names its overlay and, with `arch-vis:styleFor`, the diagram
+element it is laid over; that diagram element says nothing. A reader draws an overlay or leaves it out, on screen, in
+an export or on a page that shows the diagram, and which it does is not in the data. Drawn, an overlay's nodes and
+lines are above all that is in no overlay, and each of its styles comes before every other look of its diagram
+element, value by value. Overlays are optional: a model need have none, and a note or a line that is part of a
+diagram names no overlay, as before.
+
+```turtle
+ex:board a arch-vis:Overlay ; skos:prefLabel "Board, January"@en .
+
+# A post-it and its line to an element's box: both in the overlay.
+ex:post-it a arch-vis:LabelNode ;
+    arch-vis:view      ex:landscape ;
+    arch-vis:inOverlay ex:board ;
+    skos:prefLabel     "Decision needed by March"@en .
+ex:post-it-line a arch-vis:Link ;
+    arch-vis:view      ex:landscape ;
+    arch-vis:inOverlay ex:board ;
+    arch-vis:source    ex:post-it ;
+    arch-vis:target    ex:billing-node .
+
+# A highlight: a relationship's line, heavier and red where the overlay is drawn.
+ex:serving-line-highlight a arch-vis:Style ;
+    arch-vis:inOverlay ex:board ;
+    arch-vis:styleFor  ex:serving-line ;
+    arch-vis:lineColor "#d0021b" ;
+    arch-vis:lineWidth 3 .
+```
+
+**Rationale:** A diagram and what is said about it on one occasion are two things, and the data had one place for
+both. A note made for a board meeting was a note of the diagram: in every export and for every reader, until someone
+deleted it. A colour given to point something out replaced the diagram element's own, which then had to be put back.
+An architect presenting a view wants the remarks on top, and the same view without them a minute later.
+
+*Why not a presentation context.* A highlight for one audience can be said already: a diagram element has a style
+for each context ([DD-35](#dd-35-an-audiences-picture-is-an-imageobject-a-diagram-elements-look-per-audience-is-a-style-per-context)).
+A note cannot, and letting a diagram element name a context would not give what is asked:
+
+- A context is an audience the metamodel names, the same for every model of the language. An overlay is about one
+  model's diagrams on one occasion. Borrowing an audience makes every note "for executives", whatever it is for.
+- Choosing a context changes the notation set, the names, the pictures, the labels and the looks. Showing the
+  remarks must change none of them.
+- The two choices are independent. A presentation to executives is shown with the remarks and then without them;
+  one chosen context cannot say both, and a context for each pair doubles every list of audiences.
+- One context is chosen at a time, and two overlays may be shown together.
+- A diagram element that is there for one audience only would make every reader of a view ask "for which audience?":
+  what `arch:inView` holds, whether the view conforms to its viewpoint, what a layout moves, what an export writes.
+  A different selection of the model for other stakeholders is another view
+  ([DD-31](#dd-31-a-look-per-kind-is-a-class-a-look-per-audience-is-a-notation-set)).
+
+The pattern is the context's all the same: what names no scope is for everyone, what names one is drawn only where
+that scope is, and a scoped style is laid over the general one value by value.
+
+*Why only what stands for no model concept.* An element's box and a relationship's line say what the view shows of
+the model, and their presence is in the model too (`arch:inView`). If one could be in an overlay, leaving the overlay
+out would change what the view says. A note, a shape and a line from a note say nothing of the model, so a diagram
+drawn without its overlays lacks nothing of it. The shapes check it, and two rules that keep the diagram whole either
+way: a line with an end in an overlay is in that overlay, and a node and the node it is drawn inside are in the same
+overlay or in none.
+
+*Why a highlight names its diagram element, not the other way round.* The other way is a second `arch-vis:style` on
+the diagram element, one that names the overlay as a style names a context. A reader written before overlays takes
+any style with no context as the diagram element's own look: it would draw the highlight always, or in place of the
+element's own style, and the shape that allows one style for every context would report two. Named from the style,
+the highlight is not reached by such a reader, which draws the diagram plain and validates it clean. The diagram's own
+statements are also the same with the overlay and without, statement for statement, and deleting an overlay deletes
+what names it. `arch-vis:notationFor` runs the same way: the descriptor names its concept.
+
+*Why the model's, not one view's.* A presentation usually runs over several views, and its remarks are shown and
+left out together. An overlay is found as the model's other resources are, in the model; a member is placed on its
+view as any diagram element is (`arch-vis:view`), and a style is laid over a diagram element of one.
+
+*Why whether it is drawn is not in the data.* Shown or not is a choice of the moment, and each person's: two people
+in the same model, or the same person in the editor and in an export, choose differently. A statement in the model
+would make the choice a change to the model, shared with everyone and recorded in its history.
+
+*What was not chosen.*
+
+- A second view drawn over the first, holding the remarks. A line from a remark to a box of the view under it would
+  join two views, and `arch-vis:view` is one per diagram element; a highlight needs a style laid over all the same.
+- A container that holds the remarks (`arch-vis:inNode`). A line is not nested, a highlight has no place in it, and
+  an overlay would have bounds it does not mean.
+- Hiding every note, shape and group. Groups, notes and legends are part of many diagrams, every converted file's
+  among them; nothing would tell a post-it from the view's own title.
+- [W3C Web Annotation](https://www.w3.org/TR/annotation-model/). It is made for a comment on a resource and has no
+  geometry, so each drawn thing would still need core-vis beside it. It fits review comments on a concept.
+
+*A note's line may end on a line.* With the same release, the vocabulary says that each end of a line that draws no
+relationship is a node or a link: a remark about a relationship points at its line. It holds for any note's line,
+in an overlay or not.
+
+**References:** [DD-35](#dd-35-an-audiences-picture-is-an-imageobject-a-diagram-elements-look-per-audience-is-a-style-per-context)
+for the pattern; [DD-47](#dd-47-shared-looks-are-named-styles-a-diagram-elements-style-is-based-on-a-concept-keeps-a-look-of-its-own)
+for the named styles a highlight may be based on;
+[DD-45](#dd-45-a-nodes-drawing-order-is-a-number-among-the-nodes-beside-it) for the order among an overlay's nodes;
+[Overlays](visual-notation-guide.md#overlays-what-is-drawn-over-a-diagram-to-present-it) in the visual notation guide.
 
 ---
 

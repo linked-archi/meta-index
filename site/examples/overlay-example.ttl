@@ -1,0 +1,259 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am:       <https://meta.linked.archi/archimate3/onto#> .
+@prefix :         <https://meta.linked.archi/examples/overlay/> .
+
+#################################################################
+# An overlay over a diagram (core-vis 0.13)
+#
+# A view of two systems and the relationship between them, and what was
+# drawn over it for one board meeting: a post-it with a line to a system,
+# a note whose line ends on the relationship's line, a highlighter behind
+# a system, a group of two notes, and two highlights — a heavier, red
+# line for the relationship, and the team's "To retire" style for a
+# system. All of it is in one arch-vis:Overlay and says so
+# (arch-vis:inOverlay). Nothing in the overlay stands for a model
+# concept, and the diagram's own resources say nothing of it: drawn
+# without the overlay, the view is the two systems, the relationship and
+# the diagram's own note.
+#
+# That note shows that a line which draws no relationship may end on a
+# relationship's line whether or not it is in an overlay.
+#
+# Used as data by the core-vis validation profile in .scripts/validate.sh.
+# What the shapes report on an overlay is in
+# .scripts/fixtures/core-vis/overlay-invalid.ttl (the core-vis-overlays
+# profile).
+#################################################################
+
+:OverlayExampleModel
+    a                             arch:Model ;
+    skos:prefLabel                "Core-vis Overlay Example"@en ;
+    arch:modelConformsToMetamodel <https://meta.linked.archi/archimate3/metamodel#ArchiMate3.2> ;
+    arch-vis:usesStyleSet         :AcmeStyles ;
+    dcterms:created               "2026-12-19"^^xsd:date ;
+.
+
+# ── The model ────────────────────────────────────────────────────────────
+:Billing
+    a              am:ApplicationComponent ;
+    skos:prefLabel "Billing"@en ;
+.
+
+:Ledger
+    a              am:ApplicationComponent ;
+    skos:prefLabel "Ledger"@en ;
+.
+
+:LedgerServesBilling
+    a              am:Serving ;
+    arch:source    :Ledger ;
+    arch:target    :Billing ;
+    skos:prefLabel "Ledger serves Billing"@en ;
+.
+
+# The team's standard styles, one of which a highlight below is based on.
+:AcmeStyles
+    a              arch-vis:StyleSet ;
+    skos:prefLabel "Acme standard styles"@en ;
+.
+
+:ToRetire
+    a                   arch-vis:Style ;
+    arch-vis:inStyleSet :AcmeStyles ;
+    skos:prefLabel      "To retire"@en ;
+    arch-vis:fillColor  "#fce8e6" ;
+    arch-vis:lineColor  "#d93025" ;
+.
+
+# ── The diagram ──────────────────────────────────────────────────────────
+# Nothing here names an overlay: these are drawn always.
+:LandscapeView
+    a                            arch:View ;
+    skos:prefLabel               "Landscape"@en ;
+    arch:viewConformsToViewpoint <https://meta.linked.archi/archimate3/viewpoints#ApplicationCooperationViewpoint> ;
+.
+
+:BillingNode
+    a                    arch-vis:ArchNode ;
+    arch-vis:view        :LandscapeView ;
+    arch-vis:archElement :Billing ;
+    arch-vis:bounds-x    "40.0"^^xsd:double ;
+    arch-vis:bounds-y    "160.0"^^xsd:double ;
+    arch-vis:bounds-w    "140.0"^^xsd:double ;
+    arch-vis:bounds-h    "60.0"^^xsd:double ;
+    arch-vis:style       :BillingNodeStyle ;
+.
+:BillingNodeStyle
+    a                  arch-vis:Style ;
+    arch-vis:fillColor "#b5c9ff" ;
+.
+
+:LedgerNode
+    a                    arch-vis:ArchNode ;
+    arch-vis:view        :LandscapeView ;
+    arch-vis:archElement :Ledger ;
+    arch-vis:bounds-x    "320.0"^^xsd:double ;
+    arch-vis:bounds-y    "160.0"^^xsd:double ;
+    arch-vis:bounds-w    "140.0"^^xsd:double ;
+    arch-vis:bounds-h    "60.0"^^xsd:double ;
+.
+
+:ServingLine
+    a                         arch-vis:Link ;
+    arch-vis:view             :LandscapeView ;
+    arch-vis:archRelationship :LedgerServesBilling ;
+    arch-vis:source           :LedgerNode ;
+    arch-vis:target           :BillingNode ;
+.
+
+# The diagram's own note, about the relationship: its line ends on the relationship's line.
+:NightlyNote
+    a                 arch-vis:LabelNode ;
+    arch-vis:view     :LandscapeView ;
+    skos:prefLabel    "Nightly, by file."@en ;
+    arch-vis:bounds-x "200.0"^^xsd:double ;
+    arch-vis:bounds-y "260.0"^^xsd:double ;
+    arch-vis:bounds-w "120.0"^^xsd:double ;
+    arch-vis:bounds-h "40.0"^^xsd:double ;
+.
+:NightlyNoteLine
+    a               arch-vis:Link ;
+    arch-vis:view   :LandscapeView ;
+    arch-vis:source :NightlyNote ;
+    arch-vis:target :ServingLine ;
+.
+
+# ── The overlay ──────────────────────────────────────────────────────────
+# The model's, named. Whether it is drawn is the reader's choice, and is not said here.
+:BoardJanuary
+    a              arch-vis:Overlay ;
+    skos:prefLabel "Board, January"@en ;
+.
+
+# A post-it and its line to Billing's box. The line has an end in the overlay, so it is in the overlay.
+# The post-it's colour is its own style's, as any note's: only a style laid over something names an overlay.
+:PostIt
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :LandscapeView ;
+    arch-vis:inOverlay :BoardJanuary ;
+    skos:prefLabel     "Decision needed by March"@en ;
+    arch-vis:zOrder    1 ;
+    arch-vis:bounds-x  "20.0"^^xsd:double ;
+    arch-vis:bounds-y  "40.0"^^xsd:double ;
+    arch-vis:bounds-w  "150.0"^^xsd:double ;
+    arch-vis:bounds-h  "70.0"^^xsd:double ;
+    arch-vis:style     :PostItStyle ;
+.
+:PostItStyle
+    a                  arch-vis:Style ;
+    arch-vis:fillColor "#fff59d" ;
+.
+:PostItLine
+    a                  arch-vis:Link ;
+    arch-vis:view      :LandscapeView ;
+    arch-vis:inOverlay :BoardJanuary ;
+    arch-vis:source    :PostIt ;
+    arch-vis:target    :BillingNode ;
+.
+
+# A note about the relationship: its line ends on the relationship's line.
+:ReplacedNote
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :LandscapeView ;
+    arch-vis:inOverlay :BoardJanuary ;
+    skos:prefLabel     "Replaced by the API in the third quarter"@en ;
+    arch-vis:bounds-x  "190.0"^^xsd:double ;
+    arch-vis:bounds-y  "60.0"^^xsd:double ;
+    arch-vis:bounds-w  "140.0"^^xsd:double ;
+    arch-vis:bounds-h  "50.0"^^xsd:double ;
+.
+:ReplacedNoteLine
+    a                  arch-vis:Link ;
+    arch-vis:view      :LandscapeView ;
+    arch-vis:inOverlay :BoardJanuary ;
+    arch-vis:source    :ReplacedNote ;
+    arch-vis:target    :ServingLine ;
+.
+
+# A highlighter: a translucent rectangle over the ledger's box. Below the overlay's other nodes (zOrder -1),
+# and still above the diagram, as all of an overlay is.
+:Highlighter
+    a                  arch-vis:ContainerNode ;
+    arch-vis:view      :LandscapeView ;
+    arch-vis:inOverlay :BoardJanuary ;
+    arch-vis:zOrder    -1 ;
+    arch-vis:bounds-x  "310.0"^^xsd:double ;
+    arch-vis:bounds-y  "150.0"^^xsd:double ;
+    arch-vis:bounds-w  "160.0"^^xsd:double ;
+    arch-vis:bounds-h  "80.0"^^xsd:double ;
+    arch-vis:style     :HighlighterStyle ;
+.
+:HighlighterStyle
+    a                  arch-vis:Style ;
+    arch-vis:shapeType arch-vis:Rectangle ;
+    arch-vis:fillColor "rgba(255,235,59,0.4)" ;
+.
+
+# A group of two notes: each is drawn inside a node of its own overlay.
+:Options
+    a                  arch-vis:ContainerNode ;
+    arch-vis:view      :LandscapeView ;
+    arch-vis:inOverlay :BoardJanuary ;
+    skos:prefLabel     "Options"@en ;
+    arch-vis:bounds-x  "500.0"^^xsd:double ;
+    arch-vis:bounds-y  "40.0"^^xsd:double ;
+    arch-vis:bounds-w  "200.0"^^xsd:double ;
+    arch-vis:bounds-h  "150.0"^^xsd:double ;
+.
+:OptionKeep
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :LandscapeView ;
+    arch-vis:inOverlay :BoardJanuary ;
+    arch-vis:inNode    :Options ;
+    skos:prefLabel     "Keep Billing until 2028"@en ;
+    arch-vis:bounds-x  "515.0"^^xsd:double ;
+    arch-vis:bounds-y  "75.0"^^xsd:double ;
+    arch-vis:bounds-w  "170.0"^^xsd:double ;
+    arch-vis:bounds-h  "40.0"^^xsd:double ;
+.
+:OptionRetire
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :LandscapeView ;
+    arch-vis:inOverlay :BoardJanuary ;
+    arch-vis:inNode    :Options ;
+    skos:prefLabel     "Retire Billing in 2027"@en ;
+    arch-vis:bounds-x  "515.0"^^xsd:double ;
+    arch-vis:bounds-y  "130.0"^^xsd:double ;
+    arch-vis:bounds-w  "170.0"^^xsd:double ;
+    arch-vis:bounds-h  "40.0"^^xsd:double ;
+.
+
+# ── Highlights ───────────────────────────────────────────────────────────
+# A style names its overlay and the diagram element it is laid over. That diagram element says nothing:
+# neither is one of its arch-vis:style values.
+
+# The relationship's line, heavier and red.
+#   With the overlay: line #d0021b, width 3; the rest as its notation draws it.
+#   Without: as its notation draws it.
+:ServingLineHighlight
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :BoardJanuary ;
+    arch-vis:styleFor  :ServingLine ;
+    arch-vis:lineColor "#d0021b" ;
+    arch-vis:lineWidth 3 ;
+.
+
+# Billing's box, in the team's "To retire" style, which the highlight is based on.
+#   With the overlay: fill #fce8e6, line #d93025 (To retire's), before its own style's fill.
+#   Without: fill #b5c9ff (its own style's).
+:BillingNodeHighlight
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :BoardJanuary ;
+    arch-vis:styleFor  :BillingNode ;
+    arch-vis:basedOn   :ToRetire ;
+.

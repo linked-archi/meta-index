@@ -1,0 +1,24 @@
+# What core-vis-shapes.ttl (with core-shapes.ttl) reports on overlay-invalid.ttl:
+# the shape, then the resource it reports, one result per line. The core-vis-overlays
+# preset (.scripts/validate.sh) passes when the report is exactly this.
+BasedOnShape	OnAConceptLook
+OverlayLineShape	LineLeftBehind
+OverlayLineShape	LineOfAnother
+OverlayMemberKindShape	ElementInOverlay
+OverlayMemberKindShape	ViewEntryInOverlay
+OverlayMemberOverlayShape	InAStyleSet
+OverlayMemberOverlayShape	InTwo
+OverlayMemberRelationshipShape	RelationshipLineInOverlay
+OverlayNameShape	Unnamed
+OverlayNestingShape	NodeInAnOverlayGroup
+OverlayNestingShape	NoteInADiagramGroup
+OverlayNestingShape	NoteInAnothersGroup
+OverlayNoteShape	LabelInOverlay
+OverlayStyleContextShape	ForExecutives
+OverlayStyleInSetShape	InASet
+OverlayStyleLaidOverShape	OverNothing
+OverlayStyleOverlayShape	OfNoOverlay
+OverlayStyleOwnShape	AlsoItsOwn
+OverlayStyleTargetShape	OverAStyle
+OverlayStyleTargetShape	OverTwo
+OverlayStylesShape	NodeG

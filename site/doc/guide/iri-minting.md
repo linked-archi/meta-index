@@ -2,7 +2,7 @@
 title: "IRI Minting — How Linked.Archi Tools Name Model Resources"
 description: "The IRI layout every Linked.Archi tool mints for model data: the model namespace, {ns}{kind}/{id} for resources with an identity of their own, {view}#{node|link}-{id} for the shapes drawn in a view, parts under their owner, how an identifier is chosen, derived relationships, the provenance of a modeller's edits, how Turtle writes them, static publishing, namespace changes, legacy names and the conformance check."
 date: 2026-11-18
-date_modified: 2026-12-04
+date_modified: 2026-12-19
 tags: [iri, identity, converters, la-gram, modeling-tools, git, static-site]
 mainEntity: "https://meta.linked.archi/core#Model"
 about:
@@ -76,6 +76,7 @@ because no part of an entity reference can hold a `/`.
 | `view` | a view or diagram |
 | `folder` | a folder; a model's root folder, which no source identifies, is `{ns}folder/am-root` |
 | `styleset` | a style set kept in the model (`arch-vis:StyleSet`): named styles its diagrams share |
+| `overlay` | an overlay kept in the model (`arch-vis:Overlay`): what is drawn over its diagrams to present them, and may be left out |
 | `decision` | an architecture decision record |
 | `documentation` | a documentation section |
 | `stakeholder` | a stakeholder the source identifies by an email address, such as a LeanIX subscriber |
@@ -100,6 +101,8 @@ named in that view: the view's IRI as it was minted, `#`, the kind, `-` and an i
   a BPMN collaboration diagram whose view no index names, the process that is its view, `{ns}element/{processId}`.
 - A shape inside a container is named in the view too, `{view}#node-{id}`. Containment is said by
   `arch-vis:inNode`, not by the name.
+- A shape in an overlay is named in the view as any other. Its overlay is said by `arch-vis:inOverlay`, not by the
+  name, so a note keeps its IRI when it is moved into an overlay or out of one.
 - A shape's parts stay in its fragment, joined with `-`: `{view}#link-{id}-point-0`. An IRI holds at most one `#`,
   and after it every name is joined with `-`, which a Turtle local name holds unescaped ([Turtle](#turtle)).
 - Two shapes of one view never share an IRI, and a shape never takes the IRI of another's part, as a node `n1-style`
@@ -172,6 +175,7 @@ in its fragment and are joined to it with `-`; the parts of any other resource a
 | route point, `arch-vis:Point` | `{link}-point-{i}` | its position, from 0 |
 | style, `arch-vis:Style` | `{node or link}-style` | nothing: the placement's style for every presentation context |
 | style for one presentation context | `{node or link}-style-{context}` | the presentation context |
+| an overlay's style laid over a node or a line, a highlight: the `arch-vis:Style` that names it with `arch-vis:styleFor` | `{node or link}-highlight-{overlay}` | the overlay |
 | the label of a node or a line, the `arch-vis:LabelNode` its `arch-vis:label` names: a BPMN `BPMNLabel`, a line's text moved in la-gram | `{node}-label`, `{link}-label` | nothing: one per node or line |
 | label expression, `arch-vis:LabelExpression` | `{node}-label-expression`, `{node}-label-expression-{context}` | the presentation context, where it is for one |
 | an anonymous composite, a source element with no `id` of its own, such as a BPMN `messageEventDefinition` | `{owner}/{localName}`, then `{owner}/{localName}_2` and so on | nothing for the first of its kind under its owner; after it, the order the source lists them |
@@ -193,8 +197,8 @@ Positions are used only where the position *is* the identity: a list's cells and
 of one kind, which nothing else tells apart. Everything else is keyed by content, so inserting one value does not
 renumber the others. A `{context}` key is la-gram's `shortHash` of the presentation context's IRI, 8 hex characters
 of FNV-1a, not the 20-character SHA-256 digest above; only la-gram mints those parts, so the two never have to
-match. What a part belongs to is read from the triples ([Reading IRIs](#reading-iris)), so a `-` that also
-appears in an id is never read as a joiner.
+match. An `{overlay}` key is the same hash of the overlay's IRI. What a part belongs to is read from the triples
+([Reading IRIs](#reading-iris)), so a `-` that also appears in an id is never read as a joiner.
 
 ## Derived relationships
 
@@ -288,7 +292,8 @@ mp:user-9d41… a prov:Person ;
     - **the resource a shape or a part belongs to**. A shape, and every part of one, is in the view before the
       `#`: `{view}#link-{id}-points-0` is in `{view}`. Which of the view's shapes a part belongs to is read from
       the triples that reach it from the shape: `arch-vis:style`, `arch-vis:points` and the list's `rdf:first`
-      and `rdf:rest`, `arch-vis:label`, and `arch-vis:labelExpression` on the shape's style. Any other part
+      and `rdf:rest`, `arch-vis:label`, and `arch-vis:labelExpression` on the shape's style. An overlay's style
+      names its shape itself, with `arch-vis:styleFor`. Any other part
       belongs to the nearest enclosing resource, the longest prefix of the IRI, cut at a `/`, that is itself a
       resource of the model: for `{element}/name/{context}` that is the element; for a part of a Backstage
       entity, it is the entity, all three segments.
@@ -327,6 +332,7 @@ prefix per view, and encodes each IRI in the model namespace in this order:
 | `mv:` | `{ns}view/` |
 | `mf:` | `{ns}folder/` |
 | `mss:` | `{ns}styleset/` |
+| `mo:` | `{ns}overlay/` |
 | `md:` | `{ns}decision/` |
 | `mdoc:` | `{ns}documentation/` |
 | `ms:` | `{ns}stakeholder/` |

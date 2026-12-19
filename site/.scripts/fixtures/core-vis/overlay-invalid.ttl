@@ -1,0 +1,357 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am:       <https://meta.linked.archi/archimate3/onto#> .
+@prefix ampc:     <https://meta.linked.archi/archimate3/presentation-contexts#> .
+@prefix :         <urn:core-vis-conformance:> .
+
+#################################################################
+# Overlays — what is reported
+#
+# Each resource below that a comment names a shape for breaks one rule
+# of core-vis-shapes for an overlay (core-vis 0.13). The data graph of
+# the `core-vis-overlays` validation profile in .scripts/validate.sh,
+# which passes when the report is exactly overlay-invalid.expected.tsv.
+# The resources of the last section are valid and must not be reported;
+# more valid cases are in examples/overlay-example.ttl, in the core-vis
+# profile's data. A fixture of that check, not a semantic asset: nothing
+# publishes it.
+#################################################################
+
+# ── What the cases are drawn on ──────────────────────────────────────────
+:Model
+    a                             arch:Model ;
+    skos:prefLabel                "Core-vis Overlays, Broken"@en ;
+    arch:modelConformsToMetamodel <https://meta.linked.archi/archimate3/metamodel#ArchiMate3.2> ;
+.
+
+:Billing
+    a                     am:ApplicationComponent ;
+    skos:prefLabel        "Billing"@en ;
+    arch-vis:conceptStyle :BillingLook ;
+.
+:BillingLook
+    a                  arch-vis:Style ;
+    arch-vis:fillColor "#c8e6c9" ;
+.
+
+:Ledger
+    a              am:ApplicationComponent ;
+    skos:prefLabel "Ledger"@en ;
+.
+
+:LedgerServesBilling
+    a              am:Serving ;
+    arch:source    :Ledger ;
+    arch:target    :Billing ;
+    skos:prefLabel "Ledger serves Billing"@en ;
+.
+
+:Landscape
+    a                            arch:View ;
+    skos:prefLabel               "Landscape"@en ;
+    arch:viewConformsToViewpoint <https://meta.linked.archi/archimate3/viewpoints#ApplicationCooperationViewpoint> ;
+.
+
+:Detail
+    a                            arch:View ;
+    skos:prefLabel               "Detail"@en ;
+    arch:viewConformsToViewpoint <https://meta.linked.archi/archimate3/viewpoints#ApplicationCooperationViewpoint> ;
+.
+
+:Standards
+    a              arch-vis:StyleSet ;
+    skos:prefLabel "Standards"@en ;
+.
+:Marked
+    a                   arch-vis:Style ;
+    arch-vis:inStyleSet :Standards ;
+    skos:prefLabel      "Marked"@en ;
+    arch-vis:fillColor  "#fff59d" ;
+.
+
+:Board
+    a              arch-vis:Overlay ;
+    skos:prefLabel "Board"@en ;
+.
+:Review
+    a              arch-vis:Overlay ;
+    skos:prefLabel "Review"@en ;
+.
+
+# The diagram's own: in no overlay. One node for each case that lays a style over one, so that no case trips
+# another's rule.
+:BillingNode  a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Billing .
+:LedgerNode   a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Ledger .
+:NodeA        a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Billing .
+:NodeB        a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Billing .
+:NodeC        a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Billing .
+:NodeD        a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Billing .
+:NodeE        a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Billing .
+:NodeF        a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Billing .
+:NodeG        a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Billing .
+:NodeH        a arch-vis:ArchNode ; arch-vis:view :Landscape ; arch-vis:archElement :Billing .
+:ServingLine
+    a                         arch-vis:Link ;
+    arch-vis:view             :Landscape ;
+    arch-vis:archRelationship :LedgerServesBilling ;
+    arch-vis:source           :LedgerNode ;
+    arch-vis:target           :BillingNode ;
+.
+:DiagramGroup a arch-vis:ContainerNode ; arch-vis:view :Landscape ; skos:prefLabel "Finance"@en .
+
+# The overlay's own, valid: what the cases below end on or are drawn inside.
+:Note         a arch-vis:LabelNode ;     arch-vis:view :Landscape ; arch-vis:inOverlay :Board ; skos:prefLabel "A note"@en .
+:OverlayGroup a arch-vis:ContainerNode ; arch-vis:view :Landscape ; arch-vis:inOverlay :Board ; skos:prefLabel "Options"@en .
+
+# ── The overlay, and what may be in one ──────────────────────────────────
+
+# OverlayNameShape: an overlay with no name.
+:Unnamed
+    a arch-vis:Overlay ;
+.
+
+# OverlayMemberOverlayShape: a note in two overlays.
+:InTwo
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Board, :Review ;
+    skos:prefLabel     "In two"@en ;
+.
+
+# OverlayMemberOverlayShape: a note in what is no Overlay.
+:InAStyleSet
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Standards ;
+    skos:prefLabel     "In a style set"@en ;
+.
+
+# OverlayMemberKindShape: an element's box in an overlay.
+:ElementInOverlay
+    a                    arch-vis:ArchNode ;
+    arch-vis:view        :Landscape ;
+    arch-vis:archElement :Ledger ;
+    arch-vis:inOverlay   :Board ;
+.
+
+# OverlayMemberKindShape: a reference to another view in an overlay.
+:ViewEntryInOverlay
+    a                       arch-vis:ViewReferenceNode ;
+    arch-vis:view           :Landscape ;
+    arch-vis:referencesView :Detail ;
+    arch-vis:inOverlay      :Board ;
+    skos:prefLabel          "Detail"@en ;
+.
+
+# OverlayMemberRelationshipShape: a relationship's line in an overlay.
+:RelationshipLineInOverlay
+    a                         arch-vis:Link ;
+    arch-vis:view             :Landscape ;
+    arch-vis:archRelationship :LedgerServesBilling ;
+    arch-vis:source           :LedgerNode ;
+    arch-vis:target           :BillingNode ;
+    arch-vis:inOverlay        :Board ;
+.
+
+# OverlayNoteShape: a line's label in an overlay.
+:LabelInOverlay
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Board ;
+.
+:LabelledLine
+    a               arch-vis:Link ;
+    arch-vis:view   :Landscape ;
+    arch-vis:source :LedgerNode ;
+    arch-vis:target :BillingNode ;
+    arch-vis:label  :LabelInOverlay ;
+.
+
+# ── Lines and nesting ────────────────────────────────────────────────────
+
+# OverlayLineShape: a line of the diagram from an overlay's note.
+:LineLeftBehind
+    a               arch-vis:Link ;
+    arch-vis:view   :Landscape ;
+    arch-vis:source :Note ;
+    arch-vis:target :LedgerNode ;
+.
+
+# OverlayLineShape: a line of one overlay from another overlay's note.
+:LineOfAnother
+    a                  arch-vis:Link ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Review ;
+    arch-vis:source    :Note ;
+    arch-vis:target    :LedgerNode ;
+.
+
+# OverlayNestingShape: an overlay's note inside a group of the diagram.
+:NoteInADiagramGroup
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:inNode    :DiagramGroup ;
+    skos:prefLabel     "Inside the diagram's group"@en ;
+.
+
+# OverlayNestingShape: a node of the diagram inside an overlay's group.
+:NodeInAnOverlayGroup
+    a                    arch-vis:ArchNode ;
+    arch-vis:view        :Landscape ;
+    arch-vis:archElement :Ledger ;
+    arch-vis:inNode      :OverlayGroup ;
+.
+
+# OverlayNestingShape: a note of one overlay inside another overlay's group.
+:NoteInAnothersGroup
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Review ;
+    arch-vis:inNode    :OverlayGroup ;
+    skos:prefLabel     "Inside another overlay's group"@en ;
+.
+
+# ── An overlay's style ───────────────────────────────────────────────────
+
+# OverlayStyleTargetShape: laid over two diagram elements.
+:OverTwo
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:styleFor  :NodeA, :NodeB ;
+    arch-vis:fillColor "#fff59d" ;
+.
+
+# OverlayStyleTargetShape: laid over what is neither a Node nor a Link.
+:OverAStyle
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:styleFor  :Marked ;
+    arch-vis:fillColor "#fff59d" ;
+.
+
+# OverlayStyleOverlayShape: laid over a diagram element, and in no overlay.
+:OfNoOverlay
+    a                  arch-vis:Style ;
+    arch-vis:styleFor  :NodeC ;
+    arch-vis:fillColor "#fff59d" ;
+.
+
+# OverlayStyleContextShape: an overlay's style for one presentation context.
+:ForExecutives
+    a                          arch-vis:Style ;
+    arch-vis:inOverlay         :Board ;
+    arch-vis:styleFor          :NodeD ;
+    arch:inPresentationContext ampc:ExecutiveContext ;
+    arch-vis:fillColor         "#fff59d" ;
+.
+
+# OverlayStyleInSetShape: an overlay's style that is one of a set's named styles.
+:InASet
+    a                   arch-vis:Style ;
+    arch-vis:inOverlay  :Board ;
+    arch-vis:styleFor   :NodeE ;
+    arch-vis:inStyleSet :Standards ;
+    skos:prefLabel      "In a set"@en ;
+    arch-vis:fillColor  "#fff59d" ;
+.
+
+# OverlayStyleOwnShape: an overlay's style that is also its diagram element's own.
+:AlsoItsOwn
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:styleFor  :NodeF ;
+    arch-vis:fillColor "#fff59d" ;
+.
+:NodeF arch-vis:style :AlsoItsOwn .
+
+# OverlayStyleLaidOverShape: a style in an overlay, laid over nothing.
+:OverNothing
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:fillColor "#fff59d" ;
+.
+
+# OverlayStylesShape, reported on the diagram element: two styles laid over it in one overlay.
+:FirstOverG
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:styleFor  :NodeG ;
+    arch-vis:fillColor "#fff59d" ;
+.
+:SecondOverG
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:styleFor  :NodeG ;
+    arch-vis:lineWidth 3 ;
+.
+
+# BasedOnShape: an overlay's style based on a concept's look. It is no diagram element's own style, so it draws
+# no concept whose look it could take: an overlay's style is based on a set's style, or on none.
+:OnAConceptLook
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:styleFor  :NodeH ;
+    arch-vis:basedOn   :BillingLook ;
+.
+
+# ── Valid: must not be reported ──────────────────────────────────────────
+
+# A line of the overlay from its note to a node of the diagram.
+:NoteLine
+    a                  arch-vis:Link ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:source    :Note ;
+    arch-vis:target    :BillingNode ;
+.
+
+# A line of the overlay between two nodes of the diagram.
+:DrawnAcross
+    a                  arch-vis:Link ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:source    :LedgerNode ;
+    arch-vis:target    :BillingNode ;
+.
+
+# A line of the overlay that ends on a relationship's line, and a line of the diagram that does.
+:NoteLineToALine
+    a                  arch-vis:Link ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:source    :Note ;
+    arch-vis:target    :ServingLine ;
+.
+:OwnNote a arch-vis:LabelNode ; arch-vis:view :Landscape ; skos:prefLabel "The diagram's own note"@en .
+:OwnNoteLine
+    a               arch-vis:Link ;
+    arch-vis:view   :Landscape ;
+    arch-vis:source :OwnNote ;
+    arch-vis:target :ServingLine ;
+.
+
+# A note inside a group of its own overlay.
+:NoteInItsGroup
+    a                  arch-vis:LabelNode ;
+    arch-vis:view      :Landscape ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:inNode    :OverlayGroup ;
+    skos:prefLabel     "Inside its overlay's group"@en ;
+.
+
+# One style in each of two overlays laid over the same line, one of them based on a set's style.
+:LineInBoard
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :Board ;
+    arch-vis:styleFor  :ServingLine ;
+    arch-vis:lineColor "#d0021b" ;
+.
+:LineInReview
+    a                  arch-vis:Style ;
+    arch-vis:inOverlay :Review ;
+    arch-vis:styleFor  :ServingLine ;
+    arch-vis:basedOn   :Marked ;
+.

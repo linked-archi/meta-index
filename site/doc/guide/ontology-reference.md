@@ -401,7 +401,7 @@ ex:LandscapeView a arch:Diagram ;
 
 **Namespace:** [`https://meta.linked.archi/core-vis#`](https://meta.linked.archi/core-vis#){:target="_blank"} (prefix: `arch-vis:`)
 **Shapes:** [`https://meta.linked.archi/core-vis-shapes#`](https://meta.linked.archi/core-vis-shapes#){:target="_blank"} (prefix: `archvissh:`)
-**Version:** 0.11
+**Version:** 0.13
 
 Defines the vocabulary for diagram layout, visual properties, and type-level visual notation management. Supports both instance-level diagram rendering (node positions, link routing) and type-level notation definition (default shapes, colours, icons for palette generation).
 
@@ -421,11 +421,14 @@ the view's `arch:inView`:
 | A group (a box with a name, holding what is drawn inside it) | `arch-vis:ContainerNode`, its members `arch-vis:inNode` it | `skos:prefLabel` | its `arch-vis:style` |
 | A plain shape — rectangle, ellipse, diamond, … | `arch-vis:ContainerNode` whose own `arch-vis:style` gives an `arch-vis:shapeType` | `skos:prefLabel` | its `arch-vis:style` |
 | A note | `arch-vis:LabelNode` no diagram element's `arch-vis:label` points at | `skos:prefLabel` | its `arch-vis:style` |
-| A line from a note | `arch-vis:Link` with no `arch-vis:archRelationship`, its ends nodes | — | — |
+| A line from a note | `arch-vis:Link` with no `arch-vis:archRelationship`, each end a node, or a relationship's line where the note is about the relationship | — | — |
 
 The ArchiMate exchange format's `Container` and `Label` nodes and its `Line` connections map to these, except a
 `Label` node with a `viewRef`, which is a reference to another view (below). An element may be drawn by more than
 one `arch-vis:ArchNode` in one view, and a relationship by more than one `arch-vis:Link`.
+
+Any of the four may be in an `arch-vis:Overlay` (`arch-vis:inOverlay`): drawn over the diagram to present it, and
+left out at the reader's choice (*An overlay*, below).
 
 ```turtle
 ex:RetryNote a arch-vis:LabelNode ;
@@ -458,6 +461,29 @@ ex:PaymentDetailReference a arch-vis:ViewReferenceNode ;
 ex:PaymentDetailView arch:inView ex:PaymentFlowView .  # the same presence, stated in the model
 ```
 
+**An overlay.** What is drawn over a model's diagrams to present them, and may be left out, is in an
+`arch-vis:Overlay`: a named set, kept in the model. A note, a plain shape, a group and a line that draws no
+relationship say `arch-vis:inOverlay`; nothing that stands for a model concept may. A highlight is an
+`arch-vis:Style` that says it too and names the diagram element it is laid over with `arch-vis:styleFor`, that
+diagram element saying nothing. Whether an overlay is drawn is the reader's choice and is not in the data. Drawn, its
+nodes and lines are above all that is in no overlay, and each of its styles comes first for its diagram element,
+value by value. Overlays are optional: a model need have none, and a diagram's own notes and lines name none.
+
+```turtle
+ex:Board a arch-vis:Overlay ; skos:prefLabel "Board, January"@en .
+
+ex:PostIt a arch-vis:LabelNode ;
+    arch-vis:view      ex:PaymentFlowView ;
+    arch-vis:inOverlay ex:Board ;
+    skos:prefLabel     "Decision needed by March"@en .
+
+ex:ServingHighlight a arch-vis:Style ;           # laid over a relationship's line where the overlay is drawn
+    arch-vis:inOverlay ex:Board ;
+    arch-vis:styleFor  ex:ServingLink ;
+    arch-vis:lineColor "#d0021b" ;
+    arch-vis:lineWidth 3 .
+```
+
 **A view as a model concept.** `arch:View` is an `arch:ModelConcept`, so a relationship may have a view as an end —
 most often `arch:Refines`, a view detailing an element. Its line is an `arch-vis:Link` from or to the view's
 reference, as from or to an element's ArchNode. Or the reference is drawn inside the element's box and the nesting
@@ -486,8 +512,9 @@ ex:rel-7 a arch:Refines ;
 | `arch-vis:Link` | A connection between nodes: a relationship's line, or — with no `archRelationship` — a line only |
 | `arch-vis:Point` | A coordinate point |
 | `arch-vis:PointList` | Ordered list of points (for link routing) |
-| `arch-vis:Style` | Visual style (fill, line, font, shape, icon): a diagram element's own, a notation's, a style set's named one, or a model concept's own look |
+| `arch-vis:Style` | Visual style (fill, line, font, shape, icon): a diagram element's own, a notation's, a style set's named one, a model concept's own look, or an overlay's, laid over a diagram element |
 | `arch-vis:StyleSet` | A named set of styles to share, such as a team's standard looks ("To retire", "Strategic"); kept in a model or in a document of its own |
+| `arch-vis:Overlay` | A named set of what is drawn over a model's diagrams to present them and may be left out — notes, shapes, groups, lines, highlights; kept in the model |
 | `arch-vis:NotationSet` | Named collection of VisualNotation descriptors for a modelling language |
 | `arch-vis:VisualNotation` | Structured visual notation descriptor for a single ModelConcept |
 | `arch-vis:ShapeType` | Geometric shapes: the eight core ones (RoundedRectangle, Rectangle, Octagon, Ellipse, …), and any a notation declares with a fallback and path templates |
@@ -506,7 +533,7 @@ ex:rel-7 a arch:Refines ;
 
 - Bounds: `bounds-x`, `bounds-y`, `bounds-w`, `bounds-h` — Node positioning and size
 - Points: `point-x`, `point-y` — Coordinate values
-- Links: `source`, `target` — the nodes a link joins; `points` — its route, in the diagram's coordinates: the first and last points are its ends when they lie on the nodes' outlines, otherwise bends, the line running from each node to them (bends alone, as the ArchiMate exchange format has them; ends included, as BPMN DI has them)
+- Links: `source`, `target` — what a link joins: nodes, or another link where a relationship has a relationship as an end, or where a note's line ends on a relationship's line; `points` — its route, in the diagram's coordinates: the first and last points are its ends when they lie on the nodes' outlines, otherwise bends, the line running from each node to them (bends alone, as the ArchiMate exchange format has them; ends included, as BPMN DI has them)
 - Mapping: `archElement`, `archRelationship`, `referencesView` — what a node or a link stands for: an element, a relationship, or (for a `ViewReferenceNode`) a view, which it opens and which is not the view it is drawn in (`view`); a node or a link with none of them is drawing only (above)
 - Style (instance): `fillColor`, `gradient`, `lineColor`, `lineWidth`, `iconColor`, `fontName`, `fontSize`, `fontStyle`, `fontColor`, `textAlignment`, `textPosition`, `image`, `imagePosition` — what a diagram element's own style can set: colours as CSS colour strings (an alpha CSS's, 0 to 1 — `#fff7b3`, `#fff7b380`, `rgba(255,247,179,0.5)`), the fill's gradient, the line's width, the glyph's colour, the font, where the text sits across and down the node, and a picture drawn in it (an http(s) URL or a `data:` URI) and where
 - Style (structural): `shapeType`, `iconSymbol`, `iconPlacement`, `renderingMode`, `defaultWidth`, `defaultHeight`, `borderStyle` — Shape, icon, outline and rendering approach; on a diagram element's own style, `iconSymbol` is its own icon in place of its notation's glyph — with `IconCentric`, a picture drawn as the figure
@@ -515,6 +542,7 @@ ex:rel-7 a arch:Refines ;
 - Looks per context: `style` — a diagram element has at most one style for every presentation context and one for each (core's `arch:inPresentationContext`), the latter drawn over the former in its context; drawn as its icon (`IconCentric`), it shows its element's picture for the context unless its style names an `iconSymbol`
 - Shared looks: `StyleSet`, `inStyleSet`, `usesStyleSet`, `basedOn` — a style set's styles are named (`skos:prefLabel`), for every context and based on nothing; a style's look for one context is another style of the set, for that context and based on it, at most one for each; a model names the sets its diagrams use, kept in it or published apart; a diagram element's style based on a style for every context takes its values — its look for the context shown first — wherever it sets none, and follows it as it changes — see [DD-47](design-decisions.md#dd-47-shared-looks-are-named-styles-a-diagram-elements-style-is-based-on-a-concept-keeps-a-look-of-its-own)
 - A concept's own look: `conceptStyle` — on a model concept, at most one look for every context and one for each: a style of its own, drawn only where a diagram element's style is based on its look for every context — for a context, its look for that context first. Value by value, a diagram element drawn for a context takes its style for the context, then what that is based on (for the context, then for every context); its style for every context, then what that is based on, the same way; its notation — see [An element's own look](names-and-labels-per-audience.md#an-elements-own-look)
+- Overlays: `Overlay`, `inOverlay`, `styleFor` — an overlay is named (`skos:prefLabel`) and kept in the model; a note, a plain shape, a group or a line that draws no relationship says `inOverlay`, and is drawn only where its overlay is, above all that is in none; a highlight is a style that says `inOverlay` and names the node or the line it is laid over with `styleFor` — for every context, in no style set, at most one for a diagram element in each overlay, and none of that diagram element's `style` values; a line with an end in an overlay is in that overlay, and a node and the node it is drawn inside are in the same overlay or in none — see [DD-52](design-decisions.md#dd-52-an-overlay-is-a-set-of-its-own-beside-the-presentation-context-a-highlight-is-a-style-that-names-what-it-is-laid-over)
 - Labels: `labelExpression`, `expression` — what a label says in place of the name alone, on a diagram element's own style, a concept's notation or a presentation context; for one context with core's `arch:inPresentationContext`, so each audience may read the same element its own way — see [Names, Labels and Pictures per Presentation Context](names-and-labels-per-audience.md)
 - Lines: `lineStyle`, `sourceDecor`, `targetDecor` — a line's style and what its ends are drawn with: a relationship type's, on its notation; or one line's own, on its style — a line from a note, whose look is its own; `labelAnchor` — where along a line its text sits (near its source, at its middle, near its target), a relationship type's or one line's, unless the text was moved by hand (the Link's `label`)
 - Context: `view` — Links diagram elements to their containing View

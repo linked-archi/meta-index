@@ -2,7 +2,7 @@
 title: "Names, Labels and Pictures per Presentation Context — SKOS-XL Names, Label Expressions, Pictures and Styles"
 description: "How an architecture element is named, labelled, pictured and drawn for each audience in Linked.Archi: SKOS-XL names and pictures per presentation context, label expressions with placeholders, a diagram element's style per context, where each is said, which one applies, and how they are validated."
 date: 2026-11-08
-date_modified: 2026-12-09
+date_modified: 2026-12-19
 tags: [presentation-context, labels, skos-xl, visual-notation, modeling-tools]
 mainEntity: "https://meta.linked.archi/core#inPresentationContext"
 about:
@@ -381,6 +381,11 @@ ex:gatewayNode-style-developer             # developers: the blue box, a picture
 ```
 
 A diagram element with a single style — any written before this — looks the same to everyone.
+
+A look for one occasion is not a look for an audience. What is pointed out for a meeting, in whatever context the
+view is shown, is a style of an [overlay](visual-notation-guide.md#overlays-what-is-drawn-over-a-diagram-to-present-it)
+laid over the diagram element (`arch-vis:styleFor`, core-vis 0.13): drawn where that overlay is, before every style
+here, and none of the diagram element's `arch-vis:style` values.
 
 ---
 
