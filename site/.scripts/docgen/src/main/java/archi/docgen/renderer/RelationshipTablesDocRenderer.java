@@ -23,7 +23,7 @@ import java.util.function.Function;
  * {@code dcterms:source}. As a value, {@code arch:Element} stands for every element type,
  * {@code arch:ModelConcept} for every element type and relationship, {@code arch:QualifiedRelationship} for a
  * relationship. Rows and columns are grouped along the taxonomy axis that classifies the most of the types —
- * by layer in ArchiMate 3.2, by domain in 4.0.
+ * by layer in ArchiMate 3.2, by domain in 4.0 — in the taxonomy of the metamodel that names the tables.
  *
  * <p>The page leaves out the source viewers other pages embed: the Turtle is large, and the tables are what it
  * shows. The Turtle is offered as a download.
@@ -125,7 +125,7 @@ public class RelationshipTablesDocRenderer {
         named.add(RELATIONSHIP);
         Map<String, String> labels = labels(conn, named);
         labels.put(RELATIONSHIP, "Relationship");
-        Groups groups = groups(conn, elementTypes);
+        Groups groups = groups(conn, elementTypes, MetamodelTaxonomies.of(conn, graphIRI));
         Map<String, String> groupOf = groups.of();
         Comparator<String> byLabel = Comparator.comparing((String t) -> labels.getOrDefault(t, localName(t)).toLowerCase());
         Map<String, List<String>> grouped = new LinkedHashMap<>();
@@ -289,14 +289,18 @@ public class RelationshipTablesDocRenderer {
      * type as {@code skos:narrower} and has the axis as {@code skos:broader} (ArchiMate 3.2's Business Layer, under
      * Layer). A type that axis leaves out takes its group from the axis that classifies the most of
      * those left — ArchiMate 3.2's motivation elements are no layer's, and Aspect groups them as
-     * Motivation. What no axis classifies is left out, to be shown as "Other".
+     * Motivation. What no axis classifies is left out, to be shown as "Other". The axes are those of the given
+     * taxonomies, the metamodel's ({@link MetamodelTaxonomies}): ArchiMate 3.0's and 3.1's classify 3.2's types
+     * as well, by layer as many as 3.2's. With none given, every taxonomy's.
      */
-    private Groups groups(RepositoryConnection conn, Set<String> types) {
+    private Groups groups(RepositoryConnection conn, Set<String> types, List<IRI> taxonomies) {
         if (types.isEmpty()) return new Groups(Map.of(), List.of());
         String query = "SELECT ?type ?group ?groupLabel ?axis WHERE { "
                 + "GRAPH ?taxonomy { ?group <" + SKOS + "narrower> ?type ; <" + SKOS + "broader> ?axis } "
                 + "OPTIONAL { GRAPH ?named { ?group <" + SKOS + "prefLabel> ?groupLabel } "
                 + "  FILTER(lang(?groupLabel) = \"\" || langMatches(lang(?groupLabel), \"en\")) } "
+                + (taxonomies.isEmpty() ? "" : "VALUES ?taxonomy { "
+                        + String.join(" ", taxonomies.stream().map(t -> "<" + t.stringValue() + ">").toList()) + " } ")
                 + "VALUES ?type { " + String.join(" ", types.stream().map(t -> "<" + t + ">").toList()) + " } }";
         Map<String, Map<String, String>> byAxis = new HashMap<>();
         try (var result = conn.prepareTupleQuery(query).evaluate()) {

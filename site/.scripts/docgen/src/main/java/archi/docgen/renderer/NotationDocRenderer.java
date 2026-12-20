@@ -123,7 +123,8 @@ public class NotationDocRenderer {
         }
 
         // Group element notations: taxonomy → parent class → fill color (fallback)
-        List<Map<String, Object>> groupedElements = groupElements(conn, elementNotations);
+        List<Map<String, Object>> groupedElements = groupElements(conn, elementNotations,
+                MetamodelTaxonomies.of(conn, graphIRI));
 
         // 3. Extract relationship notations (those with lineStyle but no defaultStyle)
         List<Map<String, Object>> relationshipNotations = new ArrayList<>();
@@ -192,15 +193,17 @@ public class NotationDocRenderer {
 
     /**
      * Group element notations using a priority-based strategy:
-     * 1. Taxonomy (skos:narrower) — find which SKOS concept lists the target as narrower
+     * 1. Taxonomy (skos:narrower) — find which SKOS concept lists the target as narrower: in the
+     *    taxonomies of the metamodel that names the notation ({@link MetamodelTaxonomies}), else in any graph
      * 2. Parent class (rdfs:subClassOf) — use the direct superclass as group
      * 3. Fill color — last resort fallback
      *
      * Searches across all graphs in the repository (taxonomy/ontology may be in different graphs).
      */
-    private List<Map<String, Object>> groupElements(RepositoryConnection conn, List<Map<String, Object>> elements) {
+    private List<Map<String, Object>> groupElements(RepositoryConnection conn, List<Map<String, Object>> elements,
+                                                    List<IRI> taxonomies) {
         // Strategy 1: Build taxonomy map (target URI → group label) from skos:narrower
-        Map<String, String> taxonomyGroups = buildTaxonomyGroupMap(conn);
+        Map<String, String> taxonomyGroups = buildTaxonomyGroupMap(conn, taxonomies);
 
         // Strategy 2: Build parent class map (target URI → parent class label) from rdfs:subClassOf
         Map<String, String> parentClassGroups = buildParentClassGroupMap(conn);
@@ -247,27 +250,35 @@ public class NotationDocRenderer {
 
     /**
      * Build a map of target class URI → taxonomy group label.
-     * Queries all graphs for skos:narrower relationships where the broader concept
-     * has a skos:prefLabel (these are the domain/aspect groupings).
+     * Queries for skos:narrower relationships where the broader concept
+     * has a skos:prefLabel (these are the domain/aspect groupings): in each of the given
+     * taxonomies in turn, the first that groups a target deciding, or in all graphs when none is given.
      */
-    private Map<String, String> buildTaxonomyGroupMap(RepositoryConnection conn) {
+    private Map<String, String> buildTaxonomyGroupMap(RepositoryConnection conn, List<IRI> taxonomies) {
         Map<String, String> map = new HashMap<>();
-        String query = "SELECT ?concept ?target ?label WHERE { "
-                + "?concept <" + SKOS + "narrower> ?target . "
-                + "?concept <" + SKOS + "prefLabel> ?label . "
-                + "}";
-        try (var result = conn.prepareTupleQuery(query).evaluate()) {
-            while (result.hasNext()) {
-                var bs = result.next();
-                String target = str(bs, "target");
-                String label = str(bs, "label");
-                // Only use the first (most specific) mapping found
-                if (!target.isEmpty() && !label.isEmpty() && !map.containsKey(target)) {
-                    map.put(target, label);
+        String pattern = "?concept <" + SKOS + "narrower> ?target . "
+                + "?concept <" + SKOS + "prefLabel> ?label . ";
+        List<String> queries = new ArrayList<>();
+        if (taxonomies.isEmpty()) {
+            queries.add("SELECT ?concept ?target ?label WHERE { " + pattern + "}");
+        }
+        for (IRI taxonomy : taxonomies) {
+            queries.add("SELECT ?concept ?target ?label WHERE { GRAPH <" + taxonomy.stringValue() + "> { " + pattern + "} }");
+        }
+        for (String query : queries) {
+            try (var result = conn.prepareTupleQuery(query).evaluate()) {
+                while (result.hasNext()) {
+                    var bs = result.next();
+                    String target = str(bs, "target");
+                    String label = str(bs, "label");
+                    // Only use the first (most specific) mapping found
+                    if (!target.isEmpty() && !label.isEmpty() && !map.containsKey(target)) {
+                        map.put(target, label);
+                    }
                 }
+            } catch (Exception e) {
+                // Taxonomy not available — fall through to next strategy
             }
-        } catch (Exception e) {
-            // Taxonomy not available — fall through to next strategy
         }
         return map;
     }
