@@ -87,6 +87,22 @@ class AssemblyTest(TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid relative path"):
             collect([module])
 
+    def test_fields_the_build_does_not_read_change_only_the_manifest_checksum(self):
+        module = self.module("example", {"example": ""})
+        lock, files = collect([module])
+
+        manifest_file = module[0] / "module.json"
+        manifest = json.loads(manifest_file.read_text())
+        manifest["version"] = "1.0.0"
+        manifest["review"] = {"questions": [f"{SITE}/example#question"], "selects": ["0" * 64]}
+        manifest_file.write_text(json.dumps(manifest))
+        stated_lock, stated_files = collect([module])
+
+        checksum = lock["modules"]["example"].pop("manifestSha256")
+        stated_checksum = stated_lock["modules"]["example"].pop("manifestSha256")
+        self.assertNotEqual(stated_checksum, checksum)
+        self.assertEqual((stated_lock, stated_files), (lock, files))
+
     def keep(self, module, version, content, **entry):
         """Keep a previous version of the module's first asset."""
         directory, _name = module
