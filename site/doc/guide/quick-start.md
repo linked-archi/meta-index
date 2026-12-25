@@ -15,6 +15,9 @@ about:
 ---
 # Quick Start — Build Your Own Architecture Metamodel
 
+!!! info "Who this guide is for"
+    Metamodel authors: people who define their own element types, relationships and validation rules, and who are comfortable with RDF and Turtle. If you want to model with ArchiMate, BPMN or another language that is already published, you do not need a metamodel of your own and this is not the place to start: [What is Linked.Archi?](what-is-linked-archi.md) opens with the idea in plain terms, and the [Modelling Languages Guide](modeling-languages-guide.md) covers the languages that exist.
+
 Most architecture tools lock you into their fixed element palette. If your organization needs custom element types, domain-specific relationships, or validation rules that reflect your governance, you need your own metamodel.
 
 This guide walks you through creating one using the Linked.Archi methodology. By the end, you'll have a working set of semantic artifacts (OWL ontology, SHACL shapes, SKOS taxonomy) that tools can discover, validate, and render — complete with a manifest that ties them together.

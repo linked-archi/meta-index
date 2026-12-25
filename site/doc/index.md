@@ -14,12 +14,15 @@ Architecture knowledge is scattered across tools that don't talk to each other â
 
 Linked.Archi is an ecosystem for building **architectural knowledge graphs** that unify these sources using semantic web technologies. This documentation covers the ontologies, metamodels, and design patterns that form the semantic foundation â€” how to use them, compose them, and build your own.
 
+!!! info "Who this site is for"
+    This is the reference for people who work with the semantic assets directly: who build or extend a metamodel, write models as RDF, or validate and query them. It assumes some familiarity with RDF, OWL and SHACL. If you want to see what Linked.Archi does for an architecture practice before you look under the hood, start with [What is Linked.Archi?](guide/what-is-linked-archi.md), which opens with the idea in plain terms and has no code listings.
+
 ## Getting Started
 
 | If you want to... | Read |
 |---|---|
 | Understand what Linked.Archi is | [What is Linked.Archi?](guide/what-is-linked-archi.md) |
-| Get started quickly | [Quick Start Guide](guide/quick-start.md) |
+| Build a metamodel of your own | [Quick Start Guide](guide/quick-start.md) |
 | Understand the philosophy | [Architecture & Approach](guide/architecture-and-approach.md) |
 | Choose and combine modelling languages | [Modelling Languages Guide](guide/modeling-languages-guide.md) |
 | Understand the extensions | [Extensions Guide](guide/extensions-guide.md) |
