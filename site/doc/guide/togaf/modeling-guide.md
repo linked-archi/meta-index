@@ -177,7 +177,7 @@ crossmappings/
 |--------------|------------------------|------|
 | Entity types (Organization Unit, Process, etc.) | `owl:Class rdfs:subClassOf arch:Element` | `togaf10-onto.ttl` |
 | Domain groupings (BusinessArchitectureElement, etc.) | `owl:Class` with `arch:isAbstractClass true` | `togaf10-onto.ttl` |
-| Relationships (supports, realizes, governs) | `owl:ObjectProperty` with `arch:domainIncludes`/`arch:rangeIncludes` | `togaf10-onto.ttl` |
+| Relationships (supports, realizes, governs) | `owl:ObjectProperty` with `arch:domainIncludes`/`arch:rangeIncludes`, each with a qualified relationship class (`togaf:Supports`) and a qualified property (`togaf:qualifiedSupports`) | `togaf10-onto.ttl` |
 | ADM phase classification | `skos:ConceptScheme` | `togaf10-tax.ttl` |
 | Viewpoints (catalogs, matrices, diagrams) | `arch:Viewpoint` with `arch:includesConcept` | `togaf-vp.ttl` |
 | Deliverable templates | `arch:DeliverableTemplate` | `togaf-deliverable-templates.ttl` |
