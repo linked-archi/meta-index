@@ -1,3 +1,5 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 
 @prefix arch:    <https://meta.linked.archi/core#> .
@@ -85,11 +87,18 @@
 :PartnerPortal    a am4:ApplicationComponent ; skos:prefLabel "Partner Portal"@en .
 :PartnerApi       a am4:ApplicationInterface ; skos:prefLabel "Partner API"@en .
 
-:OrderDesk       am4:associatedWith :Catalogue , :PartnerPortal .
+:OrderDesk       am4:associatedWith :Catalogue .
 :Catalogue       am4:assignedTo :CatalogueLookup .
 :CatalogueLookup am4:realizes :CatalogueService .
 :PartnerPortal   am4:composedOf :PartnerApi .
 :PartnerApi      am4:assignedTo :CatalogueService .
+
+# Partner Portal is owned by Partner Care, a Field Team: a kind of
+# business actor that the model declares, a stereotype. A near miss:
+# an owner of such a type is an owner.
+:FieldTeam   a owl:Class ; rdfs:subClassOf am4:BusinessActor ; skos:prefLabel "Field Team"@en .
+:PartnerCare a :FieldTeam ; skos:prefLabel "Partner Care"@en .
+:PartnerCare am4:associatedWith :PartnerPortal .
 
 ## Automation ────────────────────────────────────────────────────
 # Order Management and Pricing Engine both automate Order Handling
