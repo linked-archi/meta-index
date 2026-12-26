@@ -2497,8 +2497,8 @@ predicate (`arch:domainIncludes`, `arch:rangeIncludes`) name the classes of its 
 Basic's three element types. A language that publishes relationship shapes lists in them the pairs each type
 relates, in the form ArchiMate's take from its relationship tables: per relationship type, an `sh:or` of each source
 class with its target classes, and per source class, the targets its direct triples may reach. ArchiMate, C4,
-Backstage and LeanIX publish theirs so, and there the shapes decide what a tool offers as well as what validation
-accepts.
+Backstage, LeanIX and TOGAF 10 publish theirs so, and there the shapes decide what a tool offers as well as what
+validation accepts.
 `arch:Element` or `arch:ModelConcept` at one end of a type whose other end names a class of its own stands for any
 concept of any language: the decision extension's links run from an option to any concept it changes. A type whose
 hints name only core classes, or none, says nothing about any language's concepts, and a tool offers it only between
@@ -2885,15 +2885,15 @@ never written into a model.
 |---|---|---|
 | ArchiMate 4.0, 3.2 | `am4:serves`, `am:serves` | `arch:dependencyOf` |
 | TOGAF 10, 9.2 | `togaf:usedBy`, `togaf9:usedBy` | `arch:dependencyOf` |
-| TOGAF 10, 9.2 | `togaf:dependsOn`, `togaf9:dependsOn` | `arch:dependsOn` |
+| TOGAF 10, 9.2 | `togaf:isDependentOn`, `togaf9:dependsOn` | `arch:dependsOn` |
 | UML | `uml:dependsOn`, and `uml:uses` through it | `arch:dependsOn` |
 | Backstage | `bs:dependsOn`, and `bs:usesResource` through it | `arch:dependsOn` |
 | LeanIX | `lmm:uses` | `arch:dependsOn` |
 | Architecture decisions | `ad:dependsOn` | `arch:dependsOn` |
 
 ```turtle
-am4:serves      rdfs:subPropertyOf arch:dependencyOf .   # A serves B: B depends on A
-togaf:dependsOn rdfs:subPropertyOf arch:dependsOn .
+am4:serves          rdfs:subPropertyOf arch:dependencyOf .   # A serves B: B depends on A
+togaf:isDependentOn rdfs:subPropertyOf arch:dependsOn .
 ```
 
 ```sparql
@@ -2924,7 +2924,7 @@ how a tool treats it: the most general class of its predicate, the line it inher
 `arch:unqualifiedForm`, and answer the same on a store that infers. SPARQL cannot follow predicates read at query
 time to any length, since `+` takes no variable, so the questions go two steps, as `archq:reaches-in-two-hops` does.
 A tool that wants the whole chain reads the predicates first and writes the path:
-`(arch:dependsOn|togaf:dependsOn|^arch:dependencyOf|^am4:serves)+`.
+`(arch:dependsOn|togaf:isDependentOn|^arch:dependencyOf|^am4:serves)+`.
 
 *Why inferences stay out of models.* A tool that opens a model makes a relationship of each bare triple whose
 predicate a relationship type names, `arch:dependsOn` among them. A model saved with a reasoner's `B arch:dependsOn A`

@@ -48,10 +48,11 @@ TOGAF is the most widely adopted enterprise architecture framework. Linked.Archi
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `10/togaf10-onto.ttl` | [`https://meta.linked.archi/togaf/onto#`](https://meta.linked.archi/togaf/onto#){:target="_blank"} | 36 entity classes, 11 relationship types |
+| `10/togaf10-onto.ttl` | [`https://meta.linked.archi/togaf/onto#`](https://meta.linked.archi/togaf/onto#){:target="_blank"} | 36 entity classes, 71 relationship types |
 | `10/togaf10-tax.ttl` | [`https://meta.linked.archi/togaf/tax#`](https://meta.linked.archi/togaf/tax#){:target="_blank"} | Domain-based concept classification |
 | `togaf-metamodel.ttl` | [`https://meta.linked.archi/togaf/metamodel#`](https://meta.linked.archi/togaf/metamodel#){:target="_blank"} | Metamodel manifest |
 | `togaf-vp.ttl` | [`https://meta.linked.archi/togaf/viewpoints#`](https://meta.linked.archi/togaf/viewpoints#){:target="_blank"} | 60 viewpoints, 8 stakeholders |
+| `togaf-shapes.ttl` | [`https://meta.linked.archi/togaf/shapes#`](https://meta.linked.archi/togaf/shapes#){:target="_blank"} | SHACL shapes: element names, and for TOGAF 10 the entity types each relationship relates |
 | `togaf-deliverable-templates.ttl` | [`https://meta.linked.archi/togaf/deliverable-templates#`](https://meta.linked.archi/togaf/deliverable-templates#){:target="_blank"} | 5 document templates with SPARQL |
 
 ### Assets — TOGAF 9.2
@@ -129,13 +130,16 @@ ex:SensorFusionSystem a dodaf:System ;
 Cross-framework query — map DoDAF capabilities to TOGAF business services:
 
 ```sparql
+PREFIX arch:  <https://meta.linked.archi/core#>
 PREFIX dodaf: <https://meta.linked.archi/dodaf/onto#>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
 PREFIX togaf: <https://meta.linked.archi/togaf/onto#>
 
 SELECT ?capability ?capLabel ?service ?svcLabel WHERE {
     ?capability a dodaf:Capability ; skos:prefLabel ?capLabel .
     ?service a togaf:BusinessService ; skos:prefLabel ?svcLabel .
-    ?service togaf:supports ?capability .
+    # Neither framework relates the two: a relationship of the core ontology.
+    ?capability arch:dependsOn ?service .
 }
 ```
 

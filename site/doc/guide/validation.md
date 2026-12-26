@@ -2,7 +2,7 @@
 title: "Validation Guide — SHACL Constraints and CI/CD Pipeline for Architecture Models"
 description: "How to validate OWL ontologies and architecture instance models using SHACL shapes — constraint types, severity levels, CI/CD integration, and how to add custom governance profiles."
 date: 2025-05-07
-date_modified: 2026-12-19
+date_modified: 2026-12-26
 tags: [validation, SHACL, constraints, quality-assurance, CI-CD]
 mainEntity: "https://meta.linked.archi/core-shapes#"
 about:
@@ -492,10 +492,12 @@ with nested nodes, in ArchiMate 4.0 and 3.2. Its timing tests fail when a rule t
 | `uml-publication` | `uml-onto.ttl` + `uml-example.ttl` | as `uml-instances` plus `uml-publication-shapes.ttl` |
 | `arch-decision` | `arch-decision-onto.ttl` + `decisions-example.ttl` | `core-shapes.ttl` + `arch-decision-shapes.ttl` |
 | `arch-processes` | `archProcesses.ttl` + `acme-tax.ttl` + `acme-model.ttl` | `core-shapes.ttl` + `archProcesses-shapes.ttl` |
+| `togaf` | `togaf10-onto.ttl` + `atlas-model.ttl` | `togaf-shapes.ttl` + `togaf10-onto.ttl` + `core-onto.ttl`. Without `core-shapes.ttl`: its view rules need `togaf-vp.ttl` as data, and `archsh:ViewpointCompletenessShape` then reports each TOGAF viewpoint, because none names a concern |
 | `leanix` | Documentation example + all 51 diagram pairs and 15 hierarchies; ten expected invalid pairs; catalog coverage query | `core-shapes.ttl` + `core-onto.ttl` + `archProcesses.ttl` + `leanIX-v4-onto.ttl` + `leanIX-v3-onto.ttl` + `leanIX-shapes.ttl`; taxonomy and notation for catalog checks |
 
-Every profile loads `core-shapes.ttl`, so the labelling contract above applies in all of them, and
-the viewpoint conformance shapes are loaded in all of them too. A
+Every profile but `togaf` loads `core-shapes.ttl`, so the labelling contract above applies in all of those, and
+the viewpoint conformance shapes are loaded in all of those too. The `togaf` profile checks the names of the
+example's elements with the label rule of the TOGAF shapes, and does not check its views. A
 new metamodel with shapes should be registered here as a profile — `bpmn-lite` went unvalidated for
 a while, and in that time its shapes came to require `arch:name`, a property declared nowhere in the
 repository.
@@ -513,7 +515,7 @@ state diagram reported a violation on every unlabelled transition, which is the 
 one. See [UML-DD-14](uml/design-decisions.md#uml-dd-14-no-naming-requirement-in-the-conformance-shapes).
 
 Profiles that pair an ontology with a reference example — `core-vis`, `core-vis-nesting`, `archimate-principles`, `archimate4`, `archimate4-principles`, `archimate4-multiplicity`, `archimate4-viewpoints`, `uml-instances`,
-`uml-publication`, `arch-decision`, `arch-processes`, `leanix`, `backstage` — do not have that blind spot.
+`uml-publication`, `arch-decision`, `arch-processes`, `leanix`, `backstage`, `togaf` — do not have that blind spot.
 Prefer this shape for a new profile, and make the example include the cases that are correct but look wrong:
 an unlabelled transition, a grouping box with no model element behind it, a reply message with no name. Those
 are what an over-strict shape reports.

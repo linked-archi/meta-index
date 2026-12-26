@@ -408,7 +408,7 @@ derive_rules() {
 
 # ── Presets ──────────────────────────────────────────────────────
 
-PROFILES="questions core-vis core-vis-styles core-vis-nesting core-vis-notation core-vis-overlays archimate archimate-derivation archimate-principles archimate-viewpoints archimate4 archimate4-derivation archimate4-derivation-check archimate4-principles archimate4-multiplicity archimate4-viewpoints c4 structurizr backstage leanix bpmn bpmn-lite bpmn-di uml uml-instances uml-publication arch-decision arch-processes"
+PROFILES="questions core-vis core-vis-styles core-vis-nesting core-vis-notation core-vis-overlays archimate archimate-derivation archimate-principles archimate-viewpoints archimate4 archimate4-derivation archimate4-derivation-check archimate4-principles archimate4-multiplicity archimate4-viewpoints c4 structurizr backstage leanix bpmn bpmn-lite bpmn-di uml uml-instances uml-publication arch-decision arch-processes togaf"
 
 run_profile() {
     local profile="$1"
@@ -855,6 +855,27 @@ run_profile() {
                 "$REPO_ROOT/extensions/processes/archProcesses.ttl,$REPO_ROOT/examples/acme-corp/acme-tax.ttl,$REPO_ROOT/examples/acme-corp/acme-model.ttl,$REPO_ROOT/examples/extensions/processes-example.ttl" \
                 "$core_shapes" \
                 "$REPO_ROOT/extensions/processes/archProcesses-shapes.ttl"
+            ;;
+        togaf)
+            # The TOGAF 10 ontology, then the Atlas Bank example. The shapes target instances:
+            # every element has a name, and a relationship runs between two entity types that
+            # the Enterprise Metamodel's table of relationships relates. The example is what
+            # exercises them.
+            #
+            # togaf10-onto and core-onto are shapes documents as well, because RDF4J reads the
+            # rdfs:subClassOf closure for sh:targetClass and sh:class from the shapes graph.
+            #
+            # core-shapes is not loaded, so the example's views are not checked. Its view rules
+            # need the viewpoints as data, and its ViewpointCompletenessShape then reports every
+            # viewpoint of togaf-vp.ttl, because none of them names a concern
+            # (arch:viewpointFramesConcern). ShaclSail fails on a result of any severity, so the
+            # profile cannot pass with them. Once the TOGAF viewpoints name their concerns, the
+            # profile can load core-shapes, with togaf-vp.ttl as data before the example.
+            validate_shacl \
+                "$REPO_ROOT/frameworks/togaf/10/togaf10-onto.ttl,$REPO_ROOT/examples/atlas-bank/atlas-model.ttl" \
+                "$REPO_ROOT/frameworks/togaf/togaf-shapes.ttl" \
+                "$REPO_ROOT/frameworks/togaf/10/togaf10-onto.ttl" \
+                "$REPO_ROOT/core/core-onto.ttl"
             ;;
         *)
             echo "Unknown profile: $profile (available: $PROFILES)"

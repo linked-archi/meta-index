@@ -3,6 +3,7 @@ title: "TOGAF Primer & Modelling Guide — Enterprise Architecture with Linked.A
 description: "Practical guide to using the TOGAF Enterprise Metamodel with Linked.Archi semantic assets. Introduces TOGAF concepts (ADM, Content Framework, Enterprise Metamodel), maps them to formal semantic assets, and demonstrates with a worked example for a multinational bank undergoing digital transformation."
 author: "Linked.Archi"
 date: 2025-06-27
+date_modified: 2026-12-26
 tags: [linked-archi, togaf, enterprise-architecture, adm, content-metamodel, modeling-guide, banking, tutorial]
 mainEntity: "https://meta.linked.archi/togaf/metamodel#"
 about:
@@ -138,17 +139,29 @@ graph TD
 
 ### Key Relationships
 
-| Relationship | Meaning | Example |
-|-------------|---------|---------|
-| **supports** | One element provides support for another | Application Service supports Business Service |
-| **realizes** | Physical component realizes a logical element | Physical App realizes Logical App |
-| **governs** | Principle/constraint governs an element | Principle governs Application Component |
-| **accesses** | Process/function accesses data | Process accesses Data Entity |
-| **communicatesWith** | Data exchange between applications | App A communicates with App B |
-| **decomposesInto** | Element breaks into finer-grained parts | Capability decomposes into sub-capabilities |
-| **dependsOn** | Element depends on another | Service depends on Technology Component |
-| **contains** | Containment relationship | Organization Unit contains Roles |
-| **isRealizedThrough** | Abstract realized through implementation | Goal is realized through Work Package |
+The ontology takes its relationships from the table of relationships of the Enterprise Metamodel (Architecture Content, Section 2.6): each under the table's name, in the direction the table gives it, between the entity types the table relates. The worked example below uses these:
+
+| Relationship | Property | From | To |
+|--------------|----------|------|----|
+| Creates | `togaf:creates` | Driver | Goal |
+| Delivers | `togaf:delivers` | Organization Unit | Business Capability |
+| Is owned and governed by | `togaf:isOwnedAndGovernedBy` | Business Service | Organization Unit |
+| Is realized by | `togaf:isRealizedBy` | Business Service | Process |
+| Operationalizes | `togaf:operationalizes` | Process | Business Capability |
+| Enables | `togaf:enables` | Business Capability | Value Stream |
+| Is accessed and updated through | `togaf:isAccessedAndUpdatedThrough` | Data Entity | Business Service |
+| Realizes | `togaf:realizes` | Data Entity | Business Information |
+| Automates some or all of | `togaf:automatesSomeOrAllOf` | Application Service | Business Service |
+| Implements | `togaf:implements` | Logical Application Component | Application Service |
+| Realizes | `togaf:realizes` | Physical Application Component | Logical Application Component |
+| Realizes | `togaf:realizes` | Physical Technology Component | Logical Technology Component |
+| Communicates with | `togaf:communicatesWith` | Physical Application Component | Physical Application Component |
+| Supplies | `togaf:supplies` | Logical Technology Component | Technology Service |
+| Serves | `togaf:serves` | Technology Service | Application Service |
+
+A relationship may relate more than one pair of entity types, and most pairs are related in both directions, as by Realizes and Is realized by. The ontology declares every relationship with the entity types it relates, and `togaf-shapes.ttl` holds the exact pairs.
+
+The table does not relate every two entity types. The ontology therefore has no relationship for an assumption, a constraint, a gap, a location, a principle or a requirement, none between two business capabilities, and for a work package only the one with the capability it delivers. State a link of that kind with a relationship of the Linked.Archi core ontology — `arch:associatedWith`, `arch:dependsOn`, `arch:hasPart` or `arch:refines` ([DD-40](../design-decisions.md#dd-40-the-core-has-four-relationship-types-for-elements-no-language-relates)) — and not with a TOGAF name.
 
 ## Semantic Assets
 
@@ -159,6 +172,7 @@ frameworks/togaf/
 ├── togaf-metamodel.ttl             ← Entry point: arch:Metamodel
 ├── togaf-vp.ttl                    ← Viewpoints (catalogs, matrices, diagrams by ADM phase)
 ├── togaf-deliverable-templates.ttl ← 5 deliverable templates
+├── togaf-shapes.ttl                ← SHACL shapes: element names, the entity types each relationship relates
 ├── 10/
 │   ├── togaf10-onto.ttl            ← TOGAF 10 Enterprise Metamodel (OWL)
 │   └── togaf10-tax.ttl             ← SKOS taxonomy
@@ -177,7 +191,8 @@ crossmappings/
 |--------------|------------------------|------|
 | Entity types (Organization Unit, Process, etc.) | `owl:Class rdfs:subClassOf arch:Element` | `togaf10-onto.ttl` |
 | Domain groupings (BusinessArchitectureElement, etc.) | `owl:Class` with `arch:isAbstractClass true` | `togaf10-onto.ttl` |
-| Relationships (supports, realizes, governs) | `owl:ObjectProperty` with `arch:domainIncludes`/`arch:rangeIncludes`, each with a qualified relationship class (`togaf:Supports`) and a qualified property (`togaf:qualifiedSupports`) | `togaf10-onto.ttl` |
+| Relationships (supports, realizes, serves) | `owl:ObjectProperty` with `arch:domainIncludes`/`arch:rangeIncludes`, each with a qualified relationship class (`togaf:Supports`) and a qualified property (`togaf:qualifiedSupports`) | `togaf10-onto.ttl` |
+| Entity types each relationship relates | `sh:NodeShape` for each relationship class and each entity class | `togaf-shapes.ttl` |
 | ADM phase classification | `skos:ConceptScheme` | `togaf10-tax.ttl` |
 | Viewpoints (catalogs, matrices, diagrams) | `arch:Viewpoint` with `arch:includesConcept` | `togaf-vp.ttl` |
 | Deliverable templates | `arch:DeliverableTemplate` | `togaf-deliverable-templates.ttl` |
@@ -189,7 +204,7 @@ crossmappings/
 | Abstract (not instantiable) | Concrete (palette items) |
 |----------------------------|------------------------|
 | `togaf:MotivationElement` | Principle, Requirement, Constraint, Assumption, Gap, Driver, Goal, Objective, Measure, Course of Action |
-| `togaf:BusinessArchitectureElement` | Organization Unit, Actor, Role, Function, Process, Event, Business Service, Business Capability, Product, Contract, Control, Location |
+| `togaf:BusinessArchitectureElement` | Organization Unit, Actor, Role, Function, Process, Event, Business Service, Business Capability, Business Information, Product, Contract, Service Quality, Control, Location |
 | `togaf:DataArchitectureElement` | Data Entity, Logical Data Component, Physical Data Component |
 | `togaf:ApplicationArchitectureElement` | Logical Application Component, Physical Application Component, Application Service |
 | `togaf:TechnologyArchitectureElement` | Logical Technology Component, Physical Technology Component, Technology Service |
@@ -222,6 +237,7 @@ core/core-onto.ttl                              # Foundation
 frameworks/togaf/10/togaf10-onto.ttl            # Enterprise Metamodel entities
 frameworks/togaf/10/togaf10-tax.ttl             # SKOS taxonomy
 frameworks/togaf/togaf-vp.ttl                   # Viewpoints
+frameworks/togaf/togaf-shapes.ttl               # SHACL shapes
 frameworks/togaf/togaf-deliverable-templates.ttl # Deliverable templates
 crossmappings/togaf-archimate.ttl               # ArchiMate alignment
 frameworks/togaf/togaf-metamodel.ttl            # Metamodel manifest
@@ -306,13 +322,19 @@ Declare each architecture element with its TOGAF type, label, and definition. Th
 :LoanOrigination
     a              togaf:Process ;
     skos:prefLabel "Loan Origination Process"@en ;
-    skos:definition "End-to-end process from application through credit assessment to disbursement."@en ;
+    skos:definition "End-to-end process from application through credit assessment, approval, to disbursement."@en ;
 .
 
 :AccountManagementService
     a              togaf:BusinessService ;
     skos:prefLabel "Account Management Service"@en ;
     skos:definition "Service enabling customers to open, manage, and close accounts across all channels."@en ;
+.
+
+:LendingService
+    a              togaf:BusinessService ;
+    skos:prefLabel "Lending Service"@en ;
+    skos:definition "Service enabling customers to apply for, draw down, and repay loans across all channels."@en ;
 .
 
 :CustomerData
@@ -374,7 +396,7 @@ Declare each architecture element with its TOGAF type, label, and definition. Th
 :ContainerOrchestration
     a              togaf:TechnologyService ;
     skos:prefLabel "Container Orchestration Service"@en ;
-    skos:definition "Kubernetes-based container orchestration for microservices deployment."@en ;
+    skos:definition "EKS-based Kubernetes orchestration for microservices deployment and scaling."@en ;
 .
 ```
 
@@ -396,38 +418,48 @@ Declare each architecture element with its TOGAF type, label, and definition. Th
 
 ### Relationship Patterns
 
-Wire the elements together with TOGAF relationships — governance, realization, support, and dependencies:
+Wire the elements together with TOGAF relationships, each between two entity types that the table relates. Where the table relates two types only through others, state every step: a process reaches a data entity through the business service that is realized by the process. Where the table has no relationship for a link, use one of the core ontology:
 
 ```turtle
-## Motivation governs architecture
-:CloudFirstPrinciple togaf:governs :CoreBankingPhysical .
-:PSD2Compliance togaf:governs :OpenBankingAPI .
+## Drivers create goals
+:DigitalDisruption togaf:creates :ReduceTimeToMarket .
 
-## Goals realized through work packages
-:ReduceTimeToMarket togaf:isRealizedThrough :CoreBankingMigration .
+## An organization unit delivers a business capability, and a business service
+## is owned and governed by an organization unit
+:RetailBanking togaf:delivers :PaymentProcessing .
+:AccountManagementService togaf:isOwnedAndGovernedBy :RetailBanking .
 
-## Business architecture relationships
-:RetailBanking togaf:contains :PaymentProcessing .
-:LoanOrigination togaf:accesses :CustomerEntity .
-:AccountManagementService togaf:supports :RetailBanking .
-:PaymentProcessing togaf:decomposesInto :DomesticPayments .
-:PaymentProcessing togaf:decomposesInto :CrossBorderPayments .
+## A business capability enables a value stream
+:PaymentProcessing togaf:enables :PaymentsValueStream .
 
-## Application realizes business
-:OpenBankingAPI togaf:supports :AccountManagementService .
-:CoreBankingLogical togaf:supports :PaymentProcessing .
+## From a process to its data: through the business service that is realized
+## by the process
+:LendingService togaf:isRealizedBy :LoanOrigination .
+:CustomerEntity togaf:isAccessedAndUpdatedThrough :LendingService .
+
+## A data entity realizes business information
+:CustomerEntity togaf:realizes :CustomerData .
+
+## An application service automates some or all of a business service, and a
+## logical application component implements the application service
+:OpenBankingAPI togaf:automatesSomeOrAllOf :AccountManagementService .
+:CoreBankingLogical togaf:implements :OpenBankingAPI .
+
+## Physical realizes logical
 :CoreBankingPhysical togaf:realizes :CoreBankingLogical .
-
-## Technology supports application
 :AWSPlatform togaf:realizes :CloudPlatformLogical .
-:ContainerOrchestration togaf:supports :CoreBankingPhysical .
 
-## Application communicates
-:OpenBankingAPI togaf:communicatesWith :CoreBankingPhysical .
+## A logical technology component supplies a technology service, which serves
+## an application service
+:CloudPlatformLogical togaf:supplies :ContainerOrchestration .
+:ContainerOrchestration togaf:serves :OpenBankingAPI .
 
-## Dependencies
-:CoreBankingPhysical togaf:dependsOn :ContainerOrchestration .
-:OpenBankingAPI togaf:dependsOn :CoreBankingPhysical .
+## Links the table has no relationship for take one of the core ontology
+:CloudFirstPrinciple arch:associatedWith :CoreBankingPhysical .
+:PSD2Compliance arch:associatedWith :OpenBankingAPI .
+:ReduceTimeToMarket arch:dependsOn :CoreBankingMigration .
+:PaymentProcessing arch:hasPart :DomesticPayments .
+:PaymentProcessing arch:hasPart :CrossBorderPayments .
 ```
 
 ### Architecture Landscape
@@ -454,6 +486,7 @@ graph TD
     end
 
     subgraph Technology["Technology Architecture"]
+        CLP["Cloud Platform<br/>(Logical)"]
         AWS["AWS EU Frankfurt<br/>(Physical)"]
         K8S{{"Container Orchestration"}}
     end
@@ -462,18 +495,18 @@ graph TD
         WP{{"Core Banking Migration"}}
     end
 
-    D --> G
-    G -->|"realized through"| WP
-    P -->|"governs"| CBP
-    R -->|"governs"| API
-    RB -->|"contains"| PP
-    AMS -->|"supports"| RB
-    CBL -->|"supports"| PP
-    API -->|"supports"| AMS
+    D -->|"creates"| G
+    RB -->|"delivers"| PP
+    AMS -->|"is owned and governed by"| RB
+    API -->|"automates some or all of"| AMS
+    CBL -->|"implements"| API
     CBP -->|"realizes"| CBL
-    AWS -->|"realizes"| CLP["Cloud Platform (Logical)"]
-    K8S -->|"supports"| CBP
-    API -->|"communicates"| CBP
+    AWS -->|"realizes"| CLP
+    CLP -->|"supplies"| K8S
+    K8S -->|"serves"| API
+    P -.->|"associated with"| CBP
+    R -.->|"associated with"| API
+    G -.->|"depends on"| WP
 
     style Motivation fill:#FFE0B2,stroke:#333,color:#000
     style Business fill:#E8A838,stroke:#333,color:#000
@@ -481,6 +514,8 @@ graph TD
     style Technology fill:#9B59B6,stroke:#333,color:#fff
     style Implementation fill:#E74C3C,stroke:#333,color:#fff
 ```
+
+A solid arrow is a TOGAF relationship, a dashed one a relationship of the core ontology.
 
 ### Views and Viewpoints
 
@@ -502,7 +537,7 @@ Declare views that conform to TOGAF viewpoints — catalogs, matrices, and roadm
 :AtlasMigrationRoadmapView
     a arch:View ;
     skos:prefLabel "Atlas Migration Roadmap"@en ;
-    arch:viewConformsToViewpoint togafvp:ArchitectureRoadmap ;
+    arch:viewConformsToViewpoint togafvp:ArchitectureRoadmapDiagram ;
 .
 ```
 

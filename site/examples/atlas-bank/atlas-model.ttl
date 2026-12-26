@@ -24,6 +24,7 @@
     cc:license                 "http://creativecommons.org/licenses/by/4.0/" ;
     arch:modelConformsToMetamodel <https://meta.linked.archi/togaf/metamodel#TOGAF10> ;
     dcterms:created            "2025-06-27"^^xsd:date ;
+    dcterms:modified           "2026-12-26"^^xsd:date ;
     dcterms:creator            "Kalin Maldzhanski"^^xsd:string ;
     dcterms:description        "TOGAF 10 enterprise architecture model for Atlas Global Bank — a multinational financial services group executing a cloud-first digital transformation."@en ;
 .
@@ -158,6 +159,12 @@
     skos:definition "Service enabling customers to initiate and receive payments domestically and internationally."@en ;
 .
 
+:LendingService
+    a              togaf:BusinessService ;
+    skos:prefLabel "Lending Service"@en ;
+    skos:definition "Service enabling customers to apply for, draw down, and repay loans across all channels."@en ;
+.
+
 :CustomerData
     a              togaf:BusinessInformation ;
     skos:prefLabel "Customer Master Data"@en ;
@@ -245,6 +252,12 @@
 # Technology Architecture
 #################################################################
 
+:CloudPlatformLogical
+    a              togaf:LogicalTechnologyComponent ;
+    skos:prefLabel "Cloud Platform (Logical)"@en ;
+    skos:definition "Logical cloud infrastructure providing compute, storage, and networking."@en ;
+.
+
 :AWSPlatform
     a              togaf:PhysicalTechnologyComponent ;
     skos:prefLabel "AWS EU (Frankfurt)"@en ;
@@ -309,42 +322,57 @@
 # Relationships
 #################################################################
 
-## Motivation governs architecture
-:CloudFirstPrinciple togaf:governs :CoreBankingPhysical .
-:CloudFirstPrinciple togaf:governs :AWSPlatform .
-:DataSovereigntyPrinciple togaf:governs :AWSPlatform .
-:DataSovereigntyPrinciple togaf:governs :AWSIreland .
-:PSD2Compliance togaf:governs :OpenBankingAPI .
-:BaselIVCapital togaf:governs :RiskEngine .
+## A TOGAF relationship (togaf:) runs between the two entity types that the table of relationships
+## of the TOGAF Enterprise Metamodel has for its name. Where the table relates two entities only
+## through others, the path is stated step by step. What the table does not relate is stated with a
+## relationship of the Linked.Archi core ontology (arch:).
 
-## Goals realized through work packages
-:ReduceTimeToMarket togaf:isRealizedThrough :CoreBankingMigration .
-:ImproveCustomerExperience togaf:isRealizedThrough :CoreBankingMigration .
-:ReduceOperationalCost togaf:isRealizedThrough :CoreBankingMigration .
-:PSD2Compliance togaf:isRealizedThrough :OpenBankingProject .
+## Drivers create goals
+:DigitalDisruption togaf:creates :ReduceTimeToMarket .
+:DigitalDisruption togaf:creates :ImproveCustomerExperience .
 
-## Drivers track goals
-:DigitalDisruption togaf:tracks :ReduceTimeToMarket .
-:DigitalDisruption togaf:tracks :ImproveCustomerExperience .
-:RegulatoryPressure togaf:tracks :PSD2Compliance .
+## Principles and requirements: the table has no row for either
+:CloudFirstPrinciple arch:associatedWith :CoreBankingPhysical .
+:CloudFirstPrinciple arch:associatedWith :AWSPlatform .
+:DataSovereigntyPrinciple arch:associatedWith :AWSPlatform .
+:DataSovereigntyPrinciple arch:associatedWith :AWSIreland .
+:PSD2Compliance arch:associatedWith :OpenBankingAPI .
+:BaselIVCapital arch:associatedWith :RiskEngine .
+:RegulatoryPressure arch:associatedWith :PSD2Compliance .
 
-## Business architecture — containment
-:RetailBanking togaf:contains :PaymentProcessing .
-:RetailBanking togaf:contains :LendingCapability .
-:RetailBanking togaf:contains :CustomerOnboarding .
-:CorporateBanking togaf:contains :PaymentProcessing .
-:CorporateBanking togaf:contains :LendingCapability .
-:CorporateBanking togaf:contains :RiskManagementCapability .
+## What needs a work package: the table relates a work package to a capability only
+:ReduceTimeToMarket arch:dependsOn :CoreBankingMigration .
+:ImproveCustomerExperience arch:dependsOn :CoreBankingMigration .
+:ReduceOperationalCost arch:dependsOn :CoreBankingMigration .
+:PSD2Compliance arch:dependsOn :OpenBankingProject .
 
-## Business architecture — supports
-:AccountManagementService togaf:supports :RetailBanking .
-:AccountManagementService togaf:supports :CorporateBanking .
-:PaymentService togaf:supports :PaymentProcessing .
+## Organization units deliver business capabilities
+:RetailBanking togaf:delivers :PaymentProcessing .
+:RetailBanking togaf:delivers :LendingCapability .
+:RetailBanking togaf:delivers :CustomerOnboarding .
+:CorporateBanking togaf:delivers :PaymentProcessing .
+:CorporateBanking togaf:delivers :LendingCapability .
+:CorporateBanking togaf:delivers :RiskManagementCapability .
 
-## Business architecture — decomposition
-:PaymentProcessing togaf:decomposesInto :DomesticPayments .
-:PaymentProcessing togaf:decomposesInto :CrossBorderPayments .
-:PaymentProcessing togaf:decomposesInto :CardPayments .
+## Business services: the organization units that own and govern them, and the processes they
+## are realized by
+:AccountManagementService togaf:isOwnedAndGovernedBy :RetailBanking .
+:AccountManagementService togaf:isOwnedAndGovernedBy :CorporateBanking .
+:PaymentService togaf:isRealizedBy :PaymentExecution .
+:LendingService togaf:isRealizedBy :LoanOrigination .
+
+## Processes operationalize business capabilities
+:PaymentExecution togaf:operationalizes :PaymentProcessing .
+:LoanOrigination togaf:operationalizes :LendingCapability .
+
+## Business capabilities enable value streams
+:PaymentProcessing togaf:enables :PaymentsValueStream .
+:LendingCapability togaf:enables :LendingValueStream .
+
+## The parts of a business capability: the table has no row between two business capabilities
+:PaymentProcessing arch:hasPart :DomesticPayments .
+:PaymentProcessing arch:hasPart :CrossBorderPayments .
+:PaymentProcessing arch:hasPart :CardPayments .
 
 :DomesticPayments
     a              togaf:BusinessCapability ;
@@ -364,41 +392,48 @@
     skos:definition "Processing of debit and credit card transactions via card schemes."@en ;
 .
 
-## Process accesses data
-:LoanOrigination togaf:accesses :CustomerEntity .
-:LoanOrigination togaf:accesses :LoanEntity .
-:PaymentExecution togaf:accesses :AccountEntity .
-:PaymentExecution togaf:accesses :TransactionEntity .
+## Data entities are accessed and updated through business services
+:AccountEntity togaf:isAccessedAndUpdatedThrough :PaymentService .
+:TransactionEntity togaf:isAccessedAndUpdatedThrough :PaymentService .
+:CustomerEntity togaf:isAccessedAndUpdatedThrough :LendingService .
+:LoanEntity togaf:isAccessedAndUpdatedThrough :LendingService .
 
-## Application realizes business
-:CoreBankingLogical togaf:supports :AccountManagementService .
-:CoreBankingLogical togaf:supports :LendingCapability .
-:PaymentHubLogical togaf:supports :PaymentProcessing .
-:OpenBankingAPI togaf:supports :AccountManagementService .
-:OpenBankingAPI togaf:supports :PaymentService .
-:MobileBankingApp togaf:supports :AccountManagementService .
-:RiskEngine togaf:supports :RiskManagementCapability .
+## A data entity realizes business information
+:CustomerEntity togaf:realizes :CustomerData .
+
+## An application service automates some or all of a business service
+:OpenBankingAPI togaf:automatesSomeOrAllOf :AccountManagementService .
+:OpenBankingAPI togaf:automatesSomeOrAllOf :PaymentService .
+:MobileBankingApp togaf:automatesSomeOrAllOf :AccountManagementService .
+:MobileBankingApp togaf:automatesSomeOrAllOf :LendingService .
+
+## Logical application components implement application services
+:CoreBankingLogical togaf:implements :OpenBankingAPI .
+:CoreBankingLogical togaf:implements :MobileBankingApp .
+:PaymentHubLogical togaf:implements :OpenBankingAPI .
 
 ## Physical realizes logical
 :CoreBankingPhysical togaf:realizes :CoreBankingLogical .
 :PaymentHubPhysical togaf:realizes :PaymentHubLogical .
-
-## Technology supports application
-:ContainerOrchestration togaf:supports :CoreBankingPhysical .
-:ContainerOrchestration togaf:supports :PaymentHubPhysical .
-:ManagedDatabase togaf:supports :CoreBankingPhysical .
-:EventStreaming togaf:supports :PaymentHubPhysical .
+:AWSPlatform togaf:realizes :CloudPlatformLogical .
+:AWSIreland togaf:realizes :CloudPlatformLogical .
 
 ## Application communicates
-:OpenBankingAPI togaf:communicatesWith :CoreBankingPhysical .
-:MobileBankingApp togaf:communicatesWith :CoreBankingPhysical .
 :CoreBankingPhysical togaf:communicatesWith :PaymentHubPhysical .
 
-## Dependencies
-:CoreBankingPhysical togaf:dependsOn :ContainerOrchestration .
-:CoreBankingPhysical togaf:dependsOn :ManagedDatabase .
-:PaymentHubPhysical togaf:dependsOn :EventStreaming .
-:OpenBankingAPI togaf:dependsOn :CoreBankingPhysical .
+## A business capability that needs an application service: the table has no row between the
+## two, and this model has no business service for risk
+:RiskManagementCapability arch:dependsOn :RiskEngine .
+
+## Technology: the logical platform supplies technology services, which serve application services
+:CloudPlatformLogical togaf:supplies :ContainerOrchestration .
+:CloudPlatformLogical togaf:supplies :ManagedDatabase .
+:CloudPlatformLogical togaf:supplies :EventStreaming .
+:ContainerOrchestration togaf:serves :OpenBankingAPI .
+:ContainerOrchestration togaf:serves :MobileBankingApp .
+:ManagedDatabase togaf:serves :OpenBankingAPI .
+:ManagedDatabase togaf:serves :MobileBankingApp .
+:EventStreaming togaf:serves :OpenBankingAPI .
 
 
 #################################################################
@@ -420,7 +455,7 @@
 :AtlasMigrationRoadmapView
     a                            arch:View ;
     skos:prefLabel               "Atlas Migration Roadmap"@en ;
-    arch:viewConformsToViewpoint togafvp:ArchitectureRoadmap ;
+    arch:viewConformsToViewpoint togafvp:ArchitectureRoadmapDiagram ;
 .
 
 :AtlasMotivationView
