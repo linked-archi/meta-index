@@ -85,7 +85,8 @@ vendor alignments derived from SAP LeanIX, Backstage and Structurizr documentati
 
 **Say that the file is not the owner's.** Every Turtle file of a family that represents a named standard,
 framework or product of somebody else carries a statement of non-endorsement: a `dcterms:rights` literal
-with `@en`, on the subject that carries `cc:license`, on the line after the licence.
+with `@en`, on the subject that carries `cc:license`, on the line after the licence. The file's page on the
+site shows it.
 
 ```turtle
     dcterms:rights                '''This document is not the official X documentation and is not endorsed by OWNER; the cc:license above covers the Linked.Archi modelling work only.'''@en ;

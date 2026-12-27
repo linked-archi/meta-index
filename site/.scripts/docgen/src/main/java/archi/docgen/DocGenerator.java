@@ -313,7 +313,7 @@ public class DocGenerator {
                               Path outDir, IndexConfig.WidocoConfig wc, KeptVersion kept) throws Exception {
         String ttlFileName = file.getFileName().toString();
         return switch (type) {
-            case OWL_ONTOLOGY -> generateOwlDoc(file, outDir, wc, kept);
+            case OWL_ONTOLOGY -> generateOwlDoc(file, outDir, wc, meta.rights, kept);
             case SHACL_SHAPES, SHACL_DERIVATION_RULES -> renderers.shacl().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
             case RELATIONSHIP_TABLES -> renderers.tables().render(conn, graphIRI, meta, xref, ttlFileName);
             case SKOS_TAXONOMY, REFERENCE_DATA -> renderers.skos().render(conn, graphIRI, meta, xref, ttlFileName, Files.readString(file));
@@ -612,10 +612,13 @@ public class DocGenerator {
     }
 
     /**
+     * @param rights the file's {@code dcterms:rights} statements, which WIDOCO does not show
      * @param kept the version the file is, if it is a kept one, else null
-     * @throws IllegalStateException if the page would carry an address on this computer
+     * @throws IllegalStateException if the page would carry an address on this computer, or if it
+     *         would not show the rights statements
      */
-    private String generateOwlDoc(Path ttlFile, Path outputDir, IndexConfig.WidocoConfig wc, KeptVersion kept) {
+    private String generateOwlDoc(Path ttlFile, Path outputDir, IndexConfig.WidocoConfig wc, List<String> rights,
+                                  KeptVersion kept) {
         LOG.info("Running WIDOCO for: " + ttlFile.getFileName());
         try {
             Files.createDirectories(outputDir);
@@ -729,6 +732,12 @@ public class DocGenerator {
                 }
                 if (!previous.statements().isEmpty()) {
                     showAsText(outputDir, "Previous version:", previous.head(), previous.statements());
+                }
+                // The entry goes after the licence, because a statement can speak of
+                // "the cc:license above"
+                if (!rights.isEmpty() && !addToHead(indexEn, "Rights:", rights,
+                        "<dt>Visualization:</dt>", "<dt>Cite as:</dt>", "</dl>")) {
+                    throw new IllegalStateException("No head to show the rights statement in: " + indexEn);
                 }
                 if (previous.served() != null) {
                     restoreSiteAddresses(outputDir);
@@ -1051,26 +1060,34 @@ public class DocGenerator {
      */
     private void showAsText(Path outputDir, String label, List<String> head, Model statements) throws IOException {
         Path page = outputDir.resolve("index-en.html");
-        if (!head.isEmpty()) {
-            String html = Files.readString(page);
-            String entry = "<dt>" + label + "</dt>\n" + head.stream()
-                .map(iri -> "<dd>" + HtmlTemplate.esc(iri) + "</dd>")
-                .collect(Collectors.joining()) + "\n";
-            // Where WIDOCO puts "Previous version": before the revision, or failing
-            // that the authors, the publisher, or the end of the head
-            Optional<String> anchor = Stream.of("<dt>Revision:</dt>", "<dt>Authors:</dt>", "<dt>Publisher:</dt>", "</dl>")
-                .filter(html::contains)
-                .findFirst();
-            if (anchor.isPresent()) {
-                int at = html.indexOf(anchor.get());
-                Files.writeString(page, html.substring(0, at) + entry + html.substring(at));
-            } else {
-                LOG.warning("No head to show " + label + " in: " + page);
-            }
+        // Where WIDOCO puts "Previous version": before the revision, or failing
+        // that the authors, the publisher, or the end of the head
+        if (!head.isEmpty() && !addToHead(page, label, head,
+                "<dt>Revision:</dt>", "<dt>Authors:</dt>", "<dt>Publisher:</dt>", "</dl>")) {
+            LOG.warning("No head to show " + label + " in: " + page);
         }
         if (putBack(outputDir, label, statements)) {
             LOG.info("Showed " + label + " as text in " + page + " and put it back into its serializations");
         }
+    }
+
+    /**
+     * Adds an entry with these values, as text, to the list in the head of a page that WIDOCO
+     * wrote. The entry goes in front of the first of {@code places} that the page has.
+     *
+     * @return false if the page has none of them, and is left as it is
+     */
+    private static boolean addToHead(Path page, String label, List<String> values, String... places)
+            throws IOException {
+        String html = Files.readString(page);
+        Optional<String> place = Stream.of(places).filter(html::contains).findFirst();
+        if (place.isEmpty()) return false;
+        String entry = "<dt>" + label + "</dt>\n" + values.stream()
+            .map(value -> "<dd>" + HtmlTemplate.esc(value) + "</dd>")
+            .collect(Collectors.joining()) + "\n";
+        int at = html.indexOf(place.get());
+        Files.writeString(page, html.substring(0, at) + entry + html.substring(at));
+        return true;
     }
 
     /**

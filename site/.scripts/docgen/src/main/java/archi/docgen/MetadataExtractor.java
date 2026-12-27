@@ -1,8 +1,11 @@
 package archi.docgen;
 
 import org.eclipse.rdf4j.model.IRI;
+import org.eclipse.rdf4j.model.Resource;
+import org.eclipse.rdf4j.model.Value;
 import org.eclipse.rdf4j.repository.RepositoryConnection;
 
+import java.util.List;
 import java.util.Map;
 
 public class MetadataExtractor {
@@ -21,6 +24,8 @@ public class MetadataExtractor {
         public String version;
         public String creator;
         public String license;
+        /** What the file says about rights, such as who owns the trademark of the standard it is about. */
+        public List<String> rights = List.of();
         public String created;
         public String modified;
         public String publisher;
@@ -80,6 +85,7 @@ public class MetadataExtractor {
                 m.version = str(bs, "version");
                 m.creator = str(bs, "creator");
                 m.license = str(bs, "license");
+                m.rights = rights(conn, g, bs.getValue("s"));
                 m.created = str(bs, "created");
                 m.modified = str(bs, "modified");
                 m.publisher = str(bs, "publisher");
@@ -93,7 +99,7 @@ public class MetadataExtractor {
     }
 
     private boolean tryExtractAny(RepositoryConnection conn, String g, Metadata m) {
-        String query = "SELECT ?title ?description ?creator WHERE { GRAPH <" + g + "> { "
+        String query = "SELECT ?s ?title ?description ?creator WHERE { GRAPH <" + g + "> { "
                 + "?s <" + DCTERMS + "title> ?title . "
                 + "OPTIONAL { ?s <" + DCTERMS + "description> ?description } "
                 + "OPTIONAL { ?s <" + DCTERMS + "creator> ?creator } "
@@ -104,10 +110,27 @@ public class MetadataExtractor {
                 m.title = str(bs, "title");
                 m.description = str(bs, "description");
                 m.creator = str(bs, "creator");
+                m.rights = rights(conn, g, bs.getValue("s"));
                 return m.title != null;
             }
         }
         return false;
+    }
+
+    /**
+     * Returns every {@code dcterms:rights} statement of the resource that the metadata is read from,
+     * with its line breaks replaced by spaces. The list is empty if the resource has none.
+     */
+    private List<String> rights(RepositoryConnection conn, String g, Value subject) {
+        if (!(subject instanceof Resource resource)) return List.of();
+        var vf = conn.getValueFactory();
+        try (var statements = conn.getStatements(resource, vf.createIRI(DCTERMS + "rights"), null, vf.createIRI(g))) {
+            return statements.stream()
+                    .map(statement -> statement.getObject().stringValue().strip().replaceAll("\\s+", " "))
+                    .filter(text -> !text.isEmpty())
+                    .distinct()
+                    .toList();
+        }
     }
 
     /**

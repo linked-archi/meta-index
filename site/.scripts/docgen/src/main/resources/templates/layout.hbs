@@ -35,6 +35,9 @@
         {{#if meta.description}}
         <p class="header-desc">{{meta.description}}</p>
         {{/if}}
+        {{#each meta.rights}}
+        <p class="header-rights">{{this}}</p>
+        {{/each}}
         {{/if}}
         {{#if showNav}}
         <nav>

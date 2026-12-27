@@ -90,6 +90,11 @@ No generated file carries the path it was generated at: after a run, the generat
 output directory's absolute path with `https://meta.linked.archi/` wherever it appears — WIDOCO
 titles the provenance page of an ontology without `owl:versionIRI` with the folder it wrote to.
 
+A page shows what its file says about rights: each `dcterms:rights` statement of the resource that
+the page takes its title from. An ontology's page has it under "Rights:" in the page head, after the
+licence. The generator adds that entry, because WIDOCO does not show the property, and the build
+fails if the page has no place for it. Every other page has the statement below the description.
+
 With `excludeImports: true` (`docgen-index.yaml`), WIDOCO gets each ontology without its
 `owl:imports`: a page documents its own file, and WIDOCO loads nothing from the site, which
 would make the page depend on what the site serves while the build runs. The generator takes

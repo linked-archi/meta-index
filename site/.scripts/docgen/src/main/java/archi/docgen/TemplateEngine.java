@@ -121,6 +121,7 @@ public class TemplateEngine {
             map.put("version", m.version);
             map.put("creator", m.creator);
             map.put("license", m.license);
+            map.put("rights", m.rights);
             map.put("created", m.created);
             map.put("modified", m.modified);
             map.put("publisher", m.publisher);
