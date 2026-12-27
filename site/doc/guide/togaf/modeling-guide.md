@@ -3,7 +3,7 @@ title: "TOGAF Primer & Modelling Guide — Enterprise Architecture with Linked.A
 description: "Practical guide to using the TOGAF Enterprise Metamodel with Linked.Archi semantic assets. Introduces TOGAF concepts (ADM, Content Framework, Enterprise Metamodel), maps them to formal semantic assets, and demonstrates with a worked example for a multinational bank undergoing digital transformation."
 author: "Linked.Archi"
 date: 2025-06-27
-date_modified: 2026-12-26
+date_modified: 2026-12-27
 tags: [linked-archi, togaf, enterprise-architecture, adm, content-metamodel, modeling-guide, banking, tutorial]
 mainEntity: "https://meta.linked.archi/togaf/metamodel#"
 about:
@@ -45,9 +45,9 @@ The ADM is TOGAF's core — an iterative cycle of phases for developing and mana
 graph TD
     P["Preliminary<br/>Framework & Principles"] --> A
     A["Phase A<br/>Architecture Vision"] --> B
-    B["Phase B<br/>Business Architecture"] --> C
-    C["Phase C<br/>Information Systems<br/>(Data + Application)"] --> D
-    D["Phase D<br/>Technology Architecture"] --> E
+    B["<span>Phase B<br/>Business Architecture</span>"] --> C
+    C["<span>Phase C<br/>Information Systems<br/>(Data + Application)</span>"] --> D
+    D["<span>Phase D<br/>Technology Architecture</span>"] --> E
     E["Phase E<br/>Opportunities & Solutions"] --> F
     F["Phase F<br/>Migration Planning"] --> G
     G["Phase G<br/>Implementation Governance"] --> H
@@ -57,16 +57,13 @@ graph TD
     RM --- C
     RM --- D
 
-    style P fill:#4A90D9,stroke:#333,color:#fff
-    style A fill:#4A90D9,stroke:#333,color:#fff
-    style B fill:#E8A838,stroke:#333,color:#000
-    style C fill:#7BC67B,stroke:#333,color:#000
-    style D fill:#9B59B6,stroke:#333,color:#fff
-    style E fill:#E74C3C,stroke:#333,color:#fff
-    style F fill:#E74C3C,stroke:#333,color:#fff
-    style G fill:#E74C3C,stroke:#333,color:#fff
-    style H fill:#E74C3C,stroke:#333,color:#fff
-    style RM fill:#95A5A6,stroke:#333,color:#000
+    %% The span lets the text colour of the class win over that of the site's theme.
+    classDef business fill:#003366,stroke:#003366,color:#FFFFFF
+    classDef application fill:#00CC00,stroke:#006600,color:#101F2E
+    classDef technology fill:#4D4D4D,stroke:#4D4D4D,color:#FFFFFF
+    class B business
+    class C application
+    class D technology
 ```
 
 | Phase | Focus | Key Outputs |
@@ -83,58 +80,71 @@ graph TD
 
 ### The Enterprise Metamodel
 
-The TOGAF Enterprise Metamodel defines the entity types that constitute architecture content. It is organized into six domains:
+The TOGAF Enterprise Metamodel defines the entity types that constitute architecture content. The ontology arranges them in seven groups, after Figure 2-1 of Architecture Content. The diagram shows some of the types in each, in the figure's colours. Phases B, C and D above have the colours of the groups that they are named after:
 
 ```mermaid
 graph TD
+    subgraph Principles["Architecture Principles, Vision, and Requirements"]
+        Principle(["<span>Principle</span>"])
+        Requirement(["<span>Requirement</span>"])
+        Constraint(["<span>Constraint</span>"])
+    end
+
     subgraph Motivation["Motivation"]
-        Principle(["Principle"])
-        Requirement(["Requirement"])
-        Constraint(["Constraint"])
-        Driver(["Driver"])
-        Goal(["Goal"])
-        Objective(["Objective"])
+        Driver(["<span>Driver</span>"])
+        Goal(["<span>Goal</span>"])
+        Objective(["<span>Objective</span>"])
     end
 
     subgraph Business["Business Architecture"]
-        OrgUnit["Organization Unit"]
-        Actor["Actor"]
-        Role["Role"]
-        BusCap(["Business Capability"])
-        Process{{"Process"}}
-        BusService{{"Business Service"}}
-        Product["Product"]
+        OrgUnit["<span>Organization Unit</span>"]
+        Actor["<span>Actor</span>"]
+        Role["<span>Role</span>"]
+        BusCap(["<span>Business Capability</span>"])
+        Process{{"<span>Process</span>"}}
+        BusService{{"<span>Business Service</span>"}}
+        Product["<span>Product</span>"]
+        ValueStream{{"<span>Value Stream</span>"}}
     end
 
     subgraph Data["Data Architecture"]
-        DataEntity["Data Entity"]
-        LogicalData["Logical Data Component"]
-        PhysicalData["Physical Data Component"]
+        DataEntity["<span>Data Entity</span>"]
+        LogicalData["<span>Logical Data Component</span>"]
+        PhysicalData["<span>Physical Data Component</span>"]
     end
 
     subgraph Application["Application Architecture"]
-        LogicalApp["Logical App Component"]
-        PhysicalApp["Physical App Component"]
-        AppService{{"Application Service"}}
+        LogicalApp["<span>Logical App Component</span>"]
+        PhysicalApp["<span>Physical App Component</span>"]
+        AppService{{"<span>Application Service</span>"}}
     end
 
     subgraph Technology["Technology Architecture"]
-        LogicalTech["Logical Tech Component"]
-        PhysicalTech["Physical Tech Component"]
-        TechService{{"Technology Service"}}
+        LogicalTech["<span>Logical Tech Component</span>"]
+        PhysicalTech["<span>Physical Tech Component</span>"]
+        TechService{{"<span>Technology Service</span>"}}
     end
 
-    subgraph Implementation["Implementation & Migration"]
-        WorkPackage{{"Work Package"}}
-        ValueStream{{"Value Stream"}}
+    subgraph Realization["Architecture Realization"]
+        WorkPackage{{"<span>Work Package</span>"}}
+        Capability(["<span>Capability</span>"])
     end
 
-    style Motivation fill:#FFE0B2,stroke:#333,color:#000
-    style Business fill:#E8A838,stroke:#333,color:#000
-    style Data fill:#7BC67B,stroke:#333,color:#000
-    style Application fill:#7BC67B,stroke:#333,color:#000
-    style Technology fill:#9B59B6,stroke:#333,color:#fff
-    style Implementation fill:#E74C3C,stroke:#333,color:#fff
+    %% The span lets the text colour of the class win over that of the site's theme.
+    classDef principles fill:#FF9900,stroke:#FF6600,color:#101F2E
+    classDef motivation fill:#A5A5A5,stroke:#A5A5A5,color:#101F2E
+    classDef business fill:#003366,stroke:#003366,color:#FFFFFF
+    classDef data fill:#00CC00,stroke:#006600,color:#101F2E
+    classDef application fill:#00CC00,stroke:#006600,color:#101F2E
+    classDef technology fill:#4D4D4D,stroke:#4D4D4D,color:#FFFFFF
+    classDef realization fill:#CC0000,stroke:#800000,color:#FFFFFF
+    class Principle,Requirement,Constraint principles
+    class Driver,Goal,Objective motivation
+    class OrgUnit,Actor,Role,BusCap,Process,BusService,Product,ValueStream business
+    class DataEntity,LogicalData,PhysicalData data
+    class LogicalApp,PhysicalApp,AppService application
+    class LogicalTech,PhysicalTech,TechService technology
+    class WorkPackage,Capability realization
 ```
 
 ### Key Relationships
@@ -205,12 +215,13 @@ crossmappings/
 
 | Abstract (not instantiable) | Concrete (palette items) |
 |----------------------------|------------------------|
-| `togaf:MotivationElement` | Principle, Requirement, Constraint, Assumption, Gap, Driver, Goal, Objective, Measure, Course of Action |
-| `togaf:BusinessArchitectureElement` | Organization Unit, Actor, Role, Function, Process, Event, Business Service, Business Capability, Business Information, Product, Contract, Service Quality, Control, Location |
+| `togaf:PrinciplesVisionRequirementsElement` | Principle, Requirement, Constraint, Assumption, Gap, Location |
+| `togaf:MotivationElement` | Driver, Goal, Objective, Measure |
+| `togaf:BusinessArchitectureElement` | Organization Unit, Actor, Role, Function, Process, Event, Business Service, Business Capability, Business Information, Product, Contract, Service Quality, Control, Course of Action, Value Stream |
 | `togaf:DataArchitectureElement` | Data Entity, Logical Data Component, Physical Data Component |
 | `togaf:ApplicationArchitectureElement` | Logical Application Component, Physical Application Component, Application Service |
 | `togaf:TechnologyArchitectureElement` | Logical Technology Component, Physical Technology Component, Technology Service |
-| `togaf:ImplementationElement` | Work Package, Capability, Value Stream |
+| `togaf:ArchitectureRealizationElement` | Work Package, Capability |
 
 ### Cross-Language Mapping (TOGAF ↔ ArchiMate)
 
@@ -277,9 +288,9 @@ Start the model with this header, which binds it to the TOGAF 10 metamodel:
 
 ### Element Patterns
 
-Declare each architecture element with its TOGAF type, label, and definition. The patterns below cover all six metamodel domains — paste and rename to match your own estate.
+Declare each architecture element with its TOGAF type, label, and definition. The patterns below cover all seven groups — paste and rename to match your own estate.
 
-#### Motivation Elements
+#### Principles and Requirements
 
 ```turtle
 :CloudFirstPrinciple
@@ -293,7 +304,11 @@ Declare each architecture element with its TOGAF type, label, and definition. Th
     skos:prefLabel "PSD2 Open Banking Compliance"@en ;
     skos:definition "All payment services must expose APIs compliant with PSD2 directive by Q4 2026."@en ;
 .
+```
 
+#### Motivation Elements
+
+```turtle
 :DigitalDisruption
     a              togaf:Driver ;
     skos:prefLabel "Digital Disruption from Neobanks"@en ;
@@ -344,6 +359,12 @@ Declare each architecture element with its TOGAF type, label, and definition. Th
     a              togaf:BusinessInformation ;
     skos:prefLabel "Customer Master Data"@en ;
     skos:definition "Core customer identity, KYC, and relationship data across all products."@en ;
+.
+
+:PaymentsValueStream
+    a              togaf:ValueStream ;
+    skos:prefLabel "Payments Value Stream"@en ;
+    skos:definition "End-to-end value delivery from payment initiation through clearing to settlement."@en ;
 .
 ```
 
@@ -403,19 +424,13 @@ Declare each architecture element with its TOGAF type, label, and definition. Th
 .
 ```
 
-#### Implementation Elements
+#### Architecture Realization Elements
 
 ```turtle
 :CoreBankingMigration
     a              togaf:WorkPackage ;
     skos:prefLabel "Core Banking Migration Programme"@en ;
     skos:definition "3-year programme to migrate from legacy mainframe to cloud-native core banking."@en ;
-.
-
-:PaymentsValueStream
-    a              togaf:ValueStream ;
-    skos:prefLabel "Payments Value Stream"@en ;
-    skos:definition "End-to-end value delivery from payment initiation through clearing to settlement."@en ;
 .
 ```
 
@@ -469,33 +484,36 @@ Wire the elements together with TOGAF relationships, each between two entity typ
 
 ```mermaid
 graph TD
-    subgraph Motivation["Motivation & Principles"]
-        D["Digital Disruption<br/>(Driver)"]
-        G(["Reduce Time-to-Market<br/>(Goal)"])
-        P["Cloud-First Principle"]
-        R["PSD2 Compliance<br/>(Requirement)"]
+    subgraph Principles["Principles and Requirements"]
+        P["<span>Cloud-First Principle</span>"]
+        R["<span>PSD2 Compliance<br/>(Requirement)</span>"]
+    end
+
+    subgraph Motivation["Motivation"]
+        D["<span>Digital Disruption<br/>(Driver)</span>"]
+        G(["<span>Reduce Time-to-Market<br/>(Goal)</span>"])
     end
 
     subgraph Business["Business Architecture"]
-        RB["Retail Banking<br/>(Org Unit)"]
-        PP(["Payment Processing<br/>(Capability)"])
-        AMS{{"Account Mgmt Service"}}
+        RB["<span>Retail Banking<br/>(Org Unit)</span>"]
+        PP(["<span>Payment Processing<br/>(Capability)</span>"])
+        AMS{{"<span>Account Mgmt Service</span>"}}
     end
 
     subgraph Application["Application Architecture"]
-        CBL["Core Banking<br/>(Logical)"]
-        CBP["Temenos Transact<br/>(Physical)"]
-        API{{"Open Banking API"}}
+        CBL["<span>Core Banking<br/>(Logical)</span>"]
+        CBP["<span>Temenos Transact<br/>(Physical)</span>"]
+        API{{"<span>Open Banking API</span>"}}
     end
 
     subgraph Technology["Technology Architecture"]
-        CLP["Cloud Platform<br/>(Logical)"]
-        AWS["AWS EU Frankfurt<br/>(Physical)"]
-        K8S{{"Container Orchestration"}}
+        CLP["<span>Cloud Platform<br/>(Logical)</span>"]
+        AWS["<span>AWS EU Frankfurt<br/>(Physical)</span>"]
+        K8S{{"<span>Container Orchestration</span>"}}
     end
 
-    subgraph Implementation["Implementation"]
-        WP{{"Core Banking Migration"}}
+    subgraph Realization["Architecture Realization"]
+        WP{{"<span>Core Banking Migration</span>"}}
     end
 
     D -->|"creates"| G
@@ -511,11 +529,19 @@ graph TD
     R -.->|"associated with"| API
     G -.->|"depends on"| WP
 
-    style Motivation fill:#FFE0B2,stroke:#333,color:#000
-    style Business fill:#E8A838,stroke:#333,color:#000
-    style Application fill:#7BC67B,stroke:#333,color:#000
-    style Technology fill:#9B59B6,stroke:#333,color:#fff
-    style Implementation fill:#E74C3C,stroke:#333,color:#fff
+    %% The span lets the text colour of the class win over that of the site's theme.
+    classDef principles fill:#FF9900,stroke:#FF6600,color:#101F2E
+    classDef motivation fill:#A5A5A5,stroke:#A5A5A5,color:#101F2E
+    classDef business fill:#003366,stroke:#003366,color:#FFFFFF
+    classDef application fill:#00CC00,stroke:#006600,color:#101F2E
+    classDef technology fill:#4D4D4D,stroke:#4D4D4D,color:#FFFFFF
+    classDef realization fill:#CC0000,stroke:#800000,color:#FFFFFF
+    class P,R principles
+    class D,G motivation
+    class RB,PP,AMS business
+    class CBL,CBP,API application
+    class CLP,AWS,K8S technology
+    class WP realization
 ```
 
 A solid arrow is a TOGAF relationship, a dashed one a relationship of the core ontology.

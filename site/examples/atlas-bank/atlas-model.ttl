@@ -31,7 +31,7 @@
 
 
 #################################################################
-# Motivation
+# Principles and Requirements
 #################################################################
 
 :CloudFirstPrinciple
@@ -57,6 +57,11 @@
     skos:prefLabel "Basel IV Capital Requirements"@en ;
     skos:definition "Risk-weighted asset calculations must comply with Basel IV final framework."@en ;
 .
+
+
+#################################################################
+# Motivation
+#################################################################
 
 :DigitalDisruption
     a              togaf:Driver ;
@@ -169,6 +174,18 @@
     a              togaf:BusinessInformation ;
     skos:prefLabel "Customer Master Data"@en ;
     skos:definition "Core customer identity, KYC, and relationship data across all products."@en ;
+.
+
+:PaymentsValueStream
+    a              togaf:ValueStream ;
+    skos:prefLabel "Payments Value Stream"@en ;
+    skos:definition "End-to-end value delivery from payment initiation through clearing to settlement."@en ;
+.
+
+:LendingValueStream
+    a              togaf:ValueStream ;
+    skos:prefLabel "Lending Value Stream"@en ;
+    skos:definition "End-to-end value delivery from loan application through underwriting to servicing."@en ;
 .
 
 
@@ -290,7 +307,7 @@
 
 
 #################################################################
-# Implementation & Migration
+# Architecture Realization
 #################################################################
 
 :CoreBankingMigration
@@ -303,18 +320,6 @@
     a              togaf:WorkPackage ;
     skos:prefLabel "Open Banking Compliance Project"@en ;
     skos:definition "Project delivering PSD2-compliant APIs and third-party provider onboarding."@en ;
-.
-
-:PaymentsValueStream
-    a              togaf:ValueStream ;
-    skos:prefLabel "Payments Value Stream"@en ;
-    skos:definition "End-to-end value delivery from payment initiation through clearing to settlement."@en ;
-.
-
-:LendingValueStream
-    a              togaf:ValueStream ;
-    skos:prefLabel "Lending Value Stream"@en ;
-    skos:definition "End-to-end value delivery from loan application through underwriting to servicing."@en ;
 .
 
 
