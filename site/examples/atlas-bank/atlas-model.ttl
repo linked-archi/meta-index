@@ -22,6 +22,7 @@
     vann:preferredNamespaceUri    "https://meta.linked.archi/examples/atlas-bank/" ;
     vann:preferredNamespacePrefix "atlasbank" ;
     cc:license                 "http://creativecommons.org/licenses/by/4.0/" ;
+    dcterms:rights             "TOGAF is a registered trademark of The Open Group."@en ;
     arch:modelConformsToMetamodel <https://meta.linked.archi/togaf/metamodel#TOGAF10> ;
     dcterms:created            "2025-06-27"^^xsd:date ;
     dcterms:modified           "2026-12-26"^^xsd:date ;

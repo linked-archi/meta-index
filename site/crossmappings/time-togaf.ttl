@@ -13,6 +13,7 @@
 <https://meta.linked.archi/crossmappings/time-togaf#>
     a                             owl:Ontology ;
     cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    dcterms:rights                "TOGAF is a registered trademark of The Open Group."@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/crossmappings/time-togaf#" ;
     vann:preferredNamespacePrefix "time-togaf" ;
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;

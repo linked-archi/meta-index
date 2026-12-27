@@ -15,6 +15,7 @@
 <https://meta.linked.archi/crossmappings/togaf-archimate#>
     a                             owl:Ontology ;
     cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    dcterms:rights                "TOGAF and ArchiMate are registered trademarks of The Open Group."@en ;
     vann:preferredNamespaceUri    "https://meta.linked.archi/crossmappings/togaf-archimate#" ;
     vann:preferredNamespacePrefix "togaf-archimate" ;
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;

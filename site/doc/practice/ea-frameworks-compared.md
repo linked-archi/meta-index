@@ -264,3 +264,7 @@ All of these share `arch:core` — use any combination without integration overh
 - [BTABoK](https://iasa-global.github.io/btabok/) — IASA
 - [BizBOK / Business Architecture Guild](https://www.businessarchitectureguild.org/page/002)
 - [Frameworks Guide](../guide/frameworks-guide.md) — Linked.Archi documentation
+
+---
+
+*TOGAF is a registered trademark of The Open Group.*

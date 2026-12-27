@@ -97,6 +97,11 @@ rights statement already takes the first half as the last sentence of that state
 `dcterms:rights`. The EDGY files carry the first half only: their source is under the same ShareAlike
 licence. Own work — Core, Basic, the extensions — carries none.
 
+**Name the owner of the TOGAF trademark.** Every Turtle file about TOGAF, a mapping or an example
+included, opens its `dcterms:rights` with "TOGAF is a registered trademark of The Open Group.", the form
+that [The Open Group asks for](https://www.opengroup.org/trademarks). The mapping to ArchiMate names both
+trademarks. A page with TOGAF in its title has the sentence in its text.
+
 **No copies of third-party documents.** A specification, a vendor PDF or a tool's export of one is never
 committed to any of the repositories, whatever the directory and whether or not the build reads it.
 Published documents and asset literals cite the source — its document number and retrieval URL — never

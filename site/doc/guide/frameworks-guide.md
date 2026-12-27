@@ -44,6 +44,8 @@ Linked.Archi formalizes these frameworks as queryable semantic assets (OWL ontol
 
 TOGAF is the most widely adopted enterprise architecture framework. Linked.Archi provides versioned representations for both TOGAF 10 and TOGAF 9.2. The TOGAF 10 Enterprise Metamodel (36 entity types) introduces Business Capability, Value Stream, Course of Action, and generic Function/Process/Event entities. The TOGAF 9.2 Content Metamodel (36 entity types) uses domain-prefixed entities (BusinessFunction, BusinessProcess, etc.). Both versions include ADM phase taxonomy, 60 viewpoints, 8 stakeholder roles, and 5 deliverable templates with SPARQL queries.
 
+> **Disclaimer:** This is a community semantic representation. "TOGAF" is a registered trademark of The Open Group.
+
 ### Assets — TOGAF 10
 
 | File | Namespace | Content |
