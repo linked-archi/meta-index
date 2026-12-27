@@ -437,12 +437,13 @@ run_profile() {
             # viewpoints, and core's ViewDeclaresViewpointShape asks for the viewpoint's rdf:type
             # in the data graph. It comes before the example, for the reason given under backstage.
             # The core notation is data too: core-vis-shapes checks its descriptor as any notation's.
+            # So is the TOGAF plain notation, which no other profile loads.
             # So are the two notation sets and the presentation contexts of the Cloud Platform example
             # metamodel, whose descriptors are based on the ArchiMate 4.0 standard notation's (core-vis
             # 0.12) — and that notation with them: a notation's base is checked to be a VisualNotation.
             # The overlay example (core-vis 0.13) is the valid cases of the core-vis-overlays preset.
             validate_shacl \
-                "$REPO_ROOT/core/core-vis-onto.ttl,$REPO_ROOT/modelingLanguages/archimate/3.2/archimate3.2-viewpoints.ttl,$REPO_ROOT/core/core-notation.ttl,$REPO_ROOT/modelingLanguages/archimate/4.0/archimate4-notation.ttl,$REPO_ROOT/examples/custom-metamodel/cloudplatform-notation.ttl,$REPO_ROOT/examples/custom-metamodel/notation-board/cloudplatform-notation-board.ttl,$REPO_ROOT/examples/custom-metamodel/cloudplatform-presentation-contexts.ttl,$REPO_ROOT/examples/diagram-example.ttl,$REPO_ROOT/examples/labels-per-presentation.ttl,$REPO_ROOT/examples/styles-example.ttl,$REPO_ROOT/examples/overlay-example.ttl" \
+                "$REPO_ROOT/core/core-vis-onto.ttl,$REPO_ROOT/modelingLanguages/archimate/3.2/archimate3.2-viewpoints.ttl,$REPO_ROOT/core/core-notation.ttl,$REPO_ROOT/frameworks/togaf/togaf-notation.ttl,$REPO_ROOT/modelingLanguages/archimate/4.0/archimate4-notation.ttl,$REPO_ROOT/examples/custom-metamodel/cloudplatform-notation.ttl,$REPO_ROOT/examples/custom-metamodel/notation-board/cloudplatform-notation-board.ttl,$REPO_ROOT/examples/custom-metamodel/cloudplatform-presentation-contexts.ttl,$REPO_ROOT/examples/diagram-example.ttl,$REPO_ROOT/examples/labels-per-presentation.ttl,$REPO_ROOT/examples/styles-example.ttl,$REPO_ROOT/examples/overlay-example.ttl" \
                 "$core_shapes" \
                 "$REPO_ROOT/core/core-vis-shapes.ttl" \
                 "$REPO_ROOT/core/core-vis-onto.ttl" \

@@ -269,6 +269,7 @@ sections:
             featured: true
           - namespace: https://meta.linked.archi/togaf/metamodel#
           - namespace: https://meta.linked.archi/togaf/tax#
+          - namespace: https://meta.linked.archi/togaf/notation#
           - namespace: https://meta.linked.archi/togaf/viewpoints#
           - namespace: https://meta.linked.archi/togaf/shapes#
           - namespace: https://meta.linked.archi/togaf/deliverable-templates#

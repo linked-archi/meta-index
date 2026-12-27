@@ -170,6 +170,7 @@ The table does not relate every two entity types. The ontology therefore has no 
 ```
 frameworks/togaf/
 ├── togaf-metamodel.ttl             ← Entry point: arch:Metamodel
+├── togaf-notation.ttl              ← Plain visual notation for TOGAF 10, Linked.Archi's own
 ├── togaf-vp.ttl                    ← Viewpoints (catalogs, matrices, diagrams by ADM phase)
 ├── togaf-deliverable-templates.ttl ← 5 deliverable templates
 ├── togaf-shapes.ttl                ← SHACL shapes: element names, the entity types each relationship relates
@@ -193,6 +194,7 @@ crossmappings/
 | Domain groupings (BusinessArchitectureElement, etc.) | `owl:Class` with `arch:isAbstractClass true` | `togaf10-onto.ttl` |
 | Relationships (supports, realizes, serves) | `owl:ObjectProperty` with `arch:domainIncludes`/`arch:rangeIncludes`, each with a qualified relationship class (`togaf:Supports`) and a qualified property (`togaf:qualifiedSupports`) | `togaf10-onto.ttl` |
 | Entity types each relationship relates | `sh:NodeShape` for each relationship class and each entity class | `togaf-shapes.ttl` |
+| How each entity type and relationship is drawn | `arch-vis:VisualNotation` for each, in one `arch-vis:NotationSet` | `togaf-notation.ttl` |
 | ADM phase classification | `skos:ConceptScheme` | `togaf10-tax.ttl` |
 | Viewpoints (catalogs, matrices, diagrams) | `arch:Viewpoint` with `arch:includesConcept` | `togaf-vp.ttl` |
 | Deliverable templates | `arch:DeliverableTemplate` | `togaf-deliverable-templates.ttl` |
@@ -236,6 +238,7 @@ Load the TOGAF semantic assets:
 core/core-onto.ttl                              # Foundation
 frameworks/togaf/10/togaf10-onto.ttl            # Enterprise Metamodel entities
 frameworks/togaf/10/togaf10-tax.ttl             # SKOS taxonomy
+frameworks/togaf/togaf-notation.ttl             # Visual notation
 frameworks/togaf/togaf-vp.ttl                   # Viewpoints
 frameworks/togaf/togaf-shapes.ttl               # SHACL shapes
 frameworks/togaf/togaf-deliverable-templates.ttl # Deliverable templates
