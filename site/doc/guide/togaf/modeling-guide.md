@@ -3,7 +3,7 @@ title: "TOGAF Primer & Modelling Guide — Enterprise Architecture with Linked.A
 description: "Practical guide to using the TOGAF Enterprise Metamodel with Linked.Archi semantic assets. Introduces TOGAF concepts (ADM, Content Framework, Enterprise Metamodel), maps them to formal semantic assets, and demonstrates with a worked example for a multinational bank undergoing digital transformation."
 author: "Linked.Archi"
 date: 2025-06-27
-date_modified: 2026-12-27
+date_modified: 2026-12-28
 tags: [linked-archi, togaf, enterprise-architecture, adm, content-metamodel, modeling-guide, banking, tutorial]
 mainEntity: "https://meta.linked.archi/togaf/metamodel#"
 about:
@@ -80,72 +80,14 @@ graph TD
 
 ### The Enterprise Metamodel
 
-The TOGAF Enterprise Metamodel defines the entity types that constitute architecture content. The ontology arranges them in seven groups, after Figure 2-1 of Architecture Content. The diagram shows some of the types in each, in the figure's colours. Phases B, C and D above have the colours of the groups that they are named after:
+The TOGAF Enterprise Metamodel defines the entity types that constitute architecture content. The ontology arranges them in seven groups, after Figure 2-1 of Architecture Content. The diagram shows the whole of that figure, in its order and colours. Phases B, C and D above have the colours of the groups that they are named after.
 
-```mermaid
-graph TD
-    subgraph Principles["Architecture Principles, Vision, and Requirements"]
-        Principle(["<span>Principle</span>"])
-        Requirement(["<span>Requirement</span>"])
-        Constraint(["<span>Constraint</span>"])
-    end
+![TOGAF 10 Enterprise Metamodel: the entity types and the other items of Figure 2-1](../../assets/diagrams/guide/togaf/modeling-guide/enterprise-metamodel.svg)
+*White boxes are the 36 entity types of TOGAF 10, each a class of the [ontology](https://meta.linked.archi/togaf/onto){:target="_blank"}. Dashed boxes are the nine other items of the figure.*
 
-    subgraph Motivation["Motivation"]
-        Driver(["<span>Driver</span>"])
-        Goal(["<span>Goal</span>"])
-        Objective(["<span>Objective</span>"])
-    end
+TOGAF's table of entity types (Table 2-1) does not list the nine items in dashed boxes, so the ontology has no class for them. The [taxonomy](https://meta.linked.archi/togaf/tax){:target="_blank"} lists them, each in the group that the figure shows it in. Two of them have a class elsewhere in Linked.Archi: `arch:Stakeholder` in the core, and `refa:Standard` in the Reference Architecture extension.
 
-    subgraph Business["Business Architecture"]
-        OrgUnit["<span>Organization Unit</span>"]
-        Actor["<span>Actor</span>"]
-        Role["<span>Role</span>"]
-        BusCap(["<span>Business Capability</span>"])
-        Process{{"<span>Process</span>"}}
-        BusService{{"<span>Business Service</span>"}}
-        Product["<span>Product</span>"]
-        ValueStream{{"<span>Value Stream</span>"}}
-    end
-
-    subgraph Data["Data Architecture"]
-        DataEntity["<span>Data Entity</span>"]
-        LogicalData["<span>Logical Data Component</span>"]
-        PhysicalData["<span>Physical Data Component</span>"]
-    end
-
-    subgraph Application["Application Architecture"]
-        LogicalApp["<span>Logical App Component</span>"]
-        PhysicalApp["<span>Physical App Component</span>"]
-        AppService{{"<span>Application Service</span>"}}
-    end
-
-    subgraph Technology["Technology Architecture"]
-        LogicalTech["<span>Logical Tech Component</span>"]
-        PhysicalTech["<span>Physical Tech Component</span>"]
-        TechService{{"<span>Technology Service</span>"}}
-    end
-
-    subgraph Realization["Architecture Realization"]
-        WorkPackage{{"<span>Work Package</span>"}}
-        Capability(["<span>Capability</span>"])
-    end
-
-    %% The span lets the text colour of the class win over that of the site's theme.
-    classDef principles fill:#FF9900,stroke:#FF6600,color:#101F2E
-    classDef motivation fill:#A5A5A5,stroke:#A5A5A5,color:#101F2E
-    classDef business fill:#003366,stroke:#003366,color:#FFFFFF
-    classDef data fill:#00CC00,stroke:#006600,color:#101F2E
-    classDef application fill:#00CC00,stroke:#006600,color:#101F2E
-    classDef technology fill:#4D4D4D,stroke:#4D4D4D,color:#FFFFFF
-    classDef realization fill:#CC0000,stroke:#800000,color:#FFFFFF
-    class Principle,Requirement,Constraint principles
-    class Driver,Goal,Objective motivation
-    class OrgUnit,Actor,Role,BusCap,Process,BusService,Product,ValueStream business
-    class DataEntity,LogicalData,PhysicalData data
-    class LogicalApp,PhysicalApp,AppService application
-    class LogicalTech,PhysicalTech,TechService technology
-    class WorkPackage,Capability realization
-```
+The ontology's seven groups are the panels Architecture Principles, Vision, and Requirements; Motivation; Business Architecture; Data; Application; Technology Architecture; and Architecture Realization. The other panels belong to the figure alone.
 
 ### Key Relationships
 
@@ -205,7 +147,8 @@ crossmappings/
 | Relationships (supports, realizes, serves) | `owl:ObjectProperty` with `arch:domainIncludes`/`arch:rangeIncludes`, each with a qualified relationship class (`togaf:Supports`) and a qualified property (`togaf:qualifiedSupports`) | `togaf10-onto.ttl` |
 | Entity types each relationship relates | `sh:NodeShape` for each relationship class and each entity class | `togaf-shapes.ttl` |
 | How each entity type and relationship is drawn | `arch-vis:VisualNotation` for each, in one `arch-vis:NotationSet` | `togaf-notation.ttl` |
-| ADM phase classification | `skos:ConceptScheme` | `togaf10-tax.ttl` |
+| Groups of the entity types, with the other items of Figure 2-1 | `skos:Concept` in a `skos:ConceptScheme` | `togaf10-tax.ttl` |
+| ADM phases, as the classification of the viewpoints | `skos:Concept` in a `skos:ConceptScheme` | `togaf-vp.ttl` |
 | Viewpoints (catalogs, matrices, diagrams) | `arch:Viewpoint` with `arch:includesConcept` | `togaf-vp.ttl` |
 | Deliverable templates | `arch:DeliverableTemplate` | `togaf-deliverable-templates.ttl` |
 | ArchiMate alignment | `skos:exactMatch` / `skos:closeMatch` | `crossmappings/togaf-archimate.ttl` |

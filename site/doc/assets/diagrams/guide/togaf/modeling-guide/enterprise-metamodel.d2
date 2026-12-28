@@ -1,0 +1,213 @@
+# title: TOGAF 10 Enterprise Metamodel
+# desc: The 36 entity types of the TOGAF 10 Enterprise Metamodel and the nine other items of Figure 2-1, arranged and coloured as in that figure. TOGAF is a registered trademark of The Open Group.
+
+# The panels, their titles, their colours and the order of the items are those of Figure 2-1 of TOGAF Architecture
+# Content. All names are in the singular, as in Table 2-1, the table of entity types.
+#
+# - A white box is an entity type of Table 2-1. Its id is the name of its class in the TOGAF 10 ontology.
+# - A dashed box is an item of the figure that Table 2-1 does not have. The ontology has no class for it.
+# - Seven panels are the groups of the ontology. The id of such a panel is the name of the group's class. The other
+#   panels are the figure's only.
+#
+# D2 does not stretch the boxes inside a panel. Their widths and heights are chosen so that the panels end at the same
+# edges.
+
+classes: {
+  # A panel with a large title.
+  panel: {
+    style: {font-size: 16; bold: true; border-radius: 8}
+  }
+  # A panel inside another one, with a smaller title.
+  inner: {
+    style: {font-size: 14; bold: true; border-radius: 6}
+  }
+  type: {
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#101F2E"; font-size: 14; bold: false; border-radius: 5}
+  }
+  item: {
+    style: {fill: transparent; stroke-width: 1; stroke-dash: 3; font-size: 14; bold: false; border-radius: 5}
+  }
+}
+
+architecture-change-management: "Architecture Change Management" {
+  class: panel
+  label.near: bottom-center
+  style: {fill: "#FFFF99"; stroke: "#FFFF99"; font-color: "#101F2E"}
+  grid-columns: 1
+  grid-gap: 10
+
+  PrinciplesVisionRequirementsElement: "Architecture Principles, Vision, and Requirements" {
+    class: panel
+    style: {fill: "#FF6600"; stroke: "#FF6600"; font-color: "#101F2E"}
+    grid-rows: 2
+    grid-gap: 10
+
+    preliminary: "Preliminary" {
+      class: inner
+      style: {fill: "#FF9900"; stroke: "#FF6600"; font-color: "#101F2E"}
+      grid-rows: 1
+      grid-gap: 10
+      *: {class: type; width: 108; height: 32}
+
+      Principle
+    }
+
+    architecture-requirements: "Architecture Requirements" {
+      class: inner
+      style: {fill: "#FF9900"; stroke: "#FF6600"; font-color: "#101F2E"}
+      grid-rows: 1
+      grid-gap: 10
+      *: {class: type; width: 104; height: 32}
+
+      Requirement
+      # The id is in quotes because "constraint" is a word of D2: without them D2 leaves the box out and reports no error.
+      "Constraint": "Constraint"
+      Assumption
+      Gap
+      Location
+    }
+
+    architecture-vision: "Architecture Vision" {
+      class: inner
+      style: {fill: "#FF9900"; stroke: "#FF6600"; font-color: "#101F2E"}
+      grid-rows: 1
+      grid-gap: 10
+      *: {class: item; width: 118; height: 42; style: {stroke: "#101F2E"; font-color: "#101F2E"}}
+
+      business-strategy: "Business\nStrategy"
+      technology-strategy: "Technology\nStrategy"
+      business-principles-objectives-drivers: "Business Principles,\nObjectives, & Drivers" {width: 186}
+      architecture-vision: "Architecture\nVision"
+      stakeholder: "Stakeholder"
+    }
+  }
+
+  architecture-definition: "Architecture Definition" {
+    class: panel
+    style: {fill: "#D8D8D8"; stroke: "#D8D8D8"; font-color: "#101F2E"}
+    grid-rows: 2
+    grid-gap: 10
+
+    MotivationElement: "Motivation" {
+      class: panel
+      style: {fill: "#A5A5A5"; stroke: "#A5A5A5"; font-color: "#101F2E"}
+      grid-rows: 1
+      grid-gap: 10
+      *: {class: type; width: 167; height: 32}
+
+      Driver
+      Goal
+      Objective
+      Measure
+    }
+
+    BusinessArchitectureElement: "Business Architecture" {
+      class: panel
+      style: {fill: "#003366"; stroke: "#003366"; font-color: "#FFFFFF"}
+      grid-rows: 5
+      grid-columns: 3
+      grid-gap: 10
+      *: {class: type; width: 92; height: 42}
+
+      ValueStream: "Value\nStream"
+      BusinessCapability: "Business\nCapability"
+      CourseOfAction: "Course of\nAction"
+
+      BusinessInformation: "Business\nInformation"
+      ServiceQuality: "Service\nQuality"
+      Contract
+
+      BusinessService: "Business\nService"
+      Product
+      Process
+
+      Event
+      Control
+      Function
+
+      OrganizationUnit: "Organization\nUnit"
+      Actor
+      Role
+    }
+
+    information-systems-architecture: "Information Systems Architecture" {
+      class: panel
+      style: {fill: "#006600"; stroke: "#006600"; font-color: "#FFFFFF"}
+      grid-rows: 1
+      grid-gap: 10
+
+      DataArchitectureElement: "Data" {
+        class: inner
+        style: {fill: "#00CC00"; stroke: "#006600"; font-color: "#101F2E"}
+        grid-columns: 1
+        grid-gap: 10
+        *: {class: type; width: 97; height: 64}
+
+        DataEntity: "Data Entity"
+        LogicalDataComponent: "Logical\nData\nComponent"
+        PhysicalDataComponent: "Physical\nData\nComponent"
+      }
+
+      ApplicationArchitectureElement: "Application" {
+        class: inner
+        style: {fill: "#00CC00"; stroke: "#006600"; font-color: "#101F2E"}
+        grid-columns: 1
+        grid-gap: 10
+        *: {class: type; width: 97; height: 64}
+
+        ApplicationService: "Application\nService"
+        LogicalApplicationComponent: "Logical\nApplication\nComponent"
+        PhysicalApplicationComponent: "Physical\nApplication\nComponent"
+      }
+    }
+
+    # The empty third line of the title and the one pixel more of the first box put the boxes level with those of Data
+    # and Application.
+    TechnologyArchitectureElement: "Technology\nArchitecture\n " {
+      class: panel
+      style: {fill: "#4D4D4D"; stroke: "#4D4D4D"; font-color: "#FFFFFF"}
+      grid-columns: 1
+      grid-gap: 10
+      *: {class: type; width: 98; height: 64}
+
+      TechnologyService: "Technology\nService" {height: 65}
+      LogicalTechnologyComponent: "Logical\nTechnology\nComponent"
+      PhysicalTechnologyComponent: "Physical\nTechnology\nComponent"
+    }
+  }
+
+  ArchitectureRealizationElement: "Architecture Realization" {
+    class: panel
+    style: {fill: "#800000"; stroke: "#800000"; font-color: "#FFFFFF"}
+    grid-rows: 1
+    grid-gap: 10
+
+    opportunities-solutions-migration-planning: "Opportunities, Solutions, & Migration Planning" {
+      class: inner
+      style: {fill: "#CC0000"; stroke: "#800000"; font-color: "#FFFFFF"}
+      grid-rows: 1
+      grid-gap: 10
+
+      Capability: {class: type; width: 105; height: 42}
+      WorkPackage: "Work Package" {class: type; width: 105; height: 42}
+      architecture-contract: "Architecture\nContract" {
+        class: item
+        width: 104
+        height: 42
+        style: {stroke: "#FFFFFF"; font-color: "#FFFFFF"}
+      }
+    }
+
+    implementation-governance: "Implementation Governance" {
+      class: inner
+      style: {fill: "#CC0000"; stroke: "#800000"; font-color: "#FFFFFF"}
+      grid-rows: 1
+      grid-gap: 10
+      *: {class: item; width: 105; height: 42; style: {stroke: "#FFFFFF"; font-color: "#FFFFFF"}}
+
+      standard: "Standard"
+      guideline: "Guideline"
+      specification: "Specification" {width: 104}
+    }
+  }
+}

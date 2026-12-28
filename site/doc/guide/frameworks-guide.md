@@ -51,7 +51,7 @@ TOGAF is the most widely adopted enterprise architecture framework. Linked.Archi
 | File | Namespace | Content |
 |------|-----------|---------|
 | `10/togaf10-onto.ttl` | [`https://meta.linked.archi/togaf/onto#`](https://meta.linked.archi/togaf/onto#){:target="_blank"} | 36 entity classes, 71 relationship types |
-| `10/togaf10-tax.ttl` | [`https://meta.linked.archi/togaf/tax#`](https://meta.linked.archi/togaf/tax#){:target="_blank"} | Domain-based concept classification |
+| `10/togaf10-tax.ttl` | [`https://meta.linked.archi/togaf/tax#`](https://meta.linked.archi/togaf/tax#){:target="_blank"} | The entity types and the other items of Figure 2-1 by group, and the relationship types |
 | `togaf-metamodel.ttl` | [`https://meta.linked.archi/togaf/metamodel#`](https://meta.linked.archi/togaf/metamodel#){:target="_blank"} | Metamodel manifest |
 | `togaf-notation.ttl` | [`https://meta.linked.archi/togaf/notation#`](https://meta.linked.archi/togaf/notation#){:target="_blank"} | Plain visual notation: a colour for each group of entities, one arrow for the relationships |
 | `togaf-vp.ttl` | [`https://meta.linked.archi/togaf/viewpoints#`](https://meta.linked.archi/togaf/viewpoints#){:target="_blank"} | 60 viewpoints, 8 stakeholders |
