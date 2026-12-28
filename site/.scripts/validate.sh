@@ -160,7 +160,7 @@ validate_registration() {
     while read -r ns; do
         if [ -z "$ns" ]; then continue; fi
         total=$((total + 1))
-        if ! printf '%s\n' "$declared" | grep -qxF "$ns"; then
+        if ! grep -qxF "$ns" <<< "$declared"; then
             echo "  ✗ no source .ttl declares vann:preferredNamespaceUri \"$ns\""
             errors=$((errors + 1))
         fi
