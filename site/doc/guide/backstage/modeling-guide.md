@@ -403,15 +403,15 @@ IRIs for one value was the failure mode this reconciliation removed.
 
 | Backstage Concept | Semantic Representation | File |
 |------------------|------------------------|------|
-| Entity types ([Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"}, [System](https://meta.linked.archi/backstage/onto#System){:target="_blank"}, etc.) | `owl:Class rdfs:subClassOf arch:Element` | `backstage-onto.ttl` |
-| Relationships ([ownedBy](https://meta.linked.archi/backstage/onto#ownedBy){:target="_blank"}, [providesAPI](https://meta.linked.archi/backstage/onto#providesAPI){:target="_blank"}, [dependsOn](https://meta.linked.archi/backstage/onto#dependsOn){:target="_blank"}, [childOf](https://meta.linked.archi/backstage/onto#childOf){:target="_blank"}, etc.) | Three-declaration pattern | `backstage-onto.ttl` |
-| Lifecycle, visibility, component/API/resource/group/system/domain/location types, location presence | `owl:NamedIndividual` (DD-23, no `owl:oneOf`) | `backstage-onto.ttl` |
-| `status.items[]` | [`bs:StatusItem`](https://meta.linked.archi/backstage/onto#StatusItem){:target="_blank"} node per item (not an [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"}) | `backstage-onto.ttl` |
-| `metadata.links[]` | [`bs:Link`](https://meta.linked.archi/backstage/onto#Link){:target="_blank"} node per link (not an [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"}) | `backstage-onto.ttl` |
+| Entity types ([Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"}, [System](https://meta.linked.archi/backstage/onto#System){:target="_blank"}, etc.) | `owl:Class rdfs:subClassOf arch:Element` | [`backstage-onto.ttl`](https://meta.linked.archi/backstage/onto){:target="_blank"} |
+| Relationships ([ownedBy](https://meta.linked.archi/backstage/onto#ownedBy){:target="_blank"}, [providesAPI](https://meta.linked.archi/backstage/onto#providesAPI){:target="_blank"}, [dependsOn](https://meta.linked.archi/backstage/onto#dependsOn){:target="_blank"}, [childOf](https://meta.linked.archi/backstage/onto#childOf){:target="_blank"}, etc.) | Three-declaration pattern | [`backstage-onto.ttl`](https://meta.linked.archi/backstage/onto){:target="_blank"} |
+| Lifecycle, visibility, component/API/resource/group/system/domain/location types, location presence | `owl:NamedIndividual` (DD-23, no `owl:oneOf`) | [`backstage-onto.ttl`](https://meta.linked.archi/backstage/onto){:target="_blank"} |
+| `status.items[]` | [`bs:StatusItem`](https://meta.linked.archi/backstage/onto#StatusItem){:target="_blank"} node per item (not an [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"}) | [`backstage-onto.ttl`](https://meta.linked.archi/backstage/onto){:target="_blank"} |
+| `metadata.links[]` | [`bs:Link`](https://meta.linked.archi/backstage/onto#Link){:target="_blank"} node per link (not an [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"}) | [`backstage-onto.ttl`](https://meta.linked.archi/backstage/onto){:target="_blank"} |
 | `metadata.labels` / `metadata.annotations` | Per-key subproperty of [`bs:label`](https://meta.linked.archi/backstage/onto#label){:target="_blank"} / [`bs:externalIdentifier`](https://meta.linked.archi/backstage/onto#externalIdentifier){:target="_blank"}, **in your namespace** | your own vocabulary |
-| Cross-vocabulary correspondences (e.g. lifecycle ↔ arch-processes stages) | `skos:closeMatch` | `backstage-reference-data.ttl` |
-| Validation (identity, naming, relationship domain/range, status items, property placement, vocabulary closure) | `sh:NodeShape` | `backstage-shapes.ttl` |
-| Viewpoints | [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} | `backstage-viewpoints.ttl` |
+| Cross-vocabulary correspondences (e.g. lifecycle ↔ arch-processes stages) | `skos:closeMatch` | [`backstage-reference-data.ttl`](https://meta.linked.archi/backstage/reference-data){:target="_blank"} |
+| Validation (identity, naming, relationship domain/range, status items, property placement, vocabulary closure) | `sh:NodeShape` | [`backstage-shapes.ttl`](https://meta.linked.archi/backstage/shapes){:target="_blank"} |
+| Viewpoints | [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} | [`backstage-viewpoints.ttl`](https://meta.linked.archi/backstage/viewpoints){:target="_blank"} |
 | A Template's `spec.parameters`/`spec.steps`, `status.items[].error` | Deliberately nothing — see the SCOPE STATEMENT on the ontology header | — |
 
 ### Cross-Language Integration

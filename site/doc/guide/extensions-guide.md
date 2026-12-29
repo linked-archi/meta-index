@@ -43,16 +43,16 @@ flowchart TD
 
 | Extension | Prefix | Namespace | Key Classes |
 |-----------|--------|-----------|-------------|
-| Architecture Decisions | `ad:` | [`https://meta.linked.archi/arch-decision#`](https://meta.linked.archi/arch-decision#){:target="_blank"} | Decision, DecisionState, Issue, Option, Force, Requirement, QualityAttributeRequirement |
-| Architecture Processes | `ap:` | [`https://meta.linked.archi/arch-processes#`](https://meta.linked.archi/arch-processes#){:target="_blank"} | ArchitectureProcess, ProcessActivity, ProcessTask, ProcessDeliverable, ProcessRole, LifecycleStage, LifecycleModel, canonical stages (Plan, PhaseIn, Active, PhaseOut, Retired) |
+| Architecture Decisions | `ad:` | [`https://meta.linked.archi/arch-decision#`](https://meta.linked.archi/arch-decision#){:target="_blank"} | [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"}, [DecisionState](https://meta.linked.archi/arch-decision#DecisionState){:target="_blank"}, [Issue](https://meta.linked.archi/arch-decision#Issue){:target="_blank"}, [Option](https://meta.linked.archi/arch-decision#Option){:target="_blank"}, [Force](https://meta.linked.archi/arch-decision#Force){:target="_blank"}, [Requirement](https://meta.linked.archi/arch-decision#Requirement){:target="_blank"}, [QualityAttributeRequirement](https://meta.linked.archi/arch-decision#QualityAttributeRequirement){:target="_blank"} |
+| Architecture Processes | `ap:` | [`https://meta.linked.archi/arch-processes#`](https://meta.linked.archi/arch-processes#){:target="_blank"} | [ArchitectureProcess](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"}, [ProcessActivity](https://meta.linked.archi/arch-processes#ProcessActivity){:target="_blank"}, [ProcessTask](https://meta.linked.archi/arch-processes#ProcessTask){:target="_blank"}, [ProcessDeliverable](https://meta.linked.archi/arch-processes#ProcessDeliverable){:target="_blank"}, [ProcessRole](https://meta.linked.archi/arch-processes#ProcessRole){:target="_blank"}, [LifecycleStage](https://meta.linked.archi/arch-processes#LifecycleStage){:target="_blank"}, [LifecycleModel](https://meta.linked.archi/arch-processes#LifecycleModel){:target="_blank"}, canonical stages ([Plan](https://meta.linked.archi/arch-processes#Plan){:target="_blank"}, [PhaseIn](https://meta.linked.archi/arch-processes#PhaseIn){:target="_blank"}, [Active](https://meta.linked.archi/arch-processes#Active){:target="_blank"}, [PhaseOut](https://meta.linked.archi/arch-processes#PhaseOut){:target="_blank"}, [Retired](https://meta.linked.archi/arch-processes#Retired){:target="_blank"}) |
 | Architecture Processes Shapes | `apsh:` | [`https://meta.linked.archi/arch-processes-shapes#`](https://meta.linked.archi/arch-processes-shapes#){:target="_blank"} | Lifecycle stage assignment constraints, stage/model structure, opt-in canonical value set |
-| Reference Architecture | `refa:` | [`https://meta.linked.archi/ref-arch#`](https://meta.linked.archi/ref-arch#){:target="_blank"} | ReferenceArchitecture, ReferenceModel, Pattern, Tactic, ABB, SBB |
+| Reference Architecture | `refa:` | [`https://meta.linked.archi/ref-arch#`](https://meta.linked.archi/ref-arch#){:target="_blank"} | [ReferenceArchitecture](https://meta.linked.archi/ref-arch#ReferenceArchitecture){:target="_blank"}, [ReferenceModel](https://meta.linked.archi/ref-arch#ReferenceModel){:target="_blank"}, [Pattern](https://meta.linked.archi/ref-arch#Pattern){:target="_blank"}, [Tactic](https://meta.linked.archi/ref-arch#Tactic){:target="_blank"}, [ABB](https://meta.linked.archi/ref-arch#ABB){:target="_blank"}, [SBB](https://meta.linked.archi/ref-arch#SBB){:target="_blank"} |
 | Quality Attributes | `qa:` | [`https://meta.linked.archi/quality-attributes#`](https://meta.linked.archi/quality-attributes#){:target="_blank"} | Quality attribute individuals |
 | Tactics | `tac:` | [`https://meta.linked.archi/tactics#`](https://meta.linked.archi/tactics#){:target="_blank"} | Tactic individuals organized by quality attribute |
-| ML-Enabled Systems | `mlsys:` | [`https://meta.linked.archi/ml-systems/onto#`](https://meta.linked.archi/ml-systems/onto#){:target="_blank"} | MLModel, Dataset, TrainingPipeline, ServingInfrastructure, FeatureStore |
-| AI Ethics & Governance | `aigov:` | [`https://meta.linked.archi/ai-governance/onto#`](https://meta.linked.archi/ai-governance/onto#){:target="_blank"} | AISystem, RiskClassification, ConformityAssessment, BiasAssessment, HumanOversightPlan |
-| Financial Architecture | `fina:` | [`https://meta.linked.archi/financial-architecture/onto#`](https://meta.linked.archi/financial-architecture/onto#){:target="_blank"} | CostModel, CostItem, InvestmentCase, CostBenefitAnalysis, Budget |
-| EA-as-a-Service | `easvc:` | [`https://meta.linked.archi/ea-service/onto#`](https://meta.linked.archi/ea-service/onto#){:target="_blank"} | EAService, ServiceCatalog, ServiceEngagement, SatisfactionAssessment, EAMaturityAssessment |
+| ML-Enabled Systems | `mlsys:` | [`https://meta.linked.archi/ml-systems/onto#`](https://meta.linked.archi/ml-systems/onto#){:target="_blank"} | [MLModel](https://meta.linked.archi/ml-systems/onto#MLModel){:target="_blank"}, [Dataset](https://meta.linked.archi/ml-systems/onto#Dataset){:target="_blank"}, [TrainingPipeline](https://meta.linked.archi/ml-systems/onto#TrainingPipeline){:target="_blank"}, [ServingInfrastructure](https://meta.linked.archi/ml-systems/onto#ServingInfrastructure){:target="_blank"}, [FeatureStore](https://meta.linked.archi/ml-systems/onto#FeatureStore){:target="_blank"} |
+| AI Ethics & Governance | `aigov:` | [`https://meta.linked.archi/ai-governance/onto#`](https://meta.linked.archi/ai-governance/onto#){:target="_blank"} | [AISystem](https://meta.linked.archi/ai-governance/onto#AISystem){:target="_blank"}, [RiskClassification](https://meta.linked.archi/ai-governance/onto#RiskClassification){:target="_blank"}, [ConformityAssessment](https://meta.linked.archi/ai-governance/onto#ConformityAssessment){:target="_blank"}, [BiasAssessment](https://meta.linked.archi/ai-governance/onto#BiasAssessment){:target="_blank"}, [HumanOversightPlan](https://meta.linked.archi/ai-governance/onto#HumanOversightPlan){:target="_blank"} |
+| Financial Architecture | `fina:` | [`https://meta.linked.archi/financial-architecture/onto#`](https://meta.linked.archi/financial-architecture/onto#){:target="_blank"} | [CostModel](https://meta.linked.archi/financial-architecture/onto#CostModel){:target="_blank"}, [CostItem](https://meta.linked.archi/financial-architecture/onto#CostItem){:target="_blank"}, [InvestmentCase](https://meta.linked.archi/financial-architecture/onto#InvestmentCase){:target="_blank"}, [CostBenefitAnalysis](https://meta.linked.archi/financial-architecture/onto#CostBenefitAnalysis){:target="_blank"}, [Budget](https://meta.linked.archi/financial-architecture/onto#Budget){:target="_blank"} |
+| EA-as-a-Service | `easvc:` | [`https://meta.linked.archi/ea-service/onto#`](https://meta.linked.archi/ea-service/onto#){:target="_blank"} | [EAService](https://meta.linked.archi/ea-service/onto#EAService){:target="_blank"}, [ServiceCatalog](https://meta.linked.archi/ea-service/onto#ServiceCatalog){:target="_blank"}, [ServiceEngagement](https://meta.linked.archi/ea-service/onto#ServiceEngagement){:target="_blank"}, [SatisfactionAssessment](https://meta.linked.archi/ea-service/onto#SatisfactionAssessment){:target="_blank"}, [EAMaturityAssessment](https://meta.linked.archi/ea-service/onto#EAMaturityAssessment){:target="_blank"} |
 | Cloud Services | `cs:` | [`https://meta.linked.archi/cloud-services/onto#`](https://meta.linked.archi/cloud-services/onto#){:target="_blank"} | serviceCategory, serviceModel; taxonomy `cstax:` — service categories common to Azure, AWS and Google Cloud, IaaS/PaaS/SaaS |
 
 ---
@@ -230,11 +230,11 @@ ex:ADR-042 a ad:Decision ;
 
 | Individual | Meaning | Reading of `hasSelectedOption` |
 |------------|---------|--------------------------------|
-| `ad:Proposed` | Raised, not yet settled. Options remain open. | Absent, or provisional and still under review |
-| `ad:Accepted` | Settled and binding. | The chosen option; `hasAlternative` retains the rejected ones |
-| `ad:Rejected` | Deliberated and closed without adopting any option. | Absent |
-| `ad:Deprecated` | Was accepted, no longer applies, no replacement. | Historical |
-| `ad:Superseded` | Was accepted, replaced by a later decision. | Historical; name the replacement with `ad:supersededBy` |
+| [`ad:Proposed`](https://meta.linked.archi/arch-decision#Proposed){:target="_blank"} | Raised, not yet settled. Options remain open. | Absent, or provisional and still under review |
+| [`ad:Accepted`](https://meta.linked.archi/arch-decision#Accepted){:target="_blank"} | Settled and binding. | The chosen option; `hasAlternative` retains the rejected ones |
+| [`ad:Rejected`](https://meta.linked.archi/arch-decision#Rejected){:target="_blank"} | Deliberated and closed without adopting any option. | Absent |
+| [`ad:Deprecated`](https://meta.linked.archi/arch-decision#Deprecated){:target="_blank"} | Was accepted, no longer applies, no replacement. | Historical |
+| [`ad:Superseded`](https://meta.linked.archi/arch-decision#Superseded){:target="_blank"} | Was accepted, replaced by a later decision. | Historical; name the replacement with [`ad:supersededBy`](https://meta.linked.archi/arch-decision#supersededBy){:target="_blank"} |
 
 State classifies the decision *record*, not the architecture it describes. A decision can be `ad:Accepted` while the change it mandates is still absent from the baseline — that distinction belongs to `arch:architectureState` on the affected model or element. Whether what a model states about those concepts is endorsed is `arch:approvalState` on the model or the concept; an accepted decision that names a concept with `ad:relatedConcept` is the evidence for its approval ([DD-50](design-decisions.md#dd-50-approval-state-describes-the-description-lifecycle-stage-describes-the-subject)).
 
@@ -360,8 +360,8 @@ beside a modelling language:
 
 | Asset | Namespace | Prefix |
 |-------|-----------|--------|
-| Metamodel manifest | `https://meta.linked.archi/arch-decision/metamodel#` | `admm:` |
-| Taxonomy | `https://meta.linked.archi/arch-decision/tax#` | `adtax:` |
+| Metamodel manifest | [`https://meta.linked.archi/arch-decision/metamodel#`](https://meta.linked.archi/arch-decision/metamodel#){:target="_blank"} | `admm:` |
+| Taxonomy | [`https://meta.linked.archi/arch-decision/tax#`](https://meta.linked.archi/arch-decision/tax#){:target="_blank"} | `adtax:` |
 
 The relationship types are in the decision ontology itself, each a class named after its predicate —
 `ad:modifiesConcept`, `ad:ModifiesConcept`, `ad:qualifiedModifiesConcept` — and naming it as its
@@ -369,25 +369,25 @@ The relationship types are in the decision ontology itself, each a class named a
 
 | Relationship type | Direct triple | From → to |
 |-------------------|---------------|-----------|
-| `ad:HasIssue` | `ad:hasIssue` | Decision → Issue |
-| `ad:HasSelectedOption` | `ad:hasSelectedOption` | Decision → Option |
-| `ad:HasAlternative` | `ad:hasAlternative` | Decision → Option |
-| `ad:RelatedConcept` | `ad:relatedConcept` | Decision → any model concept |
-| `ad:AffectsConcept` and its kinds `AddsConcept`, `RemovesConcept`, `ModifiesConcept`, `MakesUseConcept` | `ad:affectsConcept`, `ad:addsConcept`, … | Option → any model concept |
-| `ad:IncludesConcept` | `ad:includesConcept` | Option → any model concept |
-| `ad:AddressesForce` | `ad:addressesForce` | Option → Force |
-| `ad:SupportingInfluence`, `ad:ImpendingInfluence` | `ad:influencedByForce` | Decision → Force |
-| `ad:InfluencingForce` | `ad:influencingForce` | Issue → Force |
-| `ad:OpposingForce`, `ad:ComplementaryForce` | `ad:opposingForce`, `ad:complementaryForce` | Force — Force, either way round |
-| `ad:RelatedDecision` and its kinds `DependsOn`, `CausedBy`, `SupersededBy` | `ad:relatedDecision`, `ad:dependsOn`, … | Decision → Decision |
-| `ad:ConflictsWith`, a kind of `ad:RelatedDecision` | `ad:conflictsWith` | Decision — Decision, either way round |
-| `ad:IssueOwner` | `ad:issueOwner` | Issue → Stakeholder |
-| `ad:IssueReportedBy` | `ad:issueReportedBy` | Issue → any element |
-| `ad:SupportedByStakeholder` and its kind `RequestedByStakeholder` | `ad:supportedByStakeholder`, `ad:requestedByStakeholder` | Force, Requirement → Stakeholder |
-| `ad:IssueCausedBy` | `ad:issueCausedBy` | Issue → an Issue, a Decision or any element |
-| `ad:AssociatedIssue` | `ad:associatedIssue` | any model concept → Issue |
-| `ad:AppliedInOption` | `ad:appliedInOption` | Tactic, Pattern, Reference Architecture → Option |
-| `ad:RealizeRequirement` | `ad:realizeRequirement` | any element → Requirement |
+| [`ad:HasIssue`](https://meta.linked.archi/arch-decision#HasIssue){:target="_blank"} | [`ad:hasIssue`](https://meta.linked.archi/arch-decision#hasIssue){:target="_blank"} | [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} → [Issue](https://meta.linked.archi/arch-decision#Issue){:target="_blank"} |
+| [`ad:HasSelectedOption`](https://meta.linked.archi/arch-decision#HasSelectedOption){:target="_blank"} | [`ad:hasSelectedOption`](https://meta.linked.archi/arch-decision#hasSelectedOption){:target="_blank"} | [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} → [Option](https://meta.linked.archi/arch-decision#Option){:target="_blank"} |
+| [`ad:HasAlternative`](https://meta.linked.archi/arch-decision#HasAlternative){:target="_blank"} | [`ad:hasAlternative`](https://meta.linked.archi/arch-decision#hasAlternative){:target="_blank"} | [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} → [Option](https://meta.linked.archi/arch-decision#Option){:target="_blank"} |
+| [`ad:RelatedConcept`](https://meta.linked.archi/arch-decision#RelatedConcept){:target="_blank"} | [`ad:relatedConcept`](https://meta.linked.archi/arch-decision#relatedConcept){:target="_blank"} | [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} → any model concept |
+| [`ad:AffectsConcept`](https://meta.linked.archi/arch-decision#AffectsConcept){:target="_blank"} and its kinds [`AddsConcept`](https://meta.linked.archi/arch-decision#AddsConcept){:target="_blank"}, [`RemovesConcept`](https://meta.linked.archi/arch-decision#RemovesConcept){:target="_blank"}, [`ModifiesConcept`](https://meta.linked.archi/arch-decision#ModifiesConcept){:target="_blank"}, [`MakesUseConcept`](https://meta.linked.archi/arch-decision#MakesUseConcept){:target="_blank"} | [`ad:affectsConcept`](https://meta.linked.archi/arch-decision#affectsConcept){:target="_blank"}, [`ad:addsConcept`](https://meta.linked.archi/arch-decision#addsConcept){:target="_blank"}, … | [Option](https://meta.linked.archi/arch-decision#Option){:target="_blank"} → any model concept |
+| [`ad:IncludesConcept`](https://meta.linked.archi/arch-decision#IncludesConcept){:target="_blank"} | [`ad:includesConcept`](https://meta.linked.archi/arch-decision#includesConcept){:target="_blank"} | [Option](https://meta.linked.archi/arch-decision#Option){:target="_blank"} → any model concept |
+| [`ad:AddressesForce`](https://meta.linked.archi/arch-decision#AddressesForce){:target="_blank"} | [`ad:addressesForce`](https://meta.linked.archi/arch-decision#addressesForce){:target="_blank"} | [Option](https://meta.linked.archi/arch-decision#Option){:target="_blank"} → [Force](https://meta.linked.archi/arch-decision#Force){:target="_blank"} |
+| [`ad:SupportingInfluence`](https://meta.linked.archi/arch-decision#SupportingInfluence){:target="_blank"}, [`ad:ImpendingInfluence`](https://meta.linked.archi/arch-decision#ImpendingInfluence){:target="_blank"} | [`ad:influencedByForce`](https://meta.linked.archi/arch-decision#influencedByForce){:target="_blank"} | [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} → [Force](https://meta.linked.archi/arch-decision#Force){:target="_blank"} |
+| [`ad:InfluencingForce`](https://meta.linked.archi/arch-decision#InfluencingForce){:target="_blank"} | [`ad:influencingForce`](https://meta.linked.archi/arch-decision#influencingForce){:target="_blank"} | [Issue](https://meta.linked.archi/arch-decision#Issue){:target="_blank"} → [Force](https://meta.linked.archi/arch-decision#Force){:target="_blank"} |
+| [`ad:OpposingForce`](https://meta.linked.archi/arch-decision#OpposingForce){:target="_blank"}, [`ad:ComplementaryForce`](https://meta.linked.archi/arch-decision#ComplementaryForce){:target="_blank"} | [`ad:opposingForce`](https://meta.linked.archi/arch-decision#opposingForce){:target="_blank"}, [`ad:complementaryForce`](https://meta.linked.archi/arch-decision#complementaryForce){:target="_blank"} | [Force](https://meta.linked.archi/arch-decision#Force){:target="_blank"} — [Force](https://meta.linked.archi/arch-decision#Force){:target="_blank"}, either way round |
+| [`ad:RelatedDecision`](https://meta.linked.archi/arch-decision#RelatedDecision){:target="_blank"} and its kinds [`DependsOn`](https://meta.linked.archi/arch-decision#DependsOn){:target="_blank"}, [`CausedBy`](https://meta.linked.archi/arch-decision#CausedBy){:target="_blank"}, [`SupersededBy`](https://meta.linked.archi/arch-decision#SupersededBy){:target="_blank"} | [`ad:relatedDecision`](https://meta.linked.archi/arch-decision#relatedDecision){:target="_blank"}, [`ad:dependsOn`](https://meta.linked.archi/arch-decision#dependsOn){:target="_blank"}, … | [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} → [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} |
+| [`ad:ConflictsWith`](https://meta.linked.archi/arch-decision#ConflictsWith){:target="_blank"}, a kind of [`ad:RelatedDecision`](https://meta.linked.archi/arch-decision#RelatedDecision){:target="_blank"} | [`ad:conflictsWith`](https://meta.linked.archi/arch-decision#conflictsWith){:target="_blank"} | [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} — [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"}, either way round |
+| [`ad:IssueOwner`](https://meta.linked.archi/arch-decision#IssueOwner){:target="_blank"} | [`ad:issueOwner`](https://meta.linked.archi/arch-decision#issueOwner){:target="_blank"} | [Issue](https://meta.linked.archi/arch-decision#Issue){:target="_blank"} → [Stakeholder](https://meta.linked.archi/core#Stakeholder){:target="_blank"} |
+| [`ad:IssueReportedBy`](https://meta.linked.archi/arch-decision#IssueReportedBy){:target="_blank"} | [`ad:issueReportedBy`](https://meta.linked.archi/arch-decision#issueReportedBy){:target="_blank"} | [Issue](https://meta.linked.archi/arch-decision#Issue){:target="_blank"} → any element |
+| [`ad:SupportedByStakeholder`](https://meta.linked.archi/arch-decision#SupportedByStakeholder){:target="_blank"} and its kind [`RequestedByStakeholder`](https://meta.linked.archi/arch-decision#RequestedByStakeholder){:target="_blank"} | [`ad:supportedByStakeholder`](https://meta.linked.archi/arch-decision#supportedByStakeholder){:target="_blank"}, [`ad:requestedByStakeholder`](https://meta.linked.archi/arch-decision#requestedByStakeholder){:target="_blank"} | [Force](https://meta.linked.archi/arch-decision#Force){:target="_blank"}, [Requirement](https://meta.linked.archi/arch-decision#Requirement){:target="_blank"} → [Stakeholder](https://meta.linked.archi/core#Stakeholder){:target="_blank"} |
+| [`ad:IssueCausedBy`](https://meta.linked.archi/arch-decision#IssueCausedBy){:target="_blank"} | [`ad:issueCausedBy`](https://meta.linked.archi/arch-decision#issueCausedBy){:target="_blank"} | [Issue](https://meta.linked.archi/arch-decision#Issue){:target="_blank"} → an [Issue](https://meta.linked.archi/arch-decision#Issue){:target="_blank"}, a [Decision](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} or any element |
+| [`ad:AssociatedIssue`](https://meta.linked.archi/arch-decision#AssociatedIssue){:target="_blank"} | [`ad:associatedIssue`](https://meta.linked.archi/arch-decision#associatedIssue){:target="_blank"} | any model concept → [Issue](https://meta.linked.archi/arch-decision#Issue){:target="_blank"} |
+| [`ad:AppliedInOption`](https://meta.linked.archi/arch-decision#AppliedInOption){:target="_blank"} | [`ad:appliedInOption`](https://meta.linked.archi/arch-decision#appliedInOption){:target="_blank"} | [Tactic](https://meta.linked.archi/ref-arch#Tactic){:target="_blank"}, [Pattern](https://meta.linked.archi/ref-arch#Pattern){:target="_blank"}, [Reference Architecture](https://meta.linked.archi/ref-arch#ReferenceArchitecture){:target="_blank"} → [Option](https://meta.linked.archi/arch-decision#Option){:target="_blank"} |
+| [`ad:RealizeRequirement`](https://meta.linked.archi/arch-decision#RealizeRequirement){:target="_blank"} | [`ad:realizeRequirement`](https://meta.linked.archi/arch-decision#realizeRequirement){:target="_blank"} | any element → [Requirement](https://meta.linked.archi/arch-decision#Requirement){:target="_blank"} |
 
 ```turtle
 @prefix ad:    <https://meta.linked.archi/arch-decision#> .
@@ -433,9 +433,9 @@ Because state determines what a record owes you, the obligations are state-depen
 
 | Shape | Fires when | Requires |
 |---|---|---|
-| `adsh:AcceptedDecisionSelectionShape` | `ad:decisionState` is `ad:Accepted` **and** `ad:hasAlternative` is present | `ad:hasSelectedOption` |
-| `adsh:AcceptedDecisionRationaleShape` | `ad:decisionState` is `ad:Accepted` | `ad:justification` or `ad:justificationDocument` |
-| `adsh:SupersededDecisionShape` | `ad:decisionState` is `ad:Superseded` | `ad:supersededBy` |
+| `adsh:AcceptedDecisionSelectionShape` | [`ad:decisionState`](https://meta.linked.archi/arch-decision#decisionState){:target="_blank"} is [`ad:Accepted`](https://meta.linked.archi/arch-decision#Accepted){:target="_blank"} **and** [`ad:hasAlternative`](https://meta.linked.archi/arch-decision#hasAlternative){:target="_blank"} is present | [`ad:hasSelectedOption`](https://meta.linked.archi/arch-decision#hasSelectedOption){:target="_blank"} |
+| `adsh:AcceptedDecisionRationaleShape` | [`ad:decisionState`](https://meta.linked.archi/arch-decision#decisionState){:target="_blank"} is [`ad:Accepted`](https://meta.linked.archi/arch-decision#Accepted){:target="_blank"} | [`ad:justification`](https://meta.linked.archi/arch-decision#justification){:target="_blank"} or [`ad:justificationDocument`](https://meta.linked.archi/arch-decision#justificationDocument){:target="_blank"} |
+| `adsh:SupersededDecisionShape` | [`ad:decisionState`](https://meta.linked.archi/arch-decision#decisionState){:target="_blank"} is [`ad:Superseded`](https://meta.linked.archi/arch-decision#Superseded){:target="_blank"} | [`ad:supersededBy`](https://meta.linked.archi/arch-decision#supersededBy){:target="_blank"} |
 
 The selection shape is conditional on candidates for a reason. A record lifted from a document-based ADR — MADR, Nygard, or a Structurizr `!adrs` block — has its options as prose under a heading, so there is nothing in the graph for `ad:hasSelectedOption` to point at, and a converter that minted an `ad:Option` to satisfy the shape would be inventing model content. Where no candidates were recorded, the graph is silent on whether options were weighed rather than asserting that none were, and the rationale shape still applies. See [DD-26](design-decisions.md#dd-26-lifted-records-are-judged-on-what-the-source-format-holds).
 
@@ -647,8 +647,8 @@ what, and what a process governs:
 
 | Asset | Namespace | Prefix |
 |-------|-----------|--------|
-| Metamodel manifest | `https://meta.linked.archi/arch-processes/metamodel#` | `apmm:` |
-| Taxonomy | `https://meta.linked.archi/arch-processes/tax#` | `aptax:` |
+| Metamodel manifest | [`https://meta.linked.archi/arch-processes/metamodel#`](https://meta.linked.archi/arch-processes/metamodel#){:target="_blank"} | `apmm:` |
+| Taxonomy | [`https://meta.linked.archi/arch-processes/tax#`](https://meta.linked.archi/arch-processes/tax#){:target="_blank"} | `aptax:` |
 
 The relationship types are in the process ontology itself, each a class named after its predicate —
 `ap:hasActivity`, `ap:HasActivity`, `ap:qualifiedHasActivity` — and naming it as its
@@ -657,19 +657,19 @@ One side of each inverse pair is drawn.
 
 | Relationship type | Direct triple | From → to |
 |-------------------|---------------|-----------|
-| `ap:HasActivity` | `ap:hasActivity` | Architecture Process → Process Activity |
-| `ap:HasTask` | `ap:hasTask` | Process Activity → Process Task |
-| `ap:HasSubProcess` | `ap:hasSubProcess` | Architecture Process → Architecture Process |
-| `ap:MilestoneOfProcess` | `ap:milestoneOfProcess` | Process Milestone → Architecture Process |
-| `ap:Precedes` | `ap:precedes` | a process, activity, task or milestone → the one that follows |
-| `ap:Input` | `ap:input` | Architecture Process → Information Item, a force |
-| `ap:Output` | `ap:output` | Architecture Process → Process Deliverable, a decision |
-| `ap:PerformedBy` | `ap:performedBy` | Process Activity, Process Task → Process Role |
-| `ap:ApprovedBy` | `ap:approvedBy` | Process Deliverable, Process Milestone → Process Role |
-| `ap:Governs` | `ap:governs` | Architecture Process → any element |
-| `ap:ResponsibleFor` | `ap:responsibleFor` | Process Role, Stakeholder → Architecture Process |
-| `ap:RelatedProcess` | `ap:relatedProcess` | Architecture Process — Architecture Process, either way round (`owl:SymmetricProperty`) |
-| `ap:TriggeredBy` | `ap:triggeredBy` | Architecture Process → a Process Milestone, a decision or any element |
+| [`ap:HasActivity`](https://meta.linked.archi/arch-processes#HasActivity){:target="_blank"} | [`ap:hasActivity`](https://meta.linked.archi/arch-processes#hasActivity){:target="_blank"} | [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} → [Process Activity](https://meta.linked.archi/arch-processes#ProcessActivity){:target="_blank"} |
+| [`ap:HasTask`](https://meta.linked.archi/arch-processes#HasTask){:target="_blank"} | [`ap:hasTask`](https://meta.linked.archi/arch-processes#hasTask){:target="_blank"} | [Process Activity](https://meta.linked.archi/arch-processes#ProcessActivity){:target="_blank"} → [Process Task](https://meta.linked.archi/arch-processes#ProcessTask){:target="_blank"} |
+| [`ap:HasSubProcess`](https://meta.linked.archi/arch-processes#HasSubProcess){:target="_blank"} | [`ap:hasSubProcess`](https://meta.linked.archi/arch-processes#hasSubProcess){:target="_blank"} | [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} → [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} |
+| [`ap:MilestoneOfProcess`](https://meta.linked.archi/arch-processes#MilestoneOfProcess){:target="_blank"} | [`ap:milestoneOfProcess`](https://meta.linked.archi/arch-processes#milestoneOfProcess){:target="_blank"} | [Process Milestone](https://meta.linked.archi/arch-processes#ProcessMilestone){:target="_blank"} → [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} |
+| [`ap:Precedes`](https://meta.linked.archi/arch-processes#Precedes){:target="_blank"} | [`ap:precedes`](https://meta.linked.archi/arch-processes#precedes){:target="_blank"} | a process, activity, task or milestone → the one that follows |
+| [`ap:Input`](https://meta.linked.archi/arch-processes#Input){:target="_blank"} | [`ap:input`](https://meta.linked.archi/arch-processes#input){:target="_blank"} | [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} → [Information Item](https://meta.linked.archi/arch-processes#InformationItem){:target="_blank"}, a force |
+| [`ap:Output`](https://meta.linked.archi/arch-processes#Output){:target="_blank"} | [`ap:output`](https://meta.linked.archi/arch-processes#output){:target="_blank"} | [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} → [Process Deliverable](https://meta.linked.archi/arch-processes#ProcessDeliverable){:target="_blank"}, a decision |
+| [`ap:PerformedBy`](https://meta.linked.archi/arch-processes#PerformedBy){:target="_blank"} | [`ap:performedBy`](https://meta.linked.archi/arch-processes#performedBy){:target="_blank"} | [Process Activity](https://meta.linked.archi/arch-processes#ProcessActivity){:target="_blank"}, [Process Task](https://meta.linked.archi/arch-processes#ProcessTask){:target="_blank"} → [Process Role](https://meta.linked.archi/arch-processes#ProcessRole){:target="_blank"} |
+| [`ap:ApprovedBy`](https://meta.linked.archi/arch-processes#ApprovedBy){:target="_blank"} | [`ap:approvedBy`](https://meta.linked.archi/arch-processes#approvedBy){:target="_blank"} | [Process Deliverable](https://meta.linked.archi/arch-processes#ProcessDeliverable){:target="_blank"}, [Process Milestone](https://meta.linked.archi/arch-processes#ProcessMilestone){:target="_blank"} → [Process Role](https://meta.linked.archi/arch-processes#ProcessRole){:target="_blank"} |
+| [`ap:Governs`](https://meta.linked.archi/arch-processes#Governs){:target="_blank"} | [`ap:governs`](https://meta.linked.archi/arch-processes#governs){:target="_blank"} | [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} → any element |
+| [`ap:ResponsibleFor`](https://meta.linked.archi/arch-processes#ResponsibleFor){:target="_blank"} | [`ap:responsibleFor`](https://meta.linked.archi/arch-processes#responsibleFor){:target="_blank"} | [Process Role](https://meta.linked.archi/arch-processes#ProcessRole){:target="_blank"}, [Stakeholder](https://meta.linked.archi/core#Stakeholder){:target="_blank"} → [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} |
+| [`ap:RelatedProcess`](https://meta.linked.archi/arch-processes#RelatedProcess){:target="_blank"} | [`ap:relatedProcess`](https://meta.linked.archi/arch-processes#relatedProcess){:target="_blank"} | [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} — [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"}, either way round (`owl:SymmetricProperty`) |
+| [`ap:TriggeredBy`](https://meta.linked.archi/arch-processes#TriggeredBy){:target="_blank"} | [`ap:triggeredBy`](https://meta.linked.archi/arch-processes#triggeredBy){:target="_blank"} | [Architecture Process](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} → a [Process Milestone](https://meta.linked.archi/arch-processes#ProcessMilestone){:target="_blank"}, a decision or any element |
 
 An input or output that is a model or a metamodel is no element, and stays a property. `ap:producedBy`
 and `ap:consumedBy` are declared the `owl:inverseOf` of `ap:output` and `ap:input`: a triple of either is
@@ -764,9 +764,9 @@ tool can load both beside a modelling language and offer their element types:
 
 | Asset | Namespace | Prefix |
 |-------|-----------|--------|
-| Metamodel manifest | `https://meta.linked.archi/ref-arch/metamodel#` | `refamm:` |
-| Reference architecture taxonomy | `https://meta.linked.archi/ref-arch/tax#` | `refatax:` |
-| Tactics taxonomy | `https://meta.linked.archi/tactics/tax#` | `tactax:` |
+| Metamodel manifest | [`https://meta.linked.archi/ref-arch/metamodel#`](https://meta.linked.archi/ref-arch/metamodel#){:target="_blank"} | `refamm:` |
+| Reference architecture taxonomy | [`https://meta.linked.archi/ref-arch/tax#`](https://meta.linked.archi/ref-arch/tax#){:target="_blank"} | `refatax:` |
+| Tactics taxonomy | [`https://meta.linked.archi/tactics/tax#`](https://meta.linked.archi/tactics/tax#){:target="_blank"} | `tactax:` |
 
 The taxonomies group the element types: *Building Blocks* (ABB, SBB), *Standards* and *Tactics*, then the
 tactics by quality attribute — availability, interoperability, modifiability, performance, security. The
@@ -1179,8 +1179,8 @@ Cloud.
 
 | File | Namespace | Contents |
 |------|-----------|----------|
-| `cloud-services-onto.ttl` | `cs:` | `cs:serviceCategory` and `cs:serviceModel`, the properties an element takes them by |
-| `cloud-services-tax.ttl` | `cstax:` | 20 service categories (`cstax:ServiceCategory`), each with the names the three providers give it as alternative labels; the three service models (`cstax:ServiceModel`): IaaS, PaaS, SaaS |
+| [`cloud-services-onto.ttl`](https://meta.linked.archi/cloud-services/onto){:target="_blank"} | `cs:` | `cs:serviceCategory` and `cs:serviceModel`, the properties an element takes them by |
+| [`cloud-services-tax.ttl`](https://meta.linked.archi/cloud-services/tax){:target="_blank"} | `cstax:` | 20 service categories ([`cstax:ServiceCategory`](https://meta.linked.archi/cloud-services/tax#ServiceCategory){:target="_blank"}), each with the names the three providers give it as alternative labels; the three service models ([`cstax:ServiceModel`](https://meta.linked.archi/cloud-services/tax#ServiceModel){:target="_blank"}): IaaS, PaaS, SaaS |
 
 ### Example: Two Providers' Databases
 

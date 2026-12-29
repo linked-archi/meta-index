@@ -108,12 +108,12 @@ block-beta
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `zachman-onto.ttl` | `https://meta.linked.archi/zachman/onto#` | OWL ontology: Framework individual, properties |
-| `zachman-tax.ttl` | `https://meta.linked.archi/zachman/tax#` | SKOS taxonomy: 6 Aspects, 6 Perspectives, 36 Cells |
-| `zachman-viewpoints.ttl` | `https://meta.linked.archi/zachman/viewpoints#` | Viewpoints: 36 viewpoints (one per cell), Aspect/Perspective individuals |
-| `zachman-shapes.ttl` | `https://meta.linked.archi/zachman/shapes#` | SHACL validation: completeness and consistency checks |
-| `zachman-deliverable-templates.ttl` | `https://meta.linked.archi/zachman/deliverable-templates#` | EA Artifact Coverage Report (5 sections) |
-| `zachman-metamodel.ttl` | `https://meta.linked.archi/zachman/metamodel#` | Metamodel manifest (entry point) |
+| [`zachman-onto.ttl`](https://meta.linked.archi/zachman/onto){:target="_blank"} | [`https://meta.linked.archi/zachman/onto#`](https://meta.linked.archi/zachman/onto#){:target="_blank"} | OWL ontology: Framework individual, properties |
+| [`zachman-tax.ttl`](https://meta.linked.archi/zachman/tax){:target="_blank"} | [`https://meta.linked.archi/zachman/tax#`](https://meta.linked.archi/zachman/tax#){:target="_blank"} | SKOS taxonomy: 6 Aspects, 6 Perspectives, 36 Cells |
+| [`zachman-viewpoints.ttl`](https://meta.linked.archi/zachman/viewpoints){:target="_blank"} | [`https://meta.linked.archi/zachman/viewpoints#`](https://meta.linked.archi/zachman/viewpoints#){:target="_blank"} | Viewpoints: 36 viewpoints (one per cell), Aspect/Perspective individuals |
+| [`zachman-shapes.ttl`](https://meta.linked.archi/zachman/shapes){:target="_blank"} | [`https://meta.linked.archi/zachman/shapes#`](https://meta.linked.archi/zachman/shapes#){:target="_blank"} | SHACL validation: completeness and consistency checks |
+| [`zachman-deliverable-templates.ttl`](https://meta.linked.archi/zachman/deliverable-templates){:target="_blank"} | [`https://meta.linked.archi/zachman/deliverable-templates#`](https://meta.linked.archi/zachman/deliverable-templates#){:target="_blank"} | EA Artifact Coverage Report (5 sections) |
+| [`zachman-metamodel.ttl`](https://meta.linked.archi/zachman/metamodel){:target="_blank"} | [`https://meta.linked.archi/zachman/metamodel#`](https://meta.linked.archi/zachman/metamodel#){:target="_blank"} | Metamodel manifest (entry point) |
 
 ### Concept Scheme Structure
 

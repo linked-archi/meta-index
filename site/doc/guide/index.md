@@ -51,14 +51,14 @@ Linked.Archi solves this with a shared semantic layer — OWL ontologies, SHACL 
 
 | Concept | What it is |
 |---|---|
-| `arch:ModelConcept` | Base class for everything in a model: elements, relationships, views |
-| `arch:Element` | Nodes in the architecture (subclassed per metamodel) |
-| `arch:QualifiedRelationship` | First-class relationship resources (subclassed per metamodel) |
-| `arch:View` / `arch:Viewpoint` | Stakeholder-specific representations |
-| `arch:Metamodel` | Manifest aggregating all resources for a modelling language (see DD-13) |
-| `arch:DeliverableTemplate` | Template defining document structure via viewpoint placeholders |
-| `arch:PresentationFormat` | Output format for rendering deliverables (Markdown, HTML, PDF) |
-| `arch:unqualifiedForm` | Schema-level mapping from qualified form to direct predicate |
+| [`arch:ModelConcept`](https://meta.linked.archi/core#ModelConcept){:target="_blank"} | Base class for everything in a model: elements, relationships, views |
+| [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | Nodes in the architecture (subclassed per metamodel) |
+| [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} | First-class relationship resources (subclassed per metamodel) |
+| [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} / [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} | Stakeholder-specific representations |
+| [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} | Manifest aggregating all resources for a modelling language (see DD-13) |
+| [`arch:DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | Template defining document structure via viewpoint placeholders |
+| [`arch:PresentationFormat`](https://meta.linked.archi/core#PresentationFormat){:target="_blank"} | Output format for rendering deliverables (Markdown, HTML, PDF) |
+| [`arch:unqualifiedForm`](https://meta.linked.archi/core#unqualifiedForm){:target="_blank"} | Schema-level mapping from qualified form to direct predicate |
 
 ## Namespace Reference — OWL Ontology IRIs and Prefixes
 
@@ -70,7 +70,7 @@ Linked.Archi solves this with a shared semantic layer — OWL ontologies, SHACL 
 | `ap:` | [`https://meta.linked.archi/arch-processes#`](https://meta.linked.archi/arch-processes#){:target="_blank"} |
 | `refa:` | [`https://meta.linked.archi/ref-arch#`](https://meta.linked.archi/ref-arch#){:target="_blank"} |
 | `togaf:` | [`https://meta.linked.archi/togaf/metamodel#`](https://meta.linked.archi/togaf/metamodel#){:target="_blank"} |
-| `timefw:` | `https://meta.linked.archi/time-framework/onto#` |
+| `timefw:` | [`https://meta.linked.archi/time-framework/onto#`](https://meta.linked.archi/time-framework/onto#){:target="_blank"} |
 
 ## Building the Documentation Locally
 

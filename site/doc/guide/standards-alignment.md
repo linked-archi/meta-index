@@ -23,7 +23,7 @@ Standards serve as **reference vocabularies** — they define the formal termino
 
 | Standard | What it provides | Used by |
 |----------|-----------------|---------|
-| ISO/IEC/IEEE 42010 | Architecture description concepts (System, Architecture, Viewpoint, View, Stakeholder, Concern) | Core ontology (`arch:Viewpoint`, `arch:Stakeholder`, `arch:Concern`) |
+| ISO/IEC/IEEE 42010 | Architecture description concepts (System, Architecture, Viewpoint, View, Stakeholder, Concern) | Core ontology ([`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"}, [`arch:Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"}, [`arch:Concern`](https://meta.linked.archi/core#Concern){:target="_blank"}) |
 | ISO/IEC/IEEE 42020 | Architecture processes (Governance, Management, Conceptualization, Evaluation, Elaboration, Enablement) | Architecture processes extension, TOGAF metamodel |
 | ISO/IEC/IEEE 12207 | Software lifecycle processes (Agreement, Technical Management, Technical) + lifecycle stages | Architecture processes extension, TIME framework |
 | ISO/IEC/IEEE 15288 | System lifecycle processes (same structure as 12207 but for systems) | Architecture processes extension |

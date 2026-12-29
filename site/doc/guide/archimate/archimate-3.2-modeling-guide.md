@@ -84,20 +84,20 @@ The ArchiMate module is versioned by directory. The current version is **3.2**.
 
 | File | Purpose |
 |---|---|
-| `archimate3.2-onto.ttl` | Element classes, abstract hierarchy, and 11 relationship types (three-declaration pattern) |
-| `archimate3.2-tax.ttl` | SKOS taxonomy classifying elements by layer and aspect |
-| `archimate3.2-metamodel.ttl` | Metamodel manifest aggregating all constituent resources |
-| `archimate3.2-relationship-shapes.ttl` | Generated SHACL shapes for valid source/target pairs (from relationship matrix) |
-| `archimate3.2-relationship-tables.ttl` | The same tables as lookups: which relationships may go from which type to which, and which a modeller may draw directly; the potential derivation rules read them |
-| `archimate3.2-element-shapes.ttl` | SHACL shapes for structural integrity: names, self-loops and cycles, junctions, attributes |
-| `archimate3.2-principle-shapes.ttl` | SHACL shapes for architecture governance principles |
-| `archimate3.2-derivation-rules.ttl` | DR1–DR8 (valid) + PDR1–PDR12 (potential) derivation rules as SHACL Rules |
-| `archimate3.2-viewpoints.ttl` | ArchiMate example viewpoints with allowed concepts and stakeholder targeting |
-| `archimate3.2-viewpoint-shapes.ttl` | Viewpoint conformance: imports the rules from `core-shapes`, which states them once for every language |
-| `archimate3.2-reference-data.ttl` | Reference data (access types, influence strengths, etc.) |
-| `archimate3.2-reference-models.ttl` | Reference model definitions |
-| `archimate3.2-presentation-contexts.ttl` | Presentation context schemes for stakeholder-specific views |
-| `archimate3.2-deliverable-templates.ttl` | Deliverable template definitions |
+| [`archimate3.2-onto.ttl`](https://meta.linked.archi/archimate3/onto){:target="_blank"} | Element classes, abstract hierarchy, and 11 relationship types (three-declaration pattern) |
+| [`archimate3.2-tax.ttl`](https://meta.linked.archi/archimate3/tax){:target="_blank"} | SKOS taxonomy classifying elements by layer and aspect |
+| [`archimate3.2-metamodel.ttl`](https://meta.linked.archi/archimate3/metamodel){:target="_blank"} | Metamodel manifest aggregating all constituent resources |
+| [`archimate3.2-relationship-shapes.ttl`](https://meta.linked.archi/archimate3/shapes){:target="_blank"} | Generated SHACL shapes for valid source/target pairs (from relationship matrix) |
+| [`archimate3.2-relationship-tables.ttl`](https://meta.linked.archi/archimate3/relationship-tables){:target="_blank"} | The same tables as lookups: which relationships may go from which type to which, and which a modeller may draw directly; the potential derivation rules read them |
+| [`archimate3.2-element-shapes.ttl`](https://meta.linked.archi/archimate3/element-shapes){:target="_blank"} | SHACL shapes for structural integrity: names, self-loops and cycles, junctions, attributes |
+| [`archimate3.2-principle-shapes.ttl`](https://meta.linked.archi/archimate3/principle-shapes){:target="_blank"} | SHACL shapes for architecture governance principles |
+| [`archimate3.2-derivation-rules.ttl`](https://meta.linked.archi/archimate3/derivation){:target="_blank"} | DR1–DR8 (valid) + PDR1–PDR12 (potential) derivation rules as SHACL Rules |
+| [`archimate3.2-viewpoints.ttl`](https://meta.linked.archi/archimate3/viewpoints){:target="_blank"} | ArchiMate example viewpoints with allowed concepts and stakeholder targeting |
+| [`archimate3.2-viewpoint-shapes.ttl`](https://meta.linked.archi/archimate3/viewpoint-shapes){:target="_blank"} | Viewpoint conformance: imports the rules from `core-shapes`, which states them once for every language |
+| [`archimate3.2-reference-data.ttl`](https://meta.linked.archi/archimate3/reference-data){:target="_blank"} | Reference data (access types, influence strengths, etc.) |
+| [`archimate3.2-reference-models.ttl`](https://meta.linked.archi/archimate3/reference-models){:target="_blank"} | Reference model definitions |
+| [`archimate3.2-presentation-contexts.ttl`](https://meta.linked.archi/archimate3/presentation-contexts){:target="_blank"} | Presentation context schemes for stakeholder-specific views |
+| [`archimate3.2-deliverable-templates.ttl`](https://meta.linked.archi/archimate3/deliverable-templates){:target="_blank"} | Deliverable template definitions |
 
 The type-level mappings onto ArchiMate — from TOGAF, UAF, BPMN, LeanIX, Backstage and TIME, and from 3.2 to
 4.0 — are in the repository's `crossmappings/` folder, one document per pair of languages. The manifest's

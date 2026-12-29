@@ -214,45 +214,45 @@ greys application components, and the Cloud Platform kinds of them with them.
 
 | Property | Domain | Range | Purpose |
 |----------|--------|-------|---------|
-| `arch:notationSet` | `arch:Metamodel` | `arch-vis:NotationSet` | Default notation set for the metamodel |
-| `arch:usesNotationSet` | `skos:Concept` | `arch-vis:NotationSet` | Context-specific notation set selection |
-| `arch:prefVisNotation` | `skos:Concept` | `schema:ImageObject` | Rendered composite image (for docs) |
-| `arch:altVisNotation` | `skos:Concept` | `schema:ImageObject` | Alternative rendered images |
-| `arch:presentationContextScheme` | `arch:Metamodel` | `skos:ConceptScheme` | Links to the context scheme |
+| [`arch:notationSet`](https://meta.linked.archi/core#notationSet){:target="_blank"} | [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} | [`arch-vis:NotationSet`](https://meta.linked.archi/core-vis#NotationSet){:target="_blank"} | Default notation set for the metamodel |
+| [`arch:usesNotationSet`](https://meta.linked.archi/core#usesNotationSet){:target="_blank"} | `skos:Concept` | [`arch-vis:NotationSet`](https://meta.linked.archi/core-vis#NotationSet){:target="_blank"} | Context-specific notation set selection |
+| [`arch:prefVisNotation`](https://meta.linked.archi/core#prefVisNotation){:target="_blank"} | `skos:Concept` | `schema:ImageObject` | Rendered composite image (for docs) |
+| [`arch:altVisNotation`](https://meta.linked.archi/core#altVisNotation){:target="_blank"} | `skos:Concept` | `schema:ImageObject` | Alternative rendered images |
+| [`arch:presentationContextScheme`](https://meta.linked.archi/core#presentationContextScheme){:target="_blank"} | [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} | `skos:ConceptScheme` | Links to the context scheme |
 
 ### In `core-vis-onto.ttl` (arch-vis: namespace)
 
 | Class/Property | Type | Purpose |
 |----------------|------|---------|
-| `arch-vis:NotationSet` | Class | Named collection of visual notation descriptors |
-| `arch-vis:VisualNotation` | Class | Descriptor for one ModelConcept's appearance |
-| `arch-vis:Style` | Class | Visual style (extended with shape/icon/mode properties) |
-| `arch-vis:RenderingMode` | Class | How shape and icon are composed (ShapeWithBadge, IconCentric, ShapeOnly) |
-| `arch-vis:notationFor` | Property | Links VisualNotation → ModelConcept |
-| `arch-vis:inNotationSet` | Property | Links VisualNotation → NotationSet |
-| `arch-vis:defaultStyle` | Property | Links VisualNotation → Style (the recipe) |
-| `arch-vis:shapeType` | Property | Geometric shape (on Style) |
-| `arch-vis:iconSymbol` | Property | Icon URI (on Style) |
-| `arch-vis:iconPlacement` | Property | Icon position (on Style) |
-| `arch-vis:renderingMode` | Property | How to compose shape + icon (on Style) |
-| `arch-vis:borderStyle` | Property | Line style of the shape's outline (on Style); solid when absent |
-| `arch-vis:fontColor` | Property | Colour of the label (on Style); the line colour when absent |
-| `arch-vis:lineStyle` | Property | Line rendering for relationships |
-| `arch-vis:sourceDecor` | Property | Source endpoint decoration |
-| `arch-vis:targetDecor` | Property | Target endpoint decoration |
-| `arch-vis:labelAnchor` | Property | Where along a line its text sits: `AnchorSource`, `AnchorMiddle` (when absent), `AnchorTarget` |
-| `arch-vis:image` | Property | A picture drawn inside a node (on Style): an http(s) URL or a `data:` URI. A picture drawn *as* the figure is the node's own `arch-vis:iconSymbol` with `arch-vis:renderingMode arch-vis:IconCentric` — or, with no `iconSymbol` of its own, its element's picture for the context (core's `arch:prefVisNotation`, `arch:altVisNotation`); drawn as a box with no picture or icon of its own, the node shows its element's picture inside. A style may be for one presentation context (core's `arch:inPresentationContext`) |
-| `arch-vis:useElementPicture` | Property | On a node's own style, `true`: its icon is its element's picture for the context — its badge in `ShapeWithBadge`, its figure in `IconCentric` — in place of the notation's glyph, followed as the picture changes (core-vis 0.8) |
-| `arch-vis:labelExpression` | Property | What a label says (an `arch-vis:LabelExpression`, its text in `arch-vis:expression`): on a diagram element's style, a concept's notation or a presentation context, for one context (`arch:inPresentationContext`) or all — see [Names, Labels and Pictures per Presentation Context](names-and-labels-per-audience.md) |
-| `arch-vis:imagePosition` | Property | Where the picture is drawn: an `IconPlacement` — a corner, the middle of a side, `Center`, or `Fill`; top left when absent |
-| `arch-vis:StyleSet` | Class | A named set of styles to share, such as a team's standard looks (core-vis 0.11) |
-| `arch-vis:inStyleSet` | Property | Links a named Style → the StyleSet it is in; the style is named (`skos:prefLabel`), for every context, and based on nothing |
-| `arch-vis:usesStyleSet` | Property | Links a Model → the StyleSets its diagrams take styles from, kept in it or published apart |
-| `arch-vis:basedOn` | Property | Links a diagram element's Style → the Style it takes its values from where it sets none: a set's style, or its element's look for every context. Links a VisualNotation → the VisualNotation it takes what it does not say from, such as its parent type's (core-vis 0.12) |
-| `arch-vis:conceptStyle` | Property | Links a model concept → its own look: one for every context, kept for its diagram elements to take, and one per context (`arch:inPresentationContext`), drawn wherever it is shown in that context |
-| `arch-vis:Overlay` | Class | A named set of what is drawn over a model's diagrams to present them, and may be left out: notes, shapes, groups, lines and highlights (core-vis 0.13) |
-| `arch-vis:inOverlay` | Property | Links a note, a shape, a group, a line that draws no relationship, or a highlight's Style → the Overlay it is in; what says it is drawn only where the overlay is |
-| `arch-vis:styleFor` | Property | Links an overlay's Style → the diagram element it is laid over: a highlight. The diagram element says nothing |
+| [`arch-vis:NotationSet`](https://meta.linked.archi/core-vis#NotationSet){:target="_blank"} | Class | Named collection of visual notation descriptors |
+| [`arch-vis:VisualNotation`](https://meta.linked.archi/core-vis#VisualNotation){:target="_blank"} | Class | Descriptor for one ModelConcept's appearance |
+| [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} | Class | Visual style (extended with shape/icon/mode properties) |
+| [`arch-vis:RenderingMode`](https://meta.linked.archi/core-vis#RenderingMode){:target="_blank"} | Class | How shape and icon are composed (ShapeWithBadge, IconCentric, ShapeOnly) |
+| [`arch-vis:notationFor`](https://meta.linked.archi/core-vis#notationFor){:target="_blank"} | Property | Links VisualNotation → ModelConcept |
+| [`arch-vis:inNotationSet`](https://meta.linked.archi/core-vis#inNotationSet){:target="_blank"} | Property | Links VisualNotation → NotationSet |
+| [`arch-vis:defaultStyle`](https://meta.linked.archi/core-vis#defaultStyle){:target="_blank"} | Property | Links VisualNotation → Style (the recipe) |
+| [`arch-vis:shapeType`](https://meta.linked.archi/core-vis#shapeType){:target="_blank"} | Property | Geometric shape (on Style) |
+| [`arch-vis:iconSymbol`](https://meta.linked.archi/core-vis#iconSymbol){:target="_blank"} | Property | Icon URI (on Style) |
+| [`arch-vis:iconPlacement`](https://meta.linked.archi/core-vis#iconPlacement){:target="_blank"} | Property | Icon position (on Style) |
+| [`arch-vis:renderingMode`](https://meta.linked.archi/core-vis#renderingMode){:target="_blank"} | Property | How to compose shape + icon (on Style) |
+| [`arch-vis:borderStyle`](https://meta.linked.archi/core-vis#borderStyle){:target="_blank"} | Property | Line style of the shape's outline (on Style); solid when absent |
+| [`arch-vis:fontColor`](https://meta.linked.archi/core-vis#fontColor){:target="_blank"} | Property | Colour of the label (on Style); the line colour when absent |
+| [`arch-vis:lineStyle`](https://meta.linked.archi/core-vis#lineStyle){:target="_blank"} | Property | Line rendering for relationships |
+| [`arch-vis:sourceDecor`](https://meta.linked.archi/core-vis#sourceDecor){:target="_blank"} | Property | Source endpoint decoration |
+| [`arch-vis:targetDecor`](https://meta.linked.archi/core-vis#targetDecor){:target="_blank"} | Property | Target endpoint decoration |
+| [`arch-vis:labelAnchor`](https://meta.linked.archi/core-vis#labelAnchor){:target="_blank"} | Property | Where along a line its text sits: `AnchorSource`, `AnchorMiddle` (when absent), `AnchorTarget` |
+| [`arch-vis:image`](https://meta.linked.archi/core-vis#image){:target="_blank"} | Property | A picture drawn inside a node (on Style): an http(s) URL or a `data:` URI. A picture drawn *as* the figure is the node's own [`arch-vis:iconSymbol`](https://meta.linked.archi/core-vis#iconSymbol){:target="_blank"} with `arch-vis:renderingMode arch-vis:IconCentric` — or, with no `iconSymbol` of its own, its element's picture for the context (core's [`arch:prefVisNotation`](https://meta.linked.archi/core#prefVisNotation){:target="_blank"}, [`arch:altVisNotation`](https://meta.linked.archi/core#altVisNotation){:target="_blank"}); drawn as a box with no picture or icon of its own, the node shows its element's picture inside. A style may be for one presentation context (core's [`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"}) |
+| [`arch-vis:useElementPicture`](https://meta.linked.archi/core-vis#useElementPicture){:target="_blank"} | Property | On a node's own style, `true`: its icon is its element's picture for the context — its badge in `ShapeWithBadge`, its figure in `IconCentric` — in place of the notation's glyph, followed as the picture changes (core-vis 0.8) |
+| [`arch-vis:labelExpression`](https://meta.linked.archi/core-vis#labelExpression){:target="_blank"} | Property | What a label says (an [`arch-vis:LabelExpression`](https://meta.linked.archi/core-vis#LabelExpression){:target="_blank"}, its text in [`arch-vis:expression`](https://meta.linked.archi/core-vis#expression){:target="_blank"}): on a diagram element's style, a concept's notation or a presentation context, for one context ([`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"}) or all — see [Names, Labels and Pictures per Presentation Context](names-and-labels-per-audience.md) |
+| [`arch-vis:imagePosition`](https://meta.linked.archi/core-vis#imagePosition){:target="_blank"} | Property | Where the picture is drawn: an `IconPlacement` — a corner, the middle of a side, `Center`, or `Fill`; top left when absent |
+| [`arch-vis:StyleSet`](https://meta.linked.archi/core-vis#StyleSet){:target="_blank"} | Class | A named set of styles to share, such as a team's standard looks (core-vis 0.11) |
+| [`arch-vis:inStyleSet`](https://meta.linked.archi/core-vis#inStyleSet){:target="_blank"} | Property | Links a named Style → the StyleSet it is in; the style is named (`skos:prefLabel`), for every context, and based on nothing |
+| [`arch-vis:usesStyleSet`](https://meta.linked.archi/core-vis#usesStyleSet){:target="_blank"} | Property | Links a Model → the StyleSets its diagrams take styles from, kept in it or published apart |
+| [`arch-vis:basedOn`](https://meta.linked.archi/core-vis#basedOn){:target="_blank"} | Property | Links a diagram element's Style → the Style it takes its values from where it sets none: a set's style, or its element's look for every context. Links a VisualNotation → the VisualNotation it takes what it does not say from, such as its parent type's (core-vis 0.12) |
+| [`arch-vis:conceptStyle`](https://meta.linked.archi/core-vis#conceptStyle){:target="_blank"} | Property | Links a model concept → its own look: one for every context, kept for its diagram elements to take, and one per context ([`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"}), drawn wherever it is shown in that context |
+| [`arch-vis:Overlay`](https://meta.linked.archi/core-vis#Overlay){:target="_blank"} | Class | A named set of what is drawn over a model's diagrams to present them, and may be left out: notes, shapes, groups, lines and highlights (core-vis 0.13) |
+| [`arch-vis:inOverlay`](https://meta.linked.archi/core-vis#inOverlay){:target="_blank"} | Property | Links a note, a shape, a group, a line that draws no relationship, or a highlight's Style → the Overlay it is in; what says it is drawn only where the overlay is |
+| [`arch-vis:styleFor`](https://meta.linked.archi/core-vis#styleFor){:target="_blank"} | Property | Links an overlay's Style → the diagram element it is laid over: a highlight. The diagram element says nothing |
 
 ### Enumerations
 
@@ -433,14 +433,14 @@ for kinds, sets for perspectives: there is one way to say each
 
 | Decoration | Drawn as | ArchiMate uses it for |
 |------------|----------|-----------------------|
-| `NoDecoration` | nothing | association; access with no access type |
-| `OpenArrowhead` | two strokes, open | serving, influence; access — at the source for read access, the target for write access, both for read-write access |
-| `ClosedArrowhead` | a filled triangle | triggering, flow; assignment at the target |
-| `HollowArrowhead` | a white triangle, outlined | realization, specialization |
-| `HollowDiamond` | a white diamond, outlined | aggregation, at the source (the whole) |
-| `FilledDiamond` | a filled diamond | composition, at the source (the whole) |
-| `HalfArrowhead` | one stroke, on one side | directed association, at the target |
-| `CircleDot` | a filled dot | assignment, at the source |
+| [`NoDecoration`](https://meta.linked.archi/core-vis#NoDecoration){:target="_blank"} | nothing | association; access with no access type |
+| [`OpenArrowhead`](https://meta.linked.archi/core-vis#OpenArrowhead){:target="_blank"} | two strokes, open | serving, influence; access — at the source for read access, the target for write access, both for read-write access |
+| [`ClosedArrowhead`](https://meta.linked.archi/core-vis#ClosedArrowhead){:target="_blank"} | a filled triangle | triggering, flow; assignment at the target |
+| [`HollowArrowhead`](https://meta.linked.archi/core-vis#HollowArrowhead){:target="_blank"} | a white triangle, outlined | realization, specialization |
+| [`HollowDiamond`](https://meta.linked.archi/core-vis#HollowDiamond){:target="_blank"} | a white diamond, outlined | aggregation, at the source (the whole) |
+| [`FilledDiamond`](https://meta.linked.archi/core-vis#FilledDiamond){:target="_blank"} | a filled diamond | composition, at the source (the whole) |
+| [`HalfArrowhead`](https://meta.linked.archi/core-vis#HalfArrowhead){:target="_blank"} | one stroke, on one side | directed association, at the target |
+| [`CircleDot`](https://meta.linked.archi/core-vis#CircleDot){:target="_blank"} | a filled dot | assignment, at the source |
 
 Each decoration except `NoDecoration` names its marker symbol with `arch-vis:decorSymbol`
 (`https://meta.linked.archi/core-vis/markers/…svg`). A renderer draws the decoration from that
@@ -458,9 +458,9 @@ The `arch-vis:renderingMode` property tells a tool *how* to compose the shape an
 
 | Mode | Visual | Use Case |
 |------|--------|----------|
-| `ShapeWithBadge` | Coloured shape + small icon in corner + centred label | ArchiMate standard notation |
-| `IconCentric` | Large icon centred + label below | AWS/Azure/GCP/K8s vendor icons |
-| `ShapeOnly` | Coloured shape + centred label, no icon | Simplified/executive views |
+| [`ShapeWithBadge`](https://meta.linked.archi/core-vis#ShapeWithBadge){:target="_blank"} | Coloured shape + small icon in corner + centred label | ArchiMate standard notation |
+| [`IconCentric`](https://meta.linked.archi/core-vis#IconCentric){:target="_blank"} | Large icon centred + label below | AWS/Azure/GCP/K8s vendor icons |
+| [`ShapeOnly`](https://meta.linked.archi/core-vis#ShapeOnly){:target="_blank"} | Coloured shape + centred label, no icon | Simplified/executive views |
 
 ### ShapeWithBadge (ArchiMate default)
 
@@ -575,22 +575,22 @@ function renderShapeOnly(element, style):
 
 | Condition | Behaviour |
 |-----------|----------|
-| `renderingMode` absent on Style | Default to `ShapeWithBadge` |
-| `renderingMode` is `ShapeWithBadge` but `iconSymbol` absent | Render as `ShapeOnly` (graceful degradation) |
-| `renderingMode` is `IconCentric` but `iconSymbol` absent | Log warning, fall back to `ShapeOnly` |
-| `iconPlacement` absent but `iconSymbol` present | Default to `TopRight` |
-| `shapeType` is a notation's own shape whose templates cannot be read | Draw its `arch-vis:fallbackShape` |
-| `shapeType` absent, or unknown with no fallback | Draw a `Rectangle` |
-| `fontColor` absent | Draw the label in the line colour (below an IconCentric icon, in black) |
-| `borderStyle` absent | Solid outline |
+| [`renderingMode`](https://meta.linked.archi/core-vis#renderingMode){:target="_blank"} absent on Style | Default to [`ShapeWithBadge`](https://meta.linked.archi/core-vis#ShapeWithBadge){:target="_blank"} |
+| [`renderingMode`](https://meta.linked.archi/core-vis#renderingMode){:target="_blank"} is [`ShapeWithBadge`](https://meta.linked.archi/core-vis#ShapeWithBadge){:target="_blank"} but [`iconSymbol`](https://meta.linked.archi/core-vis#iconSymbol){:target="_blank"} absent | Render as [`ShapeOnly`](https://meta.linked.archi/core-vis#ShapeOnly){:target="_blank"} (graceful degradation) |
+| [`renderingMode`](https://meta.linked.archi/core-vis#renderingMode){:target="_blank"} is [`IconCentric`](https://meta.linked.archi/core-vis#IconCentric){:target="_blank"} but [`iconSymbol`](https://meta.linked.archi/core-vis#iconSymbol){:target="_blank"} absent | Log warning, fall back to [`ShapeOnly`](https://meta.linked.archi/core-vis#ShapeOnly){:target="_blank"} |
+| [`iconPlacement`](https://meta.linked.archi/core-vis#iconPlacement){:target="_blank"} absent but [`iconSymbol`](https://meta.linked.archi/core-vis#iconSymbol){:target="_blank"} present | Default to [`TopRight`](https://meta.linked.archi/core-vis#TopRight){:target="_blank"} |
+| [`shapeType`](https://meta.linked.archi/core-vis#shapeType){:target="_blank"} is a notation's own shape whose templates cannot be read | Draw its [`arch-vis:fallbackShape`](https://meta.linked.archi/core-vis#fallbackShape){:target="_blank"} |
+| [`shapeType`](https://meta.linked.archi/core-vis#shapeType){:target="_blank"} absent, or unknown with no fallback | Draw a [`Rectangle`](https://meta.linked.archi/core-vis#Rectangle){:target="_blank"} |
+| [`fontColor`](https://meta.linked.archi/core-vis#fontColor){:target="_blank"} absent | Draw the label in the line colour (below an IconCentric icon, in black) |
+| [`borderStyle`](https://meta.linked.archi/core-vis#borderStyle){:target="_blank"} absent | Solid outline |
 
 ### When to Use Each Mode
 
 | Mode | Use When | Examples |
 |------|----------|----------|
-| `ShapeWithBadge` | The modelling language has a formal notation with coloured shapes and small classifier icons | ArchiMate, BPMN, UML |
-| `IconCentric` | The visual identity comes from vendor/product icons that users recognize instantly | AWS Architecture Icons, Azure service icons, GCP icons, Kubernetes |
-| `ShapeOnly` | Simplicity is preferred — executive presentations, monochrome printing, high-level overviews | Executive dashboards, printed reports, accessibility-focused views |
+| [`ShapeWithBadge`](https://meta.linked.archi/core-vis#ShapeWithBadge){:target="_blank"} | The modelling language has a formal notation with coloured shapes and small classifier icons | ArchiMate, BPMN, UML |
+| [`IconCentric`](https://meta.linked.archi/core-vis#IconCentric){:target="_blank"} | The visual identity comes from vendor/product icons that users recognize instantly | AWS Architecture Icons, Azure service icons, GCP icons, Kubernetes |
+| [`ShapeOnly`](https://meta.linked.archi/core-vis#ShapeOnly){:target="_blank"} | Simplicity is preferred — executive presentations, monochrome printing, high-level overviews | Executive dashboards, printed reports, accessibility-focused views |
 
 ---
 

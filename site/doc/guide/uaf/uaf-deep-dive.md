@@ -73,12 +73,12 @@ UAF uses a grid of **Viewpoints × Aspects**:
 
 | File | Description |
 |------|-------------|
-| `uaf-onto.ttl` | Main ontology — UAF metaclasses and relationships |
-| `uaf-metamodel.ttl` | Metamodel manifest — aggregates all resources |
-| `uaf-tax.ttl` | SKOS taxonomy — classification by viewpoint and aspect |
-| `uaf-viewpoints.ttl` | Viewpoint definitions — [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} instances |
-| `uaf-shapes.ttl` | SHACL shapes — domain/range constraints |
-| `crossmappings/uaf-archimate.ttl`, `uaf-dodaf.ttl`, `togaf-uaf.ttl` | Cross-language SKOS mappings — UAF ↔ ArchiMate 3.2 / 4.0, UAF ↔ DoDAF, TOGAF ↔ UAF |
+| [`uaf-onto.ttl`](https://meta.linked.archi/uaf/onto){:target="_blank"} | Main ontology — UAF metaclasses and relationships |
+| [`uaf-metamodel.ttl`](https://meta.linked.archi/uaf/metamodel){:target="_blank"} | Metamodel manifest — aggregates all resources |
+| [`uaf-tax.ttl`](https://meta.linked.archi/uaf/tax){:target="_blank"} | SKOS taxonomy — classification by viewpoint and aspect |
+| [`uaf-viewpoints.ttl`](https://meta.linked.archi/uaf/viewpoints){:target="_blank"} | Viewpoint definitions — [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} instances |
+| [`uaf-shapes.ttl`](https://meta.linked.archi/uaf/shapes){:target="_blank"} | SHACL shapes — domain/range constraints |
+| [`crossmappings/uaf-archimate.ttl`](https://meta.linked.archi/crossmappings/uaf-archimate){:target="_blank"}, [`uaf-dodaf.ttl`](https://meta.linked.archi/crossmappings/uaf-dodaf){:target="_blank"}, [`togaf-uaf.ttl`](https://meta.linked.archi/crossmappings/togaf-uaf){:target="_blank"} | Cross-language SKOS mappings — UAF ↔ ArchiMate 3.2 / 4.0, UAF ↔ DoDAF, TOGAF ↔ UAF |
 
 ---
 
@@ -86,11 +86,11 @@ UAF uses a grid of **Viewpoints × Aspects**:
 
 | Prefix | Namespace |
 |--------|-----------|
-| `uaf` | `https://meta.linked.archi/uaf/onto#` |
-| `uafmm` | `https://meta.linked.archi/uaf/metamodel#` |
-| `uaftax` | `https://meta.linked.archi/uaf/tax#` |
-| `uafvp` | `https://meta.linked.archi/uaf/viewpoints#` |
-| `uafsh` | `https://meta.linked.archi/uaf/shapes#` |
+| `uaf` | [`https://meta.linked.archi/uaf/onto#`](https://meta.linked.archi/uaf/onto#){:target="_blank"} |
+| `uafmm` | [`https://meta.linked.archi/uaf/metamodel#`](https://meta.linked.archi/uaf/metamodel#){:target="_blank"} |
+| `uaftax` | [`https://meta.linked.archi/uaf/tax#`](https://meta.linked.archi/uaf/tax#){:target="_blank"} |
+| `uafvp` | [`https://meta.linked.archi/uaf/viewpoints#`](https://meta.linked.archi/uaf/viewpoints#){:target="_blank"} |
+| `uafsh` | [`https://meta.linked.archi/uaf/shapes#`](https://meta.linked.archi/uaf/shapes#){:target="_blank"} |
 
 ---
 

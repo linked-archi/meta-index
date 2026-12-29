@@ -58,7 +58,7 @@ meaning - are used in both kinds of file, for two different kinds of term:
 
 | In | The term names | Example |
 |---|---|---|
-| `*-onto.ttl` (OWL) | a **modelling concept**: a class or property instances are typed with | `am:ApplicationComponent` - what an application component *is* |
+| `*-onto.ttl` (OWL) | a **modelling concept**: a class or property instances are typed with | [`am:ApplicationComponent`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} - what an application component *is* |
 | `*-tax.ttl` (SKOS) | a **category** of a classification: a concept in a scheme | `:BusinessLayer` - which group of element types belongs together |
 
 ```turtle

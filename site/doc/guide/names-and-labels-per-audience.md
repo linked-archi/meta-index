@@ -24,13 +24,13 @@ things follow the context the reader picked:
 
 | What follows the context | Said with | Where | Example |
 |---|---|---|---|
-| How every element of a kind **looks** | `arch:usesNotationSet` → an `arch-vis:NotationSet` | On the context | Executives see a simplified notation |
-| What an element is **called** | A SKOS-XL name with `arch:inPresentationContext` | On the element, in the model | Executives read "Card payments"; developers read `pgw-svc` |
-| What an element's **picture** is | `arch:altVisNotation` → a `schema:ImageObject` with `arch:inPresentationContext` | On the element, in the model | Executives see the card-payments logo |
-| What its diagram **label says** | An `arch-vis:LabelExpression` with `arch:inPresentationContext` | On a diagram element, a notation, or the context | Architects see the type under each name |
-| How one diagram element **looks** | An `arch-vis:Style` with `arch:inPresentationContext` | On the diagram element | Executives see the gateway as its picture; developers as a box with a picture inside |
-| How an element's own look, **taken by its diagram elements**, looks | An `arch-vis:Style` given as `arch-vis:conceptStyle`, with `arch:inPresentationContext` | On the element, in the model | Executives see the booking system dark green wherever a diagram element is given its look |
-| How a **shared style** looks | An `arch-vis:Style` of the `arch-vis:StyleSet`, `arch-vis:basedOn` the style, with `arch:inPresentationContext` | In the style set | Executives see what is to retire a stronger red |
+| How every element of a kind **looks** | [`arch:usesNotationSet`](https://meta.linked.archi/core#usesNotationSet){:target="_blank"} → an [`arch-vis:NotationSet`](https://meta.linked.archi/core-vis#NotationSet){:target="_blank"} | On the context | Executives see a simplified notation |
+| What an element is **called** | A SKOS-XL name with [`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"} | On the element, in the model | Executives read "Card payments"; developers read `pgw-svc` |
+| What an element's **picture** is | [`arch:altVisNotation`](https://meta.linked.archi/core#altVisNotation){:target="_blank"} → a `schema:ImageObject` with [`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"} | On the element, in the model | Executives see the card-payments logo |
+| What its diagram **label says** | An [`arch-vis:LabelExpression`](https://meta.linked.archi/core-vis#LabelExpression){:target="_blank"} with [`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"} | On a diagram element, a notation, or the context | Architects see the type under each name |
+| How one diagram element **looks** | An [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} with [`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"} | On the diagram element | Executives see the gateway as its picture; developers as a box with a picture inside |
+| How an element's own look, **taken by its diagram elements**, looks | An [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} given as [`arch-vis:conceptStyle`](https://meta.linked.archi/core-vis#conceptStyle){:target="_blank"}, with [`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"} | On the element, in the model | Executives see the booking system dark green wherever a diagram element is given its look |
+| How a **shared style** looks | An [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} of the [`arch-vis:StyleSet`](https://meta.linked.archi/core-vis#StyleSet){:target="_blank"}, [`arch-vis:basedOn`](https://meta.linked.archi/core-vis#basedOn){:target="_blank"} the style, with [`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"} | In the style set | Executives see what is to retire a stronger red |
 
 One pattern runs through all but the first: **several values, each for one context (`arch:inPresentationContext`)
 or — without it — for every context, at most one per context**; for a context, the one for it wins over the one for
@@ -491,11 +491,11 @@ ex:PaymentGatewayNodeStyleForDevelopers a arch-vis:Style ;
 | A `skosxl:prefLabel` is for no single context | `archsh:CanonicalNameForEveryContextShape` | Violation |
 | An element has at most one name per context and language | `archsh:OneNamePerContextShape` (SPARQL) | Violation |
 | Each name is also the element's plain `skos:altLabel` | `archsh:PresentationNameAlsoPlainShape` (SPARQL) | Warning |
-| A label expression has exactly one `arch-vis:expression`, a string | `:LabelExpressionShape` (core-vis shapes) | Violation |
+| A label expression has exactly one [`arch-vis:expression`](https://meta.linked.archi/core-vis#expression){:target="_blank"}, a string | `:LabelExpressionShape` (core-vis shapes) | Violation |
 | A label expression is for at most one context | `:LabelExpressionShape` | Violation |
-| `arch-vis:labelExpression` points to an `arch-vis:LabelExpression` | `:LabelExpressionUseShape` | Violation |
+| [`arch-vis:labelExpression`](https://meta.linked.archi/core-vis#labelExpression){:target="_blank"} points to an [`arch-vis:LabelExpression`](https://meta.linked.archi/core-vis#LabelExpression){:target="_blank"} | `:LabelExpressionUseShape` | Violation |
 | A picture has at most one `schema:contentUrl` (an `xsd:anyURI`) and at most one context | `archsh:PictureShape` | Violation |
-| An `arch:prefVisNotation` is for no single context | `archsh:CanonicalPictureShape` | Violation |
+| An [`arch:prefVisNotation`](https://meta.linked.archi/core#prefVisNotation){:target="_blank"} is for no single context | `archsh:CanonicalPictureShape` | Violation |
 | A picture for a context has a `schema:contentUrl`; an element has at most one picture per context | `archsh:PictureForAudienceShape` (SPARQL) | Violation |
 | A diagram element has at most one style for every context, and one for each | `:DiagElementShape` (core-vis shapes, SPARQL) | Violation |
 | A style is for at most one context | `:StyleShape` | Violation |
@@ -527,16 +527,16 @@ ex:PaymentGatewayNodeStyleForDevelopers a arch-vis:Style ;
 
 | Term | In | What it is |
 |---|---|---|
-| `arch:inPresentationContext` | core 0.5.0 | The presentation context a SKOS-XL name, a picture, a label expression or a style is for |
-| `arch:prefVisNotation`, `arch:altVisNotation` | core | An element's picture for every audience, and its others — one per audience with a context |
+| [`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"} | core 0.5.0 | The presentation context a SKOS-XL name, a picture, a label expression or a style is for |
+| [`arch:prefVisNotation`](https://meta.linked.archi/core#prefVisNotation){:target="_blank"}, [`arch:altVisNotation`](https://meta.linked.archi/core#altVisNotation){:target="_blank"} | core | An element's picture for every audience, and its others — one per audience with a context |
 | `schema:ImageObject`, `schema:contentUrl` | schema.org | A picture as a resource, and its address |
-| `arch-vis:style` | core-vis 0.7 | A diagram element's look: one for every context and one per context |
-| `arch-vis:conceptStyle` | core-vis 0.11 | An element's own look: one for every context and one per context, kept for its diagram elements to take |
-| `arch-vis:basedOn` | core-vis 0.11, 0.12 | The style a diagram element's style takes its values from where it sets none: a set's style, or its element's look, for every context; a set's style for one context is based on the style whose look it is. Since 0.12, also the notation a notation takes what it does not say from, its label expressions among them |
-| `arch:usesNotationSet` | core | The notation set a presentation context is drawn with |
-| `arch:presentationContextScheme` | core | A metamodel's scheme of presentation contexts |
-| `arch-vis:LabelExpression` | core-vis 0.7 | What a label says, as text with placeholders |
-| `arch-vis:labelExpression` | core-vis 0.7 | Gives a label expression: on a style, a notation or a presentation context |
-| `arch-vis:expression` | core-vis 0.7 | A label expression's text |
+| [`arch-vis:style`](https://meta.linked.archi/core-vis#style){:target="_blank"} | core-vis 0.7 | A diagram element's look: one for every context and one per context |
+| [`arch-vis:conceptStyle`](https://meta.linked.archi/core-vis#conceptStyle){:target="_blank"} | core-vis 0.11 | An element's own look: one for every context and one per context, kept for its diagram elements to take |
+| [`arch-vis:basedOn`](https://meta.linked.archi/core-vis#basedOn){:target="_blank"} | core-vis 0.11, 0.12 | The style a diagram element's style takes its values from where it sets none: a set's style, or its element's look, for every context; a set's style for one context is based on the style whose look it is. Since 0.12, also the notation a notation takes what it does not say from, its label expressions among them |
+| [`arch:usesNotationSet`](https://meta.linked.archi/core#usesNotationSet){:target="_blank"} | core | The notation set a presentation context is drawn with |
+| [`arch:presentationContextScheme`](https://meta.linked.archi/core#presentationContextScheme){:target="_blank"} | core | A metamodel's scheme of presentation contexts |
+| [`arch-vis:LabelExpression`](https://meta.linked.archi/core-vis#LabelExpression){:target="_blank"} | core-vis 0.7 | What a label says, as text with placeholders |
+| [`arch-vis:labelExpression`](https://meta.linked.archi/core-vis#labelExpression){:target="_blank"} | core-vis 0.7 | Gives a label expression: on a style, a notation or a presentation context |
+| [`arch-vis:expression`](https://meta.linked.archi/core-vis#expression){:target="_blank"} | core-vis 0.7 | A label expression's text |
 | `skosxl:Label`, `skosxl:literalForm`, `skosxl:altLabel` | SKOS-XL (W3C) | A name as a resource, its text, and an element's alternative name |
 | `skos:prefLabel`, `skos:altLabel` | SKOS (W3C) | The canonical name, and the plain form of every other name |

@@ -13,17 +13,17 @@ This page is how to write one, and the rules every document is held to.
 
 | Document | Maps | Rows | Provenance |
 |---|---|---|---|
-| `togaf-archimate.ttl` | TOGAF → ArchiMate 3.2, 4.0 | 64 | 3.2: the official mapping in the ArchiMate 3.x specification; 4.0 extends it |
-| `uaf-archimate.ttl` | UAF 1.2 → ArchiMate 3.2, 4.0 | 31 | editorial |
-| `bpmn-archimate.ttl` | BPMN 2.0.2 → ArchiMate 3.2, 4.0 | 60 | editorial |
-| `leanix-archimate.ttl` | LeanIX Meta Model v4 → ArchiMate 3.2, 4.0 | 78 | editorial |
-| `backstage-archimate.ttl` | Backstage → ArchiMate 3.2, 4.0 | 54 | editorial |
-| `time-archimate.ttl` | TIME → ArchiMate 3.2, 4.0 | 8 | editorial |
-| `archimate3-archimate4.ttl` | ArchiMate 3.2 → 4.0 | 123 | editorial |
-| `togaf-uaf.ttl` | TOGAF → UAF 1.2 | 18 | editorial |
-| `uaf-dodaf.ttl` | UAF 1.2 → DoDAF 2.02 | 10 | the traceability appendix of the OMG UAF 1.2 specification |
-| `time-togaf.ttl` | TIME → TOGAF | 3 | editorial |
-| `time-backstage.ttl` | TIME → Backstage | 2 | editorial |
+| [`togaf-archimate.ttl`](https://meta.linked.archi/crossmappings/togaf-archimate){:target="_blank"} | TOGAF → ArchiMate 3.2, 4.0 | 64 | 3.2: the official mapping in the ArchiMate 3.x specification; 4.0 extends it |
+| [`uaf-archimate.ttl`](https://meta.linked.archi/crossmappings/uaf-archimate){:target="_blank"} | UAF 1.2 → ArchiMate 3.2, 4.0 | 31 | editorial |
+| [`bpmn-archimate.ttl`](https://meta.linked.archi/crossmappings/bpmn-archimate){:target="_blank"} | BPMN 2.0.2 → ArchiMate 3.2, 4.0 | 60 | editorial |
+| [`leanix-archimate.ttl`](https://meta.linked.archi/crossmappings/leanix-archimate){:target="_blank"} | LeanIX Meta Model v4 → ArchiMate 3.2, 4.0 | 78 | editorial |
+| [`backstage-archimate.ttl`](https://meta.linked.archi/crossmappings/backstage-archimate){:target="_blank"} | Backstage → ArchiMate 3.2, 4.0 | 54 | editorial |
+| [`time-archimate.ttl`](https://meta.linked.archi/crossmappings/time-archimate){:target="_blank"} | TIME → ArchiMate 3.2, 4.0 | 8 | editorial |
+| [`archimate3-archimate4.ttl`](https://meta.linked.archi/crossmappings/archimate3-archimate4){:target="_blank"} | ArchiMate 3.2 → 4.0 | 123 | editorial |
+| [`togaf-uaf.ttl`](https://meta.linked.archi/crossmappings/togaf-uaf){:target="_blank"} | TOGAF → UAF 1.2 | 18 | editorial |
+| [`uaf-dodaf.ttl`](https://meta.linked.archi/crossmappings/uaf-dodaf){:target="_blank"} | UAF 1.2 → DoDAF 2.02 | 10 | the traceability appendix of the OMG UAF 1.2 specification |
+| [`time-togaf.ttl`](https://meta.linked.archi/crossmappings/time-togaf){:target="_blank"} | TIME → TOGAF | 3 | editorial |
+| [`time-backstage.ttl`](https://meta.linked.archi/crossmappings/time-backstage){:target="_blank"} | TIME → Backstage | 2 | editorial |
 
 ## Two levels, two mechanisms
 
@@ -32,7 +32,7 @@ Getting them confused is the most common mistake here.
 
 | | Type level | Instance level |
 |---|---|---|
-| Relates | `bpmn:UserTask` ↔ `am:BusinessProcess` — two *classes* | `<…/element/Task_1>` ↔ `<…/CRM-42>` — two *nodes* |
+| Relates | [`bpmn:UserTask`](https://meta.linked.archi/bpmn/onto#UserTask){:target="_blank"} ↔ [`am:BusinessProcess`](https://meta.linked.archi/archimate3/onto#BusinessProcess){:target="_blank"} — two *classes* | `<…/element/Task_1>` ↔ `<…/CRM-42>` — two *nodes* |
 | True of | every model written in those languages | exactly one pair of resources |
 | Predicates | `skos:closeMatch`, `skos:relatedMatch`, `skos:broadMatch`, `skos:narrowMatch`, and `skos:exactMatch` where scopes genuinely coincide | `skos:exactMatch` by default; `owl:sameAs` for the documented exception |
 | Authored in | a document in `crossmappings/`, once per language pair | the reconciliation graph, `{base}graph/reconciliation`, per link |
@@ -226,7 +226,7 @@ every document that maps its concepts, without being told it exists.
 
 | | Convention | Example |
 |---|---|---|
-| File name | `crossmappings/{a}-{b}.ttl`, subject side first | `crossmappings/togaf-archimate.ttl` |
+| File name | `crossmappings/{a}-{b}.ttl`, subject side first | [`crossmappings/togaf-archimate.ttl`](https://meta.linked.archi/crossmappings/togaf-archimate){:target="_blank"} |
 | Namespace | `https://meta.linked.archi/crossmappings/{a}-{b}#` | `…/crossmappings/togaf-archimate#` |
 | Prefix | `{a}-{b}`, the file name | `togaf-archimate` |
 | Version | `owl:versionInfo`, semver, starting `0.1.0` | `"0.2.0"@en` |

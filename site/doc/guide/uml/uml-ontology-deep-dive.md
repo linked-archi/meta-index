@@ -196,13 +196,13 @@ The shared `arch:Element` superclass and the common `arch:source`/`arch:target` 
 
 | File | Purpose |
 |---|---|
-| `uml-onto.ttl` | Element classes (70+ metaclasses), relationship types (14, three-declaration pattern), attribute properties (20+) |
-| `uml-metamodel.ttl` | Metamodel manifest aggregating all constituent resources |
+| [`uml-onto.ttl`](https://meta.linked.archi/uml/onto){:target="_blank"} | Element classes (70+ metaclasses), relationship types (14, three-declaration pattern), attribute properties (20+) |
+| [`uml-metamodel.ttl`](https://meta.linked.archi/uml/metamodel){:target="_blank"} | Metamodel manifest aggregating all constituent resources |
 | `uml-alignment.ttl` | Alignment axioms mapping UML metaclasses to [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} / [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} |
-| `uml-shapes.ttl` | SHACL shapes for relationship domain/range and element property constraints |
-| `uml-tax.ttl` | SKOS taxonomy classifying metaclasses by diagram type and by category |
-| `uml-viewpoints.ttl` | All 14 UML diagram types as [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} instances |
-| ~~`uml-reference-data.ttl`~~ | Retired in 0.2.0 — the nine UML enumerations are now named individuals in `uml-onto.ttl`, grouped for navigation in `uml-tax.ttl` |
+| [`uml-shapes.ttl`](https://meta.linked.archi/uml/shapes){:target="_blank"} | SHACL shapes for relationship domain/range and element property constraints |
+| [`uml-tax.ttl`](https://meta.linked.archi/uml/tax){:target="_blank"} | SKOS taxonomy classifying metaclasses by diagram type and by category |
+| [`uml-viewpoints.ttl`](https://meta.linked.archi/uml/viewpoints){:target="_blank"} | All 14 UML diagram types as [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} instances |
+| ~~`uml-reference-data.ttl`~~ | Retired in 0.2.0 — the nine UML enumerations are now named individuals in [`uml-onto.ttl`](https://meta.linked.archi/uml/onto){:target="_blank"}, grouped for navigation in [`uml-tax.ttl`](https://meta.linked.archi/uml/tax){:target="_blank"} |
 | `README.md` | Module overview, ODM mapping table, cross-language integration |
 
 ---

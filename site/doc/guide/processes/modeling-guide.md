@@ -65,12 +65,12 @@ Processes relate to the architecture they govern via explicit properties:
 
 | Property | Direction | Purpose |
 |----------|-----------|---------|
-| `ap:governs` | Process → Element | Which elements this process governs |
-| `ap:governedBy` | Element → Process | Which process governs this element |
-| `ap:input` | Process → resource | What the process consumes (models, forces, info items) |
-| `ap:output` | Process → resource | What the process produces (decisions, deliverables, models) |
-| `ap:consumedBy` | resource → Process | Inverse of input |
-| `ap:producedBy` | Deliverable → Process | Which process produced this deliverable |
+| [`ap:governs`](https://meta.linked.archi/arch-processes#governs){:target="_blank"} | Process → Element | Which elements this process governs |
+| [`ap:governedBy`](https://meta.linked.archi/arch-processes#governedBy){:target="_blank"} | Element → Process | Which process governs this element |
+| [`ap:input`](https://meta.linked.archi/arch-processes#input){:target="_blank"} | Process → resource | What the process consumes (models, forces, info items) |
+| [`ap:output`](https://meta.linked.archi/arch-processes#output){:target="_blank"} | Process → resource | What the process produces (decisions, deliverables, models) |
+| [`ap:consumedBy`](https://meta.linked.archi/arch-processes#consumedBy){:target="_blank"} | resource → Process | Inverse of input |
+| [`ap:producedBy`](https://meta.linked.archi/arch-processes#producedBy){:target="_blank"} | Deliverable → Process | Which process produced this deliverable |
 
 Example — linking a governance process to decisions and elements:
 
@@ -150,8 +150,8 @@ Architecture state and lifecycle are independent dimensions:
 
 | Dimension | Question | Examples |
 |-----------|----------|----------|
-| `arch:architectureState` | Which temporal reality does this model describe? | Baseline, Target, Transitional |
-| `ap:atLifecycleStage` | Where is this entity in its lifecycle? | Plan, Build, Run, Retire |
+| [`arch:architectureState`](https://meta.linked.archi/core#architectureState){:target="_blank"} | Which temporal reality does this model describe? | [Baseline](https://meta.linked.archi/core#Baseline){:target="_blank"}, [Target](https://meta.linked.archi/core#Target){:target="_blank"}, [Transitional](https://meta.linked.archi/core#Transitional){:target="_blank"} |
+| [`ap:atLifecycleStage`](https://meta.linked.archi/arch-processes#atLifecycleStage){:target="_blank"} | Where is this entity in its lifecycle? | [Plan](https://meta.linked.archi/time-framework/onto#Plan){:target="_blank"}, [Build](https://meta.linked.archi/time-framework/onto#Build){:target="_blank"}, [Run](https://meta.linked.archi/time-framework/onto#Run){:target="_blank"}, [Retire](https://meta.linked.archi/time-framework/onto#Retire){:target="_blank"} |
 
 An application can be `ap:atLifecycleStage timefw:Run` in the baseline model and `ap:atLifecycleStage timefw:Retire` in the target model.
 
@@ -179,20 +179,20 @@ A state on a model applies to every concept in it that carries none of its own, 
 
 | Question | Property | Values |
 |---|---|---|
-| Where is the thing in its own life? | `ap:atLifecycleStage` | Plan, Phase In, Active, Phase Out, Retired |
-| Which temporal reality does the model describe? | `arch:architectureState` | Baseline, Target, Transitional |
-| Has the accountable authority endorsed what the model states? | `arch:approvalState` | Proposed, Approved |
-| Is a decision settled? | `ad:decisionState` | Proposed, Accepted, Rejected, Deprecated, Superseded |
+| Where is the thing in its own life? | [`ap:atLifecycleStage`](https://meta.linked.archi/arch-processes#atLifecycleStage){:target="_blank"} | [Plan](https://meta.linked.archi/arch-processes#Plan){:target="_blank"}, [Phase In](https://meta.linked.archi/arch-processes#PhaseIn){:target="_blank"}, [Active](https://meta.linked.archi/arch-processes#Active){:target="_blank"}, [Phase Out](https://meta.linked.archi/arch-processes#PhaseOut){:target="_blank"}, [Retired](https://meta.linked.archi/arch-processes#Retired){:target="_blank"} |
+| Which temporal reality does the model describe? | [`arch:architectureState`](https://meta.linked.archi/core#architectureState){:target="_blank"} | [Baseline](https://meta.linked.archi/core#Baseline){:target="_blank"}, [Target](https://meta.linked.archi/core#Target){:target="_blank"}, [Transitional](https://meta.linked.archi/core#Transitional){:target="_blank"} |
+| Has the accountable authority endorsed what the model states? | [`arch:approvalState`](https://meta.linked.archi/core#approvalState){:target="_blank"} | [Proposed](https://meta.linked.archi/core#Proposed){:target="_blank"}, [Approved](https://meta.linked.archi/core#Approved){:target="_blank"} |
+| Is a decision settled? | [`ad:decisionState`](https://meta.linked.archi/arch-decision#decisionState){:target="_blank"} | [Proposed](https://meta.linked.archi/arch-decision#Proposed){:target="_blank"}, [Accepted](https://meta.linked.archi/arch-decision#Accepted){:target="_blank"}, [Rejected](https://meta.linked.archi/arch-decision#Rejected){:target="_blank"}, [Deprecated](https://meta.linked.archi/arch-decision#Deprecated){:target="_blank"}, [Superseded](https://meta.linked.archi/arch-decision#Superseded){:target="_blank"} |
 
 Approval and lifecycle stage combine freely:
 
 | Approval | Stage | Reads as |
 |---|---|---|
-| Proposed | Plan | Put forward; nobody has agreed to it yet |
-| Approved | Plan | Agreed, not built yet |
-| Approved | Active | Running, and accepted as recorded |
-| Proposed | Active | Running, but its entry has not been reviewed: found by discovery, or imported |
-| Approved | Retired | Gone; the record of it still stands |
+| [Proposed](https://meta.linked.archi/core#Proposed){:target="_blank"} | [Plan](https://meta.linked.archi/arch-processes#Plan){:target="_blank"} | Put forward; nobody has agreed to it yet |
+| [Approved](https://meta.linked.archi/core#Approved){:target="_blank"} | [Plan](https://meta.linked.archi/arch-processes#Plan){:target="_blank"} | Agreed, not built yet |
+| [Approved](https://meta.linked.archi/core#Approved){:target="_blank"} | [Active](https://meta.linked.archi/arch-processes#Active){:target="_blank"} | Running, and accepted as recorded |
+| [Proposed](https://meta.linked.archi/core#Proposed){:target="_blank"} | [Active](https://meta.linked.archi/arch-processes#Active){:target="_blank"} | Running, but its entry has not been reviewed: found by discovery, or imported |
+| [Approved](https://meta.linked.archi/core#Approved){:target="_blank"} | [Retired](https://meta.linked.archi/arch-processes#Retired){:target="_blank"} | Gone; the record of it still stands |
 
 A proposal to retire an application does not make the application proposed. Its record in the baseline stays `arch:Approved` and `ap:Active`; the target model that shows it retired carries `arch:Proposed` until it is endorsed. The evidence for an approval is an accepted decision that names the concept with `ad:relatedConcept`. Being approved for use — a sanctioned technology, a mandated standard — is a classification of the thing itself, not an approval state. [DD-50](../design-decisions.md#dd-50-approval-state-describes-the-description-lifecycle-stage-describes-the-subject) gives the reasons.
 
@@ -247,10 +247,10 @@ ISO 12207 defines processes for the software life cycle. Classes subclass arch-p
 
 | Individual | Description |
 |-----------|-------------|
-| `iso12207:AgreementProcesses` | Acquisition and supply agreements |
-| `iso12207:OrganizationalProjectEnablingProcesses` | Portfolio, infrastructure, HR, quality, knowledge management |
-| `iso12207:TechnicalManagementProcesses` | Planning, risk, configuration, decision management |
-| `iso12207:TechnicalProcesses` | Requirements, design, implementation, integration, verification, validation |
+| [`iso12207:AgreementProcesses`](https://meta.linked.archi/iso12207#AgreementProcesses){:target="_blank"} | Acquisition and supply agreements |
+| [`iso12207:OrganizationalProjectEnablingProcesses`](https://meta.linked.archi/iso12207#OrganizationalProjectEnablingProcesses){:target="_blank"} | Portfolio, infrastructure, HR, quality, knowledge management |
+| [`iso12207:TechnicalManagementProcesses`](https://meta.linked.archi/iso12207#TechnicalManagementProcesses){:target="_blank"} | Planning, risk, configuration, decision management |
+| [`iso12207:TechnicalProcesses`](https://meta.linked.archi/iso12207#TechnicalProcesses){:target="_blank"} | Requirements, design, implementation, integration, verification, validation |
 
 ### Lifecycle stages
 
@@ -258,12 +258,12 @@ ISO 12207 also defines a generic software lifecycle model with six stages (as `a
 
 | Stage | Order | Description |
 |-------|-------|-------------|
-| `iso12207:ConceptStage` | 1 | Need identified, feasibility assessed |
-| `iso12207:DevelopmentStage` | 2 | Design, implementation, testing |
-| `iso12207:ProductionStage` | 3 | Manufacturing, packaging, deployment |
-| `iso12207:UtilizationStage` | 4 | Active operational use |
-| `iso12207:SupportStage` | 5 | Maintenance and support |
-| `iso12207:RetirementStage` | 6 | Withdrawal from service |
+| [`iso12207:ConceptStage`](https://meta.linked.archi/iso12207#ConceptStage){:target="_blank"} | 1 | Need identified, feasibility assessed |
+| [`iso12207:DevelopmentStage`](https://meta.linked.archi/iso12207#DevelopmentStage){:target="_blank"} | 2 | Design, implementation, testing |
+| [`iso12207:ProductionStage`](https://meta.linked.archi/iso12207#ProductionStage){:target="_blank"} | 3 | Manufacturing, packaging, deployment |
+| [`iso12207:UtilizationStage`](https://meta.linked.archi/iso12207#UtilizationStage){:target="_blank"} | 4 | Active operational use |
+| [`iso12207:SupportStage`](https://meta.linked.archi/iso12207#SupportStage){:target="_blank"} | 5 | Maintenance and support |
+| [`iso12207:RetirementStage`](https://meta.linked.archi/iso12207#RetirementStage){:target="_blank"} | 6 | Withdrawal from service |
 
 Usage:
 
@@ -277,10 +277,10 @@ The TIME framework's lifecycle states (Plan, Build, Run, Retire) map to ISO 1220
 
 | TIME | ISO 12207 |
 |------|-----------|
-| `timefw:Plan` | `iso12207:ConceptStage` |
-| `timefw:Build` | `iso12207:DevelopmentStage` |
-| `timefw:Run` | `iso12207:UtilizationStage` |
-| `timefw:Retire` | `iso12207:RetirementStage` |
+| [`timefw:Plan`](https://meta.linked.archi/time-framework/onto#Plan){:target="_blank"} | [`iso12207:ConceptStage`](https://meta.linked.archi/iso12207#ConceptStage){:target="_blank"} |
+| [`timefw:Build`](https://meta.linked.archi/time-framework/onto#Build){:target="_blank"} | [`iso12207:DevelopmentStage`](https://meta.linked.archi/iso12207#DevelopmentStage){:target="_blank"} |
+| [`timefw:Run`](https://meta.linked.archi/time-framework/onto#Run){:target="_blank"} | [`iso12207:UtilizationStage`](https://meta.linked.archi/iso12207#UtilizationStage){:target="_blank"} |
+| [`timefw:Retire`](https://meta.linked.archi/time-framework/onto#Retire){:target="_blank"} | [`iso12207:RetirementStage`](https://meta.linked.archi/iso12207#RetirementStage){:target="_blank"} |
 
 ---
 

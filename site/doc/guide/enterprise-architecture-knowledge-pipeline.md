@@ -99,10 +99,10 @@ defects in the pipeline or the model, and each has a different home.
 
 | What the answer revealed | Return address | Mechanism |
 |---|---|---|
-| **Not modelled** — nobody captured it | the source model, in the tool that owns it | author, then re-convert. Where the gap is itself worth modelling, `am:Gap` and `am:Assessment` make it a first-class element |
+| **Not modelled** — nobody captured it | the source model, in the tool that owns it | author, then re-convert. Where the gap is itself worth modelling, [`am:Gap`](https://meta.linked.archi/archimate3/onto#Gap){:target="_blank"} and [`am:Assessment`](https://meta.linked.archi/archimate3/onto#Assessment){:target="_blank"} make it a first-class element |
 | **Not converted** — the run emitted nothing for it | the converter invocation or its [type-mapping YAML](../tools/converters.md) | re-run. A re-conversion replaces the graph in place ([DD-15](design-decisions.md#dd-15-source-scoped-graphs-for-converted-models)) |
-| **Not supported** — the dataset has no such term, graph or capability | the graph profile, or the [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel) manifest the model conforms to | `la-profile verify` reports the drift; a person decides whether the profile was wrong or the metamodel needs extending |
-| **Not true** — the architecture really is like that | a decision record, or a shape | `ad:Decision` with `ad:justification` when it is a judgement; a SHACL shape when it should never recur |
+| **Not supported** — the dataset has no such term, graph or capability | the graph profile, or the [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} manifest the model conforms to | `la-profile verify` reports the drift; a person decides whether the profile was wrong or the metamodel needs extending |
+| **Not true** — the architecture really is like that | a decision record, or a shape | [`ad:Decision`](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} with [`ad:justification`](https://meta.linked.archi/arch-decision#justification){:target="_blank"} when it is a judgement; a SHACL shape when it should never recur |
 | **Two nodes might be one system** | `{base}graph/reconciliation` | a reviewed `skos:exactMatch`, revocable without touching source data |
 
 The middle column is the part worth internalising. "There is no owner recorded" and "this notation has no

@@ -457,7 +457,7 @@ However, the interaction between entailment and SHACL is real and must be unders
 | Mechanism                                    | Layer            | Effect                                                                          |
 |----------------------------------------------|------------------|---------------------------------------------------------------------------------|
 | `rdfs:domain` / `rdfs:range`                 | RDFS inference   | *Infers* type — "anything using this property IS a X" (open world)              |
-| `arch:domainIncludes` / `arch:rangeIncludes` | Annotation       | *Suggests* valid types — for tooling hints, documentation, relationship wizards |
+| [`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"} / [`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"} | Annotation       | *Suggests* valid types — for tooling hints, documentation, relationship wizards |
 | `sh:class`, `sh:targetClass`, `sh:node`      | SHACL validation | *Validates* — "if this property is used, the value MUST be a X" (closed world)  |
 
 SHACL shapes declare their own `sh:class` and `sh:targetClass` directly — they are the enforcement layer. The
@@ -563,9 +563,9 @@ The pattern adopts and extends the PROV-O qualified relation pattern:
 
 | PROV-O                            | Linked.Archi                     | Role                              |
 |-----------------------------------|----------------------------------|-----------------------------------|
-| `prov:EntityInfluence`            | `arch:QualifiedRelationship`     | Base class for qualified nodes    |
-| `prov:influencer` / `prov:entity` | `arch:source` / `arch:target`    | Source and target elements        |
-| `prov:unqualifiedForm`            | `arch:unqualifiedForm`           | Schema-level mapping              |
+| `prov:EntityInfluence`            | [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"}     | Base class for qualified nodes    |
+| `prov:influencer` / `prov:entity` | [`arch:source`](https://meta.linked.archi/core#source){:target="_blank"} / [`arch:target`](https://meta.linked.archi/core#target){:target="_blank"}    | Source and target elements        |
+| `prov:unqualifiedForm`            | [`arch:unqualifiedForm`](https://meta.linked.archi/core#unqualifiedForm){:target="_blank"}           | Schema-level mapping              |
 | `prov:qualifiedInfluence`         | Type-specific qualified property | Navigates source → qualified node |
 | (no equivalent)                   | `rdf:reifies` (RDF 1.2)          | Bridges direct triple to resource |
 
@@ -855,7 +855,7 @@ A graph is typed `prov:Bundle` and **not** also `prov:Entity`. PROV-O makes `pro
 | One semantic graph per model | A fact cannot be attributed to the input that produced it where two inputs contribute to one resource. |
 | Per-source graphs that **restate** the facts, the semantic graph staying per model | Works, at roughly a 50% increase in quads. The facts then exist twice, which the partition avoids entirely. Held as the fallback where per-concept graph routing is impractical in a converter. |
 | RDF 1.2 reification of each fact | Exact and non-duplicating, at roughly a 94% increase in quads, and those triples survive flattening so Turtle grows too. Requires SPARQL 1.2 to query. Revisit when store support is ordinary. |
-| Membership via `dcterms:isPartOf` through the folder chain | One triple would complete it, but it makes model membership depend on folder policy, and folders are presentation. `arch:partOfModel` exists and says exactly this. |
+| Membership via `dcterms:isPartOf` through the folder chain | One triple would complete it, but it makes model membership depend on folder policy, and folders are presentation. [`arch:partOfModel`](https://meta.linked.archi/core#partOfModel){:target="_blank"} exists and says exactly this. |
 | Run identifiers in graph IRIs | Accumulates every revision in the union, so "the current value" stops being answerable without a curated list of active graphs. Version control already holds history. |
 | One `prov:Bundle` per run wrapping everything | A bundle separates provenance *about* provenance; it does not give per-input attribution, which is the requirement. Bundles are used here to describe each graph, which is the other thing they are for. |
 
@@ -1167,9 +1167,9 @@ it belongs in a shape a consumer can replace.
 | Alternative | Why not adopted |
 |-------------|-----------------|
 | String literal values (`arch:lifecycleState "Current"`) | No labels, no definitions, no translation, no mapping to external vocabularies, and no way to distinguish a typo from a new value. Still present in some example models; not the pattern for new assets. |
-| `owl:FunctionalProperty` on the state property | Entails `owl:sameAs` between state individuals on any multi-valued data error, merging distinct states instead of flagging the error. Used by `timefw:lifecycleState` in the TIME framework — a divergence that predates this record. |
-| `owl:oneOf` enumeration on the state class | Closes the vocabulary against downstream extension. Used by `timefw:AssessmentStatus` — same divergence. |
-| Triple-typing individuals as `owl:NamedIndividual, :StateClass, skos:Concept` | Appropriate where the asset set has a taxonomy file to place the concepts in, as TIME does with `timetax:AssessmentStatuses`. Unnecessary where the states live in the ontology file alone, and it invites a second, competing home for the same vocabulary. |
+| `owl:FunctionalProperty` on the state property | Entails `owl:sameAs` between state individuals on any multi-valued data error, merging distinct states instead of flagging the error. Used by [`timefw:lifecycleState`](https://meta.linked.archi/time-framework/onto#lifecycleState){:target="_blank"} in the TIME framework — a divergence that predates this record. |
+| `owl:oneOf` enumeration on the state class | Closes the vocabulary against downstream extension. Used by [`timefw:AssessmentStatus`](https://meta.linked.archi/time-framework/onto#AssessmentStatus){:target="_blank"} — same divergence. |
+| Triple-typing individuals as `owl:NamedIndividual, :StateClass, skos:Concept` | Appropriate where the asset set has a taxonomy file to place the concepts in, as TIME does with [`timetax:AssessmentStatuses`](https://meta.linked.archi/time-framework/tax#AssessmentStatuses){:target="_blank"}. Unnecessary where the states live in the ontology file alone, and it invites a second, competing home for the same vocabulary. |
 
 **Consequences:**
 
@@ -1444,9 +1444,9 @@ derivation went through** — never by the predicate, and never by the subject's
 | Layer | Subject types | Predicates | Graph | Authored by | Record |
 |---|---|---|---|---|---|
 | Specification → ontology | `owl:Ontology`, `owl:Class` | `dcterms:source`, `prov:wasDerivedFrom`, `prov:hadPrimarySource`, `prov:wasQuotedFrom` | the asset file's own graph | ontology maintainer, by hand | [DD-16](#dd-16-source-attribution-and-provenance-dctermssource-provwasderivedfrom) |
-| Source artifact → model | `arch:Model`, `arch:View`, `arch:Element`, `arch:QualifiedRelationship`, `ad:Decision` | `prov:wasGeneratedBy`, `prov:wasDerivedFrom`, `prov:qualifiedDerivation`; on the graph, `prov:Bundle` with `prov:wasDerivedFrom` | `…/graph/provenance` describes `…/graph/semantic/{source}` | converter | [DD-15](#dd-15-source-scoped-graphs-for-converted-models) |
-| Derivation rule → relationship | `arch:QualifiedRelationship` | `prov:wasGeneratedBy` (the derivation activity, whose `prov:qualifiedAssociation` has the rule as `prov:hadPlan`), `prov:wasDerivedFrom`, a confidence annotation | `…/graph/derived` in a store; beside the model in a file | SHACL rule engine; the run, by what ran it | [DD-28](#dd-28-rule-derived-triples-land-in-their-own-graph) |
-| Modeller edit → concept | `arch:Model`, `arch:View`, `arch:Element`, `arch:QualifiedRelationship` | `prov:wasGeneratedBy` (the editing activity, `prov:wasAssociatedWith` the modeller and the user), `prov:generatedAtTime`; on the concept, `dcterms:created` and `dcterms:modified` | `…/graph/provenance`, with the model's other provenance | the modeller, as the concept is edited | this record, *What a modeller records of its edits* |
+| Source artifact → model | [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"}, [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"}, [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"}, [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"}, [`ad:Decision`](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} | `prov:wasGeneratedBy`, `prov:wasDerivedFrom`, `prov:qualifiedDerivation`; on the graph, `prov:Bundle` with `prov:wasDerivedFrom` | `…/graph/provenance` describes `…/graph/semantic/{source}` | converter | [DD-15](#dd-15-source-scoped-graphs-for-converted-models) |
+| Derivation rule → relationship | [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} | `prov:wasGeneratedBy` (the derivation activity, whose `prov:qualifiedAssociation` has the rule as `prov:hadPlan`), `prov:wasDerivedFrom`, a confidence annotation | `…/graph/derived` in a store; beside the model in a file | SHACL rule engine; the run, by what ran it | [DD-28](#dd-28-rule-derived-triples-land-in-their-own-graph) |
+| Modeller edit → concept | [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"}, [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"}, [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"}, [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} | `prov:wasGeneratedBy` (the editing activity, `prov:wasAssociatedWith` the modeller and the user), `prov:generatedAtTime`; on the concept, `dcterms:created` and `dcterms:modified` | `…/graph/provenance`, with the model's other provenance | the modeller, as the concept is edited | this record, *What a modeller records of its edits* |
 
 **Why one predicate across three layers.** PROV-O's derivation is deliberately granularity-neutral. Minting
 `arch:` terms per layer would fragment a standard vocabulary for no semantic gain and break PROV-aware
@@ -1864,10 +1864,10 @@ carries is what makes viewpoint conformance checkable.
 
 | Alternative | Why not |
 |---|---|
-| Keep `arch:exposedInView` and `arch:partOfModel` under their existing names, and only retire `contains` | Lowest churn, and it fixes the redundancy. But it leaves the asymmetry, and leaves `arch:partOfModel` sharing a stem with `arch:partOf` while having unrelated semantics that cannot be expressed as a subproperty — precisely the reading the rename removes. |
-| Rewrite the conformance shapes over `arch-vis:view` / `arch-vis:archElement` instead | Costs no extra triples, but makes a semantic conformance rule depend on the visual graph. It would then break under the `no-views` and `no-geometry` serialization profiles, and couple ArchiMate's viewpoint policy to `core-vis`. |
-| Declare `arch:contains` as `owl:inverseOf arch:inModel` and keep both | Unsound, not merely redundant. `arch:inModel` admits any `ModelConcept` as subject while `arch:contains` declares `rdfs:range arch:View`, so the inverse of `ex:Element1 arch:inModel ex:Doc` would entail `ex:Doc arch:contains ex:Element1` and, through that range, `ex:Element1 a arch:View`. |
-| Materialise `arch:inView` from the visual layer with an OWL property chain | Needs an inverse of `arch-vis:archElement`, which `core-vis` does not declare, plus a reasoner in a pipeline that has none — for one triple per concept-view pair. |
+| Keep [`arch:exposedInView`](https://meta.linked.archi/core#exposedInView){:target="_blank"} and [`arch:partOfModel`](https://meta.linked.archi/core#partOfModel){:target="_blank"} under their existing names, and only retire `contains` | Lowest churn, and it fixes the redundancy. But it leaves the asymmetry, and leaves [`arch:partOfModel`](https://meta.linked.archi/core#partOfModel){:target="_blank"} sharing a stem with [`arch:partOf`](https://meta.linked.archi/core#partOf){:target="_blank"} while having unrelated semantics that cannot be expressed as a subproperty — precisely the reading the rename removes. |
+| Rewrite the conformance shapes over [`arch-vis:view`](https://meta.linked.archi/core-vis#view){:target="_blank"} / [`arch-vis:archElement`](https://meta.linked.archi/core-vis#archElement){:target="_blank"} instead | Costs no extra triples, but makes a semantic conformance rule depend on the visual graph. It would then break under the `no-views` and `no-geometry` serialization profiles, and couple ArchiMate's viewpoint policy to `core-vis`. |
+| Declare [`arch:contains`](https://meta.linked.archi/core#contains){:target="_blank"} as `owl:inverseOf arch:inModel` and keep both | Unsound, not merely redundant. [`arch:inModel`](https://meta.linked.archi/core#inModel){:target="_blank"} admits any `ModelConcept` as subject while [`arch:contains`](https://meta.linked.archi/core#contains){:target="_blank"} declares `rdfs:range arch:View`, so the inverse of `ex:Element1 arch:inModel ex:Doc` would entail `ex:Doc arch:contains ex:Element1` and, through that range, `ex:Element1 a arch:View`. |
+| Materialise [`arch:inView`](https://meta.linked.archi/core#inView){:target="_blank"} from the visual layer with an OWL property chain | Needs an inverse of [`arch-vis:archElement`](https://meta.linked.archi/core-vis#archElement){:target="_blank"}, which `core-vis` does not declare, plus a reasoner in a pipeline that has none — for one triple per concept-view pair. |
 | Enforce one model per concept with `owl:FunctionalProperty` | Entails `owl:sameAs` between the two models instead of reporting the conflict. Same reasoning as [DD-23](#dd-23-enumerated-state-vocabularies-as-named-individuals); the bound is `archsh:InModelShape` in `core-shapes` instead. |
 
 **Consequences:**
@@ -1970,7 +1970,7 @@ published to the web, and no renderer should evaluate it as code.
 | Alternative | Why not |
 |---|---|
 | Keep every shape in `core-vis` | The core grows with every notation, and only renderers with code for each name can draw them. |
-| A SKOS concept scheme of shapes | Changes the representation, not the ownership; enumerations here are named individuals ([DD-23](#dd-23-enumerated-state-vocabularies-as-named-individuals)). `arch-vis:fallbackShape` gives what `skos:broader` would. |
+| A SKOS concept scheme of shapes | Changes the representation, not the ownership; enumerations here are named individuals ([DD-23](#dd-23-enumerated-state-vocabularies-as-named-individuals)). [`arch-vis:fallbackShape`](https://meta.linked.archi/core-vis#fallbackShape){:target="_blank"} gives what `skos:broader` would. |
 | An SVG picture per shape, stretched or nine-sliced | Cannot keep round parts round or proportional parts proportional (above). |
 | A shared ArchiMate shape file imported by both versions | Each notation set is self-contained and loaded on its own; ArchiMate 3.2 and 4.0 each declare their copies. |
 
@@ -2048,13 +2048,13 @@ proposition, a resource whose triple is not asserted and to which nothing leads,
 | Alternative | Why not |
 |---|---|
 | Example queries as `.rq` files in each tool | Copies drift, and nothing ties a query to the concern it answers or the viewpoint it fits. |
-| `arch:Question` | Read beside `arch:Concern`, "a stakeholder's question" is easily taken for the concern itself. |
+| `arch:Question` | Read beside [`arch:Concern`](https://meta.linked.archi/core#Concern){:target="_blank"}, "a stakeholder's question" is easily taken for the concern itself. |
 | `arch:CompetencyQuestion` | Ontology engineering's term for a question a knowledge base must answer: precise for ontologists, opaque to most architects. |
 | `arch:ModelQuery` | Says it executes, and loses that it is a stakeholder's question bound to concerns. |
 | A question set as an `owl:Ontology` | A question set is instance data, like a set of deliverable templates; the documentation generator classifies such assets by the absence of `owl:Ontology`. |
 | Parameter properties in each question set | Every language's questions would bind differently named variables for the same input, and one set would depend on another for its parameters. |
-| Reusing `arch:inModel`, `arch:inView`, `arch:viewConformsToViewpoint` as parameter paths | They describe model data, and the variables would be `?inModel`, `?viewConformsToViewpoint`. |
-| Reusing `arch:targetsStakeholder` for questions | Its `rdfs:domain` is `arch:Viewpoint`: a question using it would be inferred to be a viewpoint. |
+| Reusing [`arch:inModel`](https://meta.linked.archi/core#inModel){:target="_blank"}, [`arch:inView`](https://meta.linked.archi/core#inView){:target="_blank"}, [`arch:viewConformsToViewpoint`](https://meta.linked.archi/core#viewConformsToViewpoint){:target="_blank"} as parameter paths | They describe model data, and the variables would be `?inModel`, `?viewConformsToViewpoint`. |
+| Reusing [`arch:targetsStakeholder`](https://meta.linked.archi/core#targetsStakeholder){:target="_blank"} for questions | Its `rdfs:domain` is [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"}: a question using it would be inferred to be a viewpoint. |
 | Following relationships along their qualified resources | A potential derivation has its resource too: every such question would need a filter for it, and every new one would have to remember it. |
 | Walking the rules' chains in every question | Too slow for the four that list across the whole model: from 3.6 seconds to over two minutes on 350 000 triples. |
 
@@ -2187,11 +2187,11 @@ picture rather than holding a copy of it, as an icon drawn `IconCentric` with no
 
 | Alternative | Why not |
 |---|---|
-| A single style with per-context overrides hung under it (`arch-vis:contextStyle`, say) | Keeps `arch-vis:style` single-valued, but a new term and a second shape of the same idea; several styles each optionally for a context follow names, pictures and label expressions. |
+| A single style with per-context overrides hung under it (`arch-vis:contextStyle`, say) | Keeps [`arch-vis:style`](https://meta.linked.archi/core-vis#style){:target="_blank"} single-valued, but a new term and a second shape of the same idea; several styles each optionally for a context follow names, pictures and label expressions. |
 | The context on the image's own IRI | The same image may be used for several elements and audiences; it is not this element's picture for this audience. |
-| A picture per audience only on the diagram element (`arch-vis:image` per context) | The picture of an element would be repeated on every diagram element of it, in every view, and never reach documentation. |
+| A picture per audience only on the diagram element ([`arch-vis:image`](https://meta.linked.archi/core-vis#image){:target="_blank"} per context) | The picture of an element would be repeated on every diagram element of it, in every view, and never reach documentation. |
 | An element's picture replacing the badge by default | It would hide the element's type wherever a picture is given; a diagram element's style asks for it instead. |
-| The element's picture copied into the diagram element's `arch-vis:iconSymbol` for the badge | A copy: a new picture for the element, or its picture for another context, would not be followed. |
+| The element's picture copied into the diagram element's [`arch-vis:iconSymbol`](https://meta.linked.archi/core-vis#iconSymbol){:target="_blank"} for the badge | A copy: a new picture for the element, or its picture for another context, would not be followed. |
 
 **Consequences:**
 
@@ -2812,10 +2812,10 @@ descriptor for each of the core's types, and two of them let nesting draw the re
 
 | Descriptor | For | Line | Nesting |
 |---|---|---|---|
-| `archnot:AssociationNotation` | `arch:Association` | solid, nothing at either end | not drawn by nesting |
-| `archnot:DependsOnNotation` | `arch:DependsOn` | dashed, an open arrowhead at the concept depended on | not drawn by nesting |
-| `archnot:HasPartNotation` | `arch:HasPart` | solid, an open arrowhead at the part | the part inside the whole (`arch-vis:TargetEnd`) |
-| `archnot:RefinesNotation` | `arch:Refines` | solid, an open arrowhead at the concept refined | the refining concept inside the refined one (`arch-vis:SourceEnd`) |
+| `archnot:AssociationNotation` | [`arch:Association`](https://meta.linked.archi/core#Association){:target="_blank"} | solid, nothing at either end | not drawn by nesting |
+| `archnot:DependsOnNotation` | [`arch:DependsOn`](https://meta.linked.archi/core#DependsOn){:target="_blank"} | dashed, an open arrowhead at the concept depended on | not drawn by nesting |
+| `archnot:HasPartNotation` | [`arch:HasPart`](https://meta.linked.archi/core#HasPart){:target="_blank"} | solid, an open arrowhead at the part | the part inside the whole ([`arch-vis:TargetEnd`](https://meta.linked.archi/core-vis#TargetEnd){:target="_blank"}) |
+| `archnot:RefinesNotation` | [`arch:Refines`](https://meta.linked.archi/core#Refines){:target="_blank"} | solid, an open arrowhead at the concept refined | the refining concept inside the refined one ([`arch-vis:SourceEnd`](https://meta.linked.archi/core-vis#SourceEnd){:target="_blank"}) |
 
 ```turtle
 archnot:HasPartNotation
@@ -2883,13 +2883,13 @@ never written into a model.
 
 | Language | Predicate | A subproperty of |
 |---|---|---|
-| ArchiMate 4.0, 3.2 | `am4:serves`, `am:serves` | `arch:dependencyOf` |
-| TOGAF 10, 9.2 | `togaf:usedBy`, `togaf9:usedBy` | `arch:dependencyOf` |
-| TOGAF 10, 9.2 | `togaf:isDependentOn`, `togaf9:dependsOn` | `arch:dependsOn` |
-| UML | `uml:dependsOn`, and `uml:uses` through it | `arch:dependsOn` |
-| Backstage | `bs:dependsOn`, and `bs:usesResource` through it | `arch:dependsOn` |
-| LeanIX | `lmm:uses` | `arch:dependsOn` |
-| Architecture decisions | `ad:dependsOn` | `arch:dependsOn` |
+| ArchiMate 4.0, 3.2 | [`am4:serves`](https://meta.linked.archi/archimate4/onto#serves){:target="_blank"}, [`am:serves`](https://meta.linked.archi/archimate3/onto#serves){:target="_blank"} | [`arch:dependencyOf`](https://meta.linked.archi/core#dependencyOf){:target="_blank"} |
+| TOGAF 10, 9.2 | [`togaf:usedBy`](https://meta.linked.archi/togaf/onto#usedBy){:target="_blank"}, [`togaf9:usedBy`](https://meta.linked.archi/togaf9/onto#usedBy){:target="_blank"} | [`arch:dependencyOf`](https://meta.linked.archi/core#dependencyOf){:target="_blank"} |
+| TOGAF 10, 9.2 | [`togaf:isDependentOn`](https://meta.linked.archi/togaf/onto#isDependentOn){:target="_blank"}, [`togaf9:dependsOn`](https://meta.linked.archi/togaf9/onto#dependsOn){:target="_blank"} | [`arch:dependsOn`](https://meta.linked.archi/core#dependsOn){:target="_blank"} |
+| UML | [`uml:dependsOn`](https://meta.linked.archi/uml/onto#dependsOn){:target="_blank"}, and [`uml:uses`](https://meta.linked.archi/uml/onto#uses){:target="_blank"} through it | [`arch:dependsOn`](https://meta.linked.archi/core#dependsOn){:target="_blank"} |
+| Backstage | [`bs:dependsOn`](https://meta.linked.archi/backstage/onto#dependsOn){:target="_blank"}, and [`bs:usesResource`](https://meta.linked.archi/backstage/onto#usesResource){:target="_blank"} through it | [`arch:dependsOn`](https://meta.linked.archi/core#dependsOn){:target="_blank"} |
+| LeanIX | [`lmm:uses`](https://meta.linked.archi/leanix/onto#uses){:target="_blank"} | [`arch:dependsOn`](https://meta.linked.archi/core#dependsOn){:target="_blank"} |
+| Architecture decisions | [`ad:dependsOn`](https://meta.linked.archi/arch-decision#dependsOn){:target="_blank"} | [`arch:dependsOn`](https://meta.linked.archi/core#dependsOn){:target="_blank"} |
 
 ```turtle
 am4:serves          rdfs:subPropertyOf arch:dependencyOf .   # A serves B: B depends on A
@@ -3415,7 +3415,7 @@ revision (`prov:wasRevisionOf`). A property for the approver would be a second, 
 | Approval derived from accepted decisions alone | Every approval needs a decision record, and a model that does not use the decision extension can say nothing. The decision is the evidence, not the statement. |
 | Approval left to the review of changes where the model is kept | A review accepts an edit into a model; it does not say that the architecture the model states is endorsed, and a reviewed model can be a proposal. What the review decided stays where it was held: the model, exported or published, carries no trace of it. |
 | A state on every concept, and none on the model | Repeats the model's state on each concept, and leaves no way to propose a change to an approved concept without withdrawing its standing. |
-| Approval state for a sanctioned technology or standard | A second meaning for `arch:Approved`, about the thing and not about the description. |
+| Approval state for a sanctioned technology or standard | A second meaning for [`arch:Approved`](https://meta.linked.archi/core#Approved){:target="_blank"}, about the thing and not about the description. |
 | A closed list, or `Rejected` and `Withdrawn` added to it | Closes the vocabulary against an organization's own states (DD-23); rejection belongs to the decision. |
 
 **Consequences:**

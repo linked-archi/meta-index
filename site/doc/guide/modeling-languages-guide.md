@@ -140,7 +140,7 @@ Full OWL mapping of the [BPMN 2.0.2 specification](https://www.omg.org/spec/BPMN
 | Ontologies | Core BPMN (130+ classes), Infrastructure, BPMNDI (diagram interchange), DC (diagram common), DI (diagram interchange base) |
 | SHACL shapes | One document per ontology module — 156 node shapes in total |
 | Viewpoints | 4 viewpoints: Process, Collaboration, Choreography, Conversation |
-| Alignment | Declared inline in `linkedarchi-bpmn-onto.ttl` — 11 roots reach 49 [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} classes; 12 connector classes are [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} |
+| Alignment | Declared inline in [`linkedarchi-bpmn-onto.ttl`](https://meta.linked.archi/bpmn/onto){:target="_blank"} — 11 roots reach 49 [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} classes; 12 connector classes are [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} |
 | Reference | [OMG BPMN 2.0.2](https://www.omg.org/spec/BPMN/2.0.2/) formal/2013-12-09 |
 
 **Use when:** You need detailed behavioural process modelling — lanes, gateways, events, sub-processes, message flows. Complements ArchiMate (which models processes at a higher abstraction) and C4 (which doesn't model processes at all).
@@ -149,11 +149,11 @@ Each ontology module has its own shape document, so callers can validate a subse
 
 | Shapes | Constrains | Node shapes |
 |--------|------------|-------------|
-| [`bpmn/onto-shapes`](https://meta.linked.archi/bpmn/onto-shapes) | Semantic model — activities, events, gateways, flows, data | 135 |
-| [`bpmn/infra-shapes`](https://meta.linked.archi/bpmn/infra-shapes) | `bpmn:definitions` container and imports | 2 |
-| [`bpmn/di-shapes`](https://meta.linked.archi/bpmn/di-shapes) | BPMNDI — BPMNDiagram, BPMNPlane, BPMNShape, BPMNEdge, BPMNLabel | 6 |
-| [`bpmn/di-core-shapes`](https://meta.linked.archi/bpmn/di-core-shapes) | Abstract DI classes — Diagram, Shape, Edge, Label, Style | 10 |
-| [`bpmn/dc-shapes`](https://meta.linked.archi/bpmn/dc-shapes) | DC value types — Bounds, Point, Font | 3 |
+| [`bpmn/onto-shapes`](https://meta.linked.archi/bpmn/onto-shapes){:target="_blank"} | Semantic model — activities, events, gateways, flows, data | 135 |
+| [`bpmn/infra-shapes`](https://meta.linked.archi/bpmn/infra-shapes){:target="_blank"} | `bpmn:definitions` container and imports | 2 |
+| [`bpmn/di-shapes`](https://meta.linked.archi/bpmn/di-shapes){:target="_blank"} | BPMNDI — BPMNDiagram, BPMNPlane, BPMNShape, BPMNEdge, BPMNLabel | 6 |
+| [`bpmn/di-core-shapes`](https://meta.linked.archi/bpmn/di-core-shapes){:target="_blank"} | Abstract DI classes — Diagram, Shape, Edge, Label, Style | 10 |
+| [`bpmn/dc-shapes`](https://meta.linked.archi/bpmn/dc-shapes){:target="_blank"} | DC value types — Bounds, Point, Font | 3 |
 
 The first two apply to normalized converter output and are the default set. The last three
 constrain raw diagram-interchange geometry, so they only have targets when geometry is
@@ -227,15 +227,15 @@ An open-source Enterprise Design language by Intersection Group. Provides four b
 
 | Asset | Content |
 |-------|---------|
-| `edgy-onto.ttl` | 21 classes, 24 core link properties, 5 base element properties, 2 label properties |
-| `edgy-tax.ttl` | SKOS taxonomy — base, facet (by category), intersection, relationships, labels |
-| `edgy-metamodel.ttl` | Metamodel manifest (entry point) |
-| `edgy-shapes.ttl` | SHACL shapes — element, relationship, and core link validation |
-| `edgy-viewpoints.ttl` | 9 viewpoints with stakeholders and concerns |
-| `edgy-notation.ttl` | Visual notation set (default, v2) — proper EDGY shapes |
-| `edgy-presentation-contexts.ttl` | Two audiences — Enterprise designer (v2 notation) and Overview map reader (v1 notation) |
-| `edgy-reference-data.ttl` | Asset types, metric categories, maturity levels, channel types |
-| `edgy-deliverable-templates.ttl` | 7 document templates (enterprise overview, capability map, journey, etc.) |
+| [`edgy-onto.ttl`](https://meta.linked.archi/edgy/onto){:target="_blank"} | 21 classes, 24 core link properties, 5 base element properties, 2 label properties |
+| [`edgy-tax.ttl`](https://meta.linked.archi/edgy/tax){:target="_blank"} | SKOS taxonomy — base, facet (by category), intersection, relationships, labels |
+| [`edgy-metamodel.ttl`](https://meta.linked.archi/edgy/metamodel){:target="_blank"} | Metamodel manifest (entry point) |
+| [`edgy-shapes.ttl`](https://meta.linked.archi/edgy/shapes){:target="_blank"} | SHACL shapes — element, relationship, and core link validation |
+| [`edgy-viewpoints.ttl`](https://meta.linked.archi/edgy/viewpoints){:target="_blank"} | 9 viewpoints with stakeholders and concerns |
+| [`edgy-notation.ttl`](https://meta.linked.archi/edgy/notation){:target="_blank"} | Visual notation set (default, v2) — proper EDGY shapes |
+| [`edgy-presentation-contexts.ttl`](https://meta.linked.archi/edgy/presentation-contexts){:target="_blank"} | Two audiences — Enterprise designer (v2 notation) and Overview map reader (v1 notation) |
+| [`edgy-reference-data.ttl`](https://meta.linked.archi/edgy/reference-data){:target="_blank"} | Asset types, metric categories, maturity levels, channel types |
+| [`edgy-deliverable-templates.ttl`](https://meta.linked.archi/edgy/deliverable-templates){:target="_blank"} | 7 document templates (enterprise overview, capability map, journey, etc.) |
 | `icons/` | SVG icons for all elements, relationships, and labels |
 | `notation-v1/` | Alternative notation set (v1) — circle-based iconic style |
 
@@ -261,11 +261,11 @@ A minimal Linked.Archi modelling language, in draft, published at [`https://meta
 
 | Asset | Content |
 |-------|---------|
-| `basic-onto.ttl` | 3 element classes and 3 qualified relationship types, each with its three declarations |
-| `basic-metamodel.ttl` | Metamodel manifest (entry point), `https://meta.linked.archi/basic/metamodel#Basic` |
-| `basic-tax.ttl` | SKOS taxonomy — one axis grouping elements and relationships |
-| `basic-presentation-contexts.ttl` | Two audiences — Modeller (rectangle set) and Workshop participant (bubble set) |
-| `basic-notation.ttl` + `icons/` | Visual notation set (default) — rectangles |
+| [`basic-onto.ttl`](https://meta.linked.archi/basic){:target="_blank"} | 3 element classes and 3 qualified relationship types, each with its three declarations |
+| [`basic-metamodel.ttl`](https://meta.linked.archi/basic/metamodel){:target="_blank"} | Metamodel manifest (entry point), `https://meta.linked.archi/basic/metamodel#Basic` |
+| [`basic-tax.ttl`](https://meta.linked.archi/basic/tax){:target="_blank"} | SKOS taxonomy — one axis grouping elements and relationships |
+| [`basic-presentation-contexts.ttl`](https://meta.linked.archi/basic/presentation-contexts){:target="_blank"} | Two audiences — Modeller (rectangle set) and Workshop participant (bubble set) |
+| [`basic-notation.ttl`](https://meta.linked.archi/basic/notation){:target="_blank"} + `icons/` | Visual notation set (default) — rectangles |
 | `notation-bubble/` | Alternative visual notation set — circles (bubbles) |
 
 **Visual notation:** The manifest names the rectangle set, [`https://meta.linked.archi/basic/notation#BasicRectangleNotation`](https://meta.linked.archi/basic/notation), with its single `arch:notationSet`, which makes it the default. The bubble set, [`https://meta.linked.archi/basic/notation-bubble#BasicBubbleNotation`](https://meta.linked.archi/basic/notation-bubble), is selected by the Workshop participant context in [`https://meta.linked.archi/basic/presentation-contexts#`](https://meta.linked.archi/basic/presentation-contexts). Both sets describe `arch:Element` and `arch:QualifiedRelationship` generically, plus Association and Aggregation; Connection uses the generic relationship descriptor. Elements are very light grey-green rectangles or circles. Relationships carry no colour and are drawn black: Association is a plain line, Aggregation has a hollow diamond at the whole (source) end, and a relationship class that nothing nearer describes gets an open arrowhead at the target. The [Visual Notation Guide](visual-notation-guide.md) gives the fallback order.
@@ -509,7 +509,7 @@ See [Validation Guide](validation.md) for details on the two-layer shapes archit
 | Creating a new metamodel | [Quick Start Guide](quick-start.md) |
 | Validation pipeline | [Validation Guide](validation.md) |
 | Real-world scenarios | [Use Cases](use-cases.md) |
-| ArchiMate ontology details | [ArchiMate Ontology Suite](https://meta.linked.archi/archimate4/metamodel) |
+| ArchiMate ontology details | [ArchiMate Ontology Suite](https://meta.linked.archi/archimate4/metamodel){:target="_blank"} |
 | ArchiMate 4.0 modelling patterns | [ArchiMate 4.0 Modelling Guide](archimate/archimate-4.0-modeling-guide.md) |
 | ArchiMate design decisions | [ArchiMate Design Decisions](archimate/design-decisions.md) |
 | EDGY modelling patterns | [EDGY Modelling Guide](edgy/modeling-guide.md) |

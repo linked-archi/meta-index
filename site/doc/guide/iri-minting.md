@@ -71,12 +71,12 @@ because no part of an entity reference can hold a `/`.
 
 | `kind` | Names |
 |---|---|
-| `element` | an element (`arch:Element` and its subclasses) |
+| `element` | an element ([`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} and its subclasses) |
 | `relationship` | a qualified relationship, asserted or [derived](#derived-relationships) |
 | `view` | a view or diagram |
 | `folder` | a folder; a model's root folder, which no source identifies, is `{ns}folder/am-root` |
-| `styleset` | a style set kept in the model (`arch-vis:StyleSet`): named styles its diagrams share |
-| `overlay` | an overlay kept in the model (`arch-vis:Overlay`): what is drawn over its diagrams to present them, and may be left out |
+| `styleset` | a style set kept in the model ([`arch-vis:StyleSet`](https://meta.linked.archi/core-vis#StyleSet){:target="_blank"}): named styles its diagrams share |
+| `overlay` | an overlay kept in the model ([`arch-vis:Overlay`](https://meta.linked.archi/core-vis#Overlay){:target="_blank"}): what is drawn over its diagrams to present them, and may be left out |
 | `decision` | an architecture decision record |
 | `documentation` | a documentation section |
 | `stakeholder` | a stakeholder the source identifies by an email address, such as a LeanIX subscriber |
@@ -94,8 +94,8 @@ named in that view: the view's IRI as it was minted, `#`, the kind, `-` and an i
 
 | `kind` | Names |
 |---|---|
-| `node` | a diagram node: `arch-vis:ArchNode`, `ContainerNode`, `ViewReferenceNode`, and a `LabelNode` that stands on its own, such as a note |
-| `link` | a diagram link: `arch-vis:Link` |
+| `node` | a diagram node: [`arch-vis:ArchNode`](https://meta.linked.archi/core-vis#ArchNode){:target="_blank"}, [`ContainerNode`](https://meta.linked.archi/core-vis#ContainerNode){:target="_blank"}, [`ViewReferenceNode`](https://meta.linked.archi/core-vis#ViewReferenceNode){:target="_blank"}, and a [`LabelNode`](https://meta.linked.archi/core-vis#LabelNode){:target="_blank"} that stands on its own, such as a note |
+| `link` | a diagram link: [`arch-vis:Link`](https://meta.linked.archi/core-vis#Link){:target="_blank"} |
 
 - `{view}` is the IRI of the view the shape's `arch-vis:view` names, whatever its form: `{ns}view/{id}`, or, for
   a BPMN collaboration diagram whose view no index names, the process that is its view, `{ns}element/{processId}`.
@@ -171,19 +171,19 @@ in its fragment and are joined to it with `-`; the parts of any other resource a
 
 | Part | IRI | Keyed by |
 |---|---|---|
-| route cell, the `rdf:List` of `arch-vis:points` | `{link}-points-{i}` | its position, from 0 |
-| route point, `arch-vis:Point` | `{link}-point-{i}` | its position, from 0 |
-| style, `arch-vis:Style` | `{node or link}-style` | nothing: the placement's style for every presentation context |
+| route cell, the `rdf:List` of [`arch-vis:points`](https://meta.linked.archi/core-vis#points){:target="_blank"} | `{link}-points-{i}` | its position, from 0 |
+| route point, [`arch-vis:Point`](https://meta.linked.archi/core-vis#Point){:target="_blank"} | `{link}-point-{i}` | its position, from 0 |
+| style, [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} | `{node or link}-style` | nothing: the placement's style for every presentation context |
 | style for one presentation context | `{node or link}-style-{context}` | the presentation context |
-| an overlay's style laid over a node or a line, a highlight: the `arch-vis:Style` that names it with `arch-vis:styleFor` | `{node or link}-highlight-{overlay}` | the overlay |
-| the label of a node or a line, the `arch-vis:LabelNode` its `arch-vis:label` names: a BPMN `BPMNLabel`, a line's text moved in la-gram | `{node}-label`, `{link}-label` | nothing: one per node or line |
-| label expression, `arch-vis:LabelExpression` | `{node}-label-expression`, `{node}-label-expression-{context}` | the presentation context, where it is for one |
+| an overlay's style laid over a node or a line, a highlight: the [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} that names it with [`arch-vis:styleFor`](https://meta.linked.archi/core-vis#styleFor){:target="_blank"} | `{node or link}-highlight-{overlay}` | the overlay |
+| the label of a node or a line, the [`arch-vis:LabelNode`](https://meta.linked.archi/core-vis#LabelNode){:target="_blank"} its [`arch-vis:label`](https://meta.linked.archi/core-vis#label){:target="_blank"} names: a BPMN `BPMNLabel`, a line's text moved in la-gram | `{node}-label`, `{link}-label` | nothing: one per node or line |
+| label expression, [`arch-vis:LabelExpression`](https://meta.linked.archi/core-vis#LabelExpression){:target="_blank"} | `{node}-label-expression`, `{node}-label-expression-{context}` | the presentation context, where it is for one |
 | an anonymous composite, a source element with no `id` of its own, such as a BPMN `messageEventDefinition` | `{owner}/{localName}`, then `{owner}/{localName}_2` and so on | nothing for the first of its kind under its owner; after it, the order the source lists them |
 | a concept's name for a presentation context | `{concept}/name/{context}`, then `/{language}` when it is not in English | the presentation context and the language |
 | a concept's picture | `{concept}/picture`, `{concept}/picture/{context}` | the presentation context, where it is for one |
-| a concept's own look, the `arch-vis:Style` its `arch-vis:conceptStyle` names | `{concept}/style`, `{concept}/style/{context}` | the presentation context, where it is for one |
-| a style set's style, the `arch-vis:Style` that names the set with `arch-vis:inStyleSet` | `{styleset}/style/{id}` | a random UUIDv4, chosen when it is made: a style is renamed and its look changed, and it keeps its IRI |
-| a style set's style's look for one presentation context, the `arch-vis:Style` of the set based on it (`arch-vis:basedOn`) | `{styleset}/style/{id}/{context}` | the presentation context |
+| a concept's own look, the [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} its [`arch-vis:conceptStyle`](https://meta.linked.archi/core-vis#conceptStyle){:target="_blank"} names | `{concept}/style`, `{concept}/style/{context}` | the presentation context, where it is for one |
+| a style set's style, the [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} that names the set with [`arch-vis:inStyleSet`](https://meta.linked.archi/core-vis#inStyleSet){:target="_blank"} | `{styleset}/style/{id}` | a random UUIDv4, chosen when it is made: a style is renamed and its look changed, and it keeps its IRI |
+| a style set's style's look for one presentation context, the [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} of the set based on it ([`arch-vis:basedOn`](https://meta.linked.archi/core-vis#basedOn){:target="_blank"}) | `{styleset}/style/{id}/{context}` | the presentation context |
 | folder entry, `schema:ListItem` | `{folder}/item/{digest}` | the member it lists |
 | property pair, `schema:PropertyValue` | `{owner}/property/{digest}` | what it says |
 | derivation activity, the `prov:Activity` that generated a [derived relationship](#derived-relationships) | `{relationship}/activity` | nothing: one per derivation |

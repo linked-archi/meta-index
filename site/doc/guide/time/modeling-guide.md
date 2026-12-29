@@ -172,12 +172,12 @@ ex:CRM-Assess-2026 a timefw:FitAssessment ;
 
 | File | Namespace | Layer | Purpose |
 |------|-----------|-------|---------|
-| `time-onto.ttl` | `https://meta.linked.archi/time-framework/onto#` | OWL (reasoning) | Classes, properties, OWL enumeration types, automatic quadrant classification |
-| `time-tax.ttl` | `https://meta.linked.archi/time-framework/tax#` | SKOS (navigation) | 7 ConceptSchemes for controlled vocabularies |
-| `time-shapes.ttl` | `https://meta.linked.archi/time-framework/shapes#` | SHACL (validation) | Required fields, value ranges, cardinality constraints, disposition–rating consistency guard |
-| `time-derivation.ttl` | `https://meta.linked.archi/time-framework/derivation#` | SHACL Rules (derivation) | Disposition movement derivation with PROV-O provenance |
-| `crossmappings/time-archimate.ttl`, `time-togaf.ttl`, `time-backstage.ttl` | `https://meta.linked.archi/crossmappings/time-archimate#`, … | SKOS mappings | Editorial correspondences to ArchiMate, TOGAF, Backstage |
-| `time-metamodel.ttl` | `https://meta.linked.archi/time-framework/metamodel#` | Manifest | Entry point tying all layers together |
+| [`time-onto.ttl`](https://meta.linked.archi/time-framework/onto){:target="_blank"} | [`https://meta.linked.archi/time-framework/onto#`](https://meta.linked.archi/time-framework/onto#){:target="_blank"} | OWL (reasoning) | Classes, properties, OWL enumeration types, automatic quadrant classification |
+| [`time-tax.ttl`](https://meta.linked.archi/time-framework/tax){:target="_blank"} | [`https://meta.linked.archi/time-framework/tax#`](https://meta.linked.archi/time-framework/tax#){:target="_blank"} | SKOS (navigation) | 7 ConceptSchemes for controlled vocabularies |
+| [`time-shapes.ttl`](https://meta.linked.archi/time-framework/shapes){:target="_blank"} | [`https://meta.linked.archi/time-framework/shapes#`](https://meta.linked.archi/time-framework/shapes#){:target="_blank"} | SHACL (validation) | Required fields, value ranges, cardinality constraints, disposition–rating consistency guard |
+| [`time-derivation.ttl`](https://meta.linked.archi/time-framework/derivation){:target="_blank"} | [`https://meta.linked.archi/time-framework/derivation#`](https://meta.linked.archi/time-framework/derivation#){:target="_blank"} | SHACL Rules (derivation) | Disposition movement derivation with PROV-O provenance |
+| [`crossmappings/time-archimate.ttl`](https://meta.linked.archi/crossmappings/time-archimate){:target="_blank"}, [`time-togaf.ttl`](https://meta.linked.archi/crossmappings/time-togaf){:target="_blank"}, [`time-backstage.ttl`](https://meta.linked.archi/crossmappings/time-backstage){:target="_blank"} | [`https://meta.linked.archi/crossmappings/time-archimate#`](https://meta.linked.archi/crossmappings/time-archimate#){:target="_blank"}, … | SKOS mappings | Editorial correspondences to ArchiMate, TOGAF, Backstage |
+| [`time-metamodel.ttl`](https://meta.linked.archi/time-framework/metamodel){:target="_blank"} | [`https://meta.linked.archi/time-framework/metamodel#`](https://meta.linked.archi/time-framework/metamodel#){:target="_blank"} | Manifest | Entry point tying all layers together |
 | `examples/time-framework-example-data.jsonld` | — | Example | 8 sample applications with fit assessments |
 | `examples/time-framework-d3-demo.html` | — | Demo | Interactive D3 visualization |
 

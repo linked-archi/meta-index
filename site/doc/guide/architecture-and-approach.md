@@ -69,14 +69,14 @@ any modelling language can plug into:
 
 | ISO 42010 Concept        | Linked.Archi Class  | Role                                                       |
 |--------------------------|---------------------|------------------------------------------------------------|
-| System-of-Interest       | `arch:System`       | The subject being architected                              |
-| Architecture             | `arch:Architecture` | Fundamental concepts/properties of a system                |
-| Architecture Description | `arch:Model`        | Work product expressing the architecture                   |
-| Architecture Viewpoint   | `arch:Viewpoint`    | Specification for a kind of view                           |
-| Architecture View        | `arch:View`         | Representation addressing a set of concerns                |
-| Stakeholder              | `arch:Stakeholder`  | Party with interests in the system                         |
-| Concern                  | `arch:Concern`      | Interest in the system                                     |
-| Model Kind               | `arch:Metamodel`    | Manifest aggregating all resources for a modelling language |
+| System-of-Interest       | [`arch:System`](https://meta.linked.archi/core#System){:target="_blank"}       | The subject being architected                              |
+| Architecture             | [`arch:Architecture`](https://meta.linked.archi/core#Architecture){:target="_blank"} | Fundamental concepts/properties of a system                |
+| Architecture Description | [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"}        | Work product expressing the architecture                   |
+| Architecture Viewpoint   | [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"}    | Specification for a kind of view                           |
+| Architecture View        | [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"}         | Representation addressing a set of concerns                |
+| Stakeholder              | [`arch:Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"}  | Party with interests in the system                         |
+| Concern                  | [`arch:Concern`](https://meta.linked.archi/core#Concern){:target="_blank"}      | Interest in the system                                     |
+| Model Kind               | [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"}    | Manifest aggregating all resources for a modelling language |
 
 The distinction between Architecture (abstract, inherent to a system) and Architecture Description (work product) is
 preserved. Multiple frameworks (TOGAF, DoDAF, Zachman, ADMIT) map to the same foundation because ISO 42010 is
@@ -381,9 +381,9 @@ The corresponding properties on `arch:Viewpoint`:
 
 | Property                             | Range                | Purpose                     | Example                                      |
 |--------------------------------------|----------------------|-----------------------------|----------------------------------------------|
-| `arch:viewpointFramesConcern`        | `arch:Consideration` | Generic — any consideration | `fourplus1:LogicalView`                      |
-| `arch:viewpointCoversAspect`         | `arch:Aspect`        | Which structural dimension  | `zach:Inventory`, `amtax:ActiveStructureAspect` |
-| `arch:viewpointAddressesPerspective` | `arch:Perspective`   | Which stakeholder level     | `zach:Architect`, `am:StrategicPerspective`  |
+| [`arch:viewpointFramesConcern`](https://meta.linked.archi/core#viewpointFramesConcern){:target="_blank"}        | [`arch:Consideration`](https://meta.linked.archi/core#Consideration){:target="_blank"} | Generic — any consideration | [`fourplus1:LogicalView`](https://meta.linked.archi/4plus1#LogicalView){:target="_blank"}                      |
+| [`arch:viewpointCoversAspect`](https://meta.linked.archi/core#viewpointCoversAspect){:target="_blank"}         | [`arch:Aspect`](https://meta.linked.archi/core#Aspect){:target="_blank"}        | Which structural dimension  | `zach:Inventory`, [`amtax:ActiveStructureAspect`](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} |
+| [`arch:viewpointAddressesPerspective`](https://meta.linked.archi/core#viewpointAddressesPerspective){:target="_blank"} | [`arch:Perspective`](https://meta.linked.archi/core#Perspective){:target="_blank"}   | Which stakeholder level     | `zach:Architect`, `am:StrategicPerspective`  |
 
 Example — an ArchiMate viewpoint classified across frameworks:
 

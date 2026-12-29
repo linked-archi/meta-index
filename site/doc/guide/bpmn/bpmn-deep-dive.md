@@ -479,30 +479,30 @@ A reference to an element of another *BPMN* file is a different thing: BPMN prov
 
 | File | Content |
 |------|---------|
-| `bpmn-metamodel.ttl` | Metamodel manifest |
-| `../../crossmappings/bpmn-archimate.ttl` | Cross-language mappings — BPMN ↔ ArchiMate 3.2 / 4.0 |
-| `bpmn-viewpoints.ttl` | 4 viewpoints |
-| `bpmn-deliverable-templates.ttl` | Deliverable templates |
-| `linkedarchi-bpmn-onto.ttl` | Core ontology (144 classes, 199 properties) |
-| `linkedarchi-bpmn-shacl.ttl` | SHACL shapes |
-| `linkedarchi-bpmn-infra-onto.ttl` | Infrastructure (Definitions, Import) |
-| `linkedarchi-bpmn-infra-shacl.ttl` | Infrastructure shapes |
-| `linkedarchi-bpmndi-onto.ttl` | BPMN Diagram Interchange |
-| `linkedarchi-bpmndi-shacl.ttl` | BPMNDI shapes |
-| `linkedarchi-di-onto.ttl` | DI abstract classes |
-| `linkedarchi-di-shacl.ttl` | DI shapes |
-| `linkedarchi-dc-onto.ttl` | DC datatypes (Bounds, Point, Font) |
-| `linkedarchi-dc-shacl.ttl` | DC shapes |
-| `linkedarchi-bpmn-suite-imports.ttl` | Import aggregator |
-| `linkedarchi-bpmn-suite-shapes.ttl` | Combined shapes |
+| [`bpmn-metamodel.ttl`](https://meta.linked.archi/bpmn/metamodel){:target="_blank"} | Metamodel manifest |
+| [`../../crossmappings/bpmn-archimate.ttl`](https://meta.linked.archi/crossmappings/bpmn-archimate){:target="_blank"} | Cross-language mappings — BPMN ↔ ArchiMate 3.2 / 4.0 |
+| [`bpmn-viewpoints.ttl`](https://meta.linked.archi/bpmn/viewpoints){:target="_blank"} | 4 viewpoints |
+| [`bpmn-deliverable-templates.ttl`](https://meta.linked.archi/bpmn/deliverable-templates){:target="_blank"} | Deliverable templates |
+| [`linkedarchi-bpmn-onto.ttl`](https://meta.linked.archi/bpmn/onto){:target="_blank"} | Core ontology (144 classes, 199 properties) |
+| [`linkedarchi-bpmn-shacl.ttl`](https://meta.linked.archi/bpmn/onto-shapes){:target="_blank"} | SHACL shapes |
+| [`linkedarchi-bpmn-infra-onto.ttl`](https://meta.linked.archi/bpmn/infra){:target="_blank"} | Infrastructure (Definitions, Import) |
+| [`linkedarchi-bpmn-infra-shacl.ttl`](https://meta.linked.archi/bpmn/infra-shapes){:target="_blank"} | Infrastructure shapes |
+| [`linkedarchi-bpmndi-onto.ttl`](https://meta.linked.archi/bpmn/di){:target="_blank"} | BPMN Diagram Interchange |
+| [`linkedarchi-bpmndi-shacl.ttl`](https://meta.linked.archi/bpmn/di-shapes){:target="_blank"} | BPMNDI shapes |
+| [`linkedarchi-di-onto.ttl`](https://meta.linked.archi/bpmn/di-core){:target="_blank"} | DI abstract classes |
+| [`linkedarchi-di-shacl.ttl`](https://meta.linked.archi/bpmn/di-core-shapes){:target="_blank"} | DI shapes |
+| [`linkedarchi-dc-onto.ttl`](https://meta.linked.archi/bpmn/dc){:target="_blank"} | DC datatypes (Bounds, Point, Font) |
+| [`linkedarchi-dc-shacl.ttl`](https://meta.linked.archi/bpmn/dc-shapes){:target="_blank"} | DC shapes |
+| [`linkedarchi-bpmn-suite-imports.ttl`](https://meta.linked.archi/bpmn/suite){:target="_blank"} | Import aggregator |
+| [`linkedarchi-bpmn-suite-shapes.ttl`](https://meta.linked.archi/bpmn/suite-shapes){:target="_blank"} | Combined shapes |
 
 ### BPMN Lite (`modelingLanguages/bpmn-lite/`)
 
 | File | Content |
 |------|---------|
-| `bpmn-lite-metamodel.ttl` | Metamodel manifest |
-| `linkedarchi-bpmn-lite-onto.ttl` | Lite ontology (29 classes, 10 properties) |
-| `linkedarchi-bpmn-lite-shacl.ttl` | SHACL shapes |
+| [`bpmn-lite-metamodel.ttl`](https://meta.linked.archi/bpmn-lite/metamodel){:target="_blank"} | Metamodel manifest |
+| [`linkedarchi-bpmn-lite-onto.ttl`](https://meta.linked.archi/bpmn-lite/onto){:target="_blank"} | Lite ontology (29 classes, 10 properties) |
+| [`linkedarchi-bpmn-lite-shacl.ttl`](https://meta.linked.archi/bpmn-lite/shapes){:target="_blank"} | SHACL shapes |
 
 ---
 

@@ -239,17 +239,17 @@ graph LR
 
 | EDGY Concept | Semantic Representation | File |
 |-------------|------------------------|------|
-| Element types ([People](https://meta.linked.archi/edgy/onto#People){:target="_blank"}, [Capability](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"}, etc.) | `owl:Class rdfs:subClassOf arch:Element` | `edgy-onto.ttl` |
-| Abstract groupings ([BaseElement](https://meta.linked.archi/edgy/onto#BaseElement){:target="_blank"}, [FacetElement](https://meta.linked.archi/edgy/onto#FacetElement){:target="_blank"}) | `owl:Class` with `arch:isAbstractClass true` | `edgy-onto.ttl` |
-| Relationship types ([Link](https://meta.linked.archi/edgy/onto#Link){:target="_blank"}, [Flow](https://meta.linked.archi/edgy/onto#Flow){:target="_blank"}, [Tree](https://meta.linked.archi/edgy/onto#Tree){:target="_blank"}) | Three-declaration pattern | `edgy-onto.ttl` |
-| Core links (24 named associations) | `owl:ObjectProperty` with [`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"}/[`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"} | `edgy-onto.ttl` |
-| Element classification | `skos:ConceptScheme` — 5 top concepts with `skos:narrower` | `edgy-tax.ttl` |
-| Validation rules | `sh:NodeShape` with property constraints | `edgy-shapes.ttl` |
-| Viewpoints | [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} with [`arch:includesConcept`](https://meta.linked.archi/core#includesConcept){:target="_blank"} | `edgy-viewpoints.ttl` |
-| Visual appearance | [`arch-vis:VisualNotation`](https://meta.linked.archi/core-vis#VisualNotation){:target="_blank"} + [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} | `edgy-notation.ttl` |
-| Asset types, metric categories | `skos:ConceptScheme` enumerations | `edgy-reference-data.ttl` |
-| Document templates | [`arch:DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | `edgy-deliverable-templates.ttl` |
-| Entry point | [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} instance | `edgy-metamodel.ttl` |
+| Element types ([People](https://meta.linked.archi/edgy/onto#People){:target="_blank"}, [Capability](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"}, etc.) | `owl:Class rdfs:subClassOf arch:Element` | [`edgy-onto.ttl`](https://meta.linked.archi/edgy/onto){:target="_blank"} |
+| Abstract groupings ([BaseElement](https://meta.linked.archi/edgy/onto#BaseElement){:target="_blank"}, [FacetElement](https://meta.linked.archi/edgy/onto#FacetElement){:target="_blank"}) | `owl:Class` with `arch:isAbstractClass true` | [`edgy-onto.ttl`](https://meta.linked.archi/edgy/onto){:target="_blank"} |
+| Relationship types ([Link](https://meta.linked.archi/edgy/onto#Link){:target="_blank"}, [Flow](https://meta.linked.archi/edgy/onto#Flow){:target="_blank"}, [Tree](https://meta.linked.archi/edgy/onto#Tree){:target="_blank"}) | Three-declaration pattern | [`edgy-onto.ttl`](https://meta.linked.archi/edgy/onto){:target="_blank"} |
+| Core links (24 named associations) | `owl:ObjectProperty` with [`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"}/[`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"} | [`edgy-onto.ttl`](https://meta.linked.archi/edgy/onto){:target="_blank"} |
+| Element classification | `skos:ConceptScheme` — 5 top concepts with `skos:narrower` | [`edgy-tax.ttl`](https://meta.linked.archi/edgy/tax){:target="_blank"} |
+| Validation rules | `sh:NodeShape` with property constraints | [`edgy-shapes.ttl`](https://meta.linked.archi/edgy/shapes){:target="_blank"} |
+| Viewpoints | [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} with [`arch:includesConcept`](https://meta.linked.archi/core#includesConcept){:target="_blank"} | [`edgy-viewpoints.ttl`](https://meta.linked.archi/edgy/viewpoints){:target="_blank"} |
+| Visual appearance | [`arch-vis:VisualNotation`](https://meta.linked.archi/core-vis#VisualNotation){:target="_blank"} + [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} | [`edgy-notation.ttl`](https://meta.linked.archi/edgy/notation){:target="_blank"} |
+| Asset types, metric categories | `skos:ConceptScheme` enumerations | [`edgy-reference-data.ttl`](https://meta.linked.archi/edgy/reference-data){:target="_blank"} |
+| Document templates | [`arch:DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | [`edgy-deliverable-templates.ttl`](https://meta.linked.archi/edgy/deliverable-templates){:target="_blank"} |
+| Entry point | [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} instance | [`edgy-metamodel.ttl`](https://meta.linked.archi/edgy/metamodel){:target="_blank"} |
 
 ### The Complete Asset Set
 

@@ -68,7 +68,7 @@ failures, and none of them is visible in an ontology dump handed to a model as c
 
 | Property | What a guessed query does |
 |---|---|
-| Relationships are resources — an `arch:QualifiedRelationship` with `arch:source` and `arch:target` — with the direct predicate shortcut present only where the conversion wrote it | Writes `?app am:realizes ?cap` against a dataset that only holds the qualified form, and returns nothing |
+| Relationships are resources — an [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} with [`arch:source`](https://meta.linked.archi/core#source){:target="_blank"} and [`arch:target`](https://meta.linked.archi/core#target){:target="_blank"} — with the direct predicate shortcut present only where the conversion wrote it | Writes `?app am:realizes ?cap` against a dataset that only holds the qualified form, and returns nothing |
 | Everything lives in named graphs per model | Omits the `GRAPH` clause and matches a default graph that converter TriG leaves empty |
 | Ownership, lifecycle and cross-source identity are notation-specific or authored, not derivable | Reports "no owner" for a notation that has no ownership predicate at all |
 | Some IRIs denote a record *about* a thing — a LeanIX fact sheet is a document about an application, not the application | Counts documents and calls them applications |

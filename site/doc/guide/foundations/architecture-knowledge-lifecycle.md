@@ -82,11 +82,11 @@ Capture is the act of externalizing knowledge into a persistent, retrievable for
 
 | Knowledge type | Typical capture format | Knowledge graph representation |
 |---|---|---|
-| Decisions | ADR markdown, Confluence page | `ad:Decision` with forces, options, rationale |
-| Principles | PDF document, wiki page | SHACL shapes + `ad:Principle` instances |
-| Patterns | Pattern catalogue, reference architecture | `refa:Pattern` with tactics and quality attributes |
-| Assessments | Spreadsheet, presentation | `timefw:FitAssessment` with evidence |
-| Dependencies | Diagram, mental model | Typed relationships (`am:serves`, `am:realizes`) |
+| Decisions | ADR markdown, Confluence page | [`ad:Decision`](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} with forces, options, rationale |
+| Principles | PDF document, wiki page | SHACL shapes + [`ad:Principle`](https://meta.linked.archi/arch-decision#Principle){:target="_blank"} instances |
+| Patterns | Pattern catalogue, reference architecture | [`refa:Pattern`](https://meta.linked.archi/ref-arch#Pattern){:target="_blank"} with tactics and quality attributes |
+| Assessments | Spreadsheet, presentation | [`timefw:FitAssessment`](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} with evidence |
+| Dependencies | Diagram, mental model | Typed relationships ([`am:serves`](https://meta.linked.archi/archimate3/onto#serves){:target="_blank"}, [`am:realizes`](https://meta.linked.archi/archimate3/onto#realizes){:target="_blank"}) |
 | Target state | Roadmap slide, vision document | Target architecture model with transition states |
 
 ### The capture gap
@@ -383,13 +383,13 @@ This means validation cadence should match decay rate. Runtime dependencies need
 
 | Stage | Mechanism | How it works |
 |-------|-----------|--------------|
-| **Conceive** | Decision shapes, ontology structure | The [decision shapes](https://meta.linked.archi/arch-decision-shapes) require an accepted decision to record its rationale, and the option it selected when it lists alternatives; a superseded decision must name its replacement. The ontology structure makes it clear what needs to be recorded. |
+| **Conceive** | Decision shapes, ontology structure | The [decision shapes](https://meta.linked.archi/arch-decision-shapes){:target="_blank"} require an accepted decision to record its rationale, and the option it selected when it lists alternatives; a superseded decision must name its replacement. The ontology structure makes it clear what needs to be recorded. |
 | **Capture** | OWL ontologies, Turtle syntax, converters | Knowledge is captured as RDF — typed, linked, queryable from the start. Converters transform existing artifacts automatically. |
 | **Validate** | SHACL shapes, CI/CD integration | Validation runs on every commit. Completeness, consistency, and conformance are checked automatically. |
-| **Share** | Deliverable templates, model questions, agent skills, SPARQL | Deliverable templates describe each audience's document as queries over the model. Model questions ask the same graph, each bound to the concerns its answer informs: the [core set](https://meta.linked.archi/core-questions) applies to any model, and the ArchiMate 3.2 and 4.0 metamodels link a set of their own. AI agents query the graph through the agent skills, with the evidence attached. |
+| **Share** | Deliverable templates, model questions, agent skills, SPARQL | Deliverable templates describe each audience's document as queries over the model. Model questions ask the same graph, each bound to the concerns its answer informs: the [core set](https://meta.linked.archi/core-questions){:target="_blank"} applies to any model, and the ArchiMate 3.2 and 4.0 metamodels link a set of their own. AI agents query the graph through the agent skills, with the evidence attached. |
 | **Apply** | SPARQL queries, SHACL governance, AI agents | Principles are enforced as SHACL constraints. AI agents surface relevant knowledge at point of need. Impact queries answer "what if?" |
-| **Evolve** | Supersession predicates, versioned IRIs | `ad:supersededBy` chains preserve history. Versioned ontology IRIs track schema evolution. |
-| **Retire** | Decision states, archive queries | `ad:decisionState` marks a decision `ad:Superseded` or `ad:Deprecated`. Queries filter on it to exclude retired knowledge. History remains accessible. |
+| **Evolve** | Supersession predicates, versioned IRIs | [`ad:supersededBy`](https://meta.linked.archi/arch-decision#supersededBy){:target="_blank"} chains preserve history. Versioned ontology IRIs track schema evolution. |
+| **Retire** | Decision states, archive queries | [`ad:decisionState`](https://meta.linked.archi/arch-decision#decisionState){:target="_blank"} marks a decision [`ad:Superseded`](https://meta.linked.archi/arch-decision#Superseded){:target="_blank"} or [`ad:Deprecated`](https://meta.linked.archi/arch-decision#Deprecated){:target="_blank"}. Queries filter on it to exclude retired knowledge. History remains accessible. |
 
 ---
 

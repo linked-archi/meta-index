@@ -141,14 +141,14 @@ SHACL validates whatever graph it receives. If RDFS entailment runs before SHACL
 
 | Entailment type | Effect on SHACL | Desired? |
 |---|---|---|
-| `rdfs:subClassOf` transitivity | Shapes targeting `am:ActiveStructureElement` fire on `am:BusinessActor` instances | Yes — polymorphic validation |
-| `rdfs:domain`/`rdfs:range` inference | Shapes targeting `am:Node` fire on anything that uses a property with `rdfs:domain am:Node` | No — pollutes the type graph |
+| `rdfs:subClassOf` transitivity | Shapes targeting [`am:ActiveStructureElement`](https://meta.linked.archi/archimate3/onto#ActiveStructureElement){:target="_blank"} fire on [`am:BusinessActor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} instances | Yes — polymorphic validation |
+| `rdfs:domain`/`rdfs:range` inference | Shapes targeting [`am:Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} fire on anything that uses a property with `rdfs:domain am:Node` | No — pollutes the type graph |
 
 Keeping `rdfs:domain`/`rdfs:range` off relationship properties means the type graph stays clean. Only explicit `rdf:type` assertions and `rdfs:subClassOf` inheritance determine which shapes apply to which instances.
 
 ### The trade-off
 
-| Capability | With `rdfs:domain`/`rdfs:range` | With `arch:domainIncludes`/`arch:rangeIncludes` |
+| Capability | With `rdfs:domain`/`rdfs:range` | With [`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"}/[`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"} |
 |---|---|---|
 | RDFS entailment of subject/object types | Yes — automatic | No |
 | OWL DL consistency checks based on declared types | Yes | No |
@@ -320,7 +320,7 @@ The semantics of the Linked.Archi ontologies are split across layers:
 | Layer | Role |
 |---|---|
 | OWL/RDFS classes and properties | Vocabulary, hierarchy, structural semantics, safe entailments |
-| `arch:domainIncludes` / `arch:rangeIncludes` | Intended modelling applicability, documentation, UI/tooling hints |
+| [`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"} / [`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"} | Intended modelling applicability, documentation, UI/tooling hints |
 | SHACL shapes | Conformance checking and relationship validity |
 | SHACL rules / SPARQL rules | Derivation and materialized inference |
 | SKOS | Taxonomy, classification, navigation |
@@ -483,7 +483,7 @@ If you're building your own metamodel on Linked.Archi or adopting this pattern e
 | Can reasoners process them? | Yes — class hierarchy inference works normally |
 | Why no `rdfs:domain`/`rdfs:range` on relationships? | The inference produces incorrect type assertions in a many-to-many domain |
 | Where do constraints live? | In SHACL shapes — closed-world validation |
-| What do `arch:domainIncludes`/`arch:rangeIncludes` do? | Machine-readable guidance for tooling without triggering inference |
+| What do [`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"}/[`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"} do? | Machine-readable guidance for tooling without triggering inference |
 | Is this approach standard? | Yes — same pattern as Schema.org, Dublin Core, and other large-scale vocabularies |
 | When is `rdfs:domain`/`rdfs:range` appropriate? | When the inference is always correct (structural properties with a single valid type) |
 

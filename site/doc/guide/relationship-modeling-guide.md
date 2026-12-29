@@ -217,9 +217,9 @@ am:qualifiedServing
 
 | Declaration | Type | Purpose |
 |---|---|---|
-| `am:serves` | `owl:ObjectProperty` | Direct triple predicate |
-| `am:Serving` | `owl:Class` (⊂ `arch:QualifiedRelationship`) | Palette concept, visual notation, classification |
-| `am:qualifiedServing` | `owl:ObjectProperty` | Navigates source → relationship resource |
+| [`am:serves`](https://meta.linked.archi/archimate3/onto#serves){:target="_blank"} | `owl:ObjectProperty` | Direct triple predicate |
+| [`am:Serving`](https://meta.linked.archi/archimate3/onto#Serving){:target="_blank"} | `owl:Class` (⊂ [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"}) | Palette concept, visual notation, classification |
+| [`am:qualifiedServing`](https://meta.linked.archi/archimate3/onto#qualifiedServing){:target="_blank"} | `owl:ObjectProperty` | Navigates source → relationship resource |
 
 ---
 
@@ -274,10 +274,10 @@ The Linked.Archi qualified relationship pattern adopts and extends the PROV-O qu
 
 | PROV-O | Linked.Archi | Role |
 |---|---|---|
-| `prov:EntityInfluence` | `arch:QualifiedRelationship` | Base class for qualified nodes |
-| `prov:influencer` / `prov:entity` | `arch:source` / `arch:target` | Source and target elements |
-| `prov:unqualifiedForm` | `arch:unqualifiedForm` | Schema-level mapping to unqualified predicate |
-| `prov:qualifiedInfluence` | Type-specific qualified property (e.g., `am:qualifiedServing`) | Navigates source → qualified node |
+| `prov:EntityInfluence` | [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} | Base class for qualified nodes |
+| `prov:influencer` / `prov:entity` | [`arch:source`](https://meta.linked.archi/core#source){:target="_blank"} / [`arch:target`](https://meta.linked.archi/core#target){:target="_blank"} | Source and target elements |
+| `prov:unqualifiedForm` | [`arch:unqualifiedForm`](https://meta.linked.archi/core#unqualifiedForm){:target="_blank"} | Schema-level mapping to unqualified predicate |
+| `prov:qualifiedInfluence` | Type-specific qualified property (e.g., [`am:qualifiedServing`](https://meta.linked.archi/archimate3/onto#qualifiedServing){:target="_blank"}) | Navigates source → qualified node |
 | (no equivalent) | `rdf:reifies` (RDF 1.2) | Bridges direct triple to resource |
 
 The key extension beyond PROV-O is `rdf:reifies` — PROV-O predates RDF 1.2 and has no standardized bridge between the qualified node and the direct triple. Linked.Archi uses `rdf:reifies` for this, which also enables multiple distinct reifiers for the same proposition.
@@ -694,7 +694,7 @@ Converters use the same graph roles, but a run emits only the partitions support
 | Graph | Content |
 |---|---|
 | `graph/semantic` | Facts lifted from the model input. Backstage currently partitions this as `graph/semantic/{slug}` per input file; the other converters use one semantic graph per model |
-| `graph/model` | Curated model structure — the `arch:Model` resource, metamodel conformance, folders and their ordering |
+| `graph/model` | Curated model structure — the [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"} resource, metamodel conformance, folders and their ordering |
 | `graph/views` | Diagram geometry when available. Backstage emits no views; LeanIX requires `--diagrams-export`; Structurizr and LeanIX views have no authored geometry |
 | `graph/provenance` | PROV-O about emitted graphs, their inputs, and the conversion run |
 

@@ -172,10 +172,10 @@ The same four documents for each version, asking that version's questions: [Arch
 
 | Template | Sections | Produced for |
 |----------|----------|--------------|
-| Architecture Definition Document | 8 — business, process cooperation, application, technology, cross-domain (cross-layer in 3.2), implementation and deployment, realization roadmap, and an appendix on the quality of the description | the model |
-| Architecture Requirements Specification | 3 — stakeholders and drivers, goals and outcomes, requirements and their realization | the model |
-| Architecture Principles Document | 2 — principles, strategy alignment | the model |
-| Change Impact Assessment | 3 — what depends on the element, views to update, baseline to target | the model, an element, and optionally two plateaus |
+| [Architecture Definition Document](https://meta.linked.archi/archimate4/deliverable-templates#ArchitectureDefinitionDocument){:target="_blank"} | 8 — business, process cooperation, application, technology, cross-domain (cross-layer in 3.2), implementation and deployment, realization roadmap, and an appendix on the quality of the description | the model |
+| [Architecture Requirements Specification](https://meta.linked.archi/archimate4/deliverable-templates#ArchitectureRequirementsSpec){:target="_blank"} | 3 — stakeholders and drivers, goals and outcomes, requirements and their realization | the model |
+| [Architecture Principles Document](https://meta.linked.archi/archimate4/deliverable-templates#ArchitecturePrinciplesDocument){:target="_blank"} | 2 — principles, strategy alignment | the model |
+| [Change Impact Assessment](https://meta.linked.archi/archimate4/deliverable-templates#ChangeImpactAssessment){:target="_blank"} | 3 — what depends on the element, views to update, baseline to target | the model, an element, and optionally two plateaus |
 
 ### Core (Framework-Agnostic)
 
@@ -183,26 +183,26 @@ Produced from a model in any language, asking the core questions: [core template
 
 | Template | Sections | Produced for |
 |----------|----------|--------------|
-| Architecture Overview Document | 5 — landscape (inventory and architecture states), stakeholders (views), components (definitions and names), dependencies (unconnected elements), standards compliance (unknown viewpoints, elements in no view, relationship integrity) | the model |
-| Solution Design Document | 5 — solution context (inventory); process, interface and deployment design and architecture decisions (views) | the model |
-| Change Impact Assessment | 4 — impact (what the element is related to, what depends on it, what reaches it in two steps), dependencies (the views that show it), gaps (architecture states), roadmap (views) | the model and an element |
+| [Architecture Overview Document](https://meta.linked.archi/core-deliverable-templates#ArchitectureOverviewDocument){:target="_blank"} | 5 — landscape (inventory and architecture states), stakeholders (views), components (definitions and names), dependencies (unconnected elements), standards compliance (unknown viewpoints, elements in no view, relationship integrity) | the model |
+| [Solution Design Document](https://meta.linked.archi/core-deliverable-templates#SolutionDesignDocument){:target="_blank"} | 5 — solution context (inventory); process, interface and deployment design and architecture decisions (views) | the model |
+| [Change Impact Assessment](https://meta.linked.archi/core-deliverable-templates#ChangeImpactAssessment){:target="_blank"} | 4 — impact (what the element is related to, what depends on it, what reaches it in two steps), dependencies (the views that show it), gaps (architecture states), roadmap (views) | the model and an element |
 
 ## Ontology Properties
 
 | Property | Domain | Range | Description |
 |----------|--------|-------|-------------|
-| `arch:templateHasSection` | `DeliverableTemplate` | `TemplateSection` | Links template to its sections |
-| `arch:templateParameter` | `DeliverableTemplate` | `sh:Parameter` | A value the deliverable is produced for, pre-bound into its questions |
-| `arch:sectionOrder` | `TemplateSection` | `xsd:integer` | Sort order within the template |
-| `arch:sectionViewpoint` | `TemplateSection` | `Viewpoint` | The viewpoint this section addresses |
-| `arch:sectionAddressesConcern` | `TemplateSection` | `Consideration` | A concern the section answers |
-| `arch:sectionTargetsStakeholder` | `TemplateSection` | `Stakeholder` | A stakeholder the section is written for, where it differs from its viewpoint's |
-| `arch:sectionAsks` | `TemplateSection` | `rdf:List` of `ModelQuestion` | The questions the section asks, in reading order |
-| `arch:sectionQuery` | `TemplateSection` | `xsd:string` | SPARQL SELECT query for section data — the inline form |
-| `arch:sectionResultKey` | `TemplateSection` | `xsd:string` | Key of the section's results in the rendering context |
-| `arch:templateResource` | `DeliverableTemplate`, `PresentationFormat` | `xsd:anyURI` | Path to a Handlebars layout for the document, or for one format |
-| `arch:templateHasFormat` | `DeliverableTemplate` | `PresentationFormat` | Supported output formats |
-| `arch:templateTargetsPurpose` | `DeliverableTemplate` | `Purpose` | What architecture activity this supports |
+| [`arch:templateHasSection`](https://meta.linked.archi/core#templateHasSection){:target="_blank"} | [`DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | [`TemplateSection`](https://meta.linked.archi/core#TemplateSection){:target="_blank"} | Links template to its sections |
+| [`arch:templateParameter`](https://meta.linked.archi/core#templateParameter){:target="_blank"} | [`DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | `sh:Parameter` | A value the deliverable is produced for, pre-bound into its questions |
+| [`arch:sectionOrder`](https://meta.linked.archi/core#sectionOrder){:target="_blank"} | [`TemplateSection`](https://meta.linked.archi/core#TemplateSection){:target="_blank"} | `xsd:integer` | Sort order within the template |
+| [`arch:sectionViewpoint`](https://meta.linked.archi/core#sectionViewpoint){:target="_blank"} | [`TemplateSection`](https://meta.linked.archi/core#TemplateSection){:target="_blank"} | [`Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} | The viewpoint this section addresses |
+| [`arch:sectionAddressesConcern`](https://meta.linked.archi/core#sectionAddressesConcern){:target="_blank"} | [`TemplateSection`](https://meta.linked.archi/core#TemplateSection){:target="_blank"} | [`Consideration`](https://meta.linked.archi/core#Consideration){:target="_blank"} | A concern the section answers |
+| [`arch:sectionTargetsStakeholder`](https://meta.linked.archi/core#sectionTargetsStakeholder){:target="_blank"} | [`TemplateSection`](https://meta.linked.archi/core#TemplateSection){:target="_blank"} | [`Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"} | A stakeholder the section is written for, where it differs from its viewpoint's |
+| [`arch:sectionAsks`](https://meta.linked.archi/core#sectionAsks){:target="_blank"} | [`TemplateSection`](https://meta.linked.archi/core#TemplateSection){:target="_blank"} | `rdf:List` of [`ModelQuestion`](https://meta.linked.archi/core#ModelQuestion){:target="_blank"} | The questions the section asks, in reading order |
+| [`arch:sectionQuery`](https://meta.linked.archi/core#sectionQuery){:target="_blank"} | [`TemplateSection`](https://meta.linked.archi/core#TemplateSection){:target="_blank"} | `xsd:string` | SPARQL SELECT query for section data — the inline form |
+| [`arch:sectionResultKey`](https://meta.linked.archi/core#sectionResultKey){:target="_blank"} | [`TemplateSection`](https://meta.linked.archi/core#TemplateSection){:target="_blank"} | `xsd:string` | Key of the section's results in the rendering context |
+| [`arch:templateResource`](https://meta.linked.archi/core#templateResource){:target="_blank"} | [`DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"}, [`PresentationFormat`](https://meta.linked.archi/core#PresentationFormat){:target="_blank"} | `xsd:anyURI` | Path to a Handlebars layout for the document, or for one format |
+| [`arch:templateHasFormat`](https://meta.linked.archi/core#templateHasFormat){:target="_blank"} | [`DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | [`PresentationFormat`](https://meta.linked.archi/core#PresentationFormat){:target="_blank"} | Supported output formats |
+| [`arch:templateTargetsPurpose`](https://meta.linked.archi/core#templateTargetsPurpose){:target="_blank"} | [`DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | [`Purpose`](https://meta.linked.archi/core#Purpose){:target="_blank"} | What architecture activity this supports |
 
 ## Writing Custom Templates
 

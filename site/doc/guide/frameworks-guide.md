@@ -50,20 +50,20 @@ TOGAF is the most widely adopted enterprise architecture framework. Linked.Archi
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `10/togaf10-onto.ttl` | [`https://meta.linked.archi/togaf/onto#`](https://meta.linked.archi/togaf/onto#){:target="_blank"} | 36 entity classes, 71 relationship types |
-| `10/togaf10-tax.ttl` | [`https://meta.linked.archi/togaf/tax#`](https://meta.linked.archi/togaf/tax#){:target="_blank"} | The entity types and the other items of Figure 2-1 by group, and the relationship types |
-| `togaf-metamodel.ttl` | [`https://meta.linked.archi/togaf/metamodel#`](https://meta.linked.archi/togaf/metamodel#){:target="_blank"} | Metamodel manifest |
-| `togaf-notation.ttl` | [`https://meta.linked.archi/togaf/notation#`](https://meta.linked.archi/togaf/notation#){:target="_blank"} | Plain visual notation: a colour for each group of entities, one arrow for the relationships |
-| `togaf-vp.ttl` | [`https://meta.linked.archi/togaf/viewpoints#`](https://meta.linked.archi/togaf/viewpoints#){:target="_blank"} | 73 viewpoints by ADM phase, 8 stakeholders |
-| `togaf-shapes.ttl` | [`https://meta.linked.archi/togaf/shapes#`](https://meta.linked.archi/togaf/shapes#){:target="_blank"} | SHACL shapes: element names, and for TOGAF 10 the entity types each relationship relates |
-| `togaf-deliverable-templates.ttl` | [`https://meta.linked.archi/togaf/deliverable-templates#`](https://meta.linked.archi/togaf/deliverable-templates#){:target="_blank"} | 5 document templates with SPARQL |
+| [`10/togaf10-onto.ttl`](https://meta.linked.archi/togaf/onto){:target="_blank"} | [`https://meta.linked.archi/togaf/onto#`](https://meta.linked.archi/togaf/onto#){:target="_blank"} | 36 entity classes, 71 relationship types |
+| [`10/togaf10-tax.ttl`](https://meta.linked.archi/togaf/tax){:target="_blank"} | [`https://meta.linked.archi/togaf/tax#`](https://meta.linked.archi/togaf/tax#){:target="_blank"} | The entity types and the other items of Figure 2-1 by group, and the relationship types |
+| [`togaf-metamodel.ttl`](https://meta.linked.archi/togaf/metamodel){:target="_blank"} | [`https://meta.linked.archi/togaf/metamodel#`](https://meta.linked.archi/togaf/metamodel#){:target="_blank"} | Metamodel manifest |
+| [`togaf-notation.ttl`](https://meta.linked.archi/togaf/notation){:target="_blank"} | [`https://meta.linked.archi/togaf/notation#`](https://meta.linked.archi/togaf/notation#){:target="_blank"} | Plain visual notation: a colour for each group of entities, one arrow for the relationships |
+| [`togaf-vp.ttl`](https://meta.linked.archi/togaf/viewpoints){:target="_blank"} | [`https://meta.linked.archi/togaf/viewpoints#`](https://meta.linked.archi/togaf/viewpoints#){:target="_blank"} | 73 viewpoints by ADM phase, 8 stakeholders |
+| [`togaf-shapes.ttl`](https://meta.linked.archi/togaf/shapes){:target="_blank"} | [`https://meta.linked.archi/togaf/shapes#`](https://meta.linked.archi/togaf/shapes#){:target="_blank"} | SHACL shapes: element names, and for TOGAF 10 the entity types each relationship relates |
+| [`togaf-deliverable-templates.ttl`](https://meta.linked.archi/togaf/deliverable-templates){:target="_blank"} | [`https://meta.linked.archi/togaf/deliverable-templates#`](https://meta.linked.archi/togaf/deliverable-templates#){:target="_blank"} | 5 document templates with SPARQL |
 
 ### Assets — TOGAF 9.2
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `9.2/togaf9.2-onto.ttl` | [`https://meta.linked.archi/togaf9/onto#`](https://meta.linked.archi/togaf9/onto#){:target="_blank"} | 36 entity classes, 13 relationship types |
-| `9.2/togaf9.2-tax.ttl` | [`https://meta.linked.archi/togaf9/tax#`](https://meta.linked.archi/togaf9/tax#){:target="_blank"} | The entity types by domain |
+| [`9.2/togaf9.2-onto.ttl`](https://meta.linked.archi/togaf9/onto){:target="_blank"} | [`https://meta.linked.archi/togaf9/onto#`](https://meta.linked.archi/togaf9/onto#){:target="_blank"} | 36 entity classes, 13 relationship types |
+| [`9.2/togaf9.2-tax.ttl`](https://meta.linked.archi/togaf9/tax){:target="_blank"} | [`https://meta.linked.archi/togaf9/tax#`](https://meta.linked.archi/togaf9/tax#){:target="_blank"} | The entity types by domain |
 
 ### Relevance
 
@@ -85,10 +85,10 @@ DoDAF organizes architectural data into 8 viewpoints containing 52 DoDAF-describ
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `dodaf-onto.ttl` | `https://meta.linked.archi/dodaf/onto#` | 22 entity classes, 10 relationship types |
-| `dodaf-tax.ttl` | `https://meta.linked.archi/dodaf/tax#` | SKOS taxonomy classifying entities by the 8 viewpoints |
-| `dodaf-vp.ttl` | `https://meta.linked.archi/dodaf/viewpoints#` | 28 viewpoint individuals, 9 stakeholders |
-| `dodaf-metamodel.ttl` | `https://meta.linked.archi/dodaf/metamodel#` | Metamodel manifest |
+| [`dodaf-onto.ttl`](https://meta.linked.archi/dodaf/onto){:target="_blank"} | [`https://meta.linked.archi/dodaf/onto#`](https://meta.linked.archi/dodaf/onto#){:target="_blank"} | 22 entity classes, 10 relationship types |
+| [`dodaf-tax.ttl`](https://meta.linked.archi/dodaf/tax){:target="_blank"} | [`https://meta.linked.archi/dodaf/tax#`](https://meta.linked.archi/dodaf/tax#){:target="_blank"} | SKOS taxonomy classifying entities by the 8 viewpoints |
+| [`dodaf-vp.ttl`](https://meta.linked.archi/dodaf/viewpoints){:target="_blank"} | [`https://meta.linked.archi/dodaf/viewpoints#`](https://meta.linked.archi/dodaf/viewpoints#){:target="_blank"} | 28 viewpoint individuals, 9 stakeholders |
+| [`dodaf-metamodel.ttl`](https://meta.linked.archi/dodaf/metamodel){:target="_blank"} | [`https://meta.linked.archi/dodaf/metamodel#`](https://meta.linked.archi/dodaf/metamodel#){:target="_blank"} | Metamodel manifest |
 
 ### Viewpoints
 
@@ -161,9 +161,9 @@ ADMIT (Architecture-Driven Modernization of IT) is a practical architecture fram
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `admit-onto.ttl` | `admit/onto#` | 20 design force classes (`rdfs:subClassOf ad:Force`) |
-| `admit-tax.ttl` | `admit/tax#` | SKOS taxonomy (levels, domains, resources, lifecycle) |
-| `admit-metamodel.ttl` | `admit/metamodel#` | Metamodel manifest |
+| [`admit-onto.ttl`](https://meta.linked.archi/admit/onto){:target="_blank"} | `admit/onto#` | 20 design force classes (`rdfs:subClassOf ad:Force`) |
+| [`admit-tax.ttl`](https://meta.linked.archi/admit/tax){:target="_blank"} | `admit/tax#` | SKOS taxonomy (levels, domains, resources, lifecycle) |
+| [`admit-metamodel.ttl`](https://meta.linked.archi/admit/metamodel){:target="_blank"} | `admit/metamodel#` | Metamodel manifest |
 
 ### What ADMIT Provides
 
@@ -250,12 +250,12 @@ The TIME (Tolerate, Invest, Migrate, Eliminate) framework is Gartner's model for
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `time-onto.ttl` | `time-framework/onto#` | 10 classes, 25+ properties, 7 enumeration types, OWL quadrant classification |
-| `time-tax.ttl` | `time-framework/tax#` | 7 SKOS ConceptSchemes for controlled vocabularies |
-| `time-shapes.ttl` | `time-framework/shapes#` | SHACL shapes for validation (required fields, value constraints, score ranges, disposition–rating consistency guard) |
-| `time-derivation.ttl` | `time-framework/derivation#` | SHACL Rules for disposition movement derivation with PROV-O provenance |
-| `crossmappings/time-archimate.ttl`, `time-togaf.ttl`, `time-backstage.ttl` | `crossmappings/time-archimate#`, … | Cross-language SKOS mappings to ArchiMate, TOGAF, Backstage |
-| `time-metamodel.ttl` | `time-framework/metamodel#` | Metamodel manifest |
+| [`time-onto.ttl`](https://meta.linked.archi/time-framework/onto){:target="_blank"} | `time-framework/onto#` | 10 classes, 25+ properties, 7 enumeration types, OWL quadrant classification |
+| [`time-tax.ttl`](https://meta.linked.archi/time-framework/tax){:target="_blank"} | `time-framework/tax#` | 7 SKOS ConceptSchemes for controlled vocabularies |
+| [`time-shapes.ttl`](https://meta.linked.archi/time-framework/shapes){:target="_blank"} | `time-framework/shapes#` | SHACL shapes for validation (required fields, value constraints, score ranges, disposition–rating consistency guard) |
+| [`time-derivation.ttl`](https://meta.linked.archi/time-framework/derivation){:target="_blank"} | `time-framework/derivation#` | SHACL Rules for disposition movement derivation with PROV-O provenance |
+| [`crossmappings/time-archimate.ttl`](https://meta.linked.archi/crossmappings/time-archimate){:target="_blank"}, [`time-togaf.ttl`](https://meta.linked.archi/crossmappings/time-togaf){:target="_blank"}, [`time-backstage.ttl`](https://meta.linked.archi/crossmappings/time-backstage){:target="_blank"} | `crossmappings/time-archimate#`, … | Cross-language SKOS mappings to ArchiMate, TOGAF, Backstage |
+| [`time-metamodel.ttl`](https://meta.linked.archi/time-framework/metamodel){:target="_blank"} | `time-framework/metamodel#` | Metamodel manifest |
 | `examples/time-framework-d3-demo.html` | — | [Interactive D3 visualization](../demos/time-framework-demo.html) |
 | `examples/time-framework-example-data.jsonld` | — | Example assessment data |
 
@@ -294,7 +294,7 @@ TIME is actively used across the industry. SAP LeanIX, Ardoq, and other EA tools
 
 The TIME framework is split into three layers — `time-onto.ttl` (OWL), `time-shapes.ttl` (SHACL), and `time-tax.ttl` (SKOS) — because they serve different consumers:
 
-| Concern | Ontology (`time-onto.ttl`) | Shapes (`time-shapes.ttl`) | Taxonomy (`time-tax.ttl`) |
+| Concern | Ontology ([`time-onto.ttl`](https://meta.linked.archi/time-framework/onto){:target="_blank"}) | Shapes ([`time-shapes.ttl`](https://meta.linked.archi/time-framework/shapes){:target="_blank"}) | Taxonomy ([`time-tax.ttl`](https://meta.linked.archi/time-framework/tax){:target="_blank"}) |
 |---------|---------------------------|---------------------------|--------------------------|
 | **Purpose** | Define structure, enable reasoning | Validate completeness and correctness | Organize concepts for navigation |
 | **World assumption** | Open (infers new facts) | Closed (flags missing data) | N/A (classification) |
@@ -408,11 +408,11 @@ The Zachman Framework is a 6×6 classification schema formed by the intersection
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `zachman-onto.ttl` | [`https://meta.linked.archi/zachman/onto#`](https://meta.linked.archi/zachman/onto#){:target="_blank"} | OWL ontology: Framework individual, properties |
-| `zachman-tax.ttl` | [`https://meta.linked.archi/zachman/tax#`](https://meta.linked.archi/zachman/tax#){:target="_blank"} | SKOS taxonomy: 6 Aspects, 6 Perspectives, 36 Cells |
-| `zachman-shapes.ttl` | [`https://meta.linked.archi/zachman/shapes#`](https://meta.linked.archi/zachman/shapes#){:target="_blank"} | SHACL validation: completeness and consistency checks |
-| `zachman-deliverable-templates.ttl` | [`https://meta.linked.archi/zachman/deliverable-templates#`](https://meta.linked.archi/zachman/deliverable-templates#){:target="_blank"} | EA Artifact Coverage Report (5 sections) |
-| `zachman-metamodel.ttl` | [`https://meta.linked.archi/zachman/metamodel#`](https://meta.linked.archi/zachman/metamodel#){:target="_blank"} | Metamodel manifest (entry point) |
+| [`zachman-onto.ttl`](https://meta.linked.archi/zachman/onto){:target="_blank"} | [`https://meta.linked.archi/zachman/onto#`](https://meta.linked.archi/zachman/onto#){:target="_blank"} | OWL ontology: Framework individual, properties |
+| [`zachman-tax.ttl`](https://meta.linked.archi/zachman/tax){:target="_blank"} | [`https://meta.linked.archi/zachman/tax#`](https://meta.linked.archi/zachman/tax#){:target="_blank"} | SKOS taxonomy: 6 Aspects, 6 Perspectives, 36 Cells |
+| [`zachman-shapes.ttl`](https://meta.linked.archi/zachman/shapes){:target="_blank"} | [`https://meta.linked.archi/zachman/shapes#`](https://meta.linked.archi/zachman/shapes#){:target="_blank"} | SHACL validation: completeness and consistency checks |
+| [`zachman-deliverable-templates.ttl`](https://meta.linked.archi/zachman/deliverable-templates){:target="_blank"} | [`https://meta.linked.archi/zachman/deliverable-templates#`](https://meta.linked.archi/zachman/deliverable-templates#){:target="_blank"} | EA Artifact Coverage Report (5 sections) |
+| [`zachman-metamodel.ttl`](https://meta.linked.archi/zachman/metamodel){:target="_blank"} | [`https://meta.linked.archi/zachman/metamodel#`](https://meta.linked.archi/zachman/metamodel#){:target="_blank"} | Metamodel manifest (entry point) |
 
 ### What Zachman Provides
 
@@ -468,7 +468,7 @@ A SKOS taxonomy capturing the key concepts of platform business design — stake
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `pd-tax.ttl` | [`https://meta.linked.archi/platform-design#`](https://meta.linked.archi/platform-design#){:target="_blank"} | SKOS concept scheme with 15 concepts |
+| [`pd-tax.ttl`](https://meta.linked.archi/platform-design){:target="_blank"} | [`https://meta.linked.archi/platform-design#`](https://meta.linked.archi/platform-design#){:target="_blank"} | SKOS concept scheme with 15 concepts |
 
 ### Relevance
 
@@ -490,12 +490,12 @@ EA on a Page is an evidence-based EA framework rooted in empirical research acro
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `eaonapage-onto.ttl` | [`https://meta.linked.archi/eaonapage/onto#`](https://meta.linked.archi/eaonapage/onto#){:target="_blank"} | 7 artifact type classes (CSVLOD), 3 process classes with I/O and phases, 4 participant roles, governance model (bodies, tiers, arrangements), maturity stages, governance activities, 24 properties |
-| `eaonapage-tax.ttl` | [`https://meta.linked.archi/eaonapage/tax#`](https://meta.linked.archi/eaonapage/tax#){:target="_blank"} | SKOS taxonomy of 24 artifacts with process linkage, 5 classification dimension facets (nature, focus, scope, lifecycle, frequency), maturity model (Stage 0–3 with challenges/benefits), governance classification (tiers, bodies, activities) |
-| `eaonapage-metamodel.ttl` | [`https://meta.linked.archi/eaonapage/metamodel#`](https://meta.linked.archi/eaonapage/metamodel#){:target="_blank"} | Metamodel manifest (v0.3.0) wiring all assets together |
-| `eaonapage-viewpoints.ttl` | [`https://meta.linked.archi/eaonapage/viewpoints#`](https://meta.linked.archi/eaonapage/viewpoints#){:target="_blank"} | 8 viewpoints in 4 categories (Strategic, Optimization, Delivery, Governance) with viewpoint catalogue |
-| `eaonapage-deliverable-templates.ttl` | [`https://meta.linked.archi/eaonapage/deliverable-templates#`](https://meta.linked.archi/eaonapage/deliverable-templates#){:target="_blank"} | 8 deliverable templates with 32 structured sections |
-| `eaonapage-shapes.ttl` | [`https://meta.linked.archi/eaonapage/shapes#`](https://meta.linked.archi/eaonapage/shapes#){:target="_blank"} | SHACL validation shapes for artifacts, processes, governance, and maturity |
+| [`eaonapage-onto.ttl`](https://meta.linked.archi/eaonapage/onto){:target="_blank"} | [`https://meta.linked.archi/eaonapage/onto#`](https://meta.linked.archi/eaonapage/onto#){:target="_blank"} | 7 artifact type classes (CSVLOD), 3 process classes with I/O and phases, 4 participant roles, governance model (bodies, tiers, arrangements), maturity stages, governance activities, 24 properties |
+| [`eaonapage-tax.ttl`](https://meta.linked.archi/eaonapage/tax){:target="_blank"} | [`https://meta.linked.archi/eaonapage/tax#`](https://meta.linked.archi/eaonapage/tax#){:target="_blank"} | SKOS taxonomy of 24 artifacts with process linkage, 5 classification dimension facets (nature, focus, scope, lifecycle, frequency), maturity model (Stage 0–3 with challenges/benefits), governance classification (tiers, bodies, activities) |
+| [`eaonapage-metamodel.ttl`](https://meta.linked.archi/eaonapage/metamodel){:target="_blank"} | [`https://meta.linked.archi/eaonapage/metamodel#`](https://meta.linked.archi/eaonapage/metamodel#){:target="_blank"} | Metamodel manifest (v0.3.0) wiring all assets together |
+| [`eaonapage-viewpoints.ttl`](https://meta.linked.archi/eaonapage/viewpoints){:target="_blank"} | [`https://meta.linked.archi/eaonapage/viewpoints#`](https://meta.linked.archi/eaonapage/viewpoints#){:target="_blank"} | 8 viewpoints in 4 categories (Strategic, Optimization, Delivery, Governance) with viewpoint catalogue |
+| [`eaonapage-deliverable-templates.ttl`](https://meta.linked.archi/eaonapage/deliverable-templates){:target="_blank"} | [`https://meta.linked.archi/eaonapage/deliverable-templates#`](https://meta.linked.archi/eaonapage/deliverable-templates#){:target="_blank"} | 8 deliverable templates with 32 structured sections |
+| [`eaonapage-shapes.ttl`](https://meta.linked.archi/eaonapage/shapes){:target="_blank"} | [`https://meta.linked.archi/eaonapage/shapes#`](https://meta.linked.archi/eaonapage/shapes#){:target="_blank"} | SHACL validation shapes for artifacts, processes, governance, and maturity |
 
 ### The CSVLOD Artifact Taxonomy
 
@@ -619,9 +619,9 @@ The Architecture Tradeoff Analysis Method (ATAM) is the industry standard for ev
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `atam-onto.ttl` | `atam/onto#` | A relationship type for each link whose two ends can be placed on a view ([`atam:AffectsElement`](https://meta.linked.archi/atam/onto#AffectsElement){:target="_blank"} over [`atam:affectsElement`](https://meta.linked.archi/atam/onto#affectsElement){:target="_blank"}, so drawing one writes the same triple); 7 classes (UtilityTree, QABranch, SensitivityPoint, TradeoffPoint, ArchitecturalRisk, NonRisk, RiskTheme, ATAMEvaluation), 15+ properties |
-| `atam-metamodel.ttl` | `atam/metamodel#` | Metamodel manifest |
-| `atam-tax.ttl` | `atam/tax#` | The element types in three groups — the evaluation, the utility tree, the findings — and the relationship types in three |
+| [`atam-onto.ttl`](https://meta.linked.archi/atam/onto){:target="_blank"} | `atam/onto#` | A relationship type for each link whose two ends can be placed on a view ([`atam:AffectsElement`](https://meta.linked.archi/atam/onto#AffectsElement){:target="_blank"} over [`atam:affectsElement`](https://meta.linked.archi/atam/onto#affectsElement){:target="_blank"}, so drawing one writes the same triple); 7 classes (UtilityTree, QABranch, SensitivityPoint, TradeoffPoint, ArchitecturalRisk, NonRisk, RiskTheme, ATAMEvaluation), 15+ properties |
+| [`atam-metamodel.ttl`](https://meta.linked.archi/atam/metamodel){:target="_blank"} | `atam/metamodel#` | Metamodel manifest |
+| [`atam-tax.ttl`](https://meta.linked.archi/atam/tax){:target="_blank"} | `atam/tax#` | The element types in three groups — the evaluation, the utility tree, the findings — and the relationship types in three |
 
 ### What ATAM Adds Beyond Existing Extensions
 

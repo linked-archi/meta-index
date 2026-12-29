@@ -96,21 +96,21 @@ am4mm:ArchiMate4
 
 | File | Purpose |
 |---|---|
-| `archimate4-metamodel.ttl` | Metamodel manifest aggregating all constituent resources |
-| `archimate4-onto.ttl` | Element classes, abstract hierarchy, and 11 relationship types (three-declaration pattern) |
-| `archimate4-tax.ttl` | SKOS taxonomy classifying elements by domain and aspect |
-| `archimate4-element-shapes.ttl` | SHACL shapes for structural integrity: names, self-loops and cycles, junctions, attributes |
-| `archimate4-relationship-shapes.ttl` | SHACL shapes for valid source/target pairs (relationship validity matrix) |
-| `archimate4-relationship-tables.ttl` | The same relationship tables as lookups; the derivation rules read them |
-| `archimate4-principle-shapes.ttl` | SHACL shapes for architecture governance principles |
-| `archimate4-viewpoint-shapes.ttl` | Viewpoint conformance: imports the rules from `core-shapes`, which states them once for every language |
-| `archimate4-viewpoints.ttl` | The 25 example viewpoints of Appendix C — elements, stakeholders, concerns, purposes and scope |
-| `archimate4-derivation-rules.ttl` | The derivation rules of Appendix B (DR1–DR8, PDR1–PDR12) as SHACL SPARQL rules, with PROV-O provenance |
-| `archimate4-deliverable-templates.ttl` | Document templates (ADD, ARS, APD) |
-| `archimate4-reference-data.ttl` | Reference data (access types, etc.) |
-| `archimate4-reference-models.ttl` | Architecture patterns |
-| `archimate4-presentation-contexts.ttl` | Stakeholder-specific rendering themes |
-| `archimate4-notation.ttl` | Visual notation set |
+| [`archimate4-metamodel.ttl`](https://meta.linked.archi/archimate4/metamodel){:target="_blank"} | Metamodel manifest aggregating all constituent resources |
+| [`archimate4-onto.ttl`](https://meta.linked.archi/archimate4/onto){:target="_blank"} | Element classes, abstract hierarchy, and 11 relationship types (three-declaration pattern) |
+| [`archimate4-tax.ttl`](https://meta.linked.archi/archimate4/tax){:target="_blank"} | SKOS taxonomy classifying elements by domain and aspect |
+| [`archimate4-element-shapes.ttl`](https://meta.linked.archi/archimate4/element-shapes){:target="_blank"} | SHACL shapes for structural integrity: names, self-loops and cycles, junctions, attributes |
+| [`archimate4-relationship-shapes.ttl`](https://meta.linked.archi/archimate4/shapes){:target="_blank"} | SHACL shapes for valid source/target pairs (relationship validity matrix) |
+| [`archimate4-relationship-tables.ttl`](https://meta.linked.archi/archimate4/relationship-tables){:target="_blank"} | The same relationship tables as lookups; the derivation rules read them |
+| [`archimate4-principle-shapes.ttl`](https://meta.linked.archi/archimate4/principle-shapes){:target="_blank"} | SHACL shapes for architecture governance principles |
+| [`archimate4-viewpoint-shapes.ttl`](https://meta.linked.archi/archimate4/viewpoint-shapes){:target="_blank"} | Viewpoint conformance: imports the rules from `core-shapes`, which states them once for every language |
+| [`archimate4-viewpoints.ttl`](https://meta.linked.archi/archimate4/viewpoints){:target="_blank"} | The 25 example viewpoints of Appendix C — elements, stakeholders, concerns, purposes and scope |
+| [`archimate4-derivation-rules.ttl`](https://meta.linked.archi/archimate4/derivation){:target="_blank"} | The derivation rules of Appendix B (DR1–DR8, PDR1–PDR12) as SHACL SPARQL rules, with PROV-O provenance |
+| [`archimate4-deliverable-templates.ttl`](https://meta.linked.archi/archimate4/deliverable-templates){:target="_blank"} | Document templates (ADD, ARS, APD) |
+| [`archimate4-reference-data.ttl`](https://meta.linked.archi/archimate4/reference-data){:target="_blank"} | Reference data (access types, etc.) |
+| [`archimate4-reference-models.ttl`](https://meta.linked.archi/archimate4/reference-models){:target="_blank"} | Architecture patterns |
+| [`archimate4-presentation-contexts.ttl`](https://meta.linked.archi/archimate4/presentation-contexts){:target="_blank"} | Stakeholder-specific rendering themes |
+| [`archimate4-notation.ttl`](https://meta.linked.archi/archimate4/notation){:target="_blank"} | Visual notation set |
 | `icons/` | SVG icons for all element types |
 
 The type-level mappings onto ArchiMate — from TOGAF, UAF, BPMN, LeanIX, Backstage and TIME, and from 3.2 to
