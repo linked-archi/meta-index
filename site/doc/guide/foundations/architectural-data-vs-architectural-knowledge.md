@@ -201,9 +201,9 @@ There's no shared vocabulary, no classification hierarchy, no way to know that t
 **What Linked.Archi provides:**
 
 - **SKOS taxonomies** (`*-tax.ttl` files) give every modelling language a controlled vocabulary with `skos:broader`/
-  `skos:narrower` hierarchies. The ArchiMate taxonomy classifies 62 element types into layers and aspects. The TOGAF
-  taxonomy organizes ADM phases, viewpoints, and deliverable types. These ensure that the same concept is always called
-  the same thing.
+  `skos:narrower` hierarchies. The ArchiMate taxonomy classifies 62 element types into layers and aspects. The TOGAF 10
+  taxonomy classifies 36 entity types into seven groups. These ensure that the same concept is always called the same
+  thing.
 
 - **OWL class declarations** (`*-onto.ttl` files) give every element a formal type. When an ArchiMate XML export says
   `<element xsi:type="ApplicationComponent">`, the converter maps it to `am:ApplicationComponent` — a class with defined

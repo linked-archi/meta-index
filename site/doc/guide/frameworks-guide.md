@@ -42,7 +42,7 @@ Linked.Archi formalizes these frameworks as queryable semantic assets (OWL ontol
 **Source:** [The Open Group — TOGAF Standard](https://pubs.opengroup.org/togaf-standard/)
 **Namespace:** [`https://meta.linked.archi/togaf/onto#`](https://meta.linked.archi/togaf/onto#){:target="_blank"} (TOGAF 10), [`https://meta.linked.archi/togaf9/onto#`](https://meta.linked.archi/togaf9/onto#){:target="_blank"} (TOGAF 9.2)
 
-TOGAF is the most widely adopted enterprise architecture framework. Linked.Archi provides versioned representations for both TOGAF 10 and TOGAF 9.2. The TOGAF 10 Enterprise Metamodel (36 entity types) introduces Business Capability, Value Stream, Course of Action, and generic Function/Process/Event entities. The TOGAF 9.2 Content Metamodel (36 entity types) uses domain-prefixed entities (BusinessFunction, BusinessProcess, etc.). Both versions include ADM phase taxonomy, 60 viewpoints, 8 stakeholder roles, and 5 deliverable templates with SPARQL queries.
+TOGAF is the most widely adopted enterprise architecture framework. Linked.Archi provides versioned representations for both TOGAF 10 and TOGAF 9.2. The TOGAF 10 Enterprise Metamodel (36 entity types) introduces Business Capability, Value Stream, Course of Action, and generic Function/Process/Event entities. The TOGAF 9.2 Content Metamodel (36 entity types) uses domain-prefixed entities (BusinessFunction, BusinessProcess, etc.). Each version has a taxonomy of its entity types. The 73 viewpoints, one for each artifact that TOGAF 10 lists by ADM phase, the 8 stakeholder roles, and the 5 deliverable templates with SPARQL queries are shared.
 
 > **Disclaimer:** This is a community semantic representation. "TOGAF" is a registered trademark of The Open Group.
 
@@ -54,7 +54,7 @@ TOGAF is the most widely adopted enterprise architecture framework. Linked.Archi
 | `10/togaf10-tax.ttl` | [`https://meta.linked.archi/togaf/tax#`](https://meta.linked.archi/togaf/tax#){:target="_blank"} | The entity types and the other items of Figure 2-1 by group, and the relationship types |
 | `togaf-metamodel.ttl` | [`https://meta.linked.archi/togaf/metamodel#`](https://meta.linked.archi/togaf/metamodel#){:target="_blank"} | Metamodel manifest |
 | `togaf-notation.ttl` | [`https://meta.linked.archi/togaf/notation#`](https://meta.linked.archi/togaf/notation#){:target="_blank"} | Plain visual notation: a colour for each group of entities, one arrow for the relationships |
-| `togaf-vp.ttl` | [`https://meta.linked.archi/togaf/viewpoints#`](https://meta.linked.archi/togaf/viewpoints#){:target="_blank"} | 60 viewpoints, 8 stakeholders |
+| `togaf-vp.ttl` | [`https://meta.linked.archi/togaf/viewpoints#`](https://meta.linked.archi/togaf/viewpoints#){:target="_blank"} | 73 viewpoints by ADM phase, 8 stakeholders |
 | `togaf-shapes.ttl` | [`https://meta.linked.archi/togaf/shapes#`](https://meta.linked.archi/togaf/shapes#){:target="_blank"} | SHACL shapes: element names, and for TOGAF 10 the entity types each relationship relates |
 | `togaf-deliverable-templates.ttl` | [`https://meta.linked.archi/togaf/deliverable-templates#`](https://meta.linked.archi/togaf/deliverable-templates#){:target="_blank"} | 5 document templates with SPARQL |
 
@@ -63,7 +63,7 @@ TOGAF is the most widely adopted enterprise architecture framework. Linked.Archi
 | File | Namespace | Content |
 |------|-----------|---------|
 | `9.2/togaf9.2-onto.ttl` | [`https://meta.linked.archi/togaf9/onto#`](https://meta.linked.archi/togaf9/onto#){:target="_blank"} | 36 entity classes, 13 relationship types |
-| `9.2/togaf9.2-tax.ttl` | [`https://meta.linked.archi/togaf9/tax#`](https://meta.linked.archi/togaf9/tax#){:target="_blank"} | ADM phases and domain classification |
+| `9.2/togaf9.2-tax.ttl` | [`https://meta.linked.archi/togaf9/tax#`](https://meta.linked.archi/togaf9/tax#){:target="_blank"} | The entity types by domain |
 
 ### Relevance
 

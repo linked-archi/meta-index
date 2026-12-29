@@ -25,7 +25,7 @@
     dcterms:rights             "TOGAF is a registered trademark of The Open Group."@en ;
     arch:modelConformsToMetamodel <https://meta.linked.archi/togaf/metamodel#TOGAF10> ;
     dcterms:created            "2025-06-27"^^xsd:date ;
-    dcterms:modified           "2026-12-26"^^xsd:date ;
+    dcterms:modified           "2026-12-29"^^xsd:date ;
     dcterms:creator            "Kalin Maldzhanski"^^xsd:string ;
     dcterms:description        "TOGAF 10 enterprise architecture model for Atlas Global Bank — a multinational financial services group executing a cloud-first digital transformation."@en ;
 .
@@ -446,26 +446,29 @@
 # Views
 #################################################################
 
+## The artifacts of this architecture. Each states its kind, a catalog, a matrix or a diagram, and the
+## viewpoint of the TOGAF viewpoint catalog that says how it is made.
+
 :AtlasBusinessCapabilityView
-    a                            arch:View ;
+    a                            arch:Diagram, arch:View ;
     skos:prefLabel               "Atlas Business Capability Map"@en ;
-    arch:viewConformsToViewpoint togafvp:BusinessServiceFunctionCatalog ;
+    arch:viewConformsToViewpoint togafvp:BusinessCapabilityMap ;
 .
 
 :AtlasApplicationPortfolioView
-    a                            arch:View ;
+    a                            arch:Catalog, arch:View ;
     skos:prefLabel               "Atlas Application Portfolio"@en ;
     arch:viewConformsToViewpoint togafvp:ApplicationPortfolioCatalog ;
 .
 
 :AtlasMigrationRoadmapView
-    a                            arch:View ;
+    a                            arch:Matrix, arch:View ;
     skos:prefLabel               "Atlas Migration Roadmap"@en ;
-    arch:viewConformsToViewpoint togafvp:ArchitectureRoadmapDiagram ;
+    arch:viewConformsToViewpoint togafvp:ArchitectureDefinitionIncrementsTable ;
 .
 
 :AtlasMotivationView
-    a                            arch:View ;
+    a                            arch:Catalog, arch:View ;
     skos:prefLabel               "Atlas Motivation View"@en ;
-    arch:viewConformsToViewpoint togafvp:StakeholderMapMatrix ;
+    arch:viewConformsToViewpoint togafvp:DriverGoalObjectiveCatalog ;
 .

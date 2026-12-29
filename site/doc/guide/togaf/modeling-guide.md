@@ -3,7 +3,7 @@ title: "TOGAF Primer & Modelling Guide — Enterprise Architecture with Linked.A
 description: "Practical guide to using the TOGAF Enterprise Metamodel with Linked.Archi semantic assets. Introduces TOGAF concepts (ADM, Content Framework, Enterprise Metamodel), maps them to formal semantic assets, and demonstrates with a worked example for a multinational bank undergoing digital transformation."
 author: "Linked.Archi"
 date: 2025-06-27
-date_modified: 2026-12-28
+date_modified: 2026-12-29
 tags: [linked-archi, togaf, enterprise-architecture, adm, content-metamodel, modeling-guide, banking, tutorial]
 mainEntity: "https://meta.linked.archi/togaf/metamodel#"
 about:
@@ -78,6 +78,8 @@ graph TD
 | G — Governance | Implementation oversight | Compliance assessments, change requests |
 | H — Change Management | Architecture evolution | Change impact assessments |
 
+TOGAF lists the catalogs, matrices and diagrams of an architecture by phase, and calls them artifacts. The [viewpoint catalogue](https://meta.linked.archi/togaf/viewpoints){:target="_blank"} follows that list: under each phase, one viewpoint for each artifact, with the entity types that the artifact shows. [Views and Viewpoints](#views-and-viewpoints) says what the difference is.
+
 ### The Enterprise Metamodel
 
 The TOGAF Enterprise Metamodel defines the entity types that constitute architecture content. The ontology arranges them in seven groups, after Figure 2-1 of Architecture Content. The diagram shows the whole of that figure, in its order and colours. Phases B, C and D above have the colours of the groups that they are named after.
@@ -123,7 +125,7 @@ The table does not relate every two entity types. The ontology therefore has no 
 frameworks/togaf/
 ├── togaf-metamodel.ttl             ← Entry point: arch:Metamodel
 ├── togaf-notation.ttl              ← Plain visual notation for TOGAF 10, Linked.Archi's own
-├── togaf-vp.ttl                    ← Viewpoints (catalogs, matrices, diagrams by ADM phase)
+├── togaf-vp.ttl                    ← Viewpoints for catalogs, matrices and diagrams, by ADM phase
 ├── togaf-deliverable-templates.ttl ← 5 deliverable templates
 ├── togaf-shapes.ttl                ← SHACL shapes: element names, the entity types each relationship relates
 ├── 10/
@@ -149,7 +151,8 @@ crossmappings/
 | How each entity type and relationship is drawn | `arch-vis:VisualNotation` for each, in one `arch-vis:NotationSet` | `togaf-notation.ttl` |
 | Groups of the entity types, with the other items of Figure 2-1 | `skos:Concept` in a `skos:ConceptScheme` | `togaf10-tax.ttl` |
 | ADM phases, as the classification of the viewpoints | `skos:Concept` in a `skos:ConceptScheme` | `togaf-vp.ttl` |
-| Viewpoints (catalogs, matrices, diagrams) | `arch:Viewpoint` with `arch:includesConcept` | `togaf-vp.ttl` |
+| Artifacts (catalogs, matrices, diagrams) | `arch:Catalog`, `arch:Matrix` or `arch:Diagram`, each a kind of `arch:View` | your model |
+| Viewpoints, one for each artifact in the standard's list | `arch:Viewpoint` with `arch:includesConcept` | `togaf-vp.ttl` |
 | Deliverable templates | `arch:DeliverableTemplate` | `togaf-deliverable-templates.ttl` |
 | ArchiMate alignment | `skos:exactMatch` / `skos:closeMatch` | `crossmappings/togaf-archimate.ttl` |
 | Entry point | `arch:Metamodel` instance | `togaf-metamodel.ttl` |
@@ -491,25 +494,33 @@ A solid arrow is a TOGAF relationship, a dashed one a relationship of the core o
 
 ### Views and Viewpoints
 
-Declare views that conform to TOGAF viewpoints — catalogs, matrices, and roadmap diagrams:
+TOGAF has three things that are easily taken for one another, because they often share a name:
+
+| TOGAF | What it is | In Linked.Archi | Atlas Global Bank |
+|-------|------------|-----------------|-------------------|
+| Artifact | A catalog, matrix or diagram of your architecture | A view in your model: `arch:Catalog`, `arch:Matrix` or `arch:Diagram` | Atlas Application Portfolio |
+| Viewpoint | How artifacts of one kind are made: their form, the entity types that they show, and whom and what they are for | An `arch:Viewpoint` of the [catalogue](https://meta.linked.archi/togaf/viewpoints){:target="_blank"}, the same for every model | Application Portfolio Catalog Viewpoint |
+| Deliverable | A document that is handed over, with artifacts in it | An `arch:DeliverableTemplate`, whose sections name the viewpoints that they need | Architecture Definition Document |
+
+A view states its kind and the viewpoint that it follows:
 
 ```turtle
 :AtlasBusinessCapabilityView
-    a arch:View ;
+    a arch:Diagram, arch:View ;
     skos:prefLabel "Atlas Business Capability Map"@en ;
-    arch:viewConformsToViewpoint togafvp:BusinessServiceFunctionCatalog ;
+    arch:viewConformsToViewpoint togafvp:BusinessCapabilityMap ;
 .
 
 :AtlasApplicationPortfolioView
-    a arch:View ;
+    a arch:Catalog, arch:View ;
     skos:prefLabel "Atlas Application Portfolio"@en ;
     arch:viewConformsToViewpoint togafvp:ApplicationPortfolioCatalog ;
 .
 
 :AtlasMigrationRoadmapView
-    a arch:View ;
+    a arch:Matrix, arch:View ;
     skos:prefLabel "Atlas Migration Roadmap"@en ;
-    arch:viewConformsToViewpoint togafvp:ArchitectureRoadmapDiagram ;
+    arch:viewConformsToViewpoint togafvp:ArchitectureDefinitionIncrementsTable ;
 .
 ```
 

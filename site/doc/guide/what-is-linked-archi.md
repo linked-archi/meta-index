@@ -115,7 +115,7 @@ Each language is formalized as an OWL ontology importing `arch:core`. This means
 
 Governance and assessment frameworks that provide structure for how architecture work is organized, evaluated, and classified:
 
-- **[TOGAF](https://pubs.opengroup.org/togaf-standard/)** ([`https://meta.linked.archi/togaf/onto#`](https://meta.linked.archi/togaf/onto#){:target="_blank"} · [Guide](togaf/modeling-guide.md)) — the most widely adopted EA framework. Enterprise Metamodel available in both TOGAF 10 (36 entity types incl. Business Capability, Value Stream) and TOGAF 9.2 (36 entity types). ADM phase taxonomy, 60 viewpoints organized by phase, 8 stakeholder roles, and 5 deliverable templates with SPARQL queries.
+- **[TOGAF](https://pubs.opengroup.org/togaf-standard/)** ([`https://meta.linked.archi/togaf/onto#`](https://meta.linked.archi/togaf/onto#){:target="_blank"} · [Guide](togaf/modeling-guide.md)) — the most widely adopted EA framework. Enterprise Metamodel available in both TOGAF 10 (36 entity types incl. Business Capability, Value Stream) and TOGAF 9.2 (36 entity types). 73 viewpoints by ADM phase, one for each artifact that TOGAF 10 lists, 8 stakeholder roles, and 5 deliverable templates with SPARQL queries.
 
 - **[DoDAF](https://dodcio.defense.gov/Library/DoD-Architecture-Framework/)** ([`https://meta.linked.archi/dodaf/onto#`](https://meta.linked.archi/dodaf/onto#){:target="_blank"}) — U.S. Department of Defense Architecture Framework. Data-centric approach with 8 viewpoints containing 52 models. 22 entity classes, 10 relationship types. Mandated for defence architecture descriptions.
 
