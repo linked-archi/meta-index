@@ -58,14 +58,14 @@ la-gram has no code for any one modelling language. It reads a metamodel's
 
 | Manifest property | What la-gram does with it |
 |---|---|
-| `arch:modelConcepts` | the element and relationship types, with their names, definitions and guidance |
-| `arch:conceptClassification`, `arch:paletteGrouping`, `arch:relationshipProposalOrder` | the palette's groups, the relationship categories, and the order relationships are proposed in |
-| `arch:notationSet`, `arch:usesNotationSet` | how each type is drawn: figure, colours and icon |
-| `arch:formalRules`, `arch:architectureViewpointsRestrictions` | the SHACL shapes and relationship tables: what may be drawn, and what validation reports |
-| `arch:architectureViewpoints`, `arch:viewpointLibrary` | the viewpoints a view can conform to |
-| `arch:hasQuestionSet` | the model questions of the SPARQL tab, and the model checks |
-| `arch:presentationContextScheme` | the audiences a view can be drawn for, with a name and a picture for each |
-| `arch:referenceData` | the values a property can point to |
+| [`arch:modelConcepts`](https://meta.linked.archi/core#modelConcepts){:target="_blank"} | the element and relationship types, with their names, definitions and guidance |
+| [`arch:conceptClassification`](https://meta.linked.archi/core#conceptClassification){:target="_blank"}, [`arch:paletteGrouping`](https://meta.linked.archi/core#paletteGrouping){:target="_blank"}, [`arch:relationshipProposalOrder`](https://meta.linked.archi/core#relationshipProposalOrder){:target="_blank"} | the palette's groups, the relationship categories, and the order relationships are proposed in |
+| [`arch:notationSet`](https://meta.linked.archi/core#notationSet){:target="_blank"}, [`arch:usesNotationSet`](https://meta.linked.archi/core#usesNotationSet){:target="_blank"} | how each type is drawn: figure, colours and icon |
+| [`arch:formalRules`](https://meta.linked.archi/core#formalRules){:target="_blank"}, [`arch:architectureViewpointsRestrictions`](https://meta.linked.archi/core#architectureViewpointsRestrictions){:target="_blank"} | the SHACL shapes and relationship tables: what may be drawn, and what validation reports |
+| [`arch:architectureViewpoints`](https://meta.linked.archi/core#architectureViewpoints){:target="_blank"}, [`arch:viewpointLibrary`](https://meta.linked.archi/core#viewpointLibrary){:target="_blank"} | the viewpoints a view can conform to |
+| [`arch:hasQuestionSet`](https://meta.linked.archi/core#hasQuestionSet){:target="_blank"} | the model questions of the SPARQL tab, and the model checks |
+| [`arch:presentationContextScheme`](https://meta.linked.archi/core#presentationContextScheme){:target="_blank"} | the audiences a view can be drawn for, with a name and a picture for each |
+| [`arch:referenceData`](https://meta.linked.archi/core#referenceData){:target="_blank"} | the values a property can point to |
 
 It skips the derivation rules, which need a SHACL-AF engine, and the reference models and deliverable
 templates, which feed document generation.

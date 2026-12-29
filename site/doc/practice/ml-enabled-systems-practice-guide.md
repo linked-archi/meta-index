@@ -152,16 +152,16 @@ The extension provides 10 element types organized by role in the ML lifecycle:
 
 | Element | Description | Lifecycle Phase |
 |---|---|---|
-| `mlsys:MLComponent` | Abstract base for all ML elements | — |
-| `mlsys:MLModel` | A trained ML model | Development |
-| `mlsys:Dataset` | A versioned data collection | Preparation |
-| `mlsys:FeatureStore` | Centralized feature repository | Preparation |
-| `mlsys:DataPipeline` | Data ingestion/transformation workflow | Preparation |
-| `mlsys:TrainingPipeline` | End-to-end model training workflow | Development |
-| `mlsys:ExperimentTracker` | Experiment logging and comparison | Development |
-| `mlsys:ModelRegistry` | Versioned model catalogue | Deployment |
-| `mlsys:ServingInfrastructure` | Model serving runtime | Deployment |
-| `mlsys:MonitoringComponent` | Production monitoring and alerting | Monitoring |
+| [`mlsys:MLComponent`](https://meta.linked.archi/ml-systems/onto#MLComponent){:target="_blank"} | Abstract base for all ML elements | — |
+| [`mlsys:MLModel`](https://meta.linked.archi/ml-systems/onto#MLModel){:target="_blank"} | A trained ML model | Development |
+| [`mlsys:Dataset`](https://meta.linked.archi/ml-systems/onto#Dataset){:target="_blank"} | A versioned data collection | Preparation |
+| [`mlsys:FeatureStore`](https://meta.linked.archi/ml-systems/onto#FeatureStore){:target="_blank"} | Centralized feature repository | Preparation |
+| [`mlsys:DataPipeline`](https://meta.linked.archi/ml-systems/onto#DataPipeline){:target="_blank"} | Data ingestion/transformation workflow | Preparation |
+| [`mlsys:TrainingPipeline`](https://meta.linked.archi/ml-systems/onto#TrainingPipeline){:target="_blank"} | End-to-end model training workflow | Development |
+| [`mlsys:ExperimentTracker`](https://meta.linked.archi/ml-systems/onto#ExperimentTracker){:target="_blank"} | Experiment logging and comparison | Development |
+| [`mlsys:ModelRegistry`](https://meta.linked.archi/ml-systems/onto#ModelRegistry){:target="_blank"} | Versioned model catalogue | Deployment |
+| [`mlsys:ServingInfrastructure`](https://meta.linked.archi/ml-systems/onto#ServingInfrastructure){:target="_blank"} | Model serving runtime | Deployment |
+| [`mlsys:MonitoringComponent`](https://meta.linked.archi/ml-systems/onto#MonitoringComponent){:target="_blank"} | Production monitoring and alerting | Monitoring |
 
 All are subclasses of `arch:Element`, so they work with every Linked.Archi feature —
 viewpoints, qualified relationships, SHACL validation, SPARQL queries, and presentation
@@ -173,10 +173,10 @@ The extension defines four stakeholder individuals (instances of `arch:Stakehold
 
 | Stakeholder | Domain | Key Concerns |
 |---|---|---|
-| `mlsys:DataScientist` | Analytics Modelling | Model performance, feature quality, algorithm selection |
-| `mlsys:DataEngineer` | Analytics Operations | Pipeline reliability, deployment, serving latency |
-| `mlsys:MLEngineer` | Bridge (DS ↔ SE) | Productionization, integration, monitoring |
-| `mlsys:EthicsOfficer` | ML Governance | Fairness, explainability, privacy, compliance |
+| [`mlsys:DataScientist`](https://meta.linked.archi/ml-systems/onto#DataScientist){:target="_blank"} | Analytics Modelling | Model performance, feature quality, algorithm selection |
+| [`mlsys:DataEngineer`](https://meta.linked.archi/ml-systems/onto#DataEngineer){:target="_blank"} | Analytics Operations | Pipeline reliability, deployment, serving latency |
+| [`mlsys:MLEngineer`](https://meta.linked.archi/ml-systems/onto#MLEngineer){:target="_blank"} | Bridge (DS ↔ SE) | Productionization, integration, monitoring |
+| [`mlsys:EthicsOfficer`](https://meta.linked.archi/ml-systems/onto#EthicsOfficer){:target="_blank"} | ML Governance | Fairness, explainability, privacy, compliance |
 
 ### Concerns
 
@@ -184,16 +184,16 @@ The extension defines four stakeholder individuals (instances of `arch:Stakehold
 
 | Concern | Stakeholders Affected |
 |---|---|
-| `mlsys:ModelPerformanceConcern` | Data Scientist, ML Engineer |
-| `mlsys:DataQualityConcern` | Data Scientist, Data Engineer |
-| `mlsys:ModelDriftConcern` | Data Engineer, ML Engineer |
-| `mlsys:ExplainabilityConcern` | Data Scientist, Ethics Officer |
-| `mlsys:FairnessConcern` | Data Scientist, Ethics Officer |
-| `mlsys:AdversarialRobustnessConcern` | Data Scientist, ML Engineer |
-| `mlsys:MLArtifactVersioningConcern` | Data Engineer, ML Engineer |
-| `mlsys:MLMonitorabilityConcern` | Data Engineer, ML Engineer |
-| `mlsys:MLPrivacyConcern` | Ethics Officer |
-| `mlsys:MLSECollaborationConcern` | All (the ML Mismatch problem) |
+| [`mlsys:ModelPerformanceConcern`](https://meta.linked.archi/ml-systems/onto#ModelPerformanceConcern){:target="_blank"} | [Data Scientist](https://meta.linked.archi/ml-systems/onto#DataScientist){:target="_blank"}, [ML Engineer](https://meta.linked.archi/ml-systems/onto#MLEngineer){:target="_blank"} |
+| [`mlsys:DataQualityConcern`](https://meta.linked.archi/ml-systems/onto#DataQualityConcern){:target="_blank"} | [Data Scientist](https://meta.linked.archi/ml-systems/onto#DataScientist){:target="_blank"}, [Data Engineer](https://meta.linked.archi/ml-systems/onto#DataEngineer){:target="_blank"} |
+| [`mlsys:ModelDriftConcern`](https://meta.linked.archi/ml-systems/onto#ModelDriftConcern){:target="_blank"} | [Data Engineer](https://meta.linked.archi/ml-systems/onto#DataEngineer){:target="_blank"}, [ML Engineer](https://meta.linked.archi/ml-systems/onto#MLEngineer){:target="_blank"} |
+| [`mlsys:ExplainabilityConcern`](https://meta.linked.archi/ml-systems/onto#ExplainabilityConcern){:target="_blank"} | [Data Scientist](https://meta.linked.archi/ml-systems/onto#DataScientist){:target="_blank"}, Ethics Officer |
+| [`mlsys:FairnessConcern`](https://meta.linked.archi/ml-systems/onto#FairnessConcern){:target="_blank"} | [Data Scientist](https://meta.linked.archi/ml-systems/onto#DataScientist){:target="_blank"}, Ethics Officer |
+| [`mlsys:AdversarialRobustnessConcern`](https://meta.linked.archi/ml-systems/onto#AdversarialRobustnessConcern){:target="_blank"} | [Data Scientist](https://meta.linked.archi/ml-systems/onto#DataScientist){:target="_blank"}, [ML Engineer](https://meta.linked.archi/ml-systems/onto#MLEngineer){:target="_blank"} |
+| [`mlsys:MLArtifactVersioningConcern`](https://meta.linked.archi/ml-systems/onto#MLArtifactVersioningConcern){:target="_blank"} | [Data Engineer](https://meta.linked.archi/ml-systems/onto#DataEngineer){:target="_blank"}, [ML Engineer](https://meta.linked.archi/ml-systems/onto#MLEngineer){:target="_blank"} |
+| [`mlsys:MLMonitorabilityConcern`](https://meta.linked.archi/ml-systems/onto#MLMonitorabilityConcern){:target="_blank"} | [Data Engineer](https://meta.linked.archi/ml-systems/onto#DataEngineer){:target="_blank"}, [ML Engineer](https://meta.linked.archi/ml-systems/onto#MLEngineer){:target="_blank"} |
+| [`mlsys:MLPrivacyConcern`](https://meta.linked.archi/ml-systems/onto#MLPrivacyConcern){:target="_blank"} | Ethics Officer |
+| [`mlsys:MLSECollaborationConcern`](https://meta.linked.archi/ml-systems/onto#MLSECollaborationConcern){:target="_blank"} | All (the ML Mismatch problem) |
 
 ### Viewpoints
 
@@ -201,11 +201,11 @@ The extension defines four stakeholder individuals (instances of `arch:Stakehold
 
 | Viewpoint | Targets | Concerns Framed | View Type |
 |---|---|---|---|
-| **Analytics Modelling** | Data Scientist, ML Engineer | Model performance, data quality, explainability, fairness | Diagram |
-| **Analytics Operations** | Data Engineer, ML Engineer | Drift, monitorability, versioning | Diagram |
-| **ML System Integration** | All ML stakeholders | ML–SE collaboration | Diagram, Matrix |
-| **ML Ethics & Compliance** | Ethics Officer | Fairness, explainability, privacy, robustness | Matrix, Catalog |
-| **ML Model Catalog** | All ML stakeholders | Versioning, model performance | Catalog |
+| [**Analytics Modelling**](https://meta.linked.archi/ml-systems/onto#AnalyticsModelingViewpoint){:target="_blank"} | [Data Scientist](https://meta.linked.archi/ml-systems/onto#DataScientist){:target="_blank"}, [ML Engineer](https://meta.linked.archi/ml-systems/onto#MLEngineer){:target="_blank"} | Model performance, data quality, explainability, fairness | [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"} |
+| [**Analytics Operations**](https://meta.linked.archi/ml-systems/onto#AnalyticsOperationsViewpoint){:target="_blank"} | [Data Engineer](https://meta.linked.archi/ml-systems/onto#DataEngineer){:target="_blank"}, [ML Engineer](https://meta.linked.archi/ml-systems/onto#MLEngineer){:target="_blank"} | Drift, monitorability, versioning | [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"} |
+| [**ML System Integration**](https://meta.linked.archi/ml-systems/onto#MLSystemIntegrationViewpoint){:target="_blank"} | All ML stakeholders | ML–SE collaboration | [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"}, [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"} |
+| [**ML Ethics & Compliance**](https://meta.linked.archi/ml-systems/onto#MLEthicsViewpoint){:target="_blank"} | Ethics Officer | Fairness, explainability, privacy, robustness | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"}, [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
+| [**ML Model Catalog**](https://meta.linked.archi/ml-systems/onto#MLModelCatalogViewpoint){:target="_blank"} | All ML stakeholders | Versioning, model performance | [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
 
 ### Quality Attributes
 

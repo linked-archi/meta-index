@@ -85,11 +85,11 @@ Use this as a starting template and adapt to your organization:
 
 | Stakeholder Role | Typical Concerns | Consumes | Produces |
 |-----------------|------------------|----------|----------|
-| **CxO / Board** | Investment direction, risk, capability gaps | Roadmaps, capability models, heat maps | Strategic priorities, funding decisions |
-| **Enterprise Architect** | Coherence, standards compliance, target state | Landscapes, principles, patterns | Visions, standards, governance rules |
-| **Solution Architect** | Feasibility, integration, delivery risk | Standards, landscapes, patterns | Solution overviews, designs |
-| **Portfolio Manager** | Cost, duplication, lifecycle planning | Inventories, landscapes, heat maps | Portfolio classifications, retirement decisions |
-| **Engineering Lead** | Implementation detail, dependencies, contracts | Designs, interface specs, deployment views | Technical designs, build artefacts |
+| **CxO / Board** | Investment direction, risk, capability gaps | [Roadmaps](https://meta.linked.archi/eaonapage/tax#Roadmap){:target="_blank"}, capability models, heat maps | Strategic priorities, funding decisions |
+| **Enterprise Architect** | Coherence, standards compliance, target state | [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"}, [principles](https://meta.linked.archi/eaonapage/tax#Principle){:target="_blank"}, [patterns](https://meta.linked.archi/eaonapage/tax#Pattern){:target="_blank"} | [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"}, [standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"}, governance rules |
+| **Solution Architect** | Feasibility, integration, delivery risk | [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"}, [landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"}, [patterns](https://meta.linked.archi/eaonapage/tax#Pattern){:target="_blank"} | [Solution overviews](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"}, [designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} |
+| **Portfolio Manager** | Cost, duplication, lifecycle planning | [Inventories](https://meta.linked.archi/eaonapage/tax#Inventory){:target="_blank"}, [landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"}, heat maps | Portfolio classifications, retirement decisions |
+| **Engineering Lead** | Implementation detail, dependencies, contracts | [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"}, interface specs, deployment views | Technical designs, build artefacts |
 | **Risk / Compliance** | Regulatory adherence, data sensitivity | Data flows, system classifications, controls | Compliance assessments, exception registers |
 | **Data Steward** | Data ownership, quality, lineage | Data landscapes, data flows, glossaries | Data definitions, quality rules |
 
@@ -170,9 +170,9 @@ A metamodel without lifecycle rules is a schema waiting to rot. Every concept in
 
 | Lifecycle Class | Update Frequency | Governance | Retirement Trigger | Example Artifacts |
 |----------------|-----------------|------------|-------------------|-------------------|
-| **Permanent** | Annually or on governance trigger | Architecture board approval | Superseded by new version | Principles, policies, technology reference models, guidelines |
-| **Long-lived** | Quarterly or on significant change | Enterprise architect review | Irrelevance (org restructure, strategy pivot) | Capability models, roadmaps, landscape diagrams, inventories |
-| **Short-lived** | Weekly during active use | Solution architect ownership | Project closure or delivery | Solution overviews, solution designs, preliminary designs |
+| [**Permanent**](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"} | Annually or on governance trigger | Architecture board approval | Superseded by new version | [Principles](https://meta.linked.archi/eaonapage/tax#Principle){:target="_blank"}, [policies](https://meta.linked.archi/eaonapage/tax#Policy){:target="_blank"}, [technology reference models](https://meta.linked.archi/eaonapage/tax#TechnologyReferenceModel){:target="_blank"}, [guidelines](https://meta.linked.archi/eaonapage/tax#Guideline){:target="_blank"} |
+| [**Long-lived**](https://meta.linked.archi/eaonapage/tax#LongLived){:target="_blank"} | Quarterly or on significant change | Enterprise architect review | Irrelevance (org restructure, strategy pivot) | Capability models, [roadmaps](https://meta.linked.archi/eaonapage/tax#Roadmap){:target="_blank"}, [landscape diagrams](https://meta.linked.archi/eaonapage/tax#LandscapeDiagram){:target="_blank"}, [inventories](https://meta.linked.archi/eaonapage/tax#Inventory){:target="_blank"} |
+| [**Short-lived**](https://meta.linked.archi/eaonapage/tax#ShortLived){:target="_blank"} | Weekly during active use | Solution architect ownership | Project closure or delivery | [Solution overviews](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"}, [solution designs](https://meta.linked.archi/eaonapage/tax#SolutionDesign){:target="_blank"}, preliminary designs |
 
 ### Data Ownership Template
 
@@ -211,9 +211,9 @@ EA on a Page describes governance through tier models — one-tier, two-tier, an
 
 | Tier Model | Scope | Governed By | Artifacts Governed | Enforcement |
 |------------|-------|-------------|-------------------|-------------|
-| **Enterprise** (all models) | Organization-wide | Steering committee / CTO office | Principles, standards, capability models, reference architectures | Mandatory compliance, exemption process |
-| **Domain** (three-tier only) | Business unit or technology domain | Domain architect / technology council | Domain landscapes, domain standards, patterns | Compliance within domain, escalation path |
-| **Solution** (two- and three-tier) | Project or initiative | Solution architect / architecture review board | Solution overviews, designs, deployment specs | Peer review, architecture sign-off gate |
+| **Enterprise** (all models) | Organization-wide | Steering committee / CTO office | [Principles](https://meta.linked.archi/eaonapage/tax#Principle){:target="_blank"}, [standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"}, capability models, reference architectures | Mandatory compliance, exemption process |
+| **Domain** (three-tier only) | Business unit or technology domain | Domain architect / technology council | Domain landscapes, domain standards, [patterns](https://meta.linked.archi/eaonapage/tax#Pattern){:target="_blank"} | Compliance within domain, escalation path |
+| **Solution** (two- and three-tier) | Project or initiative | Solution architect / architecture review board | [Solution overviews](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"}, [designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"}, deployment specs | Peer review, architecture sign-off gate |
 
 The most common arrangement in practice is the **two-tier model**: enterprise architects handle strategic and technology artifacts (Considerations, Visions, Standards, Landscapes) while solution architects handle initiative-level artifacts (Outlines, Designs).
 
@@ -289,11 +289,11 @@ To make this concrete, here's a compressed example for a fictional mid-size ente
 
 | Viewpoint | Key Question | CSVLOD Type | Process | Purpose |
 |-----------|-------------|-------------|---------|---------|
-| Technology Radar | "What should we adopt, hold, or retire?" | Standards | Technology Optimization | Governing, Deciding |
-| Application Landscape | "What do we have and who owns it?" | Landscapes | Technology Optimization | Informing, Deciding |
-| Capability Heat Map | "Where are the strategic gaps?" | Visions | Strategic Planning | Deciding, Informing |
-| Solution Overview | "How does this initiative fit?" | Outlines | Initiative Delivery | Deciding |
-| Data Flow Map | "Where does personal data flow?" | Landscapes | Technology Optimization | Informing, Governing |
+| Technology Radar | "What should we adopt, hold, or retire?" | [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} | [Technology Optimization](https://meta.linked.archi/eaonapage/onto#TechnologyOptimization){:target="_blank"} | Governing, Deciding |
+| Application Landscape | "What do we have and who owns it?" | [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | [Technology Optimization](https://meta.linked.archi/eaonapage/onto#TechnologyOptimization){:target="_blank"} | Informing, Deciding |
+| Capability Heat Map | "Where are the strategic gaps?" | [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | [Strategic Planning](https://meta.linked.archi/eaonapage/onto#StrategicPlanning){:target="_blank"} | Deciding, Informing |
+| Solution Overview | "How does this initiative fit?" | [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} | [Initiative Delivery](https://meta.linked.archi/eaonapage/onto#InitiativeDelivery){:target="_blank"} | Deciding |
+| Data Flow Map | "Where does personal data flow?" | [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | [Technology Optimization](https://meta.linked.archi/eaonapage/onto#TechnologyOptimization){:target="_blank"} | Informing, Governing |
 
 ### ArchiMate 4 Concept Coverage
 
@@ -301,11 +301,11 @@ Each viewpoint maps to ArchiMate 4 concepts that will form the metamodel vocabul
 
 | Viewpoint | ArchiMate 4 Domains Involved | Key Element Types |
 |-----------|------------------------------|-------------------|
-| Technology Radar | Technology, Common | Technology Service, Technology Component, Artifact |
-| Application Landscape | Application, Technology | Application Component, Application Service, Node |
-| Capability Heat Map | Strategy, Business | Capability, Resource, Value Stream |
-| Solution Overview | All domains | Application Component, Business Process, Technology Service |
-| Data Flow Map | Application, Common | Data Object, Application Component, Flow relationship |
+| Technology Radar | [Technology](https://meta.linked.archi/archimate4/tax#TechnologyDomain){:target="_blank"}, [Common](https://meta.linked.archi/archimate4/tax#CommonDomain){:target="_blank"} | Technology Service, Technology Component, [Artifact](https://meta.linked.archi/archimate4/onto#Artifact){:target="_blank"} |
+| Application Landscape | [Application](https://meta.linked.archi/archimate4/tax#ApplicationDomain){:target="_blank"}, [Technology](https://meta.linked.archi/archimate4/tax#TechnologyDomain){:target="_blank"} | [Application Component](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"}, Application Service, [Node](https://meta.linked.archi/archimate4/onto#Node){:target="_blank"} |
+| Capability Heat Map | [Strategy](https://meta.linked.archi/archimate4/tax#StrategyDomain){:target="_blank"}, [Business](https://meta.linked.archi/archimate4/tax#BusinessDomain){:target="_blank"} | [Capability](https://meta.linked.archi/archimate4/onto#Capability){:target="_blank"}, [Resource](https://meta.linked.archi/archimate4/onto#Resource){:target="_blank"}, [Value Stream](https://meta.linked.archi/archimate4/onto#ValueStream){:target="_blank"} |
+| Solution Overview | All domains | [Application Component](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"}, Business Process, Technology Service |
+| Data Flow Map | [Application](https://meta.linked.archi/archimate4/tax#ApplicationDomain){:target="_blank"}, [Common](https://meta.linked.archi/archimate4/tax#CommonDomain){:target="_blank"} | [Data Object](https://meta.linked.archi/archimate4/onto#DataObject){:target="_blank"}, [Application Component](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"}, Flow relationship |
 
 This mapping provides a direct bridge from business requirements to the formal language that Part 3 will use to define the metamodel in RDF.
 

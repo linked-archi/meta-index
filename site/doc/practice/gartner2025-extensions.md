@@ -20,9 +20,9 @@ The [Gartner 2025 — EA Diagnosis](gartner2025-ea-diagnosis.md) identified thre
 
 | Extension | Prefix | Addresses Theme | Key Classes |
 |-----------|--------|----------------|-------------|
-| AI Ethics & Governance | `aigov:` | T4 — AI Strategy & Governance | AISystem, RiskClassification, ConformityAssessment, BiasAssessment, HumanOversightPlan |
-| Financial Architecture | `fina:` | T5 — Financial Acumen | CostModel, CostItem, InvestmentCase, CostBenefitAnalysis, Budget |
-| EA-as-a-Service | `easvc:` | T1 — EA as Internal Consultancy | EAService, ServiceCatalog, ServiceEngagement, SatisfactionAssessment, EAMaturityAssessment |
+| AI Ethics & Governance | `aigov:` | T4 — AI Strategy & Governance | [AISystem](https://meta.linked.archi/ai-governance/onto#AISystem){:target="_blank"}, [RiskClassification](https://meta.linked.archi/ai-governance/onto#RiskClassification){:target="_blank"}, [ConformityAssessment](https://meta.linked.archi/ai-governance/onto#ConformityAssessment){:target="_blank"}, [BiasAssessment](https://meta.linked.archi/ai-governance/onto#BiasAssessment){:target="_blank"}, [HumanOversightPlan](https://meta.linked.archi/ai-governance/onto#HumanOversightPlan){:target="_blank"} |
+| Financial Architecture | `fina:` | T5 — Financial Acumen | [CostModel](https://meta.linked.archi/financial-architecture/onto#CostModel){:target="_blank"}, [CostItem](https://meta.linked.archi/financial-architecture/onto#CostItem){:target="_blank"}, [InvestmentCase](https://meta.linked.archi/financial-architecture/onto#InvestmentCase){:target="_blank"}, [CostBenefitAnalysis](https://meta.linked.archi/financial-architecture/onto#CostBenefitAnalysis){:target="_blank"}, [Budget](https://meta.linked.archi/financial-architecture/onto#Budget){:target="_blank"} |
+| EA-as-a-Service | `easvc:` | T1 — EA as Internal Consultancy | [EAService](https://meta.linked.archi/ea-service/onto#EAService){:target="_blank"}, [ServiceCatalog](https://meta.linked.archi/ea-service/onto#ServiceCatalog){:target="_blank"}, [ServiceEngagement](https://meta.linked.archi/ea-service/onto#ServiceEngagement){:target="_blank"}, [SatisfactionAssessment](https://meta.linked.archi/ea-service/onto#SatisfactionAssessment){:target="_blank"}, [EAMaturityAssessment](https://meta.linked.archi/ea-service/onto#EAMaturityAssessment){:target="_blank"} |
 
 Each extension follows the standard Linked.Archi pattern: ontology, taxonomy (SKOS), SHACL shapes, metamodel manifest, and reference data. Each has a dedicated practice guide for detailed usage:
 
@@ -383,9 +383,9 @@ the core shapes (`core/core-shapes.ttl`):
 
 | Extension | Shapes |
 |---|---|
-| AI Ethics & Governance | `extensions/ai-governance/ai-governance-shapes.ttl` |
-| Financial Architecture | `extensions/financial-architecture/financial-architecture-shapes.ttl` |
-| EA-as-a-Service | `extensions/ea-service/ea-service-shapes.ttl` |
+| AI Ethics & Governance | [`extensions/ai-governance/ai-governance-shapes.ttl`](https://meta.linked.archi/ai-governance/shapes){:target="_blank"} |
+| Financial Architecture | [`extensions/financial-architecture/financial-architecture-shapes.ttl`](https://meta.linked.archi/financial-architecture/shapes){:target="_blank"} |
+| EA-as-a-Service | [`extensions/ea-service/ea-service-shapes.ttl`](https://meta.linked.archi/ea-service/shapes){:target="_blank"} |
 
 ---
 

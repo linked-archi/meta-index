@@ -43,15 +43,15 @@ Every custom element subclasses an ArchiMate 4.0 type:
 
 | Custom Element | Extends | Why |
 |---|---|---|
-| `cp:Microservice` | `am4:ApplicationComponent` | A microservice *is* an application component with additional properties. ArchiMate relationships (serves, accesses, assignedTo) still apply. |
-| `cp:APIGateway` | `am4:ApplicationComponent` | Same reasoning — it's a specialized component. |
-| `cp:Container` | `am4:Node` | A container is a deployment node. ArchiMate's deployment relationships work. |
-| `cp:KubernetesCluster` | `am4:Node` | A cluster is infrastructure. |
-| `cp:MessageBroker` | `am4:ApplicationComponent` | A broker is an application-level component, not infrastructure. |
-| `cp:EventTopic` | `am4:DataObject` | A topic is a data channel — it carries information, like a DataObject. |
-| `cp:ManagedDatabase` | `am4:ApplicationComponent` | A managed DB is a cloud service (application-level), not raw infrastructure. |
-| `cp:CacheStore` | `am4:ApplicationComponent` | Same — Redis is a service, not a node. |
-| `cp:ObservabilityStack` | `am4:ApplicationComponent` | Prometheus/Grafana is a service stack. |
+| [`cp:Microservice`](https://meta.linked.archi/examples/cloudplatform/onto#Microservice){:target="_blank"} | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} | A microservice *is* an application component with additional properties. ArchiMate relationships (serves, accesses, assignedTo) still apply. |
+| [`cp:APIGateway`](https://meta.linked.archi/examples/cloudplatform/onto#APIGateway){:target="_blank"} | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} | Same reasoning — it's a specialized component. |
+| [`cp:Container`](https://meta.linked.archi/examples/cloudplatform/onto#Container){:target="_blank"} | [`am4:Node`](https://meta.linked.archi/archimate4/onto#Node){:target="_blank"} | A container is a deployment node. ArchiMate's deployment relationships work. |
+| [`cp:KubernetesCluster`](https://meta.linked.archi/examples/cloudplatform/onto#KubernetesCluster){:target="_blank"} | [`am4:Node`](https://meta.linked.archi/archimate4/onto#Node){:target="_blank"} | A cluster is infrastructure. |
+| [`cp:MessageBroker`](https://meta.linked.archi/examples/cloudplatform/onto#MessageBroker){:target="_blank"} | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} | A broker is an application-level component, not infrastructure. |
+| [`cp:EventTopic`](https://meta.linked.archi/examples/cloudplatform/onto#EventTopic){:target="_blank"} | [`am4:DataObject`](https://meta.linked.archi/archimate4/onto#DataObject){:target="_blank"} | A topic is a data channel — it carries information, like a DataObject. |
+| [`cp:ManagedDatabase`](https://meta.linked.archi/examples/cloudplatform/onto#ManagedDatabase){:target="_blank"} | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} | A managed DB is a cloud service (application-level), not raw infrastructure. |
+| [`cp:CacheStore`](https://meta.linked.archi/examples/cloudplatform/onto#CacheStore){:target="_blank"} | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} | Same — Redis is a service, not a node. |
+| [`cp:ObservabilityStack`](https://meta.linked.archi/examples/cloudplatform/onto#ObservabilityStack){:target="_blank"} | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} | Prometheus/Grafana is a service stack. |
 
 In ArchiMate's terms each of these is a specialization, and the properties added below are the attributes of a profile. In Linked.Archi a specialization is a subclass, and its attributes are properties with a shape that targets it (Step 4); no dedicated profile mechanism is needed ([AM-DD-2](../guide/archimate/design-decisions.md#am-dd-2-specialization-via-rdfssubclassof-no-dedicated-profile-mechanism)). Specializations that many models share belong in a metamodel of their own, which is what this example builds.
 
@@ -150,10 +150,10 @@ Four viewpoints, each for a different audience:
 
 | Viewpoint | Audience | Elements Included | Purpose |
 |---|---|---|---|
-| Service Dependency | Architect, Developer | Microservice, APIGateway, MessageBroker, EventTopic + relationships | Design service interactions |
-| Deployment | Platform Engineer, SRE | Microservice, Container, KubernetesCluster + deployment | Plan infrastructure |
-| Data Flow | Architect, Developer | Microservice, Database, Cache, EventTopic + access/flow | Understand data movement |
-| Platform Overview | Architect | All major components | Executive communication |
+| [Service Dependency](https://meta.linked.archi/examples/cloudplatform/viewpoints#ServiceDependencyViewpoint){:target="_blank"} | Architect, Developer | [Microservice](https://meta.linked.archi/examples/cloudplatform/onto#Microservice){:target="_blank"}, [APIGateway](https://meta.linked.archi/examples/cloudplatform/onto#APIGateway){:target="_blank"}, [MessageBroker](https://meta.linked.archi/examples/cloudplatform/onto#MessageBroker){:target="_blank"}, [EventTopic](https://meta.linked.archi/examples/cloudplatform/onto#EventTopic){:target="_blank"} + relationships | Design service interactions |
+| [Deployment](https://meta.linked.archi/examples/cloudplatform/viewpoints#DeploymentViewpoint){:target="_blank"} | Platform Engineer, SRE | [Microservice](https://meta.linked.archi/examples/cloudplatform/onto#Microservice){:target="_blank"}, [Container](https://meta.linked.archi/examples/cloudplatform/onto#Container){:target="_blank"}, [KubernetesCluster](https://meta.linked.archi/examples/cloudplatform/onto#KubernetesCluster){:target="_blank"} + deployment | Plan infrastructure |
+| [Data Flow](https://meta.linked.archi/examples/cloudplatform/viewpoints#DataFlowViewpoint){:target="_blank"} | Architect, Developer | [Microservice](https://meta.linked.archi/examples/cloudplatform/onto#Microservice){:target="_blank"}, Database, Cache, [EventTopic](https://meta.linked.archi/examples/cloudplatform/onto#EventTopic){:target="_blank"} + access/flow | Understand data movement |
+| [Platform Overview](https://meta.linked.archi/examples/cloudplatform/viewpoints#PlatformOverviewViewpoint){:target="_blank"} | Architect | All major components | Executive communication |
 
 When a tool opens a "Service Dependency View", it queries `arch:includesConcept` and filters the palette to only show the allowed element types. This prevents architects from accidentally adding infrastructure elements to a service dependency diagram.
 
@@ -228,8 +228,8 @@ The presentation contexts are a SKOS ConceptScheme too, with one concept per aud
 
 | Context | Audience | Notation set |
 |---|---|---|
-| Engineering | Platform and product engineers | Cloud Platform Standard Notation, the manifest's default |
-| Board | The board | Cloud Platform Board Notation |
+| [Engineering](https://meta.linked.archi/examples/cloudplatform/presentation-contexts#EngineeringContext){:target="_blank"} | Platform and product engineers | Cloud Platform Standard Notation, the manifest's default |
+| [Board](https://meta.linked.archi/examples/cloudplatform/presentation-contexts#BoardContext){:target="_blank"} | The board | Cloud Platform Board Notation |
 
 The manifest names the scheme with `arch:presentationContextScheme`. The board's set is reached through its context alone (`arch:usesNotationSet`), which keeps the standard set the default.
 
@@ -289,10 +289,10 @@ SELECT ?service ?label ?replicas WHERE {
 
 | If your domain is... | Replace these elements | With these |
 |---|---|---|
-| **Retail** | Microservice, MessageBroker | PointOfSaleSystem, InventoryService, SupplyChainConnector |
-| **Healthcare** | Microservice, EventTopic | ClinicalSystem, PatientPortal, HL7Interface, FHIREndpoint |
-| **Finance** | Container, KubernetesCluster | TradingEngine, RiskCalculator, MarketDataFeed |
-| **Government** | APIGateway, ObservabilityStack | CitizenPortal, InteragencyBus, AuditLogger |
+| **Retail** | [Microservice](https://meta.linked.archi/examples/cloudplatform/onto#Microservice){:target="_blank"}, [MessageBroker](https://meta.linked.archi/examples/cloudplatform/onto#MessageBroker){:target="_blank"} | PointOfSaleSystem, InventoryService, SupplyChainConnector |
+| **Healthcare** | [Microservice](https://meta.linked.archi/examples/cloudplatform/onto#Microservice){:target="_blank"}, [EventTopic](https://meta.linked.archi/examples/cloudplatform/onto#EventTopic){:target="_blank"} | ClinicalSystem, PatientPortal, HL7Interface, FHIREndpoint |
+| **Finance** | [Container](https://meta.linked.archi/examples/cloudplatform/onto#Container){:target="_blank"}, [KubernetesCluster](https://meta.linked.archi/examples/cloudplatform/onto#KubernetesCluster){:target="_blank"} | TradingEngine, RiskCalculator, MarketDataFeed |
+| **Government** | [APIGateway](https://meta.linked.archi/examples/cloudplatform/onto#APIGateway){:target="_blank"}, [ObservabilityStack](https://meta.linked.archi/examples/cloudplatform/onto#ObservabilityStack){:target="_blank"} | CitizenPortal, InteragencyBus, AuditLogger |
 
 The patterns are the same — subclass ArchiMate elements, add domain-specific properties, define SHACL validation, create viewpoints for your stakeholders, base each type's notation on its parent type's, and build deliverable templates for your documents.
 

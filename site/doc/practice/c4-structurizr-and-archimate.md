@@ -35,10 +35,10 @@ The C4 model, created by Simon Brown, is a lightweight, hierarchical approach fo
 
 | Level | Name | Audience | Shows |
 |-------|------|----------|-------|
-| 1 | System Context | Everyone | The system in scope, its users, and neighbouring systems |
-| 2 | Container | Technical roles (architects, developers, ops, security) | Deployable units inside the system — APIs, apps, databases, queues |
-| 3 | Component | Architects and developers on that container | Logical modules inside a single container |
-| 4 | Code | Developers on that code (optional) | Classes, interfaces, functions |
+| 1 | [System Context](https://meta.linked.archi/c4/viewpoints#SystemContext){:target="_blank"} | Everyone | The system in scope, its users, and neighbouring systems |
+| 2 | [Container](https://meta.linked.archi/c4/viewpoints#ContainerDiagram){:target="_blank"} | Technical roles (architects, developers, ops, security) | Deployable units inside the system — APIs, apps, databases, queues |
+| 3 | [Component](https://meta.linked.archi/c4/viewpoints#ComponentDiagram){:target="_blank"} | Architects and developers on that container | Logical modules inside a single container |
+| 4 | [Code](https://meta.linked.archi/c4/viewpoints#CodeDiagram){:target="_blank"} | Developers on that code (optional) | Classes, interfaces, functions |
 
 In addition to the four core levels, C4 defines supplementary diagram types: **System Landscape** (all systems in the enterprise), **Dynamic** (runtime interactions for a scenario), and **Deployment** (mapping containers to infrastructure nodes).
 
@@ -558,15 +558,15 @@ For teams using both, this mapping clarifies how concepts relate:
 
 | C4 Concept | ArchiMate Equivalent | Notes |
 |------------|---------------------|-------|
-| Person | Business Actor / Business Role | ArchiMate distinguishes actor (who) from role (what capacity) |
-| Software System | Application Component (coarse-grained) | Or nested Application Components via Composition |
-| Container | Application Component + Technology layer (Node) | ArchiMate models both the logical component and its physical deployment |
-| Component | Application Function, Application Process, or nested Application Component | ArchiMate models behavioural granularity (what the application does) but not necessarily all structural details (how the code is organized) — its behavioural elements serve cross-layer traceability rather than code decomposition |
+| [Person](https://meta.linked.archi/c4/onto#Person){:target="_blank"} | [Business Actor](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} / [Business Role](https://meta.linked.archi/archimate3/onto#BusinessRole){:target="_blank"} | ArchiMate distinguishes actor (who) from role (what capacity) |
+| [Software System](https://meta.linked.archi/c4/onto#SoftwareSystem){:target="_blank"} | [Application Component](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} (coarse-grained) | Or nested Application Components via Composition |
+| [Container](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | [Application Component](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} + Technology layer ([Node](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"}) | ArchiMate models both the logical component and its physical deployment |
+| [Component](https://meta.linked.archi/c4/onto#Component){:target="_blank"} | [Application Function](https://meta.linked.archi/archimate3/onto#ApplicationFunction){:target="_blank"}, [Application Process](https://meta.linked.archi/archimate3/onto#ApplicationProcess){:target="_blank"}, or nested [Application Component](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} | ArchiMate models behavioural granularity (what the application does) but not necessarily all structural details (how the code is organized) — its behavioural elements serve cross-layer traceability rather than code decomposition |
 | Code element | (No equivalent) | Not in ArchiMate's scope — Level 4 is optional in C4 and seldom maintained manually |
-| Relationship label | Serving, Flow, Triggering, Access | ArchiMate has 11 formal relationship types; C4 uses free-text labels |
-| Deployment node | Node, Device, System Software, Artifact | ArchiMate's Technology layer is richer; Assignment relationships map components to nodes |
-| System boundary | Application Component boundary or Grouping | |
-| External system | Application Component (external) | Tag or colour to distinguish internal vs external |
+| Relationship label | [Serving](https://meta.linked.archi/archimate3/onto#Serving){:target="_blank"}, [Flow](https://meta.linked.archi/archimate3/onto#Flow){:target="_blank"}, [Triggering](https://meta.linked.archi/archimate3/onto#Triggering){:target="_blank"}, [Access](https://meta.linked.archi/archimate3/onto#Access){:target="_blank"} | ArchiMate has 11 formal relationship types; C4 uses free-text labels |
+| [Deployment node](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | [Node](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"}, [Device](https://meta.linked.archi/archimate3/onto#Device){:target="_blank"}, [System Software](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"}, [Artifact](https://meta.linked.archi/archimate3/onto#Artifact){:target="_blank"} | ArchiMate's Technology layer is richer; Assignment relationships map components to nodes |
+| System boundary | Application Component boundary or [Grouping](https://meta.linked.archi/archimate3/onto#Grouping){:target="_blank"} | |
+| External system | [Application Component](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} (external) | Tag or colour to distinguish internal vs external |
 
 For a detailed treatment of how to model APIs across both notations, see the [C4 Ontology](https://meta.linked.archi/c4/onto) in this repository.
 

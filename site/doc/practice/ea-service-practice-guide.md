@@ -212,11 +212,11 @@ ORDER BY DESC(?activeEngagements)
 
 | Viewpoint | Purpose | Concerns | View Type |
 |-----------|---------|----------|-----------|
-| **EA Service Catalog** | What services EA offers | EA Value Delivery | Catalog |
-| **Engagement Tracking** | Active and completed engagements | Value Delivery, Capacity | Catalog, Matrix |
-| **EA Capability Portfolio** | Skills available and gaps | Capacity Management | Matrix |
-| **EA Maturity Assessment** | Current maturity and roadmap | EA Maturity | Catalog |
-| **Stakeholder Satisfaction** | Satisfaction scores and trends | Stakeholder Satisfaction | Matrix, Catalog |
+| [**EA Service Catalog**](https://meta.linked.archi/ea-service/onto#ServiceCatalog){:target="_blank"} | What services EA offers | [EA Value Delivery](https://meta.linked.archi/ea-service/onto#EAValueDeliveryConcern){:target="_blank"} | [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
+| [**Engagement Tracking**](https://meta.linked.archi/ea-service/onto#EngagementTrackingViewpoint){:target="_blank"} | Active and completed engagements | Value Delivery, Capacity | [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"}, [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"} |
+| [**EA Capability Portfolio**](https://meta.linked.archi/ea-service/onto#EACapabilityPortfolioViewpoint){:target="_blank"} | Skills available and gaps | Capacity Management | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"} |
+| [**EA Maturity Assessment**](https://meta.linked.archi/ea-service/onto#EAMaturityAssessment){:target="_blank"} | Current maturity and roadmap | [EA Maturity](https://meta.linked.archi/ea-service/onto#EAMaturityConcern){:target="_blank"} | [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
+| [**Stakeholder Satisfaction**](https://meta.linked.archi/ea-service/onto#StakeholderSatisfactionViewpoint){:target="_blank"} | Satisfaction scores and trends | [Stakeholder Satisfaction](https://meta.linked.archi/ea-service/onto#StakeholderSatisfactionViewpoint){:target="_blank"} | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"}, [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
 
 ---
 

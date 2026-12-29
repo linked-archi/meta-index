@@ -41,15 +41,15 @@ Zachman and EA on a Page are the most complementary pair. Zachman classifies art
 
 | EA on a Page (CSVLOD) | Zachman Perspective | Zachman Interrogative | Example Artifact |
 |---|---|---|---|
-| **Considerations** (Principles) | Executive (Planner) | Why (Motivation) | Architecture Principles |
-| **Standards** (Tech Ref Models) | Architect (Designer) | How (Function) + What (Data) | Technology Reference Model |
-| **Visions** (Capability Models) | Business Mgmt (Owner) | What (Data) + Why (Motivation) | Business Capability Map |
-| **Visions** (Target Architecture) | Architect (Designer) | How (Function) + Where (Network) | Target State Architecture |
-| **Visions** (Roadmaps) | Executive (Planner) | When (Time) | IT Roadmap |
-| **Landscapes** (Inventories) | Engineer (Builder) | What (Data) + How (Function) | Application Portfolio |
-| **Landscapes** (Integration Maps) | Architect (Designer) | Where (Network) + How (Function) | Integration Landscape |
-| **Outlines** (Solution Overviews) | Architect (Designer) | How + What + Where | Solution Overview |
-| **Designs** (Solution Designs) | Engineer (Builder) | How + What + Where + Who | Detailed Design |
+| [**Considerations**](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} ([Principles](https://meta.linked.archi/eaonapage/tax#Principle){:target="_blank"}) | [Executive](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"} ([Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"}) | [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} ([Motivation](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"}) | Architecture Principles |
+| [**Standards**](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} ([Tech Ref Models](https://meta.linked.archi/eaonapage/tax#TechnologyReferenceModel){:target="_blank"}) | [Architect](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} ([Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}) | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} ([Function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}) + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} ([Data](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}) | Technology Reference Model |
+| [**Visions**](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} (Capability Models) | [Business Mgmt](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"} ([Owner](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"}) | [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} ([Data](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}) + [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} ([Motivation](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"}) | Business Capability Map |
+| [**Visions**](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} (Target Architecture) | [Architect](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} ([Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}) | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} ([Function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}) + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} ([Network](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"}) | Target State Architecture |
+| [**Visions**](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} ([Roadmaps](https://meta.linked.archi/eaonapage/tax#Roadmap){:target="_blank"}) | [Executive](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"} ([Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"}) | [When](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"} ([Time](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"}) | IT Roadmap |
+| [**Landscapes**](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} ([Inventories](https://meta.linked.archi/eaonapage/tax#Inventory){:target="_blank"}) | [Engineer](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} ([Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"}) | [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} ([Data](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}) + [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} ([Function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}) | Application Portfolio |
+| [**Landscapes**](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} (Integration Maps) | [Architect](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} ([Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}) | [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} ([Network](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"}) + [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} ([Function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}) | Integration Landscape |
+| [**Outlines**](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} ([Solution Overviews](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"}) | [Architect](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} ([Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}) | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | Solution Overview |
+| [**Designs**](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} ([Solution Designs](https://meta.linked.archi/eaonapage/tax#SolutionDesign){:target="_blank"}) | [Engineer](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} ([Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"}) | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} + [Who](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"} | Detailed Design |
 
 ### Using Both in Linked.Archi
 
@@ -107,22 +107,22 @@ TOGAF provides a detailed process (ADM) and content metamodel. EA on a Page prov
 
 | EA on a Page Process | TOGAF ADM Phases | What Happens |
 |---|---|---|
-| **Strategic Planning** | Preliminary, Phase A (Vision), Phase B-D (Architecture) | Business strategy → IT investment portfolio |
-| **Initiative Delivery** | Phase E (Opportunities), Phase F (Migration), Phase G (Implementation) | Investment → working solution |
-| **Technology Optimization** | Phase H (Change Management), continuous | Rationalize the IT landscape |
+| [**Strategic Planning**](https://meta.linked.archi/eaonapage/onto#StrategicPlanning){:target="_blank"} | Preliminary, Phase A (Vision), Phase B-D (Architecture) | Business strategy → IT investment portfolio |
+| [**Initiative Delivery**](https://meta.linked.archi/eaonapage/onto#InitiativeDelivery){:target="_blank"} | Phase E (Opportunities), Phase F (Migration), Phase G (Implementation) | Investment → working solution |
+| [**Technology Optimization**](https://meta.linked.archi/eaonapage/onto#TechnologyOptimization){:target="_blank"} | Phase H (Change Management), continuous | Rationalize the IT landscape |
 
 ### Artifact Mapping
 
 | EA on a Page Artifact | TOGAF Deliverable | TOGAF ADM Phase |
 |---|---|---|
-| Principles | Architecture Principles | Preliminary |
-| Business Capability Models | Business Architecture (Phase B) | Phase B |
+| [Principles](https://meta.linked.archi/eaonapage/tax#Principle){:target="_blank"} | Architecture Principles | Preliminary |
+| [Business Capability Models](https://meta.linked.archi/eaonapage/tax#BusinessCapabilityModel){:target="_blank"} | [Business Architecture](https://meta.linked.archi/togaf/tax#BusinessDomain){:target="_blank"} (Phase B) | Phase B |
 | Target State Architectures | Target Architecture | Phases B-D |
-| Roadmaps | Architecture Roadmap | Phase E-F |
-| Landscape Diagrams | Baseline Architecture | Phases B-D |
-| Solution Overviews | Architecture Definition Document | Phase E |
-| Solution Designs | Transition Architecture | Phase F |
-| Technology Reference Models | Standards Information Base | Preliminary |
+| [Roadmaps](https://meta.linked.archi/eaonapage/tax#Roadmap){:target="_blank"} | [Architecture Roadmap](https://meta.linked.archi/togaf/deliverable-templates#ArchitectureRoadmap){:target="_blank"} | Phase E-F |
+| [Landscape Diagrams](https://meta.linked.archi/eaonapage/tax#LandscapeDiagram){:target="_blank"} | Baseline Architecture | Phases B-D |
+| [Solution Overviews](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"} | [Architecture Definition Document](https://meta.linked.archi/togaf/deliverable-templates#ArchitectureDefinitionDocument){:target="_blank"} | Phase E |
+| [Solution Designs](https://meta.linked.archi/eaonapage/tax#SolutionDesign){:target="_blank"} | Transition Architecture | Phase F |
+| [Technology Reference Models](https://meta.linked.archi/eaonapage/tax#TechnologyReferenceModel){:target="_blank"} | Standards Information Base | Preliminary |
 
 ### Practical Assessment
 
@@ -142,12 +142,12 @@ ADMIT's 20 design forces map to the forces that shape each CSVLOD artifact type:
 
 | CSVLOD Type | Primary ADMIT Forces |
 |---|---|
-| Considerations (Principles) | Business, Enterprise, Security, Cost |
-| Standards (Tech Ref Models) | Platform, Infrastructure, Integration, Implementation/Pattern |
-| Visions (Capability Models) | Business, Future, Enterprise |
-| Landscapes (Inventories) | Enterprise, Infrastructure, Network, Storage |
-| Outlines (Solution Overviews) | Business, Operation, Change, Simplicity |
-| Designs (Solution Designs) | Implementation/Pattern, Integration, Platform, Security |
+| [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} ([Principles](https://meta.linked.archi/eaonapage/tax#Principle){:target="_blank"}) | [Business](https://meta.linked.archi/admit/onto#BusinessForce){:target="_blank"}, [Enterprise](https://meta.linked.archi/admit/onto#EnterpriseForce){:target="_blank"}, [Security](https://meta.linked.archi/admit/onto#SecurityForce){:target="_blank"}, [Cost](https://meta.linked.archi/admit/onto#CostForce){:target="_blank"} |
+| [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} ([Tech Ref Models](https://meta.linked.archi/eaonapage/tax#TechnologyReferenceModel){:target="_blank"}) | [Platform](https://meta.linked.archi/admit/onto#PlatformForce){:target="_blank"}, [Infrastructure](https://meta.linked.archi/admit/onto#InfrastructureForce){:target="_blank"}, [Integration](https://meta.linked.archi/admit/onto#IntegrationForce){:target="_blank"}, [Implementation/Pattern](https://meta.linked.archi/admit/onto#ImplementationPatternForce){:target="_blank"} |
+| [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} (Capability Models) | [Business](https://meta.linked.archi/admit/onto#BusinessForce){:target="_blank"}, [Future](https://meta.linked.archi/admit/onto#FutureForce){:target="_blank"}, [Enterprise](https://meta.linked.archi/admit/onto#EnterpriseForce){:target="_blank"} |
+| [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} ([Inventories](https://meta.linked.archi/eaonapage/tax#Inventory){:target="_blank"}) | [Enterprise](https://meta.linked.archi/admit/onto#EnterpriseForce){:target="_blank"}, [Infrastructure](https://meta.linked.archi/admit/onto#InfrastructureForce){:target="_blank"}, [Network](https://meta.linked.archi/admit/onto#NetworkForce){:target="_blank"}, [Storage](https://meta.linked.archi/admit/onto#StorageForce){:target="_blank"} |
+| [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} ([Solution Overviews](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"}) | [Business](https://meta.linked.archi/admit/onto#BusinessForce){:target="_blank"}, [Operation](https://meta.linked.archi/admit/onto#OperationForce){:target="_blank"}, [Change](https://meta.linked.archi/admit/onto#ChangeForce){:target="_blank"}, [Simplicity](https://meta.linked.archi/admit/onto#SimplicityForce){:target="_blank"} |
+| [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} ([Solution Designs](https://meta.linked.archi/eaonapage/tax#SolutionDesign){:target="_blank"}) | [Implementation/Pattern](https://meta.linked.archi/admit/onto#ImplementationPatternForce){:target="_blank"}, [Integration](https://meta.linked.archi/admit/onto#IntegrationForce){:target="_blank"}, [Platform](https://meta.linked.archi/admit/onto#PlatformForce){:target="_blank"}, [Security](https://meta.linked.archi/admit/onto#SecurityForce){:target="_blank"} |
 
 In Linked.Archi, you can link ADMIT forces to EA on a Page artifacts through the decisions extension:
 
@@ -181,23 +181,23 @@ Zachman's interrogatives map to TOGAF's architecture domains:
 
 | Zachman Interrogative | TOGAF Domain |
 |---|---|
-| What (Data) | Data Architecture (Phase C) |
-| How (Function) | Application Architecture (Phase C) |
-| Where (Network) | Technology Architecture (Phase D) |
-| Who (People) | Business Architecture (Phase B) — Organization |
-| When (Time) | Migration Planning (Phase E-F) |
-| Why (Motivation) | Business Architecture (Phase B) — Strategy |
+| [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} ([Data](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}) | [Data Architecture](https://meta.linked.archi/togaf/tax#DataDomain){:target="_blank"} (Phase C) |
+| [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} ([Function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}) | [Application Architecture](https://meta.linked.archi/togaf/tax#ApplicationDomain){:target="_blank"} (Phase C) |
+| [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} ([Network](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"}) | [Technology Architecture](https://meta.linked.archi/togaf/tax#TechnologyDomain){:target="_blank"} (Phase D) |
+| [Who](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"} ([People](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"}) | [Business Architecture](https://meta.linked.archi/togaf/tax#BusinessDomain){:target="_blank"} (Phase B) — Organization |
+| [When](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"} ([Time](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"}) | Migration Planning (Phase E-F) |
+| [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} ([Motivation](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"}) | [Business Architecture](https://meta.linked.archi/togaf/tax#BusinessDomain){:target="_blank"} (Phase B) — Strategy |
 
 Zachman's perspectives map to TOGAF's stakeholders and abstraction levels:
 
 | Zachman Perspective | TOGAF Equivalent |
 |---|---|
-| Executive (Planner) | CIO, Business Owner |
-| Business Management (Owner) | Business Architect |
-| Architect (Designer) | Enterprise/Solution Architect |
-| Engineer (Builder) | Application/Technology Architect |
-| Technician (Implementer) | Developer, DBA |
-| User (Worker) | End User |
+| [Executive](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"} ([Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"}) | CIO, Business Owner |
+| [Business Management](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"} ([Owner](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"}) | Business Architect |
+| [Architect](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} ([Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}) | Enterprise/Solution Architect |
+| [Engineer](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} ([Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"}) | Application/Technology Architect |
+| [Technician](https://meta.linked.archi/zachman/tax#Technician){:target="_blank"} ([Implementer](https://meta.linked.archi/zachman/tax#Technician){:target="_blank"}) | Developer, DBA |
+| User ([Worker](https://meta.linked.archi/zachman/tax#Enterprise){:target="_blank"}) | End User |
 
 ---
 

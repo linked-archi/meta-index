@@ -43,23 +43,23 @@ CSVLOD classifies every artifact along two orthogonal dimensions. For placing an
 
 | Nature | Describes | CSVLOD types |
 |--------|-----------|--------------|
-| Rules | General global rules for how the organization works | Considerations, Standards |
-| Structures | High-level standing structures of the organization | Visions, Landscapes |
-| Changes | Specific proposed incremental changes | Outlines, Designs |
+| [Rules](https://meta.linked.archi/eaonapage/tax#Rules){:target="_blank"} | General global rules for how the organization works | [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"}, [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} |
+| [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | High-level standing structures of the organization | [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"}, [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} |
+| [Changes](https://meta.linked.archi/eaonapage/tax#Changes){:target="_blank"} | Specific proposed incremental changes | [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"}, [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} |
 
 **Focus — who is the primary audience?**
 
 | Focus | Language | CSVLOD types |
 |-------|----------|--------------|
-| Business-focused | Technology-neutral, plain business language | Considerations, Visions, Outlines |
-| IT-focused | Technical, IT-specific language | Standards, Landscapes, Designs |
+| [Business-focused](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | Technology-neutral, plain business language | [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"}, [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"}, [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} |
+| [IT-focused](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | Technical, IT-specific language | [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"}, [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"}, [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} |
 
 A decomposition is a **Structure** by nature — it says *what we have or want to have*, not *how we work* (Rules) or *what we are changing right now* (Changes). That fixes the column. The **Focus** axis then picks the row: business-focused structures are Visions; IT-focused structures are Landscapes.
 
 | | Structures | Changes |
 |--|--|--|
-| **Business-focused** | **Visions** — business/application-independent decomposition | **Outlines** — initiative-scoped solution overview |
-| **IT-focused** | **Landscapes** — IT landscape decomposition | **Designs** — project-scoped solution design |
+| **Business-focused** | [**Visions**](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} — business/application-independent decomposition | [**Outlines**](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} — initiative-scoped solution overview |
+| **IT-focused** | [**Landscapes**](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} — IT landscape decomposition | [**Designs**](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} — project-scoped solution design |
 
 The whole article is a walk through this quadrant.
 
@@ -233,16 +233,16 @@ The mapping generalizes from decompositions to whole viewpoint families. Nature 
 
 | ArchiMate viewpoint (family) | Typical artifact | Nature | Focus | CSVLOD type |
 |---|---|---|---|---|
-| Capability Map, Strategy | Business capability model | Structures | Business | Visions |
-| Business Function / business decomposition | Business functional map | Structures | Business | Visions |
-| Business Process Cooperation (standing) | Operating model overview | Structures | Business | Visions |
-| Application Cooperation, Application Structure | Application functional decomposition | Structures | IT | Landscapes |
-| Application Usage, Information Structure (standing) | Application/data landscape | Structures | IT | Landscapes |
-| Technology / Implementation and Deployment (standing) | Technology landscape | Structures | IT | Landscapes |
-| Motivation (principles, drivers) | Architecture principles | Rules | Business | Considerations |
-| Technology reference / standards | Technology reference model | Rules | IT | Standards |
-| Any of the above, scoped to one initiative | Solution overview | Changes | Business | Outlines |
-| Any of the above, scoped to one project | Solution design | Changes | IT | Designs |
+| [Capability Map](https://meta.linked.archi/archimate4/viewpoints#CapabilityMapViewpoint){:target="_blank"}, [Strategy](https://meta.linked.archi/archimate4/viewpoints#StrategyViewpoint){:target="_blank"} | Business capability model | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} |
+| Business Function / business decomposition | Business functional map | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} |
+| Business Process Cooperation (standing) | Operating model overview | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} |
+| [Application Cooperation](https://meta.linked.archi/archimate4/viewpoints#ApplicationCooperationViewpoint){:target="_blank"}, [Application Structure](https://meta.linked.archi/archimate4/viewpoints#ApplicationStructureViewpoint){:target="_blank"} | Application functional decomposition | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} |
+| [Application Usage](https://meta.linked.archi/archimate4/viewpoints#ApplicationUsageViewpoint){:target="_blank"}, [Information Structure](https://meta.linked.archi/archimate4/viewpoints#InformationStructureViewpoint){:target="_blank"} (standing) | Application/data landscape | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} |
+| [Technology](https://meta.linked.archi/archimate4/viewpoints#TechnologyViewpoint){:target="_blank"} / Implementation and Deployment (standing) | Technology landscape | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} |
+| [Motivation](https://meta.linked.archi/archimate4/viewpoints#MotivationViewpoint){:target="_blank"} (principles, drivers) | Architecture principles | [Rules](https://meta.linked.archi/eaonapage/tax#Rules){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} |
+| Technology reference / standards | Technology reference model | [Rules](https://meta.linked.archi/eaonapage/tax#Rules){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} |
+| Any of the above, scoped to one initiative | Solution overview | [Changes](https://meta.linked.archi/eaonapage/tax#Changes){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} |
+| Any of the above, scoped to one project | Solution design | [Changes](https://meta.linked.archi/eaonapage/tax#Changes){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} |
 
 ---
 

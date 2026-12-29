@@ -88,14 +88,14 @@ For the Cloud Platform example, this returns:
 
 | property | value |
 |----------|-------|
-| `arch:modelConcepts` | `<https://meta.linked.archi/examples/cloudplatform/onto#>` |
-| `arch:formalRules` | `<https://meta.linked.archi/examples/cloudplatform/shapes#>` |
-| `arch:architectureViewpoints` | `<https://meta.linked.archi/examples/cloudplatform/viewpoints#>` |
-| `arch:conceptClassification` | `<https://meta.linked.archi/examples/cloudplatform/tax#>` |
-| `arch:hasDeliverableTemplate` | `cpdt:ServiceCatalog`, `cpdt:DeploymentGuide` |
-| `arch:referenceData` | `cprd:CloudPlatformReferenceData` |
-| `arch:presentationContextScheme` | `cppc:CloudPlatformPresentationContexts` |
-| `arch:notationSet` | `cpnot:CloudPlatformStandardNotation` |
+| [`arch:modelConcepts`](https://meta.linked.archi/core#modelConcepts){:target="_blank"} | `<https://meta.linked.archi/examples/cloudplatform/onto#>` |
+| [`arch:formalRules`](https://meta.linked.archi/core#formalRules){:target="_blank"} | `<https://meta.linked.archi/examples/cloudplatform/shapes#>` |
+| [`arch:architectureViewpoints`](https://meta.linked.archi/core#architectureViewpoints){:target="_blank"} | `<https://meta.linked.archi/examples/cloudplatform/viewpoints#>` |
+| [`arch:conceptClassification`](https://meta.linked.archi/core#conceptClassification){:target="_blank"} | `<https://meta.linked.archi/examples/cloudplatform/tax#>` |
+| [`arch:hasDeliverableTemplate`](https://meta.linked.archi/core#hasDeliverableTemplate){:target="_blank"} | `cpdt:ServiceCatalog`, `cpdt:DeploymentGuide` |
+| [`arch:referenceData`](https://meta.linked.archi/core#referenceData){:target="_blank"} | `cprd:CloudPlatformReferenceData` |
+| [`arch:presentationContextScheme`](https://meta.linked.archi/core#presentationContextScheme){:target="_blank"} | `cppc:CloudPlatformPresentationContexts` |
+| [`arch:notationSet`](https://meta.linked.archi/core#notationSet){:target="_blank"} | `cpnot:CloudPlatformStandardNotation` |
 
 ### TypeScript Implementation
 
@@ -309,10 +309,10 @@ Result for the Cloud Platform metamodel:
 
 | Group | Elements |
 |-------|----------|
-| Runtime Services | Microservice, APIGateway, ManagedDatabase, CacheStore |
-| Integration | MessageBroker, EventTopic |
-| Infrastructure | Container, KubernetesCluster |
-| Observability | ObservabilityStack |
+| [Runtime Services](https://meta.linked.archi/examples/cloudplatform/tax#RuntimeServices){:target="_blank"} | [Microservice](https://meta.linked.archi/examples/cloudplatform/onto#Microservice){:target="_blank"}, [APIGateway](https://meta.linked.archi/examples/cloudplatform/onto#APIGateway){:target="_blank"}, [ManagedDatabase](https://meta.linked.archi/examples/cloudplatform/onto#ManagedDatabase){:target="_blank"}, [CacheStore](https://meta.linked.archi/examples/cloudplatform/onto#CacheStore){:target="_blank"} |
+| Integration | [MessageBroker](https://meta.linked.archi/examples/cloudplatform/onto#MessageBroker){:target="_blank"}, [EventTopic](https://meta.linked.archi/examples/cloudplatform/onto#EventTopic){:target="_blank"} |
+| [Infrastructure](https://meta.linked.archi/examples/cloudplatform/tax#Infrastructure){:target="_blank"} | [Container](https://meta.linked.archi/examples/cloudplatform/onto#Container){:target="_blank"}, [KubernetesCluster](https://meta.linked.archi/examples/cloudplatform/onto#KubernetesCluster){:target="_blank"} |
+| [Observability](https://meta.linked.archi/examples/cloudplatform/tax#Observability){:target="_blank"} | [ObservabilityStack](https://meta.linked.archi/examples/cloudplatform/onto#ObservabilityStack){:target="_blank"} |
 
 ### Building the Palette Data Structure
 
@@ -497,12 +497,12 @@ This section restates the palette behaviour as a normative specification. A tool
 
 | Term | Meaning |
 |------|---------|
-| **Metamodel Manifest** | An instance of `arch:Metamodel` that aggregates all semantic assets for a modelling language. |
-| **Concrete Class** | An `owl:Class` that is `rdfs:subClassOf+` either `arch:Element` or `arch:QualifiedRelationship` and does NOT carry the annotation `arch:isAbstractClass true`. |
+| **Metamodel Manifest** | An instance of [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} that aggregates all semantic assets for a modelling language. |
+| **Concrete Class** | An `owl:Class` that is `rdfs:subClassOf+` either [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} or [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} and does NOT carry the annotation `arch:isAbstractClass true`. |
 | **Abstract Class** | An `owl:Class` annotated with `arch:isAbstractClass true`. These exist for inheritance and constraint checking only — they MUST NOT appear in the palette. |
 | **Palette Group** | A `skos:Concept` in the taxonomy that has at least one `skos:narrower` link resolving (directly or transitively) to a Concrete Class. |
 | **Palette Entry** | A single draggable item in the palette UI, corresponding to one Concrete Class. |
-| **Active NotationSet** | The `arch-vis:NotationSet` resolved via the current PresentationContext (or the metamodel default). |
+| **Active NotationSet** | The [`arch-vis:NotationSet`](https://meta.linked.archi/core-vis#NotationSet){:target="_blank"} resolved via the current PresentationContext (or the metamodel default). |
 
 #### Inputs
 
@@ -510,9 +510,9 @@ A conformant palette builder MUST accept exactly three semantic assets, resolved
 
 | Manifest Property | Asset Type | Provides |
 |---|---|---|
-| `arch:modelConcepts` | OWL Ontology (`*-onto.ttl`) | Element and relationship classes with labels, definitions, and hierarchy |
-| `arch:conceptClassification` | SKOS ConceptScheme (`*-tax.ttl`) | Palette grouping and ordering via `skos:narrower` trees |
-| `arch:notationSet` (or via PresentationContext) | NotationSet (`*-notation.ttl`) | Shape, colour, icon, and rendering mode per concept |
+| [`arch:modelConcepts`](https://meta.linked.archi/core#modelConcepts){:target="_blank"} | OWL Ontology (`*-onto.ttl`) | Element and relationship classes with labels, definitions, and hierarchy |
+| [`arch:conceptClassification`](https://meta.linked.archi/core#conceptClassification){:target="_blank"} | SKOS ConceptScheme (`*-tax.ttl`) | Palette grouping and ordering via `skos:narrower` trees |
+| [`arch:notationSet`](https://meta.linked.archi/core#notationSet){:target="_blank"} (or via PresentationContext) | NotationSet (`*-notation.ttl`) | Shape, colour, icon, and rendering mode per concept |
 
 The manifest may also name, with `arch:paletteGrouping`, an ordered collection in the taxonomy: the dimensions the palette groups by, the main one first (Step 3).
 
@@ -548,10 +548,10 @@ Example output (ArchiMate 3.2, first rows):
 
 | ?class | ?label | ?definition |
 |--------|--------|-------------|
-| `am:BusinessActor` | "Business Actor" | "A business actor is a business entity that is capable of performing behavior." |
-| `am:BusinessProcess` | "Business Process" | "A business process represents a sequence of business behaviors that achieves a specific outcome…" |
-| `am:ApplicationComponent` | "Application Component" | "An encapsulation of application functionality aligned to implementation structure…" |
-| `am:Node` | "Node" | "A computational or physical resource that hosts, manipulates, or interacts with other computational or physical resources." |
+| [`am:BusinessActor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} | "Business Actor" | "A business actor is a business entity that is capable of performing behavior." |
+| [`am:BusinessProcess`](https://meta.linked.archi/archimate3/onto#BusinessProcess){:target="_blank"} | "Business Process" | "A business process represents a sequence of business behaviors that achieves a specific outcome…" |
+| [`am:ApplicationComponent`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} | "Application Component" | "An encapsulation of application functionality aligned to implementation structure…" |
+| [`am:Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | "Node" | "A computational or physical resource that hosts, manipulates, or interacts with other computational or physical resources." |
 | … | … | … |
 
 Classes like `am:BehaviorElement`, `am:ActiveStructureElement`, and `am:BusinessLayerElement` do NOT appear because they carry `arch:isAbstractClass true`.
@@ -583,10 +583,10 @@ Example output (ArchiMate 3.2, selected rows):
 
 | ?class | ?label | ?predicate | ?sourceDomain | ?targetRange |
 |--------|--------|------------|---------------|--------------|
-| `am:Composition` | "Composition" | `am:composedOf` | `arch:Element` | `arch:Element` |
-| `am:Serving` | "Serving" | `am:serves` | `arch:Element` | `arch:Element` |
-| `am:Realization` | "Realization" | `am:realizes` | `arch:Element` | `arch:Element` |
-| `am:Triggering` | "Triggering" | `am:triggers` | `am:BehaviorElement` | `am:BehaviorElement` |
+| [`am:Composition`](https://meta.linked.archi/archimate3/onto#Composition){:target="_blank"} | "Composition" | [`am:composedOf`](https://meta.linked.archi/archimate3/onto#composedOf){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} |
+| [`am:Serving`](https://meta.linked.archi/archimate3/onto#Serving){:target="_blank"} | "Serving" | [`am:serves`](https://meta.linked.archi/archimate3/onto#serves){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} |
+| [`am:Realization`](https://meta.linked.archi/archimate3/onto#Realization){:target="_blank"} | "Realization" | [`am:realizes`](https://meta.linked.archi/archimate3/onto#realizes){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} |
+| [`am:Triggering`](https://meta.linked.archi/archimate3/onto#Triggering){:target="_blank"} | "Triggering" | [`am:triggers`](https://meta.linked.archi/archimate3/onto#triggers){:target="_blank"} | [`am:BehaviorElement`](https://meta.linked.archi/archimate3/onto#BehaviorElement){:target="_blank"} | [`am:BehaviorElement`](https://meta.linked.archi/archimate3/onto#BehaviorElement){:target="_blank"} |
 | … | … | … | … | … |
 
 A tool uses `?sourceDomain` / `?targetRange` to enable or disable connection handles on the canvas — e.g., Triggering is only valid between behaviour elements.
@@ -662,13 +662,13 @@ Example output (ArchiMate 3.2, first rows):
 
 | ?group | ?groupLabel | ?class | ?classLabel |
 |--------|-------------|--------|-------------|
-| `amtax:BusinessLayer` | "Business Layer" | `am:BusinessActor` | "Business Actor" |
-| `amtax:BusinessLayer` | "Business Layer" | `am:BusinessCollaboration` | "Business Collaboration" |
-| `amtax:BusinessLayer` | "Business Layer" | `am:BusinessProcess` | "Business Process" |
-| `amtax:ApplicationLayer` | "Application Layer" | `am:ApplicationComponent` | "Application Component" |
-| `amtax:ApplicationLayer` | "Application Layer" | `am:DataObject` | "Data Object" |
-| `amtax:TechnologyLayer` | "Technology Layer" | `am:Node` | "Node" |
-| `amtax:TechnologyLayer` | "Technology Layer" | `am:Artifact` | "Artifact" |
+| [`amtax:BusinessLayer`](https://meta.linked.archi/archimate3/tax#BusinessLayer){:target="_blank"} | "Business Layer" | [`am:BusinessActor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} | "Business Actor" |
+| [`amtax:BusinessLayer`](https://meta.linked.archi/archimate3/tax#BusinessLayer){:target="_blank"} | "Business Layer" | [`am:BusinessCollaboration`](https://meta.linked.archi/archimate3/onto#BusinessCollaboration){:target="_blank"} | "Business Collaboration" |
+| [`amtax:BusinessLayer`](https://meta.linked.archi/archimate3/tax#BusinessLayer){:target="_blank"} | "Business Layer" | [`am:BusinessProcess`](https://meta.linked.archi/archimate3/onto#BusinessProcess){:target="_blank"} | "Business Process" |
+| [`amtax:ApplicationLayer`](https://meta.linked.archi/archimate3/tax#ApplicationLayer){:target="_blank"} | "Application Layer" | [`am:ApplicationComponent`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} | "Application Component" |
+| [`amtax:ApplicationLayer`](https://meta.linked.archi/archimate3/tax#ApplicationLayer){:target="_blank"} | "Application Layer" | [`am:DataObject`](https://meta.linked.archi/archimate3/onto#DataObject){:target="_blank"} | "Data Object" |
+| [`amtax:TechnologyLayer`](https://meta.linked.archi/archimate3/tax#TechnologyLayer){:target="_blank"} | "Technology Layer" | [`am:Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | "Node" |
+| [`amtax:TechnologyLayer`](https://meta.linked.archi/archimate3/tax#TechnologyLayer){:target="_blank"} | "Technology Layer" | [`am:Artifact`](https://meta.linked.archi/archimate3/onto#Artifact){:target="_blank"} | "Artifact" |
 | … | … | … | … |
 
 This is the data needed to render a grouped palette: each `?groupLabel` becomes a section header, each `?classLabel` becomes a draggable item within that section.
@@ -742,9 +742,9 @@ Example output (ArchiMate 3.2, selected rows):
 
 | ?class | ?shape | ?fillColor | ?lineColor | ?iconSymbol | ?iconPlacement | ?renderingMode | ?width | ?height |
 |--------|--------|-----------|-----------|------------|---------------|---------------|--------|---------|
-| `am:BusinessActor` | `arch-vis:RoundedRectangle` | "#FFFFB5" | "#000000" | `…/glyphs/business-actor.svg` | `arch-vis:TopRight` | `arch-vis:ShapeWithBadge` | 120.0 | 55.0 |
-| `am:ApplicationComponent` | `arch-vis:RoundedRectangle` | "#C9E7CB" | "#000000" | `…/glyphs/application-component.svg` | `arch-vis:TopRight` | `arch-vis:ShapeWithBadge` | 120.0 | 55.0 |
-| `am:Node` | `arch-vis:RoundedRectangle` | "#C9E7CB" | "#000000" | `…/glyphs/node.svg` | `arch-vis:TopRight` | `arch-vis:ShapeWithBadge` | 120.0 | 55.0 |
+| [`am:BusinessActor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} | [`arch-vis:RoundedRectangle`](https://meta.linked.archi/core-vis#RoundedRectangle){:target="_blank"} | "#FFFFB5" | "#000000" | `…/glyphs/business-actor.svg` | [`arch-vis:TopRight`](https://meta.linked.archi/core-vis#TopRight){:target="_blank"} | [`arch-vis:ShapeWithBadge`](https://meta.linked.archi/core-vis#ShapeWithBadge){:target="_blank"} | 120.0 | 55.0 |
+| [`am:ApplicationComponent`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} | [`arch-vis:RoundedRectangle`](https://meta.linked.archi/core-vis#RoundedRectangle){:target="_blank"} | "#C9E7CB" | "#000000" | `…/glyphs/application-component.svg` | [`arch-vis:TopRight`](https://meta.linked.archi/core-vis#TopRight){:target="_blank"} | [`arch-vis:ShapeWithBadge`](https://meta.linked.archi/core-vis#ShapeWithBadge){:target="_blank"} | 120.0 | 55.0 |
+| [`am:Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | [`arch-vis:RoundedRectangle`](https://meta.linked.archi/core-vis#RoundedRectangle){:target="_blank"} | "#C9E7CB" | "#000000" | `…/glyphs/node.svg` | [`arch-vis:TopRight`](https://meta.linked.archi/core-vis#TopRight){:target="_blank"} | [`arch-vis:ShapeWithBadge`](https://meta.linked.archi/core-vis#ShapeWithBadge){:target="_blank"} | 120.0 | 55.0 |
 | … | … | … | … | … | … | … | … | … |
 
 This gives the tool everything it needs to render each palette entry: the geometric shape, fill/line colours, which glyph to badge in the corner, and the default dimensions.
@@ -773,13 +773,13 @@ A tool claiming conformance to this specification:
 | PAL-2 | MUST derive palette entries solely from `owl:Class` instances in the loaded ontology — no hardcoded type lists. | Required |
 | PAL-3 | MUST group palette entries according to the SKOS taxonomy hierarchy when a taxonomy is present. | Required |
 | PAL-4 | MUST support both `skos:narrower` (concept → class) and `rdfs:seeAlso` (class → concept) linking patterns for group membership. | Required |
-| PAL-5 | SHOULD render palette entries using the Active NotationSet's `arch-vis:defaultStyle` when available. | Recommended |
+| PAL-5 | SHOULD render palette entries using the Active NotationSet's [`arch-vis:defaultStyle`](https://meta.linked.archi/core-vis#defaultStyle){:target="_blank"} when available. | Recommended |
 | PAL-6 | SHOULD support all three rendering modes (`ShapeWithBadge`, `IconCentric`, `ShapeOnly`). | Recommended |
 | PAL-7 | MUST support viewpoint-based palette filtering when a viewpoint is active. | Required |
 | PAL-8 | MUST NOT require code changes to add new element types — adding a class to the ontology and taxonomy is sufficient. | Required |
-| PAL-9 | MUST read relationship connectivity rules (`arch:domainIncludes`, `arch:rangeIncludes`) and expose them to the canvas for connection validation. | Required |
+| PAL-9 | MUST read relationship connectivity rules ([`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"}, [`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"}) and expose them to the canvas for connection validation. | Required |
 | PAL-10 | SHOULD fall back gracefully when optional assets (notation, taxonomy) are absent — elements remain usable, just unstyled or ungrouped. | Recommended |
-| PAL-11 | SHOULD group and order the palette by the manifest's `arch:paletteGrouping` when it is present: sections by the first dimension, in the order of its thesaurus array; within a section, by the other dimensions' order, then label. | Recommended |
+| PAL-11 | SHOULD group and order the palette by the manifest's [`arch:paletteGrouping`](https://meta.linked.archi/core#paletteGrouping){:target="_blank"} when it is present: sections by the first dimension, in the order of its thesaurus array; within a section, by the other dimensions' order, then label. | Recommended |
 
 #### Verification
 

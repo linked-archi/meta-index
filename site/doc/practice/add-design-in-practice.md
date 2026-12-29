@@ -334,12 +334,12 @@ ADD as described by the SEI is a whiteboard method — it produces "sketches of 
 
 | ADD produces | Linked.Archi adds |
 |---|---|
-| Sketches on a whiteboard | `arch:Model` with typed elements and relationships |
-| Verbal rationale | `ad:justification` — searchable, auditable text |
-| Mental model of forces | `ad:Force` hierarchy — queryable, prioritized, linked to stakeholders |
-| Implicit pattern selection | `refa:Pattern` + `refa:Tactic` — with quality attribute trade-offs |
-| Iteration notes | `ad:Iteration` — grouping decisions with goals |
-| "We should check this" | `atam:ArchitecturalRisk` — formal risk tracking |
+| Sketches on a whiteboard | [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"} with typed elements and relationships |
+| Verbal rationale | [`ad:justification`](https://meta.linked.archi/arch-decision#justification){:target="_blank"} — searchable, auditable text |
+| Mental model of forces | [`ad:Force`](https://meta.linked.archi/arch-decision#Force){:target="_blank"} hierarchy — queryable, prioritized, linked to stakeholders |
+| Implicit pattern selection | [`refa:Pattern`](https://meta.linked.archi/ref-arch#Pattern){:target="_blank"} + [`refa:Tactic`](https://meta.linked.archi/ref-arch#Tactic){:target="_blank"} — with quality attribute trade-offs |
+| Iteration notes | [`ad:Iteration`](https://meta.linked.archi/arch-decision#Iteration){:target="_blank"} — grouping decisions with goals |
+| "We should check this" | [`atam:ArchitecturalRisk`](https://meta.linked.archi/atam/onto#ArchitecturalRisk){:target="_blank"} — formal risk tracking |
 
 The architecture is no longer in someone's head. It's in the knowledge graph, queryable by AI agents, validatable by SHACL, and traceable from business requirement to deployment decision.
 

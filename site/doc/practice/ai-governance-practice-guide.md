@@ -215,16 +215,16 @@ The shapes enforce rules like:
 
 | Element | Description |
 |---------|-------------|
-| `aigov:AISystem` | Governance wrapper around ML components — the unit of governance |
-| `aigov:RiskClassification` | Risk level assignment with rationale and date |
-| `aigov:ConformityAssessment` | Formal assessment against regulatory requirements |
-| `aigov:BiasAssessment` | Assessment of bias in data, model, or deployment |
-| `aigov:ExplainabilityReport` | Documentation of how AI decisions can be explained |
-| `aigov:HumanOversightPlan` | Plan for human oversight with mode, roles, and escalation |
-| `aigov:AIGovernancePolicy` | Organizational policy governing AI development |
-| `aigov:AIIncident` | Record of an AI system incident |
-| `aigov:TransparencyRecord` | Disclosure documentation for users and affected persons |
-| `aigov:DataGovernanceRecord` | Data governance measures for training/evaluation data |
+| [`aigov:AISystem`](https://meta.linked.archi/ai-governance/onto#AISystem){:target="_blank"} | Governance wrapper around ML components — the unit of governance |
+| [`aigov:RiskClassification`](https://meta.linked.archi/ai-governance/onto#RiskClassification){:target="_blank"} | Risk level assignment with rationale and date |
+| [`aigov:ConformityAssessment`](https://meta.linked.archi/ai-governance/onto#ConformityAssessment){:target="_blank"} | Formal assessment against regulatory requirements |
+| [`aigov:BiasAssessment`](https://meta.linked.archi/ai-governance/onto#BiasAssessment){:target="_blank"} | Assessment of bias in data, model, or deployment |
+| [`aigov:ExplainabilityReport`](https://meta.linked.archi/ai-governance/onto#ExplainabilityReport){:target="_blank"} | Documentation of how AI decisions can be explained |
+| [`aigov:HumanOversightPlan`](https://meta.linked.archi/ai-governance/onto#HumanOversightPlan){:target="_blank"} | Plan for human oversight with mode, roles, and escalation |
+| [`aigov:AIGovernancePolicy`](https://meta.linked.archi/ai-governance/onto#AIGovernancePolicy){:target="_blank"} | Organizational policy governing AI development |
+| [`aigov:AIIncident`](https://meta.linked.archi/ai-governance/onto#AIIncident){:target="_blank"} | Record of an AI system incident |
+| [`aigov:TransparencyRecord`](https://meta.linked.archi/ai-governance/onto#TransparencyRecord){:target="_blank"} | Disclosure documentation for users and affected persons |
+| [`aigov:DataGovernanceRecord`](https://meta.linked.archi/ai-governance/onto#DataGovernanceRecord){:target="_blank"} | Data governance measures for training/evaluation data |
 
 ### Reference Data
 
@@ -240,19 +240,19 @@ The shapes enforce rules like:
 
 | Concern | Description |
 |---------|-------------|
-| `aigov:RegulatoryComplianceConcern` | Compliance with EU AI Act, GDPR, sector regulations |
-| `aigov:AIAccountabilityConcern` | Clear assignment of responsibility for AI behaviour |
-| `aigov:AITransparencyConcern` | Disclosure of AI capabilities and limitations |
-| `aigov:HumanOversightConcern` | Appropriate human control over AI decisions |
+| [`aigov:RegulatoryComplianceConcern`](https://meta.linked.archi/ai-governance/onto#RegulatoryComplianceConcern){:target="_blank"} | Compliance with EU AI Act, GDPR, sector regulations |
+| [`aigov:AIAccountabilityConcern`](https://meta.linked.archi/ai-governance/onto#AIAccountabilityConcern){:target="_blank"} | Clear assignment of responsibility for AI behaviour |
+| [`aigov:AITransparencyConcern`](https://meta.linked.archi/ai-governance/onto#AITransparencyConcern){:target="_blank"} | Disclosure of AI capabilities and limitations |
+| [`aigov:HumanOversightConcern`](https://meta.linked.archi/ai-governance/onto#HumanOversightConcern){:target="_blank"} | Appropriate human control over AI decisions |
 
 ### Viewpoints
 
 | Viewpoint | Targets | Concerns | View Type |
 |-----------|---------|----------|-----------|
-| **AI Governance Overview** | Ethics Officer | Regulatory compliance, accountability | Catalog, Matrix |
-| **AI Risk Assessment** | Ethics Officer, Data Scientist | Regulatory compliance, human oversight | Matrix, Catalog |
-| **AI Transparency & Disclosure** | Ethics Officer | Transparency | Catalog |
-| **AI Incident Tracking** | Ethics Officer, ML Engineer | Accountability, compliance | Catalog |
+| [**AI Governance Overview**](https://meta.linked.archi/ai-governance/onto#AIGovernanceOverviewViewpoint){:target="_blank"} | Ethics Officer | Regulatory compliance, accountability | [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"}, [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"} |
+| [**AI Risk Assessment**](https://meta.linked.archi/ai-governance/onto#AIRiskAssessmentViewpoint){:target="_blank"} | Ethics Officer, [Data Scientist](https://meta.linked.archi/ml-systems/onto#DataScientist){:target="_blank"} | Regulatory compliance, human oversight | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"}, [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
+| [**AI Transparency & Disclosure**](https://meta.linked.archi/ai-governance/onto#AITransparencyViewpoint){:target="_blank"} | Ethics Officer | Transparency | [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
+| [**AI Incident Tracking**](https://meta.linked.archi/ai-governance/onto#AIIncidentViewpoint){:target="_blank"} | Ethics Officer, [ML Engineer](https://meta.linked.archi/ml-systems/onto#MLEngineer){:target="_blank"} | Accountability, compliance | [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
 
 ---
 

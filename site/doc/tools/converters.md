@@ -24,12 +24,12 @@ Each converter is a self-contained command-line tool. They are the part of the t
 
 | Converter | Input | Ontology alignment |
 |---|---|---|
-| ArchiMate | ArchiMate Exchange XML | `am:` (`https://meta.linked.archi/archimate3/onto#`) |
-| BPMN | BPMN 2.0 XML | `bpmn:` (`https://meta.linked.archi/bpmn/onto#`) |
-| PlantUML | PlantUML diagrams | UML 2.5.1, `uml:` (`https://meta.linked.archi/uml/onto#`) |
-| Structurizr / C4 | Structurizr workspace JSON | `c4:` (`https://meta.linked.archi/c4/onto#`) |
-| Backstage | Backstage catalogue YAML (`catalog-info.yaml`) | `bs:` (`https://meta.linked.archi/backstage/onto#`) |
-| LeanIX | SAP LeanIX fact sheet export, with an optional diagram export | `lmm:` (`https://meta.linked.archi/leanix/onto#`) |
+| ArchiMate | ArchiMate Exchange XML | `am:` ([`https://meta.linked.archi/archimate3/onto#`](https://meta.linked.archi/archimate3/onto#){:target="_blank"}) |
+| BPMN | BPMN 2.0 XML | `bpmn:` ([`https://meta.linked.archi/bpmn/onto#`](https://meta.linked.archi/bpmn/onto#){:target="_blank"}) |
+| PlantUML | PlantUML diagrams | UML 2.5.1, `uml:` ([`https://meta.linked.archi/uml/onto#`](https://meta.linked.archi/uml/onto#){:target="_blank"}) |
+| Structurizr / C4 | Structurizr workspace JSON | `c4:` ([`https://meta.linked.archi/c4/onto#`](https://meta.linked.archi/c4/onto#){:target="_blank"}) |
+| Backstage | Backstage catalogue YAML (`catalog-info.yaml`) | `bs:` ([`https://meta.linked.archi/backstage/onto#`](https://meta.linked.archi/backstage/onto#){:target="_blank"}) |
+| LeanIX | SAP LeanIX fact sheet export, with an optional diagram export | `lmm:` ([`https://meta.linked.archi/leanix/onto#`](https://meta.linked.archi/leanix/onto#){:target="_blank"}) |
 
 A Backstage catalogue and a LeanIX workspace are collected rather than authored in one file. `backstage-pull` and `leanix-pull` fetch converter inputs but do not themselves produce RDF. Source identity is recorded per collected file or export. Backstage currently partitions its semantic output by input file; the other five converters write one semantic graph per model.
 

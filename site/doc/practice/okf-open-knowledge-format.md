@@ -185,7 +185,7 @@ meaning in the prose.
 |-----------|-----|---------------------|
 | **Primary purpose** | Portable, agent-readable knowledge capture and exchange | Formal reasoning, governance, and cross-domain inference |
 | **DIKW reach** | Data → Information (knowledge-as-prose for humans/agents) | Information → Knowledge → Wisdom (machine-traversable) |
-| **Relationships** | Untyped markdown links; kind lives in prose | Typed properties (`am:realizes`, `am:serves`, …) with formal semantics |
+| **Relationships** | Untyped markdown links; kind lives in prose | Typed properties ([`am:realizes`](https://meta.linked.archi/archimate3/onto#realizes){:target="_blank"}, [`am:serves`](https://meta.linked.archi/archimate3/onto#serves){:target="_blank"}, …) with formal semantics |
 | **Types** | Unregistered self-describing strings | OWL classes with subsumption and inference |
 | **Vocabulary** | `tags`, free `type` values | SKOS taxonomies with `broader`/`narrower` |
 | **Validation** | None (soft conformance; broken links tolerated) | SHACL shapes; violations block merges in CI/CD |

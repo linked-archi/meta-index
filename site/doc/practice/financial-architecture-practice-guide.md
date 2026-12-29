@@ -287,10 +287,10 @@ ORDER BY ?decision DESC(?npv)
 
 | Viewpoint | Purpose | Concerns | View Type |
 |-----------|---------|----------|-----------|
-| **Cost Overview** | High-level cost landscape by capability, application, platform | Total Cost of Ownership | Matrix, Catalog |
-| **Investment Portfolio** | Run/Grow/Transform classification, ROI, payback | Investment Prioritization | Matrix, Diagram |
-| **Technical Debt Landscape** | Debt interest by application, remediation cost | Technical Debt Visibility | Matrix, Catalog |
-| **Cloud FinOps** | Cloud spending by provider, service, application | Cloud Cost Optimization | Matrix, Catalog |
+| [**Cost Overview**](https://meta.linked.archi/financial-architecture/onto#CostOverviewViewpoint){:target="_blank"} | High-level cost landscape by capability, application, platform | [Total Cost of Ownership](https://meta.linked.archi/financial-architecture/onto#TotalCostOfOwnershipConcern){:target="_blank"} | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"}, [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
+| [**Investment Portfolio**](https://meta.linked.archi/financial-architecture/onto#InvestmentPortfolioViewpoint){:target="_blank"} | Run/Grow/Transform classification, ROI, payback | [Investment Prioritization](https://meta.linked.archi/financial-architecture/onto#InvestmentPrioritizationConcern){:target="_blank"} | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"}, [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"} |
+| [**Technical Debt Landscape**](https://meta.linked.archi/financial-architecture/onto#TechnicalDebtViewpoint){:target="_blank"} | Debt interest by application, remediation cost | [Technical Debt Visibility](https://meta.linked.archi/financial-architecture/onto#TechnicalDebtVisibilityConcern){:target="_blank"} | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"}, [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
+| [**Cloud FinOps**](https://meta.linked.archi/financial-architecture/onto#CloudFinOpsViewpoint){:target="_blank"} | Cloud spending by provider, service, application | [Cloud Cost Optimization](https://meta.linked.archi/financial-architecture/onto#CloudCostOptimizationConcern){:target="_blank"} | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"}, [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} |
 
 ---
 

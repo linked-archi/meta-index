@@ -37,29 +37,29 @@ The Linked.Archi ecosystem formalizes both as ontologies (`modelingLanguages/c4/
 
 | Concept | C4 | Backstage | ArchiMate Application Layer |
 |---------|-----|-----------|----------------------------|
-| A person/user | `Person` | `User` | `Business Actor` / `Business Role` |
-| A team/group | — | `Group` (with ownership semantics) | `Business Actor` (as organization unit) |
-| A software system | `SoftwareSystem` | `System` | `Application Component` (coarse) |
-| A deployable unit | `Container` | `Component` (service, website, library) | `Application Component` (nested) |
-| An internal module | `Component` | — | `Application Function` / nested `Application Component` |
-| An API contract | — (relationship label or convention) | `API` (first-class, typed: OpenAPI, AsyncAPI, GraphQL, gRPC) | `Application Interface` + `Application Service` |
-| A database/infrastructure | `Container` (tagged as DB) | `Resource` (database, bucket, queue, external service) | `Application Component` + Technology layer `Node`/`Artifact` |
-| A business domain | — | `Domain` | Business layer / `Grouping` |
-| Deployment node | `DeploymentNode` | — (not in catalogue model) | `Node`, `Device`, `System Software` |
-| Code-level element | `Component` (Level 4) | — | — |
+| A person/user | [`Person`](https://meta.linked.archi/c4/onto#Person){:target="_blank"} | [`User`](https://meta.linked.archi/backstage/onto#User){:target="_blank"} | [`Business Actor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} / [`Business Role`](https://meta.linked.archi/archimate3/onto#BusinessRole){:target="_blank"} |
+| A team/group | — | [`Group`](https://meta.linked.archi/backstage/onto#Group){:target="_blank"} (with ownership semantics) | [`Business Actor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} (as organization unit) |
+| A software system | [`SoftwareSystem`](https://meta.linked.archi/c4/onto#SoftwareSystem){:target="_blank"} | [`System`](https://meta.linked.archi/backstage/onto#System){:target="_blank"} | [`Application Component`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} (coarse) |
+| A deployable unit | [`Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | [`Component`](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} (service, website, library) | [`Application Component`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} (nested) |
+| An internal module | [`Component`](https://meta.linked.archi/c4/onto#Component){:target="_blank"} | — | [`Application Function`](https://meta.linked.archi/archimate3/onto#ApplicationFunction){:target="_blank"} / nested [`Application Component`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} |
+| An API contract | — (relationship label or convention) | [`API`](https://meta.linked.archi/backstage/onto#API){:target="_blank"} (first-class, typed: OpenAPI, AsyncAPI, GraphQL, gRPC) | [`Application Interface`](https://meta.linked.archi/archimate3/onto#ApplicationInterface){:target="_blank"} + [`Application Service`](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"} |
+| A database/infrastructure | [`Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} (tagged as DB) | [`Resource`](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} (database, bucket, queue, external service) | [`Application Component`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} + Technology layer [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"}/[`Artifact`](https://meta.linked.archi/archimate3/onto#Artifact){:target="_blank"} |
+| A business domain | — | [`Domain`](https://meta.linked.archi/backstage/onto#Domain){:target="_blank"} | Business layer / [`Grouping`](https://meta.linked.archi/archimate3/onto#Grouping){:target="_blank"} |
+| Deployment node | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | — (not in catalogue model) | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"}, [`Device`](https://meta.linked.archi/archimate3/onto#Device){:target="_blank"}, [`System Software`](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"} |
+| Code-level element | [`Component`](https://meta.linked.archi/c4/onto#Component){:target="_blank"} (Level 4) | — | — |
 
 ### 1.3 Relationship vocabulary comparison
 
 | Relationship | C4 | Backstage | ArchiMate |
 |-------------|-----|-----------|-----------|
-| Uses/depends on | `uses` (free-text label) | `consumesAPI`, `usesResource` (typed) | `Serving`, `Access`, `Flow` (11 formal types) |
-| Contains | `hasContainer`, `hasComponent` | `partOfSystem` | `Composition`, `Aggregation` |
-| Exposes API | — (convention) | `providesAPI` (first-class) | `Application Interface` exposed by `Application Component` |
-| Ownership | — | `ownedBy` (Component/System → Group) | — (can be modelled via custom properties) |
-| Domain membership | — | `belongsToDomain` | — (can use `Grouping`) |
-| Team membership | — | `memberOf` (User → Group) | — |
-| Deployment | `deployedOn` | — | `Assignment` (Application Component → Node) |
-| Realizes business service | — | — | `Realization` (Application Service → Business Service) |
+| Uses/depends on | [`uses`](https://meta.linked.archi/c4/onto#uses){:target="_blank"} (free-text label) | [`consumesAPI`](https://meta.linked.archi/backstage/onto#consumesAPI){:target="_blank"}, [`usesResource`](https://meta.linked.archi/backstage/onto#usesResource){:target="_blank"} (typed) | [`Serving`](https://meta.linked.archi/archimate3/onto#Serving){:target="_blank"}, [`Access`](https://meta.linked.archi/archimate3/onto#Access){:target="_blank"}, [`Flow`](https://meta.linked.archi/archimate3/onto#Flow){:target="_blank"} (11 formal types) |
+| Contains | [`hasContainer`](https://meta.linked.archi/c4/onto#hasContainer){:target="_blank"}, [`hasComponent`](https://meta.linked.archi/c4/onto#hasComponent){:target="_blank"} | [`partOfSystem`](https://meta.linked.archi/backstage/onto#partOfSystem){:target="_blank"} | [`Composition`](https://meta.linked.archi/archimate3/onto#Composition){:target="_blank"}, [`Aggregation`](https://meta.linked.archi/archimate3/onto#Aggregation){:target="_blank"} |
+| Exposes API | — (convention) | [`providesAPI`](https://meta.linked.archi/backstage/onto#providesAPI){:target="_blank"} (first-class) | [`Application Interface`](https://meta.linked.archi/archimate3/onto#ApplicationInterface){:target="_blank"} exposed by [`Application Component`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} |
+| Ownership | — | [`ownedBy`](https://meta.linked.archi/backstage/onto#ownedBy){:target="_blank"} (Component/System → Group) | — (can be modelled via custom properties) |
+| Domain membership | — | [`belongsToDomain`](https://meta.linked.archi/backstage/onto#belongsToDomain){:target="_blank"} | — (can use [`Grouping`](https://meta.linked.archi/archimate3/onto#Grouping){:target="_blank"}) |
+| Team membership | — | [`memberOf`](https://meta.linked.archi/backstage/onto#memberOf){:target="_blank"} (User → Group) | — |
+| Deployment | [`deployedOn`](https://meta.linked.archi/c4/structurizr#deployedOn){:target="_blank"} | — | [`Assignment`](https://meta.linked.archi/archimate3/onto#Assignment){:target="_blank"} (Application Component → Node) |
+| Realizes business service | — | — | [`Realization`](https://meta.linked.archi/archimate3/onto#Realization){:target="_blank"} (Application Service → Business Service) |
 
 ---
 
@@ -180,12 +180,12 @@ Backstage can replace C4 for the **inventory and dependency** concerns:
 
 | C4 Concern | Backstage Capability | Gap |
 |-----------|---------------------|-----|
-| System Context diagram (visual) | No diagramming | ❌ Backstage is a catalogue, not a diagramming tool |
-| Container diagram (visual) | Entity pages with relationships | ⚠️ Navigable but not a designed diagram |
-| Component diagram (internal modules) | `bs:subcomponentOf` exists (0.3.0) but is one flat relation, not a rendered diagram | ⚠️ Backstage Component ≈ C4 Container, and nesting is queryable but not a designed diagram |
-| Code diagram | No code-level modelling | ❌ Not in scope |
-| Deployment diagram | No deployment model | ❌ Not in scope (plugins can add this) |
-| Dynamic diagram (behavioural) | No behavioural modelling | ❌ Not in scope |
+| [System Context diagram](https://meta.linked.archi/c4/viewpoints#SystemContext){:target="_blank"} (visual) | No diagramming | ❌ Backstage is a catalogue, not a diagramming tool |
+| [Container diagram](https://meta.linked.archi/c4/viewpoints#ContainerDiagram){:target="_blank"} (visual) | Entity pages with relationships | ⚠️ Navigable but not a designed diagram |
+| [Component diagram](https://meta.linked.archi/c4/viewpoints#ComponentDiagram){:target="_blank"} (internal modules) | [`bs:subcomponentOf`](https://meta.linked.archi/backstage/onto#subcomponentOf){:target="_blank"} exists (0.3.0) but is one flat relation, not a rendered diagram | ⚠️ Backstage Component ≈ C4 Container, and nesting is queryable but not a designed diagram |
+| [Code diagram](https://meta.linked.archi/c4/viewpoints#CodeDiagram){:target="_blank"} | No code-level modelling | ❌ Not in scope |
+| [Deployment diagram](https://meta.linked.archi/c4/viewpoints#C4Deployment){:target="_blank"} | No deployment model | ❌ Not in scope (plugins can add this) |
+| [Dynamic diagram](https://meta.linked.archi/c4/viewpoints#DynamicDiagram){:target="_blank"} (behavioural) | No behavioural modelling | ❌ Not in scope |
 | Progressive zoom (Context → Container → Component → Code) | Flat catalogue | ❌ Different paradigm |
 | Design-time architecture exploration | Runtime catalogue | ⚠️ Different temporal focus |
 
@@ -309,19 +309,19 @@ Three perspectives on the same database: who owns it (Backstage), what technolog
 
 | Concept | C4 | Backstage | ArchiMate | Notes |
 |---------|-----|-----------|-----------|-------|
-| Person/User | `Person` | `User` | `Business Actor` | ArchiMate distinguishes actor from role |
-| Team/Group | — | `Group` + `ownedBy` | `Business Actor` (org unit) | Backstage has native ownership |
-| Software System | `SoftwareSystem` | `System` | `Application Component` | Same concept, three perspectives |
-| Deployable unit | `Container` | `Component` | `Application Component` (nested) | Backstage adds lifecycle + ownership |
-| Internal module | `Component` | — | `Application Function` | Below Backstage's granularity |
-| API contract | — (convention) | `API` (typed, first-class) | `Application Interface` + `Application Service` | Backstage is most operational; ArchiMate most semantic |
-| Database/infra | `Container` (tagged) | `Resource` | Technology layer `Node`/`Artifact` | Backstage separates from software; C4 doesn't |
-| Business domain | — | `Domain` | Business layer / `Grouping` | Backstage is organizational; ArchiMate is semantic |
-| Deployment node | `DeploymentNode` | — | `Node`, `Device` | Backstage has no deployment model |
-| Business service | — | — | `Application Service` → `Business Service` | Only ArchiMate has cross-layer traceability |
-| Data concept | — | — | `Data Object` → `Business Object` | Only ArchiMate models logical data |
-| Lifecycle state | — | `lifecycleState` property (individual, not string) | I&M layer (`Plateau`, `Gap`) or custom | Backstage is simplest |
-| Behavioural flow | Dynamic diagram | — | `Triggering`, `Flow` + BPMN | C4 and ArchiMate; not Backstage |
+| Person/User | [`Person`](https://meta.linked.archi/c4/onto#Person){:target="_blank"} | [`User`](https://meta.linked.archi/backstage/onto#User){:target="_blank"} | [`Business Actor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} | ArchiMate distinguishes actor from role |
+| Team/Group | — | [`Group`](https://meta.linked.archi/backstage/onto#Group){:target="_blank"} + [`ownedBy`](https://meta.linked.archi/backstage/onto#ownedBy){:target="_blank"} | [`Business Actor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} (org unit) | Backstage has native ownership |
+| Software System | [`SoftwareSystem`](https://meta.linked.archi/c4/onto#SoftwareSystem){:target="_blank"} | [`System`](https://meta.linked.archi/backstage/onto#System){:target="_blank"} | [`Application Component`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} | Same concept, three perspectives |
+| Deployable unit | [`Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | [`Component`](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} | [`Application Component`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} (nested) | Backstage adds lifecycle + ownership |
+| Internal module | [`Component`](https://meta.linked.archi/c4/onto#Component){:target="_blank"} | — | [`Application Function`](https://meta.linked.archi/archimate3/onto#ApplicationFunction){:target="_blank"} | Below Backstage's granularity |
+| API contract | — (convention) | [`API`](https://meta.linked.archi/backstage/onto#API){:target="_blank"} (typed, first-class) | [`Application Interface`](https://meta.linked.archi/archimate3/onto#ApplicationInterface){:target="_blank"} + [`Application Service`](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"} | Backstage is most operational; ArchiMate most semantic |
+| Database/infra | [`Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} (tagged) | [`Resource`](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} | Technology layer [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"}/[`Artifact`](https://meta.linked.archi/archimate3/onto#Artifact){:target="_blank"} | Backstage separates from software; C4 doesn't |
+| Business domain | — | [`Domain`](https://meta.linked.archi/backstage/onto#Domain){:target="_blank"} | Business layer / [`Grouping`](https://meta.linked.archi/archimate3/onto#Grouping){:target="_blank"} | Backstage is organizational; ArchiMate is semantic |
+| Deployment node | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | — | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"}, [`Device`](https://meta.linked.archi/archimate3/onto#Device){:target="_blank"} | Backstage has no deployment model |
+| Business service | — | — | [`Application Service`](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"} → [`Business Service`](https://meta.linked.archi/archimate3/onto#BusinessService){:target="_blank"} | Only ArchiMate has cross-layer traceability |
+| Data concept | — | — | [`Data Object`](https://meta.linked.archi/archimate3/onto#DataObject){:target="_blank"} → [`Business Object`](https://meta.linked.archi/archimate3/onto#BusinessObject){:target="_blank"} | Only ArchiMate models logical data |
+| Lifecycle state | — | [`lifecycleState`](https://meta.linked.archi/backstage/onto#lifecycleState){:target="_blank"} property (individual, not string) | I&M layer ([`Plateau`](https://meta.linked.archi/archimate3/onto#Plateau){:target="_blank"}, [`Gap`](https://meta.linked.archi/archimate3/onto#Gap){:target="_blank"}) or custom | Backstage is simplest |
+| Behavioural flow | Dynamic diagram | — | [`Triggering`](https://meta.linked.archi/archimate3/onto#Triggering){:target="_blank"}, [`Flow`](https://meta.linked.archi/archimate3/onto#Flow){:target="_blank"} + BPMN | C4 and ArchiMate; not Backstage |
 
 ---
 

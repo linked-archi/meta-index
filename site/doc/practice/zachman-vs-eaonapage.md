@@ -53,12 +53,12 @@ EA on a Page's six types map roughly to Zachman's reification/perspective rows, 
 
 | CSVLOD Type | Primary Zachman Rows | Rationale |
 |---|---|---|
-| **Considerations** | Row 1 (Planner) | Principles and policies are set at the executive/planner level |
-| **Standards** | Row 3 (Designer) + Row 4 (Builder) | Technology standards bridge the architect and engineer perspectives |
-| **Visions** | Row 1 (Planner) + Row 2 (Owner) | Future-state artifacts serve both executives and business owners |
-| **Landscapes** | Row 3 (Designer) + Row 4 (Builder) | Current-state inventories serve architects and engineers |
-| **Outlines** | Row 3 (Designer) | Solution overviews are the architect's primary deliverable |
-| **Designs** | Row 4 (Builder) + Row 5 (Implementer) | Detailed designs serve engineers and implementers |
+| [**Considerations**](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} | Row 1 ([Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"}) | Principles and policies are set at the executive/planner level |
+| [**Standards**](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} | Row 3 ([Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}) + Row 4 ([Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"}) | Technology standards bridge the architect and engineer perspectives |
+| [**Visions**](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | Row 1 ([Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"}) + Row 2 ([Owner](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"}) | Future-state artifacts serve both executives and business owners |
+| [**Landscapes**](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | Row 3 ([Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}) + Row 4 ([Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"}) | Current-state inventories serve architects and engineers |
+| [**Outlines**](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} | Row 3 ([Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}) | Solution overviews are the architect's primary deliverable |
+| [**Designs**](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | Row 4 ([Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"}) + Row 5 ([Implementer](https://meta.linked.archi/zachman/tax#Technician){:target="_blank"}) | Detailed designs serve engineers and implementers |
 
 Notice that Zachman's Row 6 (Worker/User) and Row 2 (Owner) are underrepresented in EA on a Page. This is not a gap — it reflects Kotusev's empirical finding that EA practices primarily produce artifacts for rows 1, 3, and 4. Business owners consume Visions, and end users consume the running system — neither group typically receives dedicated EA artifacts.
 
@@ -68,12 +68,12 @@ Each CSVLOD type spans multiple Zachman interrogatives:
 
 | CSVLOD Type | Zachman Columns Covered |
 |---|---|
-| **Considerations** | Why (Motivation) — principles express intent and rationale |
-| **Standards** | How (Function) + What (Data) — technology standards define approved approaches and data formats |
-| **Visions** | What (Data) + How (Function) + When (Time) + Why (Motivation) — capability models, target architectures, roadmaps, and strategy |
-| **Landscapes** | What (Data) + How (Function) + Where (Network) — inventories, application maps, integration diagrams |
-| **Outlines** | What + How + Where + Who — solution overviews cover data, function, deployment, and organization |
-| **Designs** | All six — detailed designs address every interrogative for a specific solution |
+| [**Considerations**](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} | [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} ([Motivation](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"}) — principles express intent and rationale |
+| [**Standards**](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} ([Function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}) + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} ([Data](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}) — technology standards define approved approaches and data formats |
+| [**Visions**](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} ([Data](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}) + [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} ([Function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}) + [When](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"} ([Time](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"}) + [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} ([Motivation](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"}) — capability models, target architectures, roadmaps, and strategy |
+| [**Landscapes**](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} ([Data](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}) + [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} ([Function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}) + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} ([Network](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"}) — [inventories](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}, application maps, integration diagrams |
+| [**Outlines**](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} | [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} + [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} + [Who](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"} — solution overviews cover data, [function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}, deployment, and organization |
+| [**Designs**](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | All six — detailed designs address every interrogative for a specific solution |
 
 ### The 24 Artifacts Placed in the Zachman Grid
 
@@ -83,36 +83,36 @@ Here's where each of EA on a Page's 24 artifacts falls in the Zachman matrix:
 
 | EA on a Page Artifact | Zachman Row | Zachman Column(s) | Usage |
 |---|---|---|---|
-| **Considerations** | | | |
-| Principles | Planner | Why | Essential |
-| Policies | Planner | Why + How | Common |
-| Conceptual Architectures | Planner + Owner | How + What | Common |
-| Guidelines | Designer | How | Uncommon |
-| **Standards** | | | |
-| Technology Reference Models | Designer | How + What | Essential |
-| Patterns | Designer | How | Common |
-| IT Principles | Designer + Builder | How + Why | Common |
-| Technology Guidelines | Builder | How | Uncommon |
-| **Visions** | | | |
-| Business Capability Models | Owner | What + Why | Essential |
-| Target State Architectures | Designer | How + What + Where | Essential |
-| Roadmaps | Planner | When | Essential |
-| Value Chains | Owner | How + Why | Common |
-| **Landscapes** | | | |
-| Landscape Diagrams | Designer | How + Where | Essential |
-| Inventories | Builder | What | Essential |
-| Enterprise System Portfolios | Designer + Builder | What + How | Common |
-| Integration Maps | Designer | Where + How | Common |
-| **Outlines** | | | |
-| Solution Overviews | Designer | How + What + Where | Essential |
-| Options Assessments | Designer | How + Why | Essential |
-| Initiative Architectures | Designer | How + What + Where + Who | Common |
-| Architecture Briefs | Designer | How + Why | Uncommon |
-| **Designs** | | | |
-| Solution Designs | Builder | How + What + Where | Essential |
-| Detailed Specifications | Builder + Implementer | How + What | Common |
-| Interface Contracts | Builder | How + Where | Common |
-| Deployment Architectures | Builder | Where | Uncommon |
+| [**Considerations**](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} | | | |
+| [Principles](https://meta.linked.archi/eaonapage/tax#Principle){:target="_blank"} | [Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"} | [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| [Policies](https://meta.linked.archi/eaonapage/tax#Policy){:target="_blank"} | [Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"} | [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} + [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| Conceptual Architectures | [Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"} + [Owner](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| [Guidelines](https://meta.linked.archi/eaonapage/tax#Guideline){:target="_blank"} | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | [Uncommon](https://meta.linked.archi/eaonapage/tax#Uncommon){:target="_blank"} |
+| [**Standards**](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} | | | |
+| [Technology Reference Models](https://meta.linked.archi/eaonapage/tax#TechnologyReferenceModel){:target="_blank"} | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| [Patterns](https://meta.linked.archi/eaonapage/tax#Pattern){:target="_blank"} | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| [IT Principles](https://meta.linked.archi/eaonapage/tax#ITPrinciple){:target="_blank"} | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} + [Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| Technology Guidelines | [Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | [Uncommon](https://meta.linked.archi/eaonapage/tax#Uncommon){:target="_blank"} |
+| [**Visions**](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | | | |
+| [Business Capability Models](https://meta.linked.archi/eaonapage/tax#BusinessCapabilityModel){:target="_blank"} | [Owner](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"} | [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} + [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| Target State Architectures | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| [Roadmaps](https://meta.linked.archi/eaonapage/tax#Roadmap){:target="_blank"} | [Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"} | [When](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| [Value Chains](https://meta.linked.archi/eaonapage/tax#ValueChain){:target="_blank"} | [Owner](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| [**Landscapes**](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | | | |
+| [Landscape Diagrams](https://meta.linked.archi/eaonapage/tax#LandscapeDiagram){:target="_blank"} | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| [Inventories](https://meta.linked.archi/eaonapage/tax#Inventory){:target="_blank"} | [Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} | [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| [Enterprise System Portfolios](https://meta.linked.archi/eaonapage/tax#EnterpriseSystemPortfolio){:target="_blank"} | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} + [Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} | [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} + [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| Integration Maps | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} + [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| [**Outlines**](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} | | | |
+| [Solution Overviews](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"} | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| [Options Assessments](https://meta.linked.archi/eaonapage/tax#OptionsAssessment){:target="_blank"} | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| Initiative Architectures | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} + [Who](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| Architecture Briefs | [Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | [Uncommon](https://meta.linked.archi/eaonapage/tax#Uncommon){:target="_blank"} |
+| [**Designs**](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | | | |
+| [Solution Designs](https://meta.linked.archi/eaonapage/tax#SolutionDesign){:target="_blank"} | [Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | [Essential](https://meta.linked.archi/eaonapage/tax#Essential){:target="_blank"} |
+| Detailed Specifications | [Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} + [Implementer](https://meta.linked.archi/zachman/tax#Technician){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| Interface Contracts | [Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} | [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} + [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | [Common](https://meta.linked.archi/eaonapage/tax#Common){:target="_blank"} |
+| Deployment Architectures | [Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} | [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | [Uncommon](https://meta.linked.archi/eaonapage/tax#Uncommon){:target="_blank"} |
 
 ### What This Reveals
 
@@ -318,7 +318,7 @@ ORDER BY ?group
 | **Process dimension** | None | Three processes (Strategic Planning, Initiative Delivery, Technology Optimization) |
 | **Completeness** | 36 cells (exhaustive) | 24 artifacts (empirically validated) |
 | **Practical value** | Gap analysis — "what are we missing?" | Portfolio management — "what do we actually produce?" |
-| **In Linked.Archi** | `zach:classifiedByCell` against the 36 `zachtax:` SKOS cells | `a eaop:Standard` (OWL type) + `eaop:classifiedByType eaoptax:…` (24 SKOS artifacts) + inter-type relationships |
+| **In Linked.Archi** | [`zach:classifiedByCell`](https://meta.linked.archi/zachman/onto#classifiedByCell){:target="_blank"} against the 36 `zachtax:` SKOS cells | `a eaop:Standard` (OWL type) + `eaop:classifiedByType eaoptax:…` (24 SKOS artifacts) + inter-type relationships |
 
 Use Zachman to ensure completeness. Use EA on a Page to ensure relevance. Use both to classify every artifact in your knowledge graph.
 

@@ -61,7 +61,7 @@ Each viewpoint introduces types that don't cross viewpoint boundaries (or cross 
 
 | Viewpoint | Additional Types | Domain |
 |-----------|-----------------|--------|
-| Technology Radar | `radar:Ring` (adopt/trial/assess/hold/retire) | Technology |
+| Technology Radar | [`radar:Ring`](https://meta.linked.archi/tech-radar/onto#Ring){:target="_blank"} (adopt/trial/assess/hold/retire) | Technology |
 | Application Landscape | `IntegrationPoint`, `Team` (owning team) | Application |
 | Capability Heat Map | `MaturityAssessment`, `StrategicInitiative`, `Gap` | Strategy |
 | Solution Overview | `Option`, `CostEstimate`, `RiskAssessment` | Implementation |
@@ -77,13 +77,13 @@ Each viewpoint introduces types that don't cross viewpoint boundaries (or cross 
 | 4 | `ApplicationComponent` | Application | A modular, deployable, and replaceable part of a software system that encapsulates behaviour and data | "Payment Gateway", "Customer Portal" |
 | 5 | `IntegrationPoint` | Application | A defined interface through which two application components exchange data or invoke services | "REST API /payments/v2", "Event topic: order.placed" |
 | 6 | `TechnologyComponent` | Technology | A physical or virtual technology resource — platform, runtime, database engine, framework | "PostgreSQL 15", "Kubernetes 1.28", "Java 21" |
-| 7 | `AdoptionRecommendation` | Technology | A governance classification indicating the recommended usage status of a technology — reused from the [Technology Radar ontology](https://meta.linked.archi/tech-radar/onto#) (`radar:Ring`) | "Adopt", "Trial", "Assess", "Hold", "Retire" |
+| 7 | `AdoptionRecommendation` | Technology | A governance classification indicating the recommended usage status of a technology — reused from the [Technology Radar ontology](https://meta.linked.archi/tech-radar/onto#){:target="_blank"} ([`radar:Ring`](https://meta.linked.archi/tech-radar/onto#Ring){:target="_blank"}) | "Adopt", "Trial", "Assess", "Hold", "Retire" |
 | 8 | `BusinessCapability` | Strategy | An ability the organization possesses or needs to achieve a business outcome | "Payment Processing", "Customer Onboarding" |
 | 9 | `MaturityAssessment` | Strategy | A point-in-time evaluation of a capability's maturity relative to target state | "Payment Processing: Level 3 (Target: 4)" |
 | 10 | `StrategicInitiative` | Strategy | A planned programme of work to close a capability gap or achieve a strategic goal | "Payment Modernization Programme" |
 | 11 | `Team` | Motivation / Organization | An organizational unit responsible for one or more application components | "Payments Team", "Platform Engineering" |
 | 12 | `Gap` | Implementation & Migration | An identified difference between current and target capability maturity | "No real-time payment capability" |
-| 13 | `Option` | Implementation & Migration | An alternative approach for implementing an initiative, with trade-offs — reused from the [Architecture Decision ontology](https://meta.linked.archi/arch-decision#) (`ad:Option`) | "Option A: Buy SaaS vs Option B: Build in-house" |
+| 13 | `Option` | Implementation & Migration | An alternative approach for implementing an initiative, with trade-offs — reused from the [Architecture Decision ontology](https://meta.linked.archi/arch-decision#){:target="_blank"} ([`ad:Option`](https://meta.linked.archi/arch-decision#Option){:target="_blank"}) | "Option A: Buy SaaS vs Option B: Build in-house" |
 | 14 | `DataClassification` | Compliance Extension | A sensitivity classification for a data object (personal, sensitive, public) | "Personal Data (GDPR Art. 4)", "Public" |
 | 15 | `ProcessingPurpose` | Compliance Extension | The stated purpose for processing a data object, as required by data protection regulation | "Contract fulfilment", "Legitimate interest" |
 | 16 | `LegalBasis` | Compliance Extension | The legal ground under which personal data is processed | "GDPR Art. 6(1)(b) — Contract" |
@@ -100,7 +100,7 @@ Group elements into domains. Each domain is a coherent area of concern that a sp
 |--------|----------|---------------------|-------------|
 | **Common** | DataObject, Service, Process | All architects | Cross-domain behavioural and structural elements shared across Application, Technology, and Business |
 | **Application** | ApplicationComponent, IntegrationPoint | Enterprise Architect, Solution Architect, Portfolio Manager | The application landscape — what software exists and how it connects |
-| **Technology** | TechnologyComponent, `radar:Ring` | Enterprise Architect, CTO | The technology stack — what platforms, runtimes, and tools are in use |
+| **Technology** | TechnologyComponent, [`radar:Ring`](https://meta.linked.archi/tech-radar/onto#Ring){:target="_blank"} | Enterprise Architect, CTO | The technology stack — what platforms, runtimes, and tools are in use |
 | **Strategy** | BusinessCapability, MaturityAssessment, StrategicInitiative | CTO, Enterprise Architect, Business Unit Heads | Strategic planning — capabilities, maturity, investments |
 | **Motivation / Organization** | Team | Portfolio Manager, Enterprise Architect | Organizational structure relevant to architecture ownership |
 | **Implementation & Migration** | Gap, Option | Solution Architect, Business Sponsor | Transition and decision concepts (short-lived) |
@@ -112,18 +112,18 @@ ArchiMate 4 already defines many of these element types. Rather than inventing n
 
 | Our Element | ArchiMate 4 Equivalent | Action |
 |------------|----------------------|--------|
-| Service | `am4:Service` | **Reuse** directly (Common domain) |
-| Process | `am4:Process` | **Reuse** directly (Common domain) |
-| DataObject | `am4:DataObject` | **Reuse** directly (Application domain) |
-| ApplicationComponent | `am4:ApplicationComponent` | **Reuse** directly |
-| TechnologyComponent | `am4:SystemSoftware` | **Reuse** — ArchiMate has no technology component; platforms, runtimes, middleware and database managers are system software |
-| BusinessCapability | `am4:Capability` | **Reuse** directly |
-| StrategicInitiative | `am4:WorkPackage` | **Reuse** (initiative maps to work package) |
-| Gap | `am4:Assessment` | **Reuse** — ArchiMate 4.0 removed Gap; a gap is the result of assessing the current state |
-| Option | `ad:Option` | **Reuse** from [Architecture Decision ontology](https://meta.linked.archi/arch-decision#) |
+| Service | [`am4:Service`](https://meta.linked.archi/archimate4/onto#Service){:target="_blank"} | **Reuse** directly (Common domain) |
+| Process | [`am4:Process`](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"} | **Reuse** directly (Common domain) |
+| DataObject | [`am4:DataObject`](https://meta.linked.archi/archimate4/onto#DataObject){:target="_blank"} | **Reuse** directly (Application domain) |
+| ApplicationComponent | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} | **Reuse** directly |
+| TechnologyComponent | [`am4:SystemSoftware`](https://meta.linked.archi/archimate4/onto#SystemSoftware){:target="_blank"} | **Reuse** — ArchiMate has no technology component; platforms, runtimes, middleware and database managers are system software |
+| BusinessCapability | [`am4:Capability`](https://meta.linked.archi/archimate4/onto#Capability){:target="_blank"} | **Reuse** directly |
+| StrategicInitiative | [`am4:WorkPackage`](https://meta.linked.archi/archimate4/onto#WorkPackage){:target="_blank"} | **Reuse** (initiative maps to work package) |
+| Gap | [`am4:Assessment`](https://meta.linked.archi/archimate4/onto#Assessment){:target="_blank"} | **Reuse** — ArchiMate 4.0 removed Gap; a gap is the result of assessing the current state |
+| Option | [`ad:Option`](https://meta.linked.archi/arch-decision#Option){:target="_blank"} | **Reuse** from [Architecture Decision ontology](https://meta.linked.archi/arch-decision#){:target="_blank"} |
 | IntegrationPoint | — | **Extend** — not in ArchiMate core |
 | Team | — | **Extend** — organizational assignment |
-| AdoptionRecommendation | `radar:Ring` | **Reuse** from [Technology Radar ontology](https://meta.linked.archi/tech-radar/onto#) |
+| AdoptionRecommendation | [`radar:Ring`](https://meta.linked.archi/tech-radar/onto#Ring){:target="_blank"} | **Reuse** from [Technology Radar ontology](https://meta.linked.archi/tech-radar/onto#){:target="_blank"} |
 | MaturityAssessment | — | **Extend** — point-in-time evaluation |
 | DataClassification | — | **Extend** — compliance overlay |
 | ProcessingPurpose | — | **Extend** — GDPR-specific |
@@ -148,7 +148,7 @@ Relationships connect element types. Define each with its meaning, source type, 
 | 5 | `integratesWith` | ApplicationComponent → ApplicationComponent | "These applications exchange data via an integration point" | Application Landscape, Solution Overview |
 | 6 | `ownedBy` | ApplicationComponent → Team | "This team is responsible for this application" | Application Landscape |
 | 7 | `triggeredBy` | Service → Process | "This service triggers this process when invoked" | Solution Overview, Solution Design |
-| 8 | `hasRecommendation` | TechnologyComponent → `radar:Ring` | "This technology has this governance recommendation" | Technology Radar |
+| 8 | `hasRecommendation` | TechnologyComponent → [`radar:Ring`](https://meta.linked.archi/tech-radar/onto#Ring){:target="_blank"} | "This technology has this governance recommendation" | Technology Radar |
 | 9 | `hasMaturity` | BusinessCapability → MaturityAssessment | "This capability is at this maturity level" | Capability Heat Map |
 | 10 | `closesGap` | StrategicInitiative → Gap | "This initiative addresses this gap" | Capability Heat Map |
 | 11 | `addresses` | Option → StrategicInitiative | "This option is a candidate approach for this initiative" | Solution Overview |
@@ -164,11 +164,11 @@ Several of our relationships map directly to ArchiMate 4 relationship types:
 
 | Our Relationship | ArchiMate 4 Equivalent | Notes |
 |-----------------|----------------------|-------|
-| `realizes` | `am4:realizes` | Direct reuse — Realization relationship |
-| `serves` | `am4:serves` | Direct reuse — Serving relationship |
-| `flowsTo` | `am4:flowsTo` | Direct reuse — Flow relationship |
-| `runsOn` | `am4:serves` (inverted) | The system software serves the application that runs on it (ArchiMate 4.0 does not let an application realize its platform) |
-| `triggeredBy` | `am4:triggers` (inverted) | Direct reuse — Triggering relationship |
+| `realizes` | [`am4:realizes`](https://meta.linked.archi/archimate4/onto#realizes){:target="_blank"} | Direct reuse — Realization relationship |
+| `serves` | [`am4:serves`](https://meta.linked.archi/archimate4/onto#serves){:target="_blank"} | Direct reuse — Serving relationship |
+| `flowsTo` | [`am4:flowsTo`](https://meta.linked.archi/archimate4/onto#flowsTo){:target="_blank"} | Direct reuse — Flow relationship |
+| `runsOn` | [`am4:serves`](https://meta.linked.archi/archimate4/onto#serves){:target="_blank"} (inverted) | The system software serves the application that runs on it (ArchiMate 4.0 does not let an application realize its platform) |
+| `triggeredBy` | [`am4:triggers`](https://meta.linked.archi/archimate4/onto#triggers){:target="_blank"} (inverted) | Direct reuse — Triggering relationship |
 | `integratesWith` | — | Extension — association with integration point detail |
 | `ownedBy` | — | Extension — organizational assignment |
 | Others | — | Domain extensions for governance, compliance, strategy |
@@ -268,7 +268,7 @@ Every element type becomes an OWL class. Every relationship becomes an OWL objec
 
 | Part 3 Concept | Part 5 Formalization |
 |---------------|---------------------|
-| Element type | `owl:Class` subclassing `arch:Element` or ArchiMate type |
+| Element type | `owl:Class` subclassing [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} or ArchiMate type |
 | Relationship | `owl:ObjectProperty` with domain/range constraints |
 | Domain | Namespace grouping (same file or namespace prefix) |
 | Controlled vocabulary | `skos:ConceptScheme` with `skos:Concept` members |

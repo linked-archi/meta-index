@@ -55,8 +55,8 @@ EA on a Page describes three governance arrangements (Part 1, Step 4). For ACME 
 
 | Tier | Scope | Focus |
 |------|-------|-------|
-| **Enterprise** | Organization-wide artifacts | Strategic direction, standards, landscapes, capabilities |
-| **Solution** | Initiative/project-scoped artifacts | Solution overviews, designs, implementation decisions |
+| **Enterprise** | Organization-wide artifacts | Strategic direction, [standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"}, [landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"}, capabilities |
+| **Solution** | Initiative/project-scoped artifacts | [Solution overviews](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"}, [designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"}, implementation decisions |
 
 A three-tier model (adding domain architects) would be overkill at this size. A one-tier model would overload the enterprise architects with project-level reviews.
 
@@ -65,8 +65,8 @@ A three-tier model (adding domain architects) would be overkill at this size. A 
 | Body | Composition | Meets | Responsibility |
 |------|-------------|-------|----------------|
 | **Architecture Steering Group** | CTO, Enterprise Architects, Business Unit Heads | Quarterly | Approves Considerations and Visions, resolves strategic conflicts, oversees practice health |
-| **Architecture Review Board (ARB)** | Enterprise Architects, Solution Architects (rotating) | Fortnightly | Reviews Outlines and Designs, checks standards compliance, approves solution approaches |
-| **Technology Council** | Enterprise Architects, Senior Engineers, Security Lead | Monthly | Governs the Technology Reference Model, reviews adoption recommendations, manages technology lifecycle |
+| [**Architecture Review Board](https://meta.linked.archi/eaonapage/tax#ArchitectureReviewBoard){:target="_blank"} (ARB)** | Enterprise Architects, Solution Architects (rotating) | Fortnightly | Reviews Outlines and Designs, checks standards compliance, approves solution approaches |
+| [**Technology Council**](https://meta.linked.archi/eaonapage/tax#TechnologyCouncil){:target="_blank"} | Enterprise Architects, Senior Engineers, Security Lead | Monthly | Governs the Technology Reference Model, reviews adoption recommendations, manages technology lifecycle |
 
 ### Escalation Path
 
@@ -91,7 +91,7 @@ For each artifact type, define who is Responsible (does the work), Accountable (
 | Architecture Principles | Enterprise Architect | Steering Group | Business Unit Heads, CTO | All architects, Engineering Leads |
 | Data Governance Policy | DPO | Steering Group | Enterprise Architect, Legal | All teams handling personal data |
 | Cloud-First Direction | CTO | Steering Group | Enterprise Architects, Engineering Leads | All delivery teams |
-| Technology Reference Model | Enterprise Architect | Technology Council | Senior Engineers, Security Lead | Solution Architects, Engineering Leads |
+| [Technology Reference Model](https://meta.linked.archi/eaonapage/tax#TechnologyReferenceModel){:target="_blank"} | Enterprise Architect | Technology Council | Senior Engineers, Security Lead | Solution Architects, Engineering Leads |
 | Integration Patterns Catalog | Enterprise Architect | Technology Council | Solution Architects, Senior Engineers | Delivery teams |
 
 ### Long-Lived Artifacts (Structures)
@@ -108,8 +108,8 @@ For each artifact type, define who is Responsible (does the work), Accountable (
 
 | Artifact | Responsible | Accountable | Consulted | Informed |
 |----------|-------------|-------------|-----------|----------|
-| Solution Overview | Solution Architect | ARB | Enterprise Architect, Business Sponsor | Steering Group (summary) |
-| Solution Design | Solution Architect | ARB | Enterprise Architect, Engineering Lead | Delivery team |
+| [Solution Overview](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"} | Solution Architect | ARB | Enterprise Architect, Business Sponsor | Steering Group (summary) |
+| [Solution Design](https://meta.linked.archi/eaonapage/tax#SolutionDesign){:target="_blank"} | Solution Architect | ARB | Enterprise Architect, Engineering Lead | Delivery team |
 
 ---
 
@@ -123,20 +123,20 @@ The review cadences are organized by the CSVLOD lifecycle classification defined
 
 | Lifecycle Class | Taxonomy Concept | CSVLOD Types | Governance Meaning |
 |----------------|-----------------|--------------|-------------------|
-| **Permanent** | [`eaoptax:Permanent`](https://meta.linked.archi/eaonapage/tax#Permanent) | Considerations, Standards | Created once, updated periodically — rules that persist across initiatives |
-| **Long-lived** | [`eaoptax:LongLived`](https://meta.linked.archi/eaonapage/tax#LongLived) | Visions, Landscapes | Maintained continuously, evolving as the organization changes |
-| **Short-lived** | [`eaoptax:ShortLived`](https://meta.linked.archi/eaonapage/tax#ShortLived) | Outlines, Designs | Produced for a specific initiative/project, then archived |
+| **Permanent** | [`eaoptax:Permanent`](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"} | [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"}, [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} | Created once, updated periodically — rules that persist across initiatives |
+| **Long-lived** | [`eaoptax:LongLived`](https://meta.linked.archi/eaonapage/tax#LongLived){:target="_blank"} | [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"}, [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | Maintained continuously, evolving as the organization changes |
+| **Short-lived** | [`eaoptax:ShortLived`](https://meta.linked.archi/eaonapage/tax#ShortLived){:target="_blank"} | [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"}, [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | Produced for a specific initiative/project, then archived |
 
 Within a lifecycle class, different artifact types may have different operational cadences (e.g., Standards are reviewed quarterly while Considerations are reviewed annually) — the lifecycle class defines the *nature* of maintenance, while the cadence defines the *frequency*.
 
 | Artifact Class | Lifecycle | Review Cadence | Review Depth | Reviewer |
 |---------------|-----------|----------------|--------------|----------|
-| Considerations | Permanent | Annually (aligned with strategy cycle) | Full content review — still relevant? Still followed? | Steering Group |
-| Standards | Permanent | Quarterly | Technology currency — any "retire" candidates? New "adopt" additions? | Technology Council |
-| Visions | Long-lived | Annually (post-strategy) | Alignment with updated business strategy | Steering Group |
-| Landscapes | Long-lived | Quarterly | Reconcile against CMDB, check for missing/decommissioned systems | Enterprise Architect |
-| Outlines | Short-lived | At initiative gates (initiation, mid-point) | Standards compliance, integration feasibility | ARB |
-| Designs | Short-lived | At project gates (design, pre-delivery) | Implementation readiness, deviation from outline | ARB |
+| [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} | [Permanent](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"} | Annually (aligned with strategy cycle) | Full content review — still relevant? Still followed? | Steering Group |
+| [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} | [Permanent](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"} | Quarterly | Technology currency — any "retire" candidates? New "adopt" additions? | Technology Council |
+| [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | [Long-lived](https://meta.linked.archi/eaonapage/tax#LongLived){:target="_blank"} | Annually (post-strategy) | Alignment with updated business strategy | Steering Group |
+| [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | [Long-lived](https://meta.linked.archi/eaonapage/tax#LongLived){:target="_blank"} | Quarterly | Reconcile against CMDB, check for missing/decommissioned systems | Enterprise Architect |
+| [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} | [Short-lived](https://meta.linked.archi/eaonapage/tax#ShortLived){:target="_blank"} | At initiative gates (initiation, mid-point) | Standards compliance, integration feasibility | ARB |
+| [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | [Short-lived](https://meta.linked.archi/eaonapage/tax#ShortLived){:target="_blank"} | At project gates (design, pre-delivery) | Implementation readiness, deviation from outline | ARB |
 
 ### Event-Triggered Reviews
 
@@ -144,11 +144,11 @@ Beyond scheduled cadences, certain events trigger immediate review:
 
 | Trigger Event | Artifacts Affected | Action |
 |--------------|-------------------|--------|
-| Major acquisition or divestiture | All Visions, capability map, landscapes | Full re-baseline within 90 days |
+| Major acquisition or divestiture | All Visions, capability map, [landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | Full re-baseline within 90 days |
 | Regulatory change (GDPR update, new sector regulation) | Data Governance Policy, Data Flow Map, affected Standards | Impact assessment within 30 days |
-| Critical incident (outage caused by architecture gap) | Related Landscapes, Standards, Designs | Post-incident review, update affected artifacts |
-| Technology end-of-life announcement | Technology Reference Model, affected Landscapes | Add "retire" recommendation, assess affected applications |
-| New strategic initiative approved | Capability Map (add gap/initiative), Roadmap | Update within sprint of approval |
+| Critical incident (outage caused by architecture gap) | Related Landscapes, [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"}, [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | Post-incident review, update affected artifacts |
+| Technology end-of-life announcement | [Technology Reference Model](https://meta.linked.archi/eaonapage/tax#TechnologyReferenceModel){:target="_blank"}, affected Landscapes | Add "retire" recommendation, assess affected applications |
+| New strategic initiative approved | Capability Map (add gap/initiative), [Roadmap](https://meta.linked.archi/eaonapage/tax#Roadmap){:target="_blank"} | Update within sprint of approval |
 
 ### Staleness Detection
 
@@ -156,9 +156,9 @@ An artifact is considered **stale** when:
 
 | Lifecycle Class | Stale After | Action on Staleness |
 |----------------|------------|---------------------|
-| Permanent | Missed annual review | Flag to Steering Group, block new approvals referencing it |
-| Long-lived | Missed quarterly reconciliation OR 6 months without update | Flag to owner, add "needs review" status |
-| Short-lived | 30 days after initiative/project closes | Archive automatically, notify owner |
+| [Permanent](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"} | Missed annual review | Flag to Steering Group, block new approvals referencing it |
+| [Long-lived](https://meta.linked.archi/eaonapage/tax#LongLived){:target="_blank"} | Missed quarterly reconciliation OR 6 months without update | Flag to owner, add "needs review" status |
+| [Short-lived](https://meta.linked.archi/eaonapage/tax#ShortLived){:target="_blank"} | 30 days after initiative/project closes | Archive automatically, notify owner |
 
 ---
 
@@ -241,7 +241,7 @@ Retirement is not deletion. It's marking knowledge as no longer active while pre
 | Trigger | Artifacts to Retire | Cascading Check |
 |---------|--------------------|-----------------| 
 | Application decommissioned | Related Designs, Integration Points, Data Flows | Update Landscape, check Capability Map (is capability still covered?) |
-| Initiative completed | Solution Overview, Solution Design | Archive with outcome (successful? partial? cancelled?) |
+| Initiative completed | [Solution Overview](https://meta.linked.archi/eaonapage/tax#SolutionOverview){:target="_blank"}, [Solution Design](https://meta.linked.archi/eaonapage/tax#SolutionDesign){:target="_blank"} | Archive with outcome (successful? partial? cancelled?) |
 | Technology end-of-life reached | Technology Reference Model entry, related Standards | Update Landscape (what still runs on it?), create migration initiative |
 | Principle superseded | Old Principle artifact | Verify no Designs or Outlines still reference it as active constraint |
 | Organization restructured | Affected team assignments, governance body compositions | Update Landscape ownership, verify capability map alignment |
@@ -307,12 +307,12 @@ The governance design above is expressed in operational terms — bodies, cadenc
 
 | ISO 42020 process | Where it appears in this series |
 |-------------------|--------------------------------|
-| [`iso42020:ArchitectureGovernance`](https://meta.linked.archi/iso42020#) | Step 1 governance model, bodies, and escalation path; the Steering Group and ARB directing and controlling architecture work |
-| [`iso42020:ArchitectureManagement`](https://meta.linked.archi/iso42020#) | Step 2 RACI, Step 3 review cadences, and the first-year milestones — planning, organizing, and controlling the architecture effort |
-| [`iso42020:ArchitectureConceptualization`](https://meta.linked.archi/iso42020#) | Parts 1–3: stakeholder discovery, viewpoint elicitation, and conceptual metamodel |
-| [`iso42020:ArchitectureEvaluation`](https://meta.linked.archi/iso42020#) | Step 4 quality gates and the Part 6 SHACL/SPARQL checks; for scenario-based evaluation of a specific architecture, see [ATAM Evaluation in Practice](../atam-evaluation-in-practice.md) |
-| [`iso42020:ArchitectureElaboration`](https://meta.linked.archi/iso42020#) | Part 5 formal metamodel definition, where conceptual artifacts are refined into implementation-ready RDF |
-| [`iso42020:ArchitectureEnablement`](https://meta.linked.archi/iso42020#) | Step 5 evolution rules and Part 7 tooling — establishing and maintaining the methods, tools, and [`iso42020:ArchitectureRepository`](https://meta.linked.archi/iso42020#) that keep the practice running |
+| [`iso42020:ArchitectureGovernance`](https://meta.linked.archi/iso42020#){:target="_blank"} | Step 1 governance model, bodies, and escalation path; the Steering Group and ARB directing and controlling architecture work |
+| [`iso42020:ArchitectureManagement`](https://meta.linked.archi/iso42020#){:target="_blank"} | Step 2 RACI, Step 3 review cadences, and the first-year milestones — planning, organizing, and controlling the architecture effort |
+| [`iso42020:ArchitectureConceptualization`](https://meta.linked.archi/iso42020#){:target="_blank"} | Parts 1–3: stakeholder discovery, viewpoint elicitation, and conceptual metamodel |
+| [`iso42020:ArchitectureEvaluation`](https://meta.linked.archi/iso42020#){:target="_blank"} | Step 4 quality gates and the Part 6 SHACL/SPARQL checks; for scenario-based evaluation of a specific architecture, see [ATAM Evaluation in Practice](../atam-evaluation-in-practice.md) |
+| [`iso42020:ArchitectureElaboration`](https://meta.linked.archi/iso42020#){:target="_blank"} | Part 5 formal metamodel definition, where conceptual artifacts are refined into implementation-ready RDF |
+| [`iso42020:ArchitectureEnablement`](https://meta.linked.archi/iso42020#){:target="_blank"} | Step 5 evolution rules and Part 7 tooling — establishing and maintaining the methods, tools, and [`iso42020:ArchitectureRepository`](https://meta.linked.archi/iso42020#){:target="_blank"} that keep the practice running |
 
 A few points to keep the mapping honest:
 

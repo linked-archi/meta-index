@@ -36,15 +36,15 @@ The Application layer in ArchiMate 3.2 defines nine element types organized by a
 
 | Aspect | Element | Purpose |
 |--------|---------|---------|
-| Active Structure | **Application Component** | A modular, deployable, and replaceable part of a software system that encapsulates behaviour and data |
-| Active Structure | **Application Collaboration** | A temporary configuration of two or more components working together |
-| Active Structure | **Application Interface** | A point of access where an application service is made available to a user, another component, or another system |
-| Behavior | **Application Function** | Automated behaviour performed by a component |
-| Behavior | **Application Process** | A sequence of application behaviours that achieves a specific result |
-| Behavior | **Application Interaction** | A unit of behaviour jointly performed by two or more collaborating components |
-| Behavior | **Application Event** | An application state change |
-| Behavior | **Application Service** | An explicitly defined exposed behaviour — the externally visible unit of functionality |
-| Passive Structure | **Data Object** | Data structured for automated processing |
+| [Active Structure](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**Application Component**](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} | A modular, deployable, and replaceable part of a software system that encapsulates behaviour and data |
+| [Active Structure](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**Application Collaboration**](https://meta.linked.archi/archimate3/onto#ApplicationCollaboration){:target="_blank"} | A temporary configuration of two or more components working together |
+| [Active Structure](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**Application Interface**](https://meta.linked.archi/archimate3/onto#ApplicationInterface){:target="_blank"} | A point of access where an application service is made available to a user, another component, or another system |
+| [Behavior](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Application Function**](https://meta.linked.archi/archimate3/onto#ApplicationFunction){:target="_blank"} | Automated behaviour performed by a component |
+| [Behavior](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Application Process**](https://meta.linked.archi/archimate3/onto#ApplicationProcess){:target="_blank"} | A sequence of application behaviours that achieves a specific result |
+| [Behavior](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Application Interaction**](https://meta.linked.archi/archimate3/onto#ApplicationInteraction){:target="_blank"} | A unit of behaviour jointly performed by two or more collaborating components |
+| [Behavior](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Application Event**](https://meta.linked.archi/archimate3/onto#ApplicationEvent){:target="_blank"} | An application state change |
+| [Behavior](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Application Service**](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"} | An explicitly defined exposed behaviour — the externally visible unit of functionality |
+| [Passive Structure](https://meta.linked.archi/archimate3/tax#PassiveStructureAspect){:target="_blank"} | [**Data Object**](https://meta.linked.archi/archimate3/onto#DataObject){:target="_blank"} | Data structured for automated processing |
 
 These are not implementation details. They are **architectural concepts** that answer questions like:
 
@@ -107,8 +107,8 @@ C4 operates at a different level of concern:
 
 | C4 Concept | What it answers |
 |------------|----------------|
-| Container | "What are the deployable/runnable units?" — APIs, web apps, databases, message brokers, workers |
-| Component | "What are the major structural building blocks inside a container?" — modules, packages, logical groupings |
+| [Container](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | "What are the deployable/runnable units?" — APIs, web apps, databases, message brokers, workers |
+| [Component](https://meta.linked.archi/c4/onto#Component){:target="_blank"} | "What are the major structural building blocks inside a container?" — modules, packages, logical groupings |
 | Relationship labels | "How do they communicate?" — REST, gRPC, AMQP, SQL, with protocol and technology details |
 
 C4's strength is in the **deployment and technology dimension**: what runs where, what talks to what, using which protocol. It's technology-specific, maps directly to code repositories and deployment pipelines, and speaks the language of technical teams.
@@ -130,23 +130,23 @@ The distinction is not "coarse-grained = ArchiMate, fine-grained = C4." The dist
 
 | Concern | ArchiMate Elements | Why |
 |---------|-------------------|-----|
-| What services does this application expose to the business? | Application Service, Application Interface | These link via `realizes` to Business Services and via `serves` to Business Processes |
-| What data does this application own or process? | Data Object | Links via `accesses` to Application Functions and via `realizes` to Business Objects |
-| What behaviour does this application perform? | Application Function, Application Process | Links via `realizes` to Application Services and via `serves` to Business Processes |
-| How do applications collaborate? | Application Collaboration, Application Interaction | Models joint behaviour across components |
-| What events trigger or are produced by this application? | Application Event | Links to Application Processes via `triggers` |
-| What capabilities does this application support? | Application Service → (realizes) → Business Service → (realizes) → Capability | Full traceability chain |
-| What requirements does this application satisfy? | Application Service → (realizes) → Requirement | Motivation layer traceability |
+| What services does this application expose to the business? | [Application Service](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"}, [Application Interface](https://meta.linked.archi/archimate3/onto#ApplicationInterface){:target="_blank"} | These link via `realizes` to Business Services and via `serves` to Business Processes |
+| What data does this application own or process? | [Data Object](https://meta.linked.archi/archimate3/onto#DataObject){:target="_blank"} | Links via `accesses` to Application Functions and via `realizes` to Business Objects |
+| What behaviour does this application perform? | [Application Function](https://meta.linked.archi/archimate3/onto#ApplicationFunction){:target="_blank"}, [Application Process](https://meta.linked.archi/archimate3/onto#ApplicationProcess){:target="_blank"} | Links via `realizes` to Application Services and via `serves` to Business Processes |
+| How do applications collaborate? | [Application Collaboration](https://meta.linked.archi/archimate3/onto#ApplicationCollaboration){:target="_blank"}, [Application Interaction](https://meta.linked.archi/archimate3/onto#ApplicationInteraction){:target="_blank"} | Models joint behaviour across components |
+| What events trigger or are produced by this application? | [Application Event](https://meta.linked.archi/archimate3/onto#ApplicationEvent){:target="_blank"} | Links to Application Processes via `triggers` |
+| What capabilities does this application support? | [Application Service](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"} → ([realizes](https://meta.linked.archi/archimate3/onto#realizes){:target="_blank"}) → [Business Service](https://meta.linked.archi/archimate3/onto#BusinessService){:target="_blank"} → ([realizes](https://meta.linked.archi/archimate3/onto#realizes){:target="_blank"}) → [Capability](https://meta.linked.archi/archimate3/onto#Capability){:target="_blank"} | Full traceability chain |
+| What requirements does this application satisfy? | [Application Service](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"} → ([realizes](https://meta.linked.archi/archimate3/onto#realizes){:target="_blank"}) → [Requirement](https://meta.linked.archi/archimate3/onto#Requirement){:target="_blank"} | Motivation layer traceability |
 
 ### Model in C4 when the concern is...
 
 | Concern | C4 Elements | Why |
 |---------|------------|-----|
-| What are the deployable units inside this system? | Containers | Maps to repos, build pipelines, deployment targets |
+| What are the deployable units inside this system? | [Containers](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | Maps to repos, build pipelines, deployment targets |
 | What technology does each unit use? | Container technology annotations | "Spring Boot API", "React SPA", "PostgreSQL" |
 | How do units communicate at the protocol level? | Relationship labels | "REST/JSON over HTTPS", "gRPC", "AMQP events" |
-| What are the major modules inside a container? | Components | Maps to packages, modules, bounded contexts in code |
-| How is this deployed to infrastructure? | Deployment diagrams | Maps containers to nodes, clusters, cloud services |
+| What are the major modules inside a container? | [Components](https://meta.linked.archi/c4/onto#Component){:target="_blank"} | Maps to packages, modules, bounded contexts in code |
+| How is this deployed to infrastructure? | [Deployment diagrams](https://meta.linked.archi/c4/viewpoints#C4Deployment){:target="_blank"} | Maps containers to nodes, clusters, cloud services |
 
 ### The overlap zone — and how to handle it
 
@@ -365,18 +365,18 @@ ArchiMate's Application layer is deliberately technology-neutral. "Order Placeme
 
 | What you're modelling | ArchiMate | C4 | Notes |
 |---------------------|-----------|-----|-------|
-| Application exists in the landscape | ✅ Application Component | ✅ Software System | Same system, both models |
-| Application exposes a service to the business | ✅ Application Service | ❌ | C4 has no equivalent concept |
-| Application has an API consumers call | ✅ Application Interface | ⚠️ Container or relationship label | C4 can approximate but lacks formal semantics |
-| Application performs internal behaviour | ✅ Application Function / Process | ⚠️ Component (loosely) | ArchiMate links to business; C4 links to code |
-| Application owns/accesses data | ✅ Data Object | ✅ Container (database) | ArchiMate = logical; C4 = physical |
-| Application produces/consumes events | ✅ Application Event | ⚠️ Relationship label | ArchiMate = first-class; C4 = annotation |
-| Application is deployed as containers | ❌ | ✅ Containers | Deployment is C4's strength |
+| Application exists in the landscape | ✅ [Application Component](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} | ✅ [Software System](https://meta.linked.archi/c4/onto#SoftwareSystem){:target="_blank"} | Same system, both models |
+| Application exposes a service to the business | ✅ [Application Service](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"} | ❌ | C4 has no equivalent concept |
+| Application has an API consumers call | ✅ [Application Interface](https://meta.linked.archi/archimate3/onto#ApplicationInterface){:target="_blank"} | ⚠️ [Container](https://meta.linked.archi/c4/onto#Container){:target="_blank"} or relationship label | C4 can approximate but lacks formal semantics |
+| Application performs internal behaviour | ✅ [Application Function](https://meta.linked.archi/archimate3/onto#ApplicationFunction){:target="_blank"} / [Process](https://meta.linked.archi/archimate3/onto#Process){:target="_blank"} | ⚠️ [Component](https://meta.linked.archi/c4/onto#Component){:target="_blank"} (loosely) | ArchiMate links to business; C4 links to code |
+| Application owns/accesses data | ✅ [Data Object](https://meta.linked.archi/archimate3/onto#DataObject){:target="_blank"} | ✅ [Container](https://meta.linked.archi/c4/onto#Container){:target="_blank"} (database) | ArchiMate = logical; C4 = physical |
+| Application produces/consumes events | ✅ [Application Event](https://meta.linked.archi/archimate3/onto#ApplicationEvent){:target="_blank"} | ⚠️ Relationship label | ArchiMate = first-class; C4 = annotation |
+| Application is deployed as containers | ❌ | ✅ [Containers](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | Deployment is C4's strength |
 | Application uses specific technology | ⚠️ Technology layer | ✅ Container annotations | ArchiMate separates layers; C4 embeds tech |
 | Application realizes a business service | ✅ Realization relationship | ❌ | C4 has no business layer |
 | Application supports a capability | ✅ Via realization chain | ❌ | C4 has no strategy layer |
 | Application satisfies a requirement | ✅ Realization to Requirement | ❌ | C4 has no motivation layer |
-| Internal modules/packages of a container | ❌ | ✅ Components | Below ArchiMate's concern |
+| Internal modules/packages of a container | ❌ | ✅ [Components](https://meta.linked.archi/c4/onto#Component){:target="_blank"} | Below ArchiMate's concern |
 | Protocol and technology of communication | ❌ | ✅ Relationship labels | C4's strength |
 | Deployment to infrastructure nodes | ⚠️ Technology layer | ✅ Deployment diagrams | Both can; C4 is more accessible for technical teams |
 

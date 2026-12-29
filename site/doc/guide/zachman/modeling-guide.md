@@ -44,12 +44,12 @@ The six primitive questions that can be asked about any complex thing:
 
 | Column | Interrogative | Abstraction Name | What it describes |
 |--------|--------------|------------------|-------------------|
-| 1 | **What** | [Inventory](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} | The things of the enterprise — material compositions, inventory sets |
-| 2 | **How** | [Process](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | The functioning of the enterprise — process transformations, process flows |
-| 3 | **Where** | [Distribution](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | The locations and connectivity — distribution networks, geographic topology |
-| 4 | **Who** | [Responsibility](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"} | The people and organizations — responsibility assignments, authority structures |
-| 5 | **When** | [Timing](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"} | The events, cycles, and schedules — timing cycles, temporal ordering |
-| 6 | **Why** | [Motivation](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | The goals, strategies, and rules — motivation intentions, ends and means |
+| 1 | [**What**](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} | [Inventory](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} | The things of the enterprise — material compositions, inventory sets |
+| 2 | [**How**](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | [Process](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | The functioning of the enterprise — process transformations, process flows |
+| 3 | [**Where**](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | [Distribution](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | The locations and connectivity — distribution networks, geographic topology |
+| 4 | [**Who**](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"} | [Responsibility](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"} | The people and organizations — responsibility assignments, authority structures |
+| 5 | [**When**](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"} | [Timing](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"} | The events, cycles, and schedules — timing cycles, temporal ordering |
+| 6 | [**Why**](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | [Motivation](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | The goals, strategies, and rules — motivation intentions, ends and means |
 
 #### Reification Transformations (Rows)
 

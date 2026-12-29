@@ -498,21 +498,21 @@ ArchiMate 4.0 is the most complete reference implementation in this repository:
 
 | Resource | File | Lines | What it demonstrates |
 |----------|------|-------|---------------------|
-| Ontology | `archimate4-onto.ttl` | 1,067 | 55 elements, 11 relationships, three-declaration pattern |
-| Metamodel | `archimate4-metamodel.ttl` | 130 | Manifest linking all resources |
-| Taxonomy | `archimate4-tax.ttl` | 234 | Domain-based classification |
-| Notation | `archimate4-notation.ttl` | ~700 | Visual notation set — shape, colour, icon per concept |
-| Relationship shapes | `archimate4-relationship-shapes.ttl` | 16,920 | Generated: 329 qualified source shapes + 43 for direct triples |
-| Element shapes | `archimate4-element-shapes.ttl` | 338 | 12 shapes: names, self-loops and cycles, junctions, attributes |
-| Relationship tables | `archimate4-relationship-tables.ttl` | 1,007 | Generated: the same tables as the relationship shapes, as lookups — what the derivation rules read |
-| Derivation rules | `archimate4-derivation-rules.ttl` | 1,599 | Generated: DR1–DR8 (valid) + PDR1–PDR12 (potential), with the restrictions of Appendix B.4 and, for the potential rules, the relationship tables; potential relationships are never premises; each derivation a qualified relationship (RDF 1.2) with its certainty and provenance; a validation shape checks B.4 on derivations from elsewhere |
-| Principle shapes | `archimate4-principle-shapes.ttl` | 893 | 21 governance principle shapes |
-| Viewpoint shapes | `archimate4-viewpoint-shapes.ttl` | 55 | Viewpoint conformance: imports core's rules, adds none |
-| Viewpoints | `archimate4-viewpoints.ttl` | 777 | 25 viewpoints with stakeholders and concerns, grouped by category and scope |
-| Deliverable templates | `archimate4-deliverable-templates.ttl` | 223 | 3 documents with SPARQL |
-| Reference data | `archimate4-reference-data.ttl` | 39 | Lifecycle, environment, criticality |
-| Reference models | `archimate4-reference-models.ttl` | 38 | Patterns and industry models |
-| Presentation contexts | `archimate4-presentation-contexts.ttl` | 41 | 5 stakeholder themes with notation set links |
+| Ontology | [`archimate4-onto.ttl`](https://meta.linked.archi/archimate4/onto){:target="_blank"} | 1,067 | 55 elements, 11 relationships, three-declaration pattern |
+| Metamodel | [`archimate4-metamodel.ttl`](https://meta.linked.archi/archimate4/metamodel){:target="_blank"} | 130 | Manifest linking all resources |
+| Taxonomy | [`archimate4-tax.ttl`](https://meta.linked.archi/archimate4/tax){:target="_blank"} | 234 | Domain-based classification |
+| Notation | [`archimate4-notation.ttl`](https://meta.linked.archi/archimate4/notation){:target="_blank"} | ~700 | Visual notation set — shape, colour, icon per concept |
+| Relationship shapes | [`archimate4-relationship-shapes.ttl`](https://meta.linked.archi/archimate4/shapes){:target="_blank"} | 16,920 | Generated: 329 qualified source shapes + 43 for direct triples |
+| Element shapes | [`archimate4-element-shapes.ttl`](https://meta.linked.archi/archimate4/element-shapes){:target="_blank"} | 338 | 12 shapes: names, self-loops and cycles, junctions, attributes |
+| Relationship tables | [`archimate4-relationship-tables.ttl`](https://meta.linked.archi/archimate4/relationship-tables){:target="_blank"} | 1,007 | Generated: the same tables as the relationship shapes, as lookups — what the derivation rules read |
+| Derivation rules | [`archimate4-derivation-rules.ttl`](https://meta.linked.archi/archimate4/derivation){:target="_blank"} | 1,599 | Generated: DR1–DR8 (valid) + PDR1–PDR12 (potential), with the restrictions of Appendix B.4 and, for the potential rules, the relationship tables; potential relationships are never premises; each derivation a qualified relationship (RDF 1.2) with its certainty and provenance; a validation shape checks B.4 on derivations from elsewhere |
+| Principle shapes | [`archimate4-principle-shapes.ttl`](https://meta.linked.archi/archimate4/principle-shapes){:target="_blank"} | 893 | 21 governance principle shapes |
+| Viewpoint shapes | [`archimate4-viewpoint-shapes.ttl`](https://meta.linked.archi/archimate4/viewpoint-shapes){:target="_blank"} | 55 | Viewpoint conformance: imports core's rules, adds none |
+| Viewpoints | [`archimate4-viewpoints.ttl`](https://meta.linked.archi/archimate4/viewpoints){:target="_blank"} | 777 | 25 viewpoints with stakeholders and concerns, grouped by category and scope |
+| Deliverable templates | [`archimate4-deliverable-templates.ttl`](https://meta.linked.archi/archimate4/deliverable-templates){:target="_blank"} | 223 | 3 documents with SPARQL |
+| Reference data | [`archimate4-reference-data.ttl`](https://meta.linked.archi/archimate4/reference-data){:target="_blank"} | 39 | Lifecycle, environment, criticality |
+| Reference models | [`archimate4-reference-models.ttl`](https://meta.linked.archi/archimate4/reference-models){:target="_blank"} | 38 | Patterns and industry models |
+| Presentation contexts | [`archimate4-presentation-contexts.ttl`](https://meta.linked.archi/archimate4/presentation-contexts){:target="_blank"} | 41 | 5 stakeholder themes with notation set links |
 | Templates | `templates/*.md.hbs` | 3 files | Handlebars document templates |
 
 Study these files to understand the patterns, then apply them to your own metamodel.

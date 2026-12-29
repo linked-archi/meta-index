@@ -36,17 +36,17 @@ Four Turtle files that together constitute the ACME Corp metamodel:
 
 | File | Content | Linked.Archi Pattern |
 |------|---------|---------------------|
-| `acme-onto.ttl` | Custom element types + relationship properties | `arch:modelConcepts` |
-| `acme-tax.ttl` | Controlled vocabularies (adoption levels, data sensitivity, maturity) | `arch:conceptClassification` |
-| `acme-viewpoints.ttl` | 5 viewpoint definitions with viewpoint catalogue | `arch:architectureViewpoints` |
+| `acme-onto.ttl` | Custom element types + relationship properties | [`arch:modelConcepts`](https://meta.linked.archi/core#modelConcepts){:target="_blank"} |
+| `acme-tax.ttl` | Controlled vocabularies (adoption levels, data sensitivity, maturity) | [`arch:conceptClassification`](https://meta.linked.archi/core#conceptClassification){:target="_blank"} |
+| `acme-viewpoints.ttl` | 5 viewpoint definitions with viewpoint catalogue | [`arch:architectureViewpoints`](https://meta.linked.archi/core#architectureViewpoints){:target="_blank"} |
 | `acme-metamodel.ttl` | Manifest tying everything together | The entry point |
 
 Additionally, the example includes assets produced in Part 6 and for the generation pipeline:
 
 | File | Content | Linked.Archi Pattern |
 |------|---------|---------------------|
-| `acme-shapes.ttl` | SHACL validation shapes (Part 6) | `arch:formalRules` |
-| `acme-deliverable-templates.ttl` | Catalogue page generators with SPARQL sections (Part 7) | `arch:hasDeliverableTemplate` |
+| `acme-shapes.ttl` | SHACL validation shapes (Part 6) | [`arch:formalRules`](https://meta.linked.archi/core#formalRules){:target="_blank"} |
+| `acme-deliverable-templates.ttl` | Catalogue page generators with SPARQL sections (Part 7) | [`arch:hasDeliverableTemplate`](https://meta.linked.archi/core#hasDeliverableTemplate){:target="_blank"} |
 
 These follow the same structure as the ArchiMate 4.0 semantic assets in this repository. See [Build Your Own Metamodel](../build-your-own-metamodel.md) for the complete pattern reference and [Deliverable Generator Spec](../../guide/deliverable-generator-spec.md) for how templates are consumed by tooling.
 
@@ -107,8 +107,8 @@ exchange data or invoke services.'''@en ;
 
 | Concept | Source Ontology | Why Reuse |
 |---------|----------------|-----------|
-| `ad:Option`, `ad:Decision`, `ad:Issue` | [Architecture Decision ontology](https://meta.linked.archi/arch-decision#) | Full decision modelling with forces, impact analysis, and selected-option tracking already formalized |
-| `radar:Ring` (Adopt/Trial/Assess/Hold/Retire) | [Technology Radar ontology](https://meta.linked.archi/tech-radar/onto#) | Technology governance vocabulary already standardized — ACME's adoption levels map via `skos:exactMatch` |
+| [`ad:Option`](https://meta.linked.archi/arch-decision#Option){:target="_blank"}, [`ad:Decision`](https://meta.linked.archi/arch-decision#Decision){:target="_blank"}, [`ad:Issue`](https://meta.linked.archi/arch-decision#Issue){:target="_blank"} | [Architecture Decision ontology](https://meta.linked.archi/arch-decision#){:target="_blank"} | Full decision modelling with forces, impact analysis, and selected-option tracking already formalized |
+| [`radar:Ring`](https://meta.linked.archi/tech-radar/onto#Ring){:target="_blank"} (Adopt/Trial/Assess/Hold/Retire) | [Technology Radar ontology](https://meta.linked.archi/tech-radar/onto#){:target="_blank"} | Technology governance vocabulary already standardized — ACME's adoption levels map via `skos:exactMatch` |
 
 ### Relationships as Object Properties
 
@@ -194,10 +194,10 @@ Used to govern the technology stack.'''@en ;
 
 | Property | Meaning | Source (Part 2) |
 |----------|---------|-----------------|
-| `arch:includesConcept` | Element types allowed in this viewpoint | "Concept Types" column |
-| `arch:viewpointHasPurpose` | Why stakeholders use it | "Purpose" column |
-| `arch:targetsStakeholder` | Who uses it (omitted here — defined in EAonaPage viewpoints, reusable) |
-| `arch:viewType` | How it's rendered | "View Types" column |
+| [`arch:includesConcept`](https://meta.linked.archi/core#includesConcept){:target="_blank"} | Element types allowed in this viewpoint | "Concept Types" column |
+| [`arch:viewpointHasPurpose`](https://meta.linked.archi/core#viewpointHasPurpose){:target="_blank"} | Why stakeholders use it | "Purpose" column |
+| [`arch:targetsStakeholder`](https://meta.linked.archi/core#targetsStakeholder){:target="_blank"} | Who uses it (omitted here — defined in EAonaPage viewpoints, reusable) |
+| [`arch:viewType`](https://meta.linked.archi/core#viewType){:target="_blank"} | How it's rendered | "View Types" column |
 
 ### Viewpoint Catalogue as SKOS
 

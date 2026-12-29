@@ -27,28 +27,28 @@ ArchiMate's Technology layer is a complete infrastructure modelling vocabulary o
 
 | Aspect | Element | Definition |
 |--------|---------|------------|
-| **Active Structure** | **Node** | A computational or physical resource that hosts, manipulates, or interacts with other resources. The primary structural element. Can be composed of sub-nodes. |
-| Active Structure | **Device** | A physical IT resource upon which system software and artifacts may be deployed. A specialization of Node. |
-| Active Structure | **System Software** | Software that provides or contributes to an environment for running other software. OS, middleware, DBMS, container runtime. A specialization of Node. |
-| Active Structure | **Technology Collaboration** | A temporary configuration of two or more nodes working together to perform collective technology behaviour. |
-| Active Structure | **Technology Interface** | A point of access where technology services are made available to the environment. Ports, APIs, protocols. |
-| Active Structure | **Path** | A link between two or more nodes through which they can exchange data or material. |
-| Active Structure | **Communication Network** | A set of structures that connects nodes for transmission, routing, and reception. |
-| **Behavior** | **Technology Function** | A collection of technology behaviour that can be performed by a node. |
-| Behavior | **Technology Process** | A sequence of technology behaviours that achieves a specific result. |
-| Behavior | **Technology Interaction** | A unit of technology behaviour performed by a collaboration of two or more nodes. |
-| Behavior | **Technology Event** | A technology state change. |
-| Behavior | **Technology Service** | An explicitly defined piece of technology functionality exposed to the environment. |
-| **Passive Structure** | **Artifact** | A piece of data that is used or produced in a software development process, or by deployment and operation of an IT system. Deployed on nodes. |
+| [**Active Structure**](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**Node**](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | A computational or physical resource that hosts, manipulates, or interacts with other resources. The primary structural element. Can be composed of sub-nodes. |
+| [Active Structure](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**Device**](https://meta.linked.archi/archimate3/onto#Device){:target="_blank"} | A physical IT resource upon which system software and artifacts may be deployed. A specialization of Node. |
+| [Active Structure](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**System Software**](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"} | Software that provides or contributes to an environment for running other software. OS, middleware, DBMS, container runtime. A specialization of Node. |
+| [Active Structure](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**Technology Collaboration**](https://meta.linked.archi/archimate3/onto#TechnologyCollaboration){:target="_blank"} | A temporary configuration of two or more nodes working together to perform collective technology behaviour. |
+| [Active Structure](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**Technology Interface**](https://meta.linked.archi/archimate3/onto#TechnologyInterface){:target="_blank"} | A point of access where technology services are made available to the environment. Ports, APIs, protocols. |
+| [Active Structure](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**Path**](https://meta.linked.archi/archimate3/onto#Path){:target="_blank"} | A link between two or more nodes through which they can exchange data or material. |
+| [Active Structure](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} | [**Communication Network**](https://meta.linked.archi/archimate3/onto#CommunicationNetwork){:target="_blank"} | A set of structures that connects nodes for transmission, routing, and reception. |
+| [**Behavior**](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Technology Function**](https://meta.linked.archi/archimate3/onto#TechnologyFunction){:target="_blank"} | A collection of technology behaviour that can be performed by a node. |
+| [Behavior](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Technology Process**](https://meta.linked.archi/archimate3/onto#TechnologyProcess){:target="_blank"} | A sequence of technology behaviours that achieves a specific result. |
+| [Behavior](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Technology Interaction**](https://meta.linked.archi/archimate3/onto#TechnologyInteraction){:target="_blank"} | A unit of technology behaviour performed by a collaboration of two or more nodes. |
+| [Behavior](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Technology Event**](https://meta.linked.archi/archimate3/onto#TechnologyEvent){:target="_blank"} | A technology state change. |
+| [Behavior](https://meta.linked.archi/archimate3/tax#BehaviorAspect){:target="_blank"} | [**Technology Service**](https://meta.linked.archi/archimate3/onto#TechnologyService){:target="_blank"} | An explicitly defined piece of technology functionality exposed to the environment. |
+| [**Passive Structure**](https://meta.linked.archi/archimate3/tax#PassiveStructureAspect){:target="_blank"} | [**Artifact**](https://meta.linked.archi/archimate3/onto#Artifact){:target="_blank"} | A piece of data that is used or produced in a software development process, or by deployment and operation of an IT system. Deployed on nodes. |
 
 Additionally, ArchiMate's **physical elements** extend the Technology Layer with four elements for modelling the physical world — part of the layer, not a layer of their own:
 
 | Element | Definition |
 |---------|------------|
-| **Equipment** | Physical machines, tools, or instruments that can create, use, store, move, or transform materials. |
-| **Facility** | A physical structure or environment (data centre, building, office). |
-| **Distribution Network** | A physical network for transporting materials or energy. |
-| **Material** | Tangible physical matter or energy. |
+| [**Equipment**](https://meta.linked.archi/archimate3/onto#Equipment){:target="_blank"} | Physical machines, tools, or instruments that can create, use, store, move, or transform materials. |
+| [**Facility**](https://meta.linked.archi/archimate3/onto#Facility){:target="_blank"} | A physical structure or environment (data centre, building, office). |
+| [**Distribution Network**](https://meta.linked.archi/archimate3/onto#DistributionNetwork){:target="_blank"} | A physical network for transporting materials or energy. |
+| [**Material**](https://meta.linked.archi/archimate3/onto#Material){:target="_blank"} | Tangible physical matter or energy. |
 
 **Total: 17 element types** for infrastructure and physical modelling.
 
@@ -58,8 +58,8 @@ C4's deployment vocabulary is deliberately minimal ([c4model.com: deployment dia
 
 | Element | Definition |
 |---------|------------|
-| **DeploymentNode** | A physical or virtual infrastructure element — server, VM, container host, cloud instance, Kubernetes cluster, AWS region, availability zone. Can be nested. |
-| **InfrastructureNode** | An element of its own placed inside a deployment node for supporting infrastructure — load balancer, firewall, DNS, CDN. Not a deployment target: containers are deployed on deployment nodes. |
+| [**DeploymentNode**](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | A physical or virtual infrastructure element — server, VM, container host, cloud instance, Kubernetes cluster, AWS region, availability zone. Can be nested. |
+| [**InfrastructureNode**](https://meta.linked.archi/c4/structurizr#InfrastructureNode){:target="_blank"} | An element of its own placed inside a deployment node for supporting infrastructure — load balancer, firewall, DNS, CDN. Not a deployment target: containers are deployed on deployment nodes. |
 
 Plus two instance types (in Structurizr, not in the abstract C4 model):
 
@@ -101,7 +101,7 @@ Backstage's deployment-related vocabulary:
 
 | Element | Definition |
 |---------|------------|
-| **Resource** | A physical or virtual infrastructure resource needed to operate a component — database, S3 bucket, Kafka cluster, external SaaS service. |
+| [**Resource**](https://meta.linked.archi/archimate3/onto#Resource){:target="_blank"} | A physical or virtual infrastructure resource needed to operate a component — database, S3 bucket, Kafka cluster, external SaaS service. |
 
 That's it. Backstage has no concept of:
 - Deployment nodes or infrastructure topology
@@ -118,32 +118,32 @@ Backstage knows that a component *depends on* a resource (`dependsOn`, with `use
 
 | Infrastructure Concept | ArchiMate | C4 / Structurizr | Backstage |
 |----------------------|-----------|-------------------|-----------|
-| Physical server | `Device` | `DeploymentNode` | — |
-| Virtual machine | `Node` | `DeploymentNode` | — |
-| Container host / K8s cluster | `Node` (composed of `System Software`) | `DeploymentNode` (nested) | — |
-| Operating system | `System Software` | `DeploymentNode` (annotation) | — |
-| Middleware / runtime | `System Software` | `DeploymentNode` (annotation) | — |
-| Database engine | `System Software` | `DeploymentNode` (annotation) | — |
-| Database instance | `Node` + `System Software` | `DeploymentNode` + `ContainerInstance` | `Resource` |
-| Message broker | `Node` + `System Software` | `DeploymentNode` | `Resource` |
-| Object storage (S3) | `Node` | `DeploymentNode` or `InfrastructureNode` | `Resource` |
-| Load balancer | `Node` or `Device` | `InfrastructureNode` | — |
-| Firewall | `Node` or `Device` | `InfrastructureNode` | — |
-| CDN | `Node` | `InfrastructureNode` | — |
-| Network / VPC | `Communication Network` | `DeploymentNode` (nested, by convention) | — |
-| Network path | `Path` | Relationship between `DeploymentNode`s | — |
-| Network interface / port | `Technology Interface` | — | — |
-| Data centre / region | `Facility` (physical element) + `Location` | `DeploymentNode` (top-level nesting) | — |
-| Availability zone | `Location` or nested `Node` | `DeploymentNode` (nested) | — |
-| Deployment environment | Custom property or `Plateau` | `DeploymentEnvironment` (first-class) | — |
-| Deployed artifact | `Artifact` | `ContainerInstance` | — |
-| Software deployed on node | `Artifact` assigned to `Node` | `ContainerInstance` inside `DeploymentNode` | — |
-| Technology service exposed | `Technology Service` | — (relationship label) | — |
-| Technology behaviour | `Technology Function`, `Technology Process` | — | — |
-| Technology event | `Technology Event` | — | — |
-| Physical equipment | `Equipment` | — | — |
-| Physical facility | `Facility` | — | — |
-| Physical network | `Distribution Network` | — | — |
+| Physical server | [`Device`](https://meta.linked.archi/archimate3/onto#Device){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | — |
+| Virtual machine | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | — |
+| Container host / K8s cluster | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} (composed of [`System Software`](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"}) | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} (nested) | — |
+| Operating system | [`System Software`](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} (annotation) | — |
+| Middleware / runtime | [`System Software`](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} (annotation) | — |
+| Database engine | [`System Software`](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} (annotation) | — |
+| Database instance | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} + [`System Software`](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} + `ContainerInstance` | [`Resource`](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} |
+| Message broker | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} + [`System Software`](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | [`Resource`](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} |
+| Object storage (S3) | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} or [`InfrastructureNode`](https://meta.linked.archi/c4/structurizr#InfrastructureNode){:target="_blank"} | [`Resource`](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} |
+| Load balancer | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} or [`Device`](https://meta.linked.archi/archimate3/onto#Device){:target="_blank"} | [`InfrastructureNode`](https://meta.linked.archi/c4/structurizr#InfrastructureNode){:target="_blank"} | — |
+| Firewall | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} or [`Device`](https://meta.linked.archi/archimate3/onto#Device){:target="_blank"} | [`InfrastructureNode`](https://meta.linked.archi/c4/structurizr#InfrastructureNode){:target="_blank"} | — |
+| CDN | [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | [`InfrastructureNode`](https://meta.linked.archi/c4/structurizr#InfrastructureNode){:target="_blank"} | — |
+| Network / VPC | [`Communication Network`](https://meta.linked.archi/archimate3/onto#CommunicationNetwork){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} (nested, by convention) | — |
+| Network path | [`Path`](https://meta.linked.archi/archimate3/onto#Path){:target="_blank"} | Relationship between [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"}s | — |
+| Network interface / port | [`Technology Interface`](https://meta.linked.archi/archimate3/onto#TechnologyInterface){:target="_blank"} | — | — |
+| Data centre / region | [`Facility`](https://meta.linked.archi/archimate3/onto#Facility){:target="_blank"} (physical element) + [`Location`](https://meta.linked.archi/archimate3/onto#Location){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} (top-level nesting) | — |
+| Availability zone | [`Location`](https://meta.linked.archi/archimate3/onto#Location){:target="_blank"} or nested [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} (nested) | — |
+| Deployment environment | Custom property or [`Plateau`](https://meta.linked.archi/archimate3/onto#Plateau){:target="_blank"} | `DeploymentEnvironment` (first-class) | — |
+| Deployed artifact | [`Artifact`](https://meta.linked.archi/archimate3/onto#Artifact){:target="_blank"} | `ContainerInstance` | — |
+| Software deployed on node | [`Artifact`](https://meta.linked.archi/archimate3/onto#Artifact){:target="_blank"} assigned to [`Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | `ContainerInstance` inside [`DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | — |
+| Technology service exposed | [`Technology Service`](https://meta.linked.archi/archimate3/onto#TechnologyService){:target="_blank"} | — (relationship label) | — |
+| Technology behaviour | [`Technology Function`](https://meta.linked.archi/archimate3/onto#TechnologyFunction){:target="_blank"}, [`Technology Process`](https://meta.linked.archi/archimate3/onto#TechnologyProcess){:target="_blank"} | — | — |
+| Technology event | [`Technology Event`](https://meta.linked.archi/archimate3/onto#TechnologyEvent){:target="_blank"} | — | — |
+| Physical equipment | [`Equipment`](https://meta.linked.archi/archimate3/onto#Equipment){:target="_blank"} | — | — |
+| Physical facility | [`Facility`](https://meta.linked.archi/archimate3/onto#Facility){:target="_blank"} | — | — |
+| Physical network | [`Distribution Network`](https://meta.linked.archi/archimate3/onto#DistributionNetwork){:target="_blank"} | — | — |
 
 ---
 

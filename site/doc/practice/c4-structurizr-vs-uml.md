@@ -31,25 +31,25 @@ UML is a standardized, general-purpose modelling language maintained by the Obje
 
 | Diagram | Purpose |
 |---------|---------|
-| Class Diagram | Classes, attributes, operations, and relationships (inheritance, association, composition) |
-| Object Diagram | Instances of classes at a specific point in time |
-| Component Diagram | Components, their interfaces, and dependencies |
-| Deployment Diagram | Mapping of software artifacts to infrastructure nodes |
-| Package Diagram | Organization of model elements into packages and their dependencies |
-| Composite Structure Diagram | Internal structure of a class or component, including ports and connectors |
-| Profile Diagram | Extensions to the UML metamodel for domain-specific customization |
+| [Class Diagram](https://meta.linked.archi/uml/viewpoints#ClassDiagram){:target="_blank"} | Classes, attributes, operations, and relationships (inheritance, association, composition) |
+| [Object Diagram](https://meta.linked.archi/uml/viewpoints#ObjectDiagram){:target="_blank"} | Instances of classes at a specific point in time |
+| [Component Diagram](https://meta.linked.archi/uml/viewpoints#ComponentDiagram){:target="_blank"} | Components, their interfaces, and dependencies |
+| [Deployment Diagram](https://meta.linked.archi/uml/viewpoints#DeploymentDiagram){:target="_blank"} | Mapping of software artifacts to infrastructure nodes |
+| [Package Diagram](https://meta.linked.archi/uml/viewpoints#PackageDiagram){:target="_blank"} | Organization of model elements into packages and their dependencies |
+| [Composite Structure Diagram](https://meta.linked.archi/uml/viewpoints#CompositeStructureDiagram){:target="_blank"} | Internal structure of a class or component, including ports and connectors |
+| [Profile Diagram](https://meta.linked.archi/uml/viewpoints#ProfileDiagram){:target="_blank"} | Extensions to the UML metamodel for domain-specific customization |
 
 **Behavioural diagrams (7):**
 
 | Diagram | Purpose |
 |---------|---------|
-| Use Case Diagram | Actors and their interactions with system use cases |
-| Activity Diagram | Workflows and business processes (similar to flowcharts, with concurrency) |
-| State Machine Diagram | States, transitions, and events for a single object's lifecycle |
-| Sequence Diagram | Time-ordered message exchanges between objects/components |
-| Communication Diagram | Message exchanges organized by object relationships (same info as sequence, different layout) |
-| Timing Diagram | State changes over time with precise timing constraints |
-| Interaction Overview Diagram | High-level flow of control between interaction fragments |
+| [Use Case Diagram](https://meta.linked.archi/uml/viewpoints#UseCaseDiagram){:target="_blank"} | Actors and their interactions with system use cases |
+| [Activity Diagram](https://meta.linked.archi/uml/viewpoints#ActivityDiagram){:target="_blank"} | Workflows and business processes (similar to flowcharts, with concurrency) |
+| [State Machine Diagram](https://meta.linked.archi/uml/viewpoints#StateMachineDiagram){:target="_blank"} | States, transitions, and events for a single object's lifecycle |
+| [Sequence Diagram](https://meta.linked.archi/uml/viewpoints#SequenceDiagram){:target="_blank"} | Time-ordered message exchanges between objects/components |
+| [Communication Diagram](https://meta.linked.archi/uml/viewpoints#CommunicationDiagram){:target="_blank"} | Message exchanges organized by object relationships (same info as sequence, different layout) |
+| [Timing Diagram](https://meta.linked.archi/uml/viewpoints#TimingDiagram){:target="_blank"} | State changes over time with precise timing constraints |
+| [Interaction Overview Diagram](https://meta.linked.archi/uml/viewpoints#InteractionOverviewDiagram){:target="_blank"} | High-level flow of control between interaction fragments |
 
 UML was designed in the 1990s to be comprehensive — a single language for modelling everything from business requirements to code structure. The specification is ~796 pages.
 
@@ -61,18 +61,18 @@ C4 defines 4 core diagram types plus 3 supplementary types, all focused on the s
 
 | Diagram | Purpose |
 |---------|---------|
-| System Context | The system in scope, its users, and external systems |
-| Container | Deployable units inside the system (APIs, apps, databases, queues) |
-| Component | Logical modules inside a single container |
-| Code | Classes and interfaces (optional — rarely used) |
+| [System Context](https://meta.linked.archi/c4/viewpoints#SystemContext){:target="_blank"} | The system in scope, its users, and external systems |
+| [Container](https://meta.linked.archi/c4/viewpoints#ContainerDiagram){:target="_blank"} | Deployable units inside the system (APIs, apps, databases, queues) |
+| [Component](https://meta.linked.archi/c4/viewpoints#ComponentDiagram){:target="_blank"} | Logical modules inside a single container |
+| [Code](https://meta.linked.archi/c4/viewpoints#CodeDiagram){:target="_blank"} | Classes and interfaces (optional — rarely used) |
 
 **Supplementary diagrams (3):**
 
 | Diagram | Purpose |
 |---------|---------|
-| System Landscape | All systems in the enterprise and their relationships |
-| Dynamic | Runtime interactions for a specific scenario (numbered sequence) |
-| Deployment | Mapping of containers to infrastructure nodes per environment |
+| [System Landscape](https://meta.linked.archi/c4/viewpoints#SystemLandscape){:target="_blank"} | All systems in the enterprise and their relationships |
+| [Dynamic](https://meta.linked.archi/c4/viewpoints#DynamicDiagram){:target="_blank"} | Runtime interactions for a specific scenario (numbered sequence) |
+| [Deployment](https://meta.linked.archi/c4/viewpoints#C4Deployment){:target="_blank"} | Mapping of containers to infrastructure nodes per environment |
 
 C4 uses ~5 element types (Person, Software System, Container, Component, Code element) and 1 relationship type (labelled arrow). It is notation-independent — you can render C4 diagrams with any tool.
 
@@ -86,38 +86,38 @@ C4 uses ~5 element types (Person, Software System, Container, Component, Code el
 
 | C4 Diagram | Closest UML Equivalent | Key Differences |
 |------------|----------------------|-----------------|
-| **System Context** | No direct equivalent (closest: Use Case Diagram at system level, or a high-level Component Diagram) | C4 shows systems and users with labelled relationships. UML Use Case Diagrams show actors and use cases, not system-to-system dependencies. UML Component Diagrams can approximate this but are typically more detailed. |
-| **Container** | Component Diagram (UML 2.0) | C4 Containers are deployable units with technology annotations. UML Components are logical units with provided/required interfaces and ports. UML is more precise about interfaces; C4 is more explicit about technology choices. |
-| **Component** | Component Diagram (nested) or Package Diagram | C4 Components are logical modules inside a container. UML Components can be nested and have formal interface specifications. UML Package Diagrams show module organization with dependencies. |
-| **Code** | Class Diagram | Nearly identical purpose. C4 explicitly says "use a UML Class Diagram or equivalent" for this level. Simon Brown recommends generating these from code rather than maintaining them manually. |
-| **Dynamic** | Sequence Diagram or Communication Diagram | C4 Dynamic diagrams show numbered interactions between C4 elements (containers, components). UML Sequence Diagrams are far richer: lifelines, activation bars, combined fragments (alt, loop, opt, par), return messages, creation/destruction. |
-| **Deployment** | Deployment Diagram | C4 uses DeploymentNodes (nestable) with ContainerInstances. UML uses Nodes, Execution Environments, Artifacts, and Deployment Specifications. UML has richer semantics; C4 has deployment environments as a first-class concept. |
-| **System Landscape** | No direct equivalent (closest: high-level Component Diagram or custom diagram) | C4 System Landscape shows all systems in the enterprise. UML has no standard diagram type for this — it's typically done as a custom Component Diagram or a non-standard "system context" diagram. |
+| [**System Context**](https://meta.linked.archi/c4/viewpoints#SystemContext){:target="_blank"} | No direct equivalent (closest: Use Case Diagram at system level, or a high-level Component Diagram) | C4 shows systems and users with labelled relationships. UML Use Case Diagrams show actors and use cases, not system-to-system dependencies. UML Component Diagrams can approximate this but are typically more detailed. |
+| [**Container**](https://meta.linked.archi/c4/viewpoints#ContainerDiagram){:target="_blank"} | [Component Diagram](https://meta.linked.archi/uml/viewpoints#ComponentDiagram){:target="_blank"} (UML 2.0) | C4 Containers are deployable units with technology annotations. UML Components are logical units with provided/required interfaces and ports. UML is more precise about interfaces; C4 is more explicit about technology choices. |
+| [**Component**](https://meta.linked.archi/c4/viewpoints#ComponentDiagram){:target="_blank"} | [Component Diagram](https://meta.linked.archi/uml/viewpoints#ComponentDiagram){:target="_blank"} (nested) or [Package Diagram](https://meta.linked.archi/uml/viewpoints#PackageDiagram){:target="_blank"} | C4 Components are logical modules inside a container. UML Components can be nested and have formal interface specifications. UML Package Diagrams show module organization with dependencies. |
+| [**Code**](https://meta.linked.archi/c4/viewpoints#CodeDiagram){:target="_blank"} | [Class Diagram](https://meta.linked.archi/uml/viewpoints#ClassDiagram){:target="_blank"} | Nearly identical purpose. C4 explicitly says "use a UML Class Diagram or equivalent" for this level. Simon Brown recommends generating these from code rather than maintaining them manually. |
+| [**Dynamic**](https://meta.linked.archi/c4/viewpoints#DynamicDiagram){:target="_blank"} | [Sequence Diagram](https://meta.linked.archi/uml/viewpoints#SequenceDiagram){:target="_blank"} or [Communication Diagram](https://meta.linked.archi/uml/viewpoints#CommunicationDiagram){:target="_blank"} | C4 Dynamic diagrams show numbered interactions between C4 elements (containers, components). UML Sequence Diagrams are far richer: lifelines, activation bars, combined fragments (alt, loop, opt, par), return messages, creation/destruction. |
+| [**Deployment**](https://meta.linked.archi/c4/viewpoints#C4Deployment){:target="_blank"} | [Deployment Diagram](https://meta.linked.archi/uml/viewpoints#DeploymentDiagram){:target="_blank"} | C4 uses DeploymentNodes (nestable) with ContainerInstances. UML uses Nodes, Execution Environments, Artifacts, and Deployment Specifications. UML has richer semantics; C4 has deployment environments as a first-class concept. |
+| [**System Landscape**](https://meta.linked.archi/c4/viewpoints#SystemLandscape){:target="_blank"} | No direct equivalent (closest: high-level Component Diagram or custom diagram) | C4 System Landscape shows all systems in the enterprise. UML has no standard diagram type for this — it's typically done as a custom Component Diagram or a non-standard "system context" diagram. |
 
 ### 2.2 UML diagrams with no C4 equivalent
 
 | UML Diagram | What it models | C4 Gap |
 |-------------|---------------|--------|
-| **Class Diagram** (detailed) | Attributes, operations, visibility, inheritance hierarchies, abstract classes, interfaces, generics | C4's Code level is optional and rarely used. Most teams use their IDE or auto-generated class diagrams instead. |
-| **Sequence Diagram** (full) | Lifelines, activation bars, combined fragments (alt/loop/opt/par/break), synchronous vs asynchronous messages, return values, creation/destruction of objects | C4 Dynamic diagrams are simplified numbered sequences. No combined fragments, no activation bars, no formal message typing. |
-| **Activity Diagram** | Workflows with decision nodes, fork/join (concurrency), swim lanes, object flows, signals | C4 has no behavioural/process modelling. This is a fundamental gap — C4 models structure, not behaviour. |
-| **State Machine Diagram** | States, transitions, guards, actions, composite states, history states | C4 has no state modelling. |
-| **Use Case Diagram** | Actors, use cases, include/extend relationships, system boundaries | C4's System Context diagram shows users and systems but not use cases. |
-| **Object Diagram** | Instances and their relationships at a specific point in time | C4 has no instance-level modelling (except ContainerInstance in deployment). |
-| **Composite Structure Diagram** | Internal structure with ports, connectors, and collaboration roles | C4 Component diagrams are simpler — no ports, no formal connectors. |
-| **Timing Diagram** | State changes with precise timing constraints | No C4 equivalent. |
-| **Interaction Overview Diagram** | High-level flow of control between interaction fragments | No C4 equivalent. |
-| **Profile Diagram** | UML metamodel extensions | Not applicable — C4 has no formal metamodel to extend. |
-| **Package Diagram** | Module organization and dependencies | C4 Component diagrams partially cover this, but without UML's package semantics (visibility, imports, merges). |
+| [**Class Diagram**](https://meta.linked.archi/uml/viewpoints#ClassDiagram){:target="_blank"} (detailed) | Attributes, operations, visibility, inheritance hierarchies, abstract classes, interfaces, generics | C4's Code level is optional and rarely used. Most teams use their IDE or auto-generated class diagrams instead. |
+| [**Sequence Diagram**](https://meta.linked.archi/uml/viewpoints#SequenceDiagram){:target="_blank"} (full) | Lifelines, activation bars, combined fragments (alt/loop/opt/par/break), synchronous vs asynchronous messages, return values, creation/destruction of objects | C4 Dynamic diagrams are simplified numbered sequences. No combined fragments, no activation bars, no formal message typing. |
+| [**Activity Diagram**](https://meta.linked.archi/uml/viewpoints#ActivityDiagram){:target="_blank"} | Workflows with decision nodes, fork/join (concurrency), swim lanes, object flows, signals | C4 has no behavioural/process modelling. This is a fundamental gap — C4 models structure, not behaviour. |
+| [**State Machine Diagram**](https://meta.linked.archi/uml/viewpoints#StateMachineDiagram){:target="_blank"} | States, transitions, guards, actions, composite states, history states | C4 has no state modelling. |
+| [**Use Case Diagram**](https://meta.linked.archi/uml/viewpoints#UseCaseDiagram){:target="_blank"} | Actors, use cases, include/extend relationships, system boundaries | C4's System Context diagram shows users and systems but not use cases. |
+| [**Object Diagram**](https://meta.linked.archi/uml/viewpoints#ObjectDiagram){:target="_blank"} | Instances and their relationships at a specific point in time | C4 has no instance-level modelling (except ContainerInstance in deployment). |
+| [**Composite Structure Diagram**](https://meta.linked.archi/uml/viewpoints#CompositeStructureDiagram){:target="_blank"} | Internal structure with ports, connectors, and collaboration roles | C4 Component diagrams are simpler — no ports, no formal connectors. |
+| [**Timing Diagram**](https://meta.linked.archi/uml/viewpoints#TimingDiagram){:target="_blank"} | State changes with precise timing constraints | No C4 equivalent. |
+| [**Interaction Overview Diagram**](https://meta.linked.archi/uml/viewpoints#InteractionOverviewDiagram){:target="_blank"} | High-level flow of control between interaction fragments | No C4 equivalent. |
+| [**Profile Diagram**](https://meta.linked.archi/uml/viewpoints#ProfileDiagram){:target="_blank"} | UML metamodel extensions | Not applicable — C4 has no formal metamodel to extend. |
+| [**Package Diagram**](https://meta.linked.archi/uml/viewpoints#PackageDiagram){:target="_blank"} | Module organization and dependencies | C4 Component diagrams partially cover this, but without UML's package semantics (visibility, imports, merges). |
 
 ### 2.3 C4 concepts with no UML equivalent
 
 | C4 Concept | Gap in UML |
 |------------|-----------|
-| **Hierarchical zoom** (Context → Container → Component → Code) | UML has no prescribed zoom hierarchy. You choose diagram types independently. The 4+1 View Model provides a framework, but it's not built into UML itself. |
+| **Hierarchical zoom** (Context → [Container](https://meta.linked.archi/c4/onto#Container){:target="_blank"} → [Component](https://meta.linked.archi/c4/onto#Component){:target="_blank"} → Code) | UML has no prescribed zoom hierarchy. You choose diagram types independently. The 4+1 View Model provides a framework, but it's not built into UML itself. |
 | **Deployment Environment** | UML Deployment Diagrams don't have a first-class "environment" concept. You model separate diagrams or use stereotypes. |
-| **Container** (as a deployable unit with technology annotation) | UML's Component is a logical unit. UML's Artifact is a deployable unit. Neither combines the two the way C4's Container does — a single concept that is both a logical grouping of functionality AND a deployable unit with a named technology. |
-| **System Landscape** | UML has no standard enterprise-level system overview diagram. |
+| [**Container**](https://meta.linked.archi/c4/onto#Container){:target="_blank"} (as a deployable unit with technology annotation) | UML's Component is a logical unit. UML's Artifact is a deployable unit. Neither combines the two the way C4's Container does — a single concept that is both a logical grouping of functionality AND a deployable unit with a named technology. |
+| [**System Landscape**](https://meta.linked.archi/c4/viewpoints#SystemLandscape){:target="_blank"} | UML has no standard enterprise-level system overview diagram. |
 | **"Models as code" workflow** | UML was designed for GUI-based modelling tools. Structurizr DSL is designed for text editors and Git. PlantUML bridges this gap for UML, but it's a third-party tool, not part of the UML standard. |
 
 ---
@@ -245,15 +245,15 @@ C4: 4 diagram types, ~5 element types, labelled arrows. The entire model can be 
 
 | Level | Tool | Diagram |
 |-------|------|---------|
-| Enterprise landscape | C4 | System Landscape |
-| System scope and context | C4 | System Context |
-| System internals (deployable units) | C4 | Container |
-| Container internals (modules) | C4 | Component |
-| Runtime scenarios | UML | Sequence Diagram (for complex flows) or C4 Dynamic (for simple flows) |
-| Workflows and processes | UML | Activity Diagram (or BPMN) |
-| Entity lifecycles | UML | State Machine Diagram |
-| Class/interface design | UML | Class Diagram (or auto-generated) |
-| Deployment topology | C4 | Deployment diagram (per environment) |
+| Enterprise landscape | C4 | [System Landscape](https://meta.linked.archi/c4/viewpoints#SystemLandscape){:target="_blank"} |
+| System scope and context | C4 | [System Context](https://meta.linked.archi/c4/viewpoints#SystemContext){:target="_blank"} |
+| System internals (deployable units) | C4 | [Container](https://meta.linked.archi/c4/viewpoints#ContainerDiagram){:target="_blank"} |
+| Container internals (modules) | C4 | [Component](https://meta.linked.archi/c4/viewpoints#ComponentDiagram){:target="_blank"} |
+| Runtime scenarios | UML | [Sequence Diagram](https://meta.linked.archi/uml/viewpoints#SequenceDiagram){:target="_blank"} (for complex flows) or C4 Dynamic (for simple flows) |
+| Workflows and processes | UML | [Activity Diagram](https://meta.linked.archi/uml/viewpoints#ActivityDiagram){:target="_blank"} (or BPMN) |
+| Entity lifecycles | UML | [State Machine Diagram](https://meta.linked.archi/uml/viewpoints#StateMachineDiagram){:target="_blank"} |
+| Class/interface design | UML | [Class Diagram](https://meta.linked.archi/uml/viewpoints#ClassDiagram){:target="_blank"} (or auto-generated) |
+| Deployment topology | C4 | [Deployment diagram](https://meta.linked.archi/c4/viewpoints#C4Deployment){:target="_blank"} (per environment) |
 
 ### 7.2 Structurizr exports to PlantUML
 

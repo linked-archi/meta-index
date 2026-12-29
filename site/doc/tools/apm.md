@@ -126,13 +126,13 @@ notation-specific, gated on the vocabulary IRI they are written against rather t
 
 | Stage | Templates | Purpose |
 |---|---|---|
-| Orientation | 4 | Establish what is actually loaded, so a later empty result can be told from a partial export |
-| Resolution | 7 | Turn a name somebody typed into an IRI — never construct one from a label |
-| Discovery | 3 | Find which predicates and relationship types this dataset actually uses |
-| Analysis | 10 | What depends on what, what realises what, what crosses a layer |
-| Views | 8 | What is drawn, where, and what differs between two diagrams |
-| Enrichment | 3 | Attributes only some notations carry, such as lifecycle and ownership |
-| Quality | 8 | Whether the model can be trusted to answer at all: gaps, orphans, provenance, identity, conformance |
+| [Orientation](https://meta.linked.archi/core#OrientationStage){:target="_blank"} | 4 | Establish what is actually loaded, so a later empty result can be told from a partial export |
+| [Resolution](https://meta.linked.archi/core#ResolutionStage){:target="_blank"} | 7 | Turn a name somebody typed into an IRI — never construct one from a label |
+| [Discovery](https://meta.linked.archi/core#DiscoveryStage){:target="_blank"} | 3 | Find which predicates and relationship types this dataset actually uses |
+| [Analysis](https://meta.linked.archi/core#AnalysisStage){:target="_blank"} | 10 | What depends on what, what realises what, what crosses a layer |
+| [Views](https://meta.linked.archi/core#ViewsStage){:target="_blank"} | 8 | What is drawn, where, and what differs between two diagrams |
+| [Enrichment](https://meta.linked.archi/core#EnrichmentStage){:target="_blank"} | 3 | Attributes only some notations carry, such as lifecycle and ownership |
+| [Quality](https://meta.linked.archi/core#QualityStage){:target="_blank"} | 8 | Whether the model can be trusted to answer at all: gaps, orphans, provenance, identity, conformance |
 
 The catalogue also holds the [model questions](../guide/design-decisions.md#dd-33-model-questions-are-sparql-executables-bound-to-concerns) of the published question sets — the
 core set and the ArchiMate 4.0 and 3.2 sets — read from them rather than copied into templates, so the agent

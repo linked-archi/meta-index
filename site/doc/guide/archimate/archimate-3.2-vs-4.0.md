@@ -132,11 +132,11 @@ In ArchiMate 3.x, behaviour concepts were duplicated across layers:
 
 | Business | Application | Technology |
 |----------|-------------|------------|
-| Business Process | Application Process | Technology Process |
-| Business Function | Application Function | Technology Function |
-| Business Event | Application Event | Technology Event |
-| Business Service | Application Service | Technology Service |
-| Business Collaboration | Application Collaboration | Technology Collaboration |
+| [Business Process](https://meta.linked.archi/archimate3/onto#BusinessProcess){:target="_blank"} | [Application Process](https://meta.linked.archi/archimate3/onto#ApplicationProcess){:target="_blank"} | [Technology Process](https://meta.linked.archi/archimate3/onto#TechnologyProcess){:target="_blank"} |
+| [Business Function](https://meta.linked.archi/archimate3/onto#BusinessFunction){:target="_blank"} | [Application Function](https://meta.linked.archi/archimate3/onto#ApplicationFunction){:target="_blank"} | [Technology Function](https://meta.linked.archi/archimate3/onto#TechnologyFunction){:target="_blank"} |
+| [Business Event](https://meta.linked.archi/archimate3/onto#BusinessEvent){:target="_blank"} | [Application Event](https://meta.linked.archi/archimate3/onto#ApplicationEvent){:target="_blank"} | [Technology Event](https://meta.linked.archi/archimate3/onto#TechnologyEvent){:target="_blank"} |
+| [Business Service](https://meta.linked.archi/archimate3/onto#BusinessService){:target="_blank"} | [Application Service](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"} | [Technology Service](https://meta.linked.archi/archimate3/onto#TechnologyService){:target="_blank"} |
+| [Business Collaboration](https://meta.linked.archi/archimate3/onto#BusinessCollaboration){:target="_blank"} | [Application Collaboration](https://meta.linked.archi/archimate3/onto#ApplicationCollaboration){:target="_blank"} | [Technology Collaboration](https://meta.linked.archi/archimate3/onto#TechnologyCollaboration){:target="_blank"} |
 
 These concepts are **semantically identical**. The only distinction is **who performs the behaviour** — determined by the assignment relationship to an active structure element, not by the behaviour element's type.
 
@@ -195,14 +195,14 @@ The following elements from ArchiMate 3.2 have been **removed** in 4.0:
 
 | Removed Element | Rationale | Migration Path |
 |-----------------|-----------|---------------|
-| Business Interaction | Poorly understood, rarely used, semantically ambiguous | Process + multiplicity (multiple assigned actors) |
-| Application Interaction | Same as above | Process + multiplicity |
-| Technology Interaction | Same as above | Process + multiplicity |
-| Constraint | Rarely used, overlaps with Requirement | Specialization of Requirement |
-| Contract | Rarely used, overlaps with Business Object | Specialization of Business Object |
-| Gap | Rarely used, overlaps with Assessment/Deliverable | Specialization of Assessment or Deliverable |
-| Representation | Rarely used, overlaps with passive structure | Specialization of Data Object, Artifact, or Material |
-| Implementation Event | Redundant given generic Event | Use the now-generic Event element |
+| [Business Interaction](https://meta.linked.archi/archimate3/onto#BusinessInteraction){:target="_blank"} | Poorly understood, rarely used, semantically ambiguous | [Process](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"} + multiplicity (multiple assigned actors) |
+| [Application Interaction](https://meta.linked.archi/archimate3/onto#ApplicationInteraction){:target="_blank"} | Same as above | [Process](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"} + multiplicity |
+| [Technology Interaction](https://meta.linked.archi/archimate3/onto#TechnologyInteraction){:target="_blank"} | Same as above | [Process](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"} + multiplicity |
+| [Constraint](https://meta.linked.archi/archimate3/onto#Constraint){:target="_blank"} | Rarely used, overlaps with Requirement | Specialization of [Requirement](https://meta.linked.archi/archimate4/onto#Requirement){:target="_blank"} |
+| [Contract](https://meta.linked.archi/archimate3/onto#Contract){:target="_blank"} | Rarely used, overlaps with Business Object | Specialization of [Business Object](https://meta.linked.archi/archimate4/onto#BusinessObject){:target="_blank"} |
+| [Gap](https://meta.linked.archi/archimate3/onto#Gap){:target="_blank"} | Rarely used, overlaps with Assessment/Deliverable | Specialization of [Assessment](https://meta.linked.archi/archimate4/onto#Assessment){:target="_blank"} or [Deliverable](https://meta.linked.archi/archimate4/onto#Deliverable){:target="_blank"} |
+| [Representation](https://meta.linked.archi/archimate3/onto#Representation){:target="_blank"} | Rarely used, overlaps with passive structure | Specialization of [Data Object](https://meta.linked.archi/archimate4/onto#DataObject){:target="_blank"}, [Artifact](https://meta.linked.archi/archimate4/onto#Artifact){:target="_blank"}, or [Material](https://meta.linked.archi/archimate4/onto#Material){:target="_blank"} |
+| [Implementation Event](https://meta.linked.archi/archimate3/onto#ImplementationEvent){:target="_blank"} | Redundant given generic Event | Use the now-generic [Event](https://meta.linked.archi/archimate4/onto#Event){:target="_blank"} element |
 
 ### Why Interaction was removed specifically
 
@@ -222,12 +222,12 @@ The most impactful change is the **merger of behaviour elements across layers** 
 
 | ArchiMate 3.2 (per-layer) | ArchiMate 4 (generic) |
 |---------------------------|------------------------|
-| Business Service, Application Service, Technology Service | **Service** |
-| Business Process, Application Process, Technology Process | **Process** |
-| Business Function, Application Function, Technology Function | **Function** |
-| Business Event, Application Event, Technology Event, Implementation Event | **Event** |
-| Business Collaboration, Application Collaboration, Technology Collaboration | **Collaboration** |
-| Business Role | **Role** (generic, assignable to any internal active structure element) |
+| [Business Service](https://meta.linked.archi/archimate3/onto#BusinessService){:target="_blank"}, [Application Service](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"}, [Technology Service](https://meta.linked.archi/archimate3/onto#TechnologyService){:target="_blank"} | [**Service**](https://meta.linked.archi/archimate4/onto#Service){:target="_blank"} |
+| [Business Process](https://meta.linked.archi/archimate3/onto#BusinessProcess){:target="_blank"}, [Application Process](https://meta.linked.archi/archimate3/onto#ApplicationProcess){:target="_blank"}, [Technology Process](https://meta.linked.archi/archimate3/onto#TechnologyProcess){:target="_blank"} | [**Process**](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"} |
+| [Business Function](https://meta.linked.archi/archimate3/onto#BusinessFunction){:target="_blank"}, [Application Function](https://meta.linked.archi/archimate3/onto#ApplicationFunction){:target="_blank"}, [Technology Function](https://meta.linked.archi/archimate3/onto#TechnologyFunction){:target="_blank"} | [**Function**](https://meta.linked.archi/archimate4/onto#Function){:target="_blank"} |
+| [Business Event](https://meta.linked.archi/archimate3/onto#BusinessEvent){:target="_blank"}, [Application Event](https://meta.linked.archi/archimate3/onto#ApplicationEvent){:target="_blank"}, [Technology Event](https://meta.linked.archi/archimate3/onto#TechnologyEvent){:target="_blank"}, [Implementation Event](https://meta.linked.archi/archimate3/onto#ImplementationEvent){:target="_blank"} | [**Event**](https://meta.linked.archi/archimate4/onto#Event){:target="_blank"} |
+| [Business Collaboration](https://meta.linked.archi/archimate3/onto#BusinessCollaboration){:target="_blank"}, [Application Collaboration](https://meta.linked.archi/archimate3/onto#ApplicationCollaboration){:target="_blank"}, [Technology Collaboration](https://meta.linked.archi/archimate3/onto#TechnologyCollaboration){:target="_blank"} | [**Collaboration**](https://meta.linked.archi/archimate4/onto#Collaboration){:target="_blank"} |
+| [Business Role](https://meta.linked.archi/archimate3/onto#BusinessRole){:target="_blank"} | [**Role**](https://meta.linked.archi/archimate4/onto#Role){:target="_blank"} (generic, assignable to any internal active structure element) |
 
 Additionally:
 - **Path** moves to the Common Domain
@@ -280,7 +280,7 @@ The technology/physical domains retain their specificity — the simplification 
 | Element types | 60 | 42 | 30% reduction in cognitive load |
 | Relationship types | 11 | 11 | Stability — no relearning needed |
 | Layers/Domains | 6 layers + Motivation | 7 domains | Peer model replaces hierarchy |
-| Behaviour elements | 16 (5 per layer × 3 layers + Implementation Event) | 4 (Service, Process, Function, Event) | 75% reduction in behaviour concepts |
+| Behaviour elements | 16 (5 per layer × 3 layers + [Implementation Event](https://meta.linked.archi/archimate3/onto#ImplementationEvent){:target="_blank"}) | 4 ([Service](https://meta.linked.archi/archimate4/onto#Service){:target="_blank"}, [Process](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"}, [Function](https://meta.linked.archi/archimate4/onto#Function){:target="_blank"}, [Event](https://meta.linked.archi/archimate4/onto#Event){:target="_blank"}) | 75% reduction in behaviour concepts |
 | Active structure elements | 9 (3 per layer × 3 layers) | ~6 (generic + domain-specific) | Cleaner, less duplication |
 
 The numbers tell the story: fewer concepts to learn, same expressive power, better alignment with how people actually model.

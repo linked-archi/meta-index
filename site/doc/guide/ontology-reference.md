@@ -45,21 +45,21 @@ Base SHACL shapes that apply to all metamodels extending the core:
 
 | Shape | Target | Constraint |
 |---|---|---|
-| `archsh:QualifiedRelationshipShape` | `arch:QualifiedRelationship` | Exactly one `arch:source` and one `arch:target`, both `arch:ModelConcept` |
-| `archsh:MultiplicityShape` | `arch:QualifiedRelationship` | Each end's multiplicity, under the core's property or a language's subproperty of it, is a plain string `n`, `*`, `n..m` (m not less than n) or `n..*`, at most one per end |
-| `archsh:ConceptOwnerShape` | `arch:ModelConcept` | At most one `arch:conceptOwner`, and it must be an `arch:Stakeholder` |
-| `archsh:ApprovalStateShape` | subjects of `arch:approvalState` | At most one value, an IRI typed `arch:ApprovalState` |
-| `archsh:InModelShape` | subjects of `arch:inModel` | At most one `arch:Model` |
-| `archsh:InViewShape` | subjects of `arch:inView` | Each value an IRI typed `arch:View` |
-| `archsh:ViewDeclaresViewpointShape` | `arch:View` | Exactly one `arch:viewConformsToViewpoint`, an `arch:Viewpoint` (warning) |
-| `archsh:ViewTypeConformanceShape` | `arch:View` | The View's type is one of its viewpoint's `arch:viewType` values (warning) |
-| `archsh:ViewElementConformanceShape` | `arch:View` | Each element in the View is of a type its viewpoint's `arch:includesConcept` admits (warning) |
-| `archsh:RelationshipEndpointConformanceShape` | `arch:View` | Both ends of a relationship in the View are in its viewpoint's palette (info) |
-| `archsh:ViewpointCompletenessShape` | `arch:Viewpoint` | At least one `arch:includesConcept`, `arch:viewpointFramesConcern` and `arch:viewType` (info) |
-| `archsh:ModelQuestionShape` | `arch:ModelQuestion` | A language-tagged `skos:prefLabel` ending in a question mark (the question), one `arch:questionStage`, `arch:resultIsFinding`, and well-formed parameters (one `sh:path` each) |
-| `archsh:ModelQuestionQueryShape` | `arch:ModelQuestion` | Exactly one query: `sh:select`, `sh:construct` or `sh:ask` |
-| `archsh:ModelQuestionFindingShape` / `archsh:ModelQuestionListingShape` | `arch:ModelQuestion` | A finding gives `arch:findingSeverity` and `arch:findingFocus`; a listing gives neither |
-| `archsh:QuestionSetShape` | `arch:QuestionSet` | `dcterms:title`, the `vann:` prefix and namespace, and `sh:declare` entries pairing one `sh:prefix` with one `sh:namespace` |
+| `archsh:QualifiedRelationshipShape` | [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} | Exactly one [`arch:source`](https://meta.linked.archi/core#source){:target="_blank"} and one [`arch:target`](https://meta.linked.archi/core#target){:target="_blank"}, both [`arch:ModelConcept`](https://meta.linked.archi/core#ModelConcept){:target="_blank"} |
+| `archsh:MultiplicityShape` | [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} | Each end's multiplicity, under the core's property or a language's subproperty of it, is a plain string `n`, `*`, `n..m` (m not less than n) or `n..*`, at most one per end |
+| `archsh:ConceptOwnerShape` | [`arch:ModelConcept`](https://meta.linked.archi/core#ModelConcept){:target="_blank"} | At most one [`arch:conceptOwner`](https://meta.linked.archi/core#conceptOwner){:target="_blank"}, and it must be an [`arch:Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"} |
+| `archsh:ApprovalStateShape` | subjects of [`arch:approvalState`](https://meta.linked.archi/core#approvalState){:target="_blank"} | At most one value, an IRI typed [`arch:ApprovalState`](https://meta.linked.archi/core#ApprovalState){:target="_blank"} |
+| `archsh:InModelShape` | subjects of [`arch:inModel`](https://meta.linked.archi/core#inModel){:target="_blank"} | At most one [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"} |
+| `archsh:InViewShape` | subjects of [`arch:inView`](https://meta.linked.archi/core#inView){:target="_blank"} | Each value an IRI typed [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} |
+| `archsh:ViewDeclaresViewpointShape` | [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} | Exactly one [`arch:viewConformsToViewpoint`](https://meta.linked.archi/core#viewConformsToViewpoint){:target="_blank"}, an [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} (warning) |
+| `archsh:ViewTypeConformanceShape` | [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} | The View's type is one of its viewpoint's [`arch:viewType`](https://meta.linked.archi/core#viewType){:target="_blank"} values (warning) |
+| `archsh:ViewElementConformanceShape` | [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} | Each element in the View is of a type its viewpoint's [`arch:includesConcept`](https://meta.linked.archi/core#includesConcept){:target="_blank"} admits (warning) |
+| `archsh:RelationshipEndpointConformanceShape` | [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} | Both ends of a relationship in the View are in its viewpoint's palette (info) |
+| `archsh:ViewpointCompletenessShape` | [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} | At least one [`arch:includesConcept`](https://meta.linked.archi/core#includesConcept){:target="_blank"}, [`arch:viewpointFramesConcern`](https://meta.linked.archi/core#viewpointFramesConcern){:target="_blank"} and [`arch:viewType`](https://meta.linked.archi/core#viewType){:target="_blank"} (info) |
+| `archsh:ModelQuestionShape` | [`arch:ModelQuestion`](https://meta.linked.archi/core#ModelQuestion){:target="_blank"} | A language-tagged `skos:prefLabel` ending in a question mark (the question), one [`arch:questionStage`](https://meta.linked.archi/core#questionStage){:target="_blank"}, [`arch:resultIsFinding`](https://meta.linked.archi/core#resultIsFinding){:target="_blank"}, and well-formed parameters (one `sh:path` each) |
+| `archsh:ModelQuestionQueryShape` | [`arch:ModelQuestion`](https://meta.linked.archi/core#ModelQuestion){:target="_blank"} | Exactly one query: `sh:select`, `sh:construct` or `sh:ask` |
+| `archsh:ModelQuestionFindingShape` / `archsh:ModelQuestionListingShape` | [`arch:ModelQuestion`](https://meta.linked.archi/core#ModelQuestion){:target="_blank"} | A finding gives [`arch:findingSeverity`](https://meta.linked.archi/core#findingSeverity){:target="_blank"} and [`arch:findingFocus`](https://meta.linked.archi/core#findingFocus){:target="_blank"}; a listing gives neither |
+| `archsh:QuestionSetShape` | [`arch:QuestionSet`](https://meta.linked.archi/core#QuestionSet){:target="_blank"} | `dcterms:title`, the `vann:` prefix and namespace, and `sh:declare` entries pairing one `sh:prefix` with one `sh:namespace` |
 
 Metamodel-specific shapes (ArchiMate, C4, Backstage) import this file and add type-specific constraints.
 The viewpoint conformance shapes read each viewpoint's definition from the loaded graph, so they apply
@@ -73,10 +73,10 @@ unnamed:
 
 | Construct | Why it has no name |
 |---|---|
-| BPMN `Gateway` and `Event` subtypes | routing and triggering; the spec makes `name` optional |
-| ArchiMate `AndJunction` / `OrJunction` | relationship connectors, drawn as dots or bars |
-| BPMN `TextAnnotation`, `Group` | carry `bpmn:text`, not a name at all |
-| BPMNDI `BPMNDiagram` | the spec makes the diagram name optional — hence no core `arch:View` label rule either |
+| BPMN [`Gateway`](https://meta.linked.archi/bpmn/onto#Gateway){:target="_blank"} and [`Event`](https://meta.linked.archi/bpmn/onto#Event){:target="_blank"} subtypes | routing and triggering; the spec makes `name` optional |
+| ArchiMate [`AndJunction`](https://meta.linked.archi/archimate4/onto#AndJunction){:target="_blank"} / [`OrJunction`](https://meta.linked.archi/archimate4/onto#OrJunction){:target="_blank"} | relationship connectors, drawn as dots or bars |
+| BPMN [`TextAnnotation`](https://meta.linked.archi/bpmn/onto#TextAnnotation){:target="_blank"}, [`Group`](https://meta.linked.archi/bpmn/onto#Group){:target="_blank"} | carry [`bpmn:text`](https://meta.linked.archi/bpmn/onto#text){:target="_blank"}, not a name at all |
+| BPMNDI [`BPMNDiagram`](https://meta.linked.archi/bpmn/di#BPMNDiagram){:target="_blank"} | the spec makes the diagram name optional — hence no core [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} label rule either |
 
 Those are genuine elements: they have identity, they render on diagrams, they belong in element
 counts. Excluding them from `arch:Element` to satisfy a label rule would misstate the model.
@@ -131,13 +131,13 @@ with conformance checks [P-8 and P-9](design-decisions.md#p-8-always-emit-a-lang
 
 | Class | Parent | Description |
 |---|---|---|
-| `arch:ModelConcept` | `owl:Class` | Base class for all concepts used in an architecture model |
-| `arch:Element` | `arch:ModelConcept` | Elements or nodes used in models; subclasses defined in specific metamodels |
-| `arch:QualifiedRelationship` | `arch:ModelConcept` | First-class relationship resource; subclasses form the relationship palette |
-| `arch:View` | `arch:ModelConcept` | Representation of a system from a set of concerns |
-| `arch:Catalog` | `arch:View` | List-based view of building blocks for governance |
-| `arch:Matrix` | `arch:View` | Grid showing relationships between model entities |
-| `arch:Diagram` | `arch:View` | Graphical rendering of architectural content |
+| [`arch:ModelConcept`](https://meta.linked.archi/core#ModelConcept){:target="_blank"} | `owl:Class` | Base class for all concepts used in an architecture model |
+| [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | [`arch:ModelConcept`](https://meta.linked.archi/core#ModelConcept){:target="_blank"} | Elements or nodes used in models; subclasses defined in specific metamodels |
+| [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} | [`arch:ModelConcept`](https://meta.linked.archi/core#ModelConcept){:target="_blank"} | First-class relationship resource; subclasses form the relationship palette |
+| [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} | [`arch:ModelConcept`](https://meta.linked.archi/core#ModelConcept){:target="_blank"} | Representation of a system from a set of concerns |
+| [`arch:Catalog`](https://meta.linked.archi/core#Catalog){:target="_blank"} | [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} | List-based view of building blocks for governance |
+| [`arch:Matrix`](https://meta.linked.archi/core#Matrix){:target="_blank"} | [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} | Grid showing relationships between model entities |
+| [`arch:Diagram`](https://meta.linked.archi/core#Diagram){:target="_blank"} | [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} | Graphical rendering of architectural content |
 
 #### The Core's Relationship Types
 
@@ -146,10 +146,10 @@ there ([DD-40](design-decisions.md#dd-40-the-core-has-four-relationship-types-fo
 
 | Class | Predicate | Direction |
 |---|---|---|
-| `arch:Association` | `arch:associatedWith`, symmetric | none: the class is `arch:undirected` |
-| `arch:DependsOn` | `arch:dependsOn`, inverse `arch:dependencyOf` | from the dependent concept to the one it needs |
-| `arch:HasPart` | `arch:hasPart`, inverse `arch:partOf` | from the whole to the part |
-| `arch:Refines` | `arch:refines`, inverse `arch:refinedInto` | from the more concrete concept to the one it refines |
+| [`arch:Association`](https://meta.linked.archi/core#Association){:target="_blank"} | [`arch:associatedWith`](https://meta.linked.archi/core#associatedWith){:target="_blank"}, symmetric | none: the class is [`arch:undirected`](https://meta.linked.archi/core#undirected){:target="_blank"} |
+| [`arch:DependsOn`](https://meta.linked.archi/core#DependsOn){:target="_blank"} | [`arch:dependsOn`](https://meta.linked.archi/core#dependsOn){:target="_blank"}, inverse [`arch:dependencyOf`](https://meta.linked.archi/core#dependencyOf){:target="_blank"} | from the dependent concept to the one it needs |
+| [`arch:HasPart`](https://meta.linked.archi/core#HasPart){:target="_blank"} | [`arch:hasPart`](https://meta.linked.archi/core#hasPart){:target="_blank"}, inverse [`arch:partOf`](https://meta.linked.archi/core#partOf){:target="_blank"} | from the whole to the part |
+| [`arch:Refines`](https://meta.linked.archi/core#Refines){:target="_blank"} | [`arch:refines`](https://meta.linked.archi/core#refines){:target="_blank"}, inverse [`arch:refinedInto`](https://meta.linked.archi/core#refinedInto){:target="_blank"} | from the more concrete concept to the one it refines |
 
 The languages align their own dependency predicates with the core's: each is a subproperty of `arch:dependsOn`, or of
 `arch:dependencyOf` when it runs from what is needed to what needs it, as ArchiMate's serving does. The core questions
@@ -161,43 +161,43 @@ The languages align their own dependency predicates with the core's: each is a s
 
 | Class | Parent | Description |
 |---|---|---|
-| `arch:System` | `owl:Class` | The subject of interest — combination of interrelated parts |
-| `arch:Architecture` | `owl:Class` | Fundamental concepts/properties of a system in its environment |
-| `arch:Model` | `owl:Class` | Selective representation of a system (architecture description) |
-| `arch:Metamodel` | `owl:Class` | Definition of the modelling language (manifest aggregating all resources) |
-| `arch:Framework` | `schema:CreativeWork` | Architecture framework (e.g., TOGAF, DoDAF, Zachman) |
-| `arch:Viewpoint` | `owl:Class` | Specification for a kind of architecture view |
+| [`arch:System`](https://meta.linked.archi/core#System){:target="_blank"} | `owl:Class` | The subject of interest — combination of interrelated parts |
+| [`arch:Architecture`](https://meta.linked.archi/core#Architecture){:target="_blank"} | `owl:Class` | Fundamental concepts/properties of a system in its environment |
+| [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"} | `owl:Class` | Selective representation of a system (architecture description) |
+| [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} | `owl:Class` | Definition of the modelling language (manifest aggregating all resources) |
+| [`arch:Framework`](https://meta.linked.archi/core#Framework){:target="_blank"} | `schema:CreativeWork` | Architecture framework (e.g., TOGAF, DoDAF, Zachman) |
+| [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} | `owl:Class` | Specification for a kind of architecture view |
 
 #### Stakeholder and Concern Concepts
 
 | Class | Parent | Description |
 |---|---|---|
-| `arch:Stakeholder` | `arch:Element` | Party with interests in the system |
-| `arch:Consideration` | `owl:Class` | Base class for concerns, aspects, perspectives |
-| `arch:Concern` | `arch:Consideration` | Specific interest in the system |
-| `arch:Aspect` | `arch:Consideration` | Architecture aspect (data, activity, function, etc.) |
-| `arch:Perspective` | `arch:Consideration` | Stakeholder perspective (strategic, capability, operations) |
+| [`arch:Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | Party with interests in the system |
+| [`arch:Consideration`](https://meta.linked.archi/core#Consideration){:target="_blank"} | `owl:Class` | Base class for concerns, aspects, perspectives |
+| [`arch:Concern`](https://meta.linked.archi/core#Concern){:target="_blank"} | [`arch:Consideration`](https://meta.linked.archi/core#Consideration){:target="_blank"} | Specific interest in the system |
+| [`arch:Aspect`](https://meta.linked.archi/core#Aspect){:target="_blank"} | [`arch:Consideration`](https://meta.linked.archi/core#Consideration){:target="_blank"} | Architecture aspect (data, activity, function, etc.) |
+| [`arch:Perspective`](https://meta.linked.archi/core#Perspective){:target="_blank"} | [`arch:Consideration`](https://meta.linked.archi/core#Consideration){:target="_blank"} | Stakeholder perspective (strategic, capability, operations) |
 
 #### Quality and Governance
 
 | Class | Parent | Description |
 |---|---|---|
-| `arch:QualityAttribute` | `owl:Class` | Named quality characteristic (ISO 25010/25011/25012 aligned). Subclassed by quality model roots; leaf sub-characteristics are `owl:NamedIndividual` instances. |
-| `arch:QualityMeasure` | `owl:Class` | Per-component quantification of a quality attribute. Links to the measured `Element` and the `QualityAttribute` individual. |
-| `arch:PresentationFormat` | `owl:Class` | Output format for rendering deliverables (Markdown, HTML, PDF, etc.) |
-| `arch:DeliverableTemplate` | `schema:CreativeWork` | Template defining content structure of a deliverable (which viewpoints) |
-| `arch:TemplateSection` | `owl:Class` | Ordered section within a DeliverableTemplate referencing a Viewpoint |
-| `arch:Purpose` | `owl:Class` | Purpose shaping the architecture description |
-| `arch:Environment` | `owl:Class` | Environment in which the system is situated |
-| `arch:Folder` | `schema:ItemList` | UI/navigation container (non-semantic) |
+| [`arch:QualityAttribute`](https://meta.linked.archi/core#QualityAttribute){:target="_blank"} | `owl:Class` | Named quality characteristic (ISO 25010/25011/25012 aligned). Subclassed by quality model roots; leaf sub-characteristics are `owl:NamedIndividual` instances. |
+| [`arch:QualityMeasure`](https://meta.linked.archi/core#QualityMeasure){:target="_blank"} | `owl:Class` | Per-component quantification of a quality attribute. Links to the measured `Element` and the `QualityAttribute` individual. |
+| [`arch:PresentationFormat`](https://meta.linked.archi/core#PresentationFormat){:target="_blank"} | `owl:Class` | Output format for rendering deliverables (Markdown, HTML, PDF, etc.) |
+| [`arch:DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | `schema:CreativeWork` | Template defining content structure of a deliverable (which viewpoints) |
+| [`arch:TemplateSection`](https://meta.linked.archi/core#TemplateSection){:target="_blank"} | `owl:Class` | Ordered section within a DeliverableTemplate referencing a Viewpoint |
+| [`arch:Purpose`](https://meta.linked.archi/core#Purpose){:target="_blank"} | `owl:Class` | Purpose shaping the architecture description |
+| [`arch:Environment`](https://meta.linked.archi/core#Environment){:target="_blank"} | `owl:Class` | Environment in which the system is situated |
+| [`arch:Folder`](https://meta.linked.archi/core#Folder){:target="_blank"} | `schema:ItemList` | UI/navigation container (non-semantic) |
 
 #### Model Questions
 
 | Class | Parent | Description |
 |---|---|---|
-| `arch:ModelQuestion` | `sh:SPARQLExecutable` | A question the model answers, with the SPARQL that answers it, informing the concerns it addresses. A concern is an interest held in the system; a model question asks one thing the description answers. See [DD-33](design-decisions.md#dd-33-model-questions-are-sparql-executables-bound-to-concerns) |
-| `arch:QuestionSet` | `owl:Class` | The model questions a language publishes, as one document: its metadata and the prefixes its questions use. A unit of publication, not a grouping by concern; instance data, not an ontology |
-| `arch:DatasetScope` | `owl:Class` | What a question reads: `arch:ModelDataset` (model data) or `arch:ModelAndMetamodelDataset` (with the metamodel) |
+| [`arch:ModelQuestion`](https://meta.linked.archi/core#ModelQuestion){:target="_blank"} | `sh:SPARQLExecutable` | A question the model answers, with the SPARQL that answers it, informing the concerns it addresses. A concern is an interest held in the system; a model question asks one thing the description answers. See [DD-33](design-decisions.md#dd-33-model-questions-are-sparql-executables-bound-to-concerns) |
+| [`arch:QuestionSet`](https://meta.linked.archi/core#QuestionSet){:target="_blank"} | `owl:Class` | The model questions a language publishes, as one document: its metadata and the prefixes its questions use. A unit of publication, not a grouping by concern; instance data, not an ontology |
+| [`arch:DatasetScope`](https://meta.linked.archi/core#DatasetScope){:target="_blank"} | `owl:Class` | What a question reads: [`arch:ModelDataset`](https://meta.linked.archi/core#ModelDataset){:target="_blank"} (model data) or [`arch:ModelAndMetamodelDataset`](https://meta.linked.archi/core#ModelAndMetamodelDataset){:target="_blank"} (with the metamodel) |
 
 The stages of an investigation are the concepts of `arch:QuestionStageScheme`: orientation, resolution,
 discovery, analysis, enrichment, quality and views.
@@ -334,18 +334,18 @@ Structure, Behavior, Deployment, Dependencies, Governance, Evolution, Quality, C
 
 | Viewpoint | Purpose | View Type | Concerns |
 |---|---|---|---|
-| Landscape Overview | Informing | Diagram | Structure, Dependencies |
-| Component Catalog | Informing, Deciding | Catalog | Structure, Governance |
-| Process Flow | Designing | Diagram | Behavior |
-| Interface Map | Designing | Diagram | Integration, Dependencies |
-| Deployment Map | Designing, Informing | Diagram | Deployment |
-| Dependency Matrix | Deciding | Matrix | Dependencies |
-| Impact Analysis | Deciding | Diagram, Matrix | Dependencies, Evolution |
-| Decision Log | Governing | Catalog | Governance |
-| Stakeholder Map | Informing, Deciding | Matrix | Stakeholder Interests |
-| Standards Compliance | Governing | Matrix | Governance, Quality |
-| Roadmap | Deciding, Informing | Diagram | Evolution |
-| Gap Analysis | Deciding | Matrix | Evolution, Cost |
+| [Landscape Overview](https://meta.linked.archi/core-viewpoints#LandscapeOverview){:target="_blank"} | Informing | [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"} | Structure, Dependencies |
+| [Component Catalog](https://meta.linked.archi/core-viewpoints#ComponentCatalog){:target="_blank"} | Informing, Deciding | [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} | Structure, Governance |
+| [Process Flow](https://meta.linked.archi/core-viewpoints#ProcessFlow){:target="_blank"} | Designing | [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"} | Behavior |
+| [Interface Map](https://meta.linked.archi/core-viewpoints#InterfaceMap){:target="_blank"} | Designing | [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"} | Integration, Dependencies |
+| [Deployment Map](https://meta.linked.archi/core-viewpoints#DeploymentMap){:target="_blank"} | Designing, Informing | [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"} | Deployment |
+| [Dependency Matrix](https://meta.linked.archi/core-viewpoints#DependencyMatrix){:target="_blank"} | Deciding | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"} | Dependencies |
+| [Impact Analysis](https://meta.linked.archi/core-viewpoints#ImpactAnalysis){:target="_blank"} | Deciding | [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"}, [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"} | Dependencies, Evolution |
+| [Decision Log](https://meta.linked.archi/core-viewpoints#DecisionLog){:target="_blank"} | Governing | [Catalog](https://meta.linked.archi/core#Catalog){:target="_blank"} | Governance |
+| [Stakeholder Map](https://meta.linked.archi/core-viewpoints#StakeholderMap){:target="_blank"} | Informing, Deciding | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"} | Stakeholder Interests |
+| [Standards Compliance](https://meta.linked.archi/core-viewpoints#StandardsCompliance){:target="_blank"} | Governing | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"} | Governance, Quality |
+| [Roadmap](https://meta.linked.archi/core-viewpoints#Roadmap){:target="_blank"} | Deciding, Informing | [Diagram](https://meta.linked.archi/core#Diagram){:target="_blank"} | Evolution |
+| [Gap Analysis](https://meta.linked.archi/core-viewpoints#GapAnalysis){:target="_blank"} | Deciding | [Matrix](https://meta.linked.archi/core#Matrix){:target="_blank"} | Evolution, Cost |
 
 ---
 
@@ -376,9 +376,9 @@ Instances of `arch:PresentationFormat` — define the output format for renderin
 
 | Template | Sections | Purpose | Produced for |
 |---|---|---|---|
-| Architecture Overview Document | Landscape → Stakeholders → Components → Dependencies → Standards | Informing, Governing | the model |
-| Solution Design Document | Context → Process → Interface → Deployment → Decisions | Designing | the model |
-| Change Impact Assessment | Impact → Dependencies → Gap → Roadmap | Deciding, Governing | the model and an element |
+| [Architecture Overview Document](https://meta.linked.archi/core-deliverable-templates#ArchitectureOverviewDocument){:target="_blank"} | Landscape → Stakeholders → Components → Dependencies → Standards | Informing, Governing | the model |
+| [Solution Design Document](https://meta.linked.archi/core-deliverable-templates#SolutionDesignDocument){:target="_blank"} | Context → Process → Interface → Deployment → Decisions | Designing | the model |
+| [Change Impact Assessment](https://meta.linked.archi/core-deliverable-templates#ChangeImpactAssessment){:target="_blank"} | Impact → Dependencies → Gap → Roadmap | Deciding, Governing | the model and an element |
 
 ### Usage Pattern
 
@@ -418,10 +418,10 @@ the view's `arch:inView`:
 
 | Drawn | As | Its text | Its colours |
 |---|---|---|---|
-| A group (a box with a name, holding what is drawn inside it) | `arch-vis:ContainerNode`, its members `arch-vis:inNode` it | `skos:prefLabel` | its `arch-vis:style` |
-| A plain shape — rectangle, ellipse, diamond, … | `arch-vis:ContainerNode` whose own `arch-vis:style` gives an `arch-vis:shapeType` | `skos:prefLabel` | its `arch-vis:style` |
-| A note | `arch-vis:LabelNode` no diagram element's `arch-vis:label` points at | `skos:prefLabel` | its `arch-vis:style` |
-| A line from a note | `arch-vis:Link` with no `arch-vis:archRelationship`, each end a node, or a relationship's line where the note is about the relationship | — | — |
+| A group (a box with a name, holding what is drawn inside it) | [`arch-vis:ContainerNode`](https://meta.linked.archi/core-vis#ContainerNode){:target="_blank"}, its members [`arch-vis:inNode`](https://meta.linked.archi/core-vis#inNode){:target="_blank"} it | `skos:prefLabel` | its [`arch-vis:style`](https://meta.linked.archi/core-vis#style){:target="_blank"} |
+| A plain shape — rectangle, ellipse, diamond, … | [`arch-vis:ContainerNode`](https://meta.linked.archi/core-vis#ContainerNode){:target="_blank"} whose own [`arch-vis:style`](https://meta.linked.archi/core-vis#style){:target="_blank"} gives an [`arch-vis:shapeType`](https://meta.linked.archi/core-vis#shapeType){:target="_blank"} | `skos:prefLabel` | its [`arch-vis:style`](https://meta.linked.archi/core-vis#style){:target="_blank"} |
+| A note | [`arch-vis:LabelNode`](https://meta.linked.archi/core-vis#LabelNode){:target="_blank"} no diagram element's [`arch-vis:label`](https://meta.linked.archi/core-vis#label){:target="_blank"} points at | `skos:prefLabel` | its [`arch-vis:style`](https://meta.linked.archi/core-vis#style){:target="_blank"} |
+| A line from a note | [`arch-vis:Link`](https://meta.linked.archi/core-vis#Link){:target="_blank"} with no [`arch-vis:archRelationship`](https://meta.linked.archi/core-vis#archRelationship){:target="_blank"}, each end a node, or a relationship's line where the note is about the relationship | — | — |
 
 The ArchiMate exchange format's `Container` and `Label` nodes and its `Line` connections map to these, except a
 `Label` node with a `viewRef`, which is a reference to another view (below). An element may be drawn by more than
@@ -503,31 +503,31 @@ ex:rel-7 a arch:Refines ;
 
 | Class | Description |
 |---|---|
-| `arch-vis:DiagElement` | Base class for all diagram elements |
-| `arch-vis:Node` | A positioned element in a diagram |
-| `arch-vis:ContainerNode` | A node with no model element behind it — a group, a pool, a lane, a plain shape |
-| `arch-vis:LabelNode` | Text: an element's label placed apart from it, or — labelling nothing — a note |
-| `arch-vis:ViewReferenceNode` | A node representing another view, which it opens (`referencesView`) |
-| `arch-vis:ArchNode` | A node representing an architecture element (one or more per element in a view) |
-| `arch-vis:Link` | A connection between nodes: a relationship's line, or — with no `archRelationship` — a line only |
-| `arch-vis:Point` | A coordinate point |
-| `arch-vis:PointList` | Ordered list of points (for link routing) |
-| `arch-vis:Style` | Visual style (fill, line, font, shape, icon): a diagram element's own, a notation's, a style set's named one, a model concept's own look, or an overlay's, laid over a diagram element |
-| `arch-vis:StyleSet` | A named set of styles to share, such as a team's standard looks ("To retire", "Strategic"); kept in a model or in a document of its own |
-| `arch-vis:Overlay` | A named set of what is drawn over a model's diagrams to present them and may be left out — notes, shapes, groups, lines, highlights; kept in the model |
-| `arch-vis:NotationSet` | Named collection of VisualNotation descriptors for a modelling language |
-| `arch-vis:VisualNotation` | Structured visual notation descriptor for a single ModelConcept |
-| `arch-vis:ShapeType` | Geometric shapes: the eight core ones (RoundedRectangle, Rectangle, Octagon, Ellipse, …), and any a notation declares with a fallback and path templates |
-| `arch-vis:IconPlacement` | Enumeration of positions within a shape — an icon's or a picture's (TopLeft, TopCenter, TopRight, MiddleLeft, Center, MiddleRight, BottomLeft, BottomCenter, BottomRight; Fill, a picture's only) |
-| `arch-vis:RenderingMode` | How shape and icon are composed (ShapeWithBadge, IconCentric, ShapeOnly) |
-| `arch-vis:LineStyle` | Enumeration of line styles for relationships and shape outlines (Solid, Dashed, Dotted) |
-| `arch-vis:TextAlignment` | Enumeration of where a node's text sits across it (AlignLeft, AlignCenter, AlignRight) |
-| `arch-vis:TextPosition` | Enumeration of where a node's text sits down it (PositionTop, PositionMiddle, PositionBottom) |
-| `arch-vis:Gradient` | Enumeration of the sides a fill shades from (GradientTop, GradientLeft, GradientRight, GradientBottom) |
-| `arch-vis:LabelAnchor` | Enumeration of where along a line its text sits (AnchorSource, AnchorMiddle, AnchorTarget) |
-| `arch-vis:LabelExpression` | What a label says: text with `{…}` placeholders (`expression`), for one presentation context (core's `arch:inPresentationContext`) or all |
-| `arch-vis:Decoration` | Enumeration of endpoint decorations (arrowheads, diamonds, etc.) |
-| `arch-vis:RelationshipEnd` | Enumeration of a relationship's two ends (SourceEnd, TargetEnd) |
+| [`arch-vis:DiagElement`](https://meta.linked.archi/core-vis#DiagElement){:target="_blank"} | Base class for all diagram elements |
+| [`arch-vis:Node`](https://meta.linked.archi/core-vis#Node){:target="_blank"} | A positioned element in a diagram |
+| [`arch-vis:ContainerNode`](https://meta.linked.archi/core-vis#ContainerNode){:target="_blank"} | A node with no model element behind it — a group, a pool, a lane, a plain shape |
+| [`arch-vis:LabelNode`](https://meta.linked.archi/core-vis#LabelNode){:target="_blank"} | Text: an element's label placed apart from it, or — labelling nothing — a note |
+| [`arch-vis:ViewReferenceNode`](https://meta.linked.archi/core-vis#ViewReferenceNode){:target="_blank"} | A node representing another view, which it opens (`referencesView`) |
+| [`arch-vis:ArchNode`](https://meta.linked.archi/core-vis#ArchNode){:target="_blank"} | A node representing an architecture element (one or more per element in a view) |
+| [`arch-vis:Link`](https://meta.linked.archi/core-vis#Link){:target="_blank"} | A connection between nodes: a relationship's line, or — with no `archRelationship` — a line only |
+| [`arch-vis:Point`](https://meta.linked.archi/core-vis#Point){:target="_blank"} | A coordinate point |
+| [`arch-vis:PointList`](https://meta.linked.archi/core-vis#PointList){:target="_blank"} | Ordered list of points (for link routing) |
+| [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} | Visual style (fill, line, font, shape, icon): a diagram element's own, a notation's, a style set's named one, a model concept's own look, or an overlay's, laid over a diagram element |
+| [`arch-vis:StyleSet`](https://meta.linked.archi/core-vis#StyleSet){:target="_blank"} | A named set of styles to share, such as a team's standard looks ("To retire", "Strategic"); kept in a model or in a document of its own |
+| [`arch-vis:Overlay`](https://meta.linked.archi/core-vis#Overlay){:target="_blank"} | A named set of what is drawn over a model's diagrams to present them and may be left out — notes, shapes, groups, lines, highlights; kept in the model |
+| [`arch-vis:NotationSet`](https://meta.linked.archi/core-vis#NotationSet){:target="_blank"} | Named collection of VisualNotation descriptors for a modelling language |
+| [`arch-vis:VisualNotation`](https://meta.linked.archi/core-vis#VisualNotation){:target="_blank"} | Structured visual notation descriptor for a single ModelConcept |
+| [`arch-vis:ShapeType`](https://meta.linked.archi/core-vis#ShapeType){:target="_blank"} | Geometric shapes: the eight core ones (RoundedRectangle, Rectangle, Octagon, Ellipse, …), and any a notation declares with a fallback and path templates |
+| [`arch-vis:IconPlacement`](https://meta.linked.archi/core-vis#IconPlacement){:target="_blank"} | Enumeration of positions within a shape — an icon's or a picture's (TopLeft, TopCenter, TopRight, MiddleLeft, Center, MiddleRight, BottomLeft, BottomCenter, BottomRight; Fill, a picture's only) |
+| [`arch-vis:RenderingMode`](https://meta.linked.archi/core-vis#RenderingMode){:target="_blank"} | How shape and icon are composed (ShapeWithBadge, IconCentric, ShapeOnly) |
+| [`arch-vis:LineStyle`](https://meta.linked.archi/core-vis#LineStyle){:target="_blank"} | Enumeration of line styles for relationships and shape outlines (Solid, Dashed, Dotted) |
+| [`arch-vis:TextAlignment`](https://meta.linked.archi/core-vis#TextAlignment){:target="_blank"} | Enumeration of where a node's text sits across it (AlignLeft, AlignCenter, AlignRight) |
+| [`arch-vis:TextPosition`](https://meta.linked.archi/core-vis#TextPosition){:target="_blank"} | Enumeration of where a node's text sits down it (PositionTop, PositionMiddle, PositionBottom) |
+| [`arch-vis:Gradient`](https://meta.linked.archi/core-vis#Gradient){:target="_blank"} | Enumeration of the sides a fill shades from (GradientTop, GradientLeft, GradientRight, GradientBottom) |
+| [`arch-vis:LabelAnchor`](https://meta.linked.archi/core-vis#LabelAnchor){:target="_blank"} | Enumeration of where along a line its text sits (AnchorSource, AnchorMiddle, AnchorTarget) |
+| [`arch-vis:LabelExpression`](https://meta.linked.archi/core-vis#LabelExpression){:target="_blank"} | What a label says: text with `{…}` placeholders (`expression`), for one presentation context (core's [`arch:inPresentationContext`](https://meta.linked.archi/core#inPresentationContext){:target="_blank"}) or all |
+| [`arch-vis:Decoration`](https://meta.linked.archi/core-vis#Decoration){:target="_blank"} | Enumeration of endpoint decorations (arrowheads, diamonds, etc.) |
+| [`arch-vis:RelationshipEnd`](https://meta.linked.archi/core-vis#RelationshipEnd){:target="_blank"} | Enumeration of a relationship's two ends (SourceEnd, TargetEnd) |
 
 ### Properties
 
@@ -590,10 +590,10 @@ layer ([Visual Notation Guide](visual-notation-guide.md#fallback-logic),
 
 | Descriptor | For | Line | Nesting |
 |---|---|---|---|
-| `archnot:AssociationNotation` | `arch:Association` | solid, nothing at either end | not drawn by nesting |
-| `archnot:DependsOnNotation` | `arch:DependsOn` | dashed, an open arrowhead at the concept depended on | not drawn by nesting |
-| `archnot:HasPartNotation` | `arch:HasPart` | solid, an open arrowhead at the part | the part inside the whole (`arch-vis:nestedEnd arch-vis:TargetEnd`) |
-| `archnot:RefinesNotation` | `arch:Refines` | solid, an open arrowhead at the concept refined | the refining concept inside the refined one (`arch-vis:nestedEnd arch-vis:SourceEnd`) |
+| `archnot:AssociationNotation` | [`arch:Association`](https://meta.linked.archi/core#Association){:target="_blank"} | solid, nothing at either end | not drawn by nesting |
+| `archnot:DependsOnNotation` | [`arch:DependsOn`](https://meta.linked.archi/core#DependsOn){:target="_blank"} | dashed, an open arrowhead at the concept depended on | not drawn by nesting |
+| `archnot:HasPartNotation` | [`arch:HasPart`](https://meta.linked.archi/core#HasPart){:target="_blank"} | solid, an open arrowhead at the part | the part inside the whole (`arch-vis:nestedEnd arch-vis:TargetEnd`) |
+| `archnot:RefinesNotation` | [`arch:Refines`](https://meta.linked.archi/core#Refines){:target="_blank"} | solid, an open arrowhead at the concept refined | the refining concept inside the refined one (`arch-vis:nestedEnd arch-vis:SourceEnd`) |
 
 ---
 
@@ -659,15 +659,15 @@ ex:MyMetamodel a arch:Metamodel ;
 
 | Class | Parent | Description |
 |---|---|---|
-| `ad:Decision` | `arch:Element` | An architecture decision |
-| `ad:Issue` | `arch:Element` | A problem requiring a decision (also: Problem, DecisionRequired) |
-| `ad:Option` | `arch:Element` | A candidate option for a decision |
-| `ad:Force` | `arch:Element` | An architecture driver/motivation influencing decisions |
-| `ad:Principle` | `ad:Force` | Qualitative statement of intent with rationale |
-| `ad:Requirement` | `ad:Force` | A requirement driving decisions |
-| `ad:FunctionalRequirement` | `ad:Requirement` | Functional requirement |
-| `ad:QualityAttributeRequirement` | `ad:Requirement` | Quality attribute requirement (with QAS properties) |
-| `ad:DecisionState` | `owl:Class` | Lifecycle state of a decision record — `ad:Proposed`, `ad:Accepted`, `ad:Rejected`, `ad:Deprecated`, `ad:Superseded` |
+| [`ad:Decision`](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | An architecture decision |
+| [`ad:Issue`](https://meta.linked.archi/arch-decision#Issue){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | A problem requiring a decision (also: Problem, DecisionRequired) |
+| [`ad:Option`](https://meta.linked.archi/arch-decision#Option){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | A candidate option for a decision |
+| [`ad:Force`](https://meta.linked.archi/arch-decision#Force){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | An architecture driver/motivation influencing decisions |
+| [`ad:Principle`](https://meta.linked.archi/arch-decision#Principle){:target="_blank"} | [`ad:Force`](https://meta.linked.archi/arch-decision#Force){:target="_blank"} | Qualitative statement of intent with rationale |
+| [`ad:Requirement`](https://meta.linked.archi/arch-decision#Requirement){:target="_blank"} | [`ad:Force`](https://meta.linked.archi/arch-decision#Force){:target="_blank"} | A requirement driving decisions |
+| [`ad:FunctionalRequirement`](https://meta.linked.archi/arch-decision#FunctionalRequirement){:target="_blank"} | [`ad:Requirement`](https://meta.linked.archi/arch-decision#Requirement){:target="_blank"} | Functional requirement |
+| [`ad:QualityAttributeRequirement`](https://meta.linked.archi/arch-decision#QualityAttributeRequirement){:target="_blank"} | [`ad:Requirement`](https://meta.linked.archi/arch-decision#Requirement){:target="_blank"} | Quality attribute requirement (with QAS properties) |
+| [`ad:DecisionState`](https://meta.linked.archi/arch-decision#DecisionState){:target="_blank"} | `owl:Class` | Lifecycle state of a decision record — [`ad:Proposed`](https://meta.linked.archi/arch-decision#Proposed){:target="_blank"}, [`ad:Accepted`](https://meta.linked.archi/arch-decision#Accepted){:target="_blank"}, [`ad:Rejected`](https://meta.linked.archi/arch-decision#Rejected){:target="_blank"}, [`ad:Deprecated`](https://meta.linked.archi/arch-decision#Deprecated){:target="_blank"}, [`ad:Superseded`](https://meta.linked.archi/arch-decision#Superseded){:target="_blank"} |
 
 Quality attribute individuals themselves live outside this extension — `ad:onQualityAttribute` ranges over `arch:QualityAttribute`, populated by the [Quality Attributes extension](#18-quality-attributes-extension-extensionsquality-attributesquality-attributesttl) or an ISO 25010 alignment.
 
@@ -684,10 +684,10 @@ Quality attribute individuals themselves live outside this extension — `ad:onQ
 
 | Shape | What it enforces |
 |---|---|
-| `adsh:DecisionShape` | At most one `ad:decisionState`, drawn from the five published individuals; single selected option; typed links to Issue, Option and Decision |
-| `adsh:AcceptedDecisionSelectionShape` | An `ad:Accepted` decision that records candidates with `ad:hasAlternative` names the one it chose. Silent on a record with no candidates — a lifted document-based ADR has its options in prose ([DD-26](design-decisions.md#dd-26-lifted-records-are-judged-on-what-the-source-format-holds)) |
-| `adsh:AcceptedDecisionRationaleShape` | An `ad:Accepted` decision records rationale, inline or by document reference |
-| `adsh:SupersededDecisionShape` | An `ad:Superseded` decision names its replacement — otherwise use `ad:Deprecated` |
+| `adsh:DecisionShape` | At most one [`ad:decisionState`](https://meta.linked.archi/arch-decision#decisionState){:target="_blank"}, drawn from the five published individuals; single selected option; typed links to Issue, Option and Decision |
+| `adsh:AcceptedDecisionSelectionShape` | An [`ad:Accepted`](https://meta.linked.archi/arch-decision#Accepted){:target="_blank"} decision that records candidates with [`ad:hasAlternative`](https://meta.linked.archi/arch-decision#hasAlternative){:target="_blank"} names the one it chose. Silent on a record with no candidates — a lifted document-based ADR has its options in prose ([DD-26](design-decisions.md#dd-26-lifted-records-are-judged-on-what-the-source-format-holds)) |
+| `adsh:AcceptedDecisionRationaleShape` | An [`ad:Accepted`](https://meta.linked.archi/arch-decision#Accepted){:target="_blank"} decision records rationale, inline or by document reference |
+| `adsh:SupersededDecisionShape` | An [`ad:Superseded`](https://meta.linked.archi/arch-decision#Superseded){:target="_blank"} decision names its replacement — otherwise use [`ad:Deprecated`](https://meta.linked.archi/arch-decision#Deprecated){:target="_blank"} |
 | `adsh:DecisionStateShape` | Every state individual carries a label and a definition |
 | `adsh:IssueShape`, `adsh:OptionShape`, `adsh:ForceShape`, `adsh:RequirementShape` | Labels, single-valued measures, and stakeholder links |
 | `adsh:QualityAttributeRequirementShape` | Names a quality attribute and expresses the full QAS six-tuple |
@@ -721,15 +721,15 @@ The extension references the ISO standard vocabularies (under `standards/`) via 
 
 | Class | Parent | Description |
 |---|---|---|
-| `ap:ArchitectureProcess` | *(standalone)* | A process within the architecture governance or lifecycle framework |
-| `ap:ProcessActivity` | *(standalone)* | A cohesive set of tasks within a process |
-| `ap:ProcessTask` | *(standalone)* | A specific action or work item within an activity |
-| `ap:ProcessDeliverable` | *(standalone)* | A required output of a process delivered to a stakeholder |
-| `ap:InformationItem` | `ap:ProcessDeliverable` | A body of information produced or consumed by a process |
-| `ap:ProcessMilestone` | *(standalone)* | A significant checkpoint or gate in a process |
-| `ap:ProcessRole` | `arch:Stakeholder` | A role that a stakeholder plays within a process |
-| `ap:LifecycleStage` | `skos:Concept` | A distinct phase in the lifecycle of a system, application, or service |
-| `ap:LifecycleModel` | *(standalone)* | A named collection of lifecycle stages defining a complete progression |
+| [`ap:ArchitectureProcess`](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} | *(standalone)* | A process within the architecture governance or lifecycle framework |
+| [`ap:ProcessActivity`](https://meta.linked.archi/arch-processes#ProcessActivity){:target="_blank"} | *(standalone)* | A cohesive set of tasks within a process |
+| [`ap:ProcessTask`](https://meta.linked.archi/arch-processes#ProcessTask){:target="_blank"} | *(standalone)* | A specific action or work item within an activity |
+| [`ap:ProcessDeliverable`](https://meta.linked.archi/arch-processes#ProcessDeliverable){:target="_blank"} | *(standalone)* | A required output of a process delivered to a stakeholder |
+| [`ap:InformationItem`](https://meta.linked.archi/arch-processes#InformationItem){:target="_blank"} | [`ap:ProcessDeliverable`](https://meta.linked.archi/arch-processes#ProcessDeliverable){:target="_blank"} | A body of information produced or consumed by a process |
+| [`ap:ProcessMilestone`](https://meta.linked.archi/arch-processes#ProcessMilestone){:target="_blank"} | *(standalone)* | A significant checkpoint or gate in a process |
+| [`ap:ProcessRole`](https://meta.linked.archi/arch-processes#ProcessRole){:target="_blank"} | [`arch:Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"} | A role that a stakeholder plays within a process |
+| [`ap:LifecycleStage`](https://meta.linked.archi/arch-processes#LifecycleStage){:target="_blank"} | `skos:Concept` | A distinct phase in the lifecycle of a system, application, or service |
+| [`ap:LifecycleModel`](https://meta.linked.archi/arch-processes#LifecycleModel){:target="_blank"} | *(standalone)* | A named collection of lifecycle stages defining a complete progression |
 
 ### Key Properties
 
@@ -753,11 +753,11 @@ The extension defines the shared, notation-agnostic stage set as instances of `a
 
 | Stage | Order | ISO 12207 | TIME |
 |---|---|---|---|
-| `ap:Plan` | 1 | `closeMatch ConceptStage` | `closeMatch timefw:Plan` |
-| `ap:PhaseIn` | 2 | `broadMatch` of Development, Production | `closeMatch timefw:Build` |
-| `ap:Active` | 3 | `closeMatch UtilizationStage` | `closeMatch timefw:Run` |
-| `ap:PhaseOut` | 4 | `narrowMatch` of RetirementStage | `narrowMatch` of `timefw:Retire` |
-| `ap:Retired` | 5 | `narrowMatch` of RetirementStage | `narrowMatch` of `timefw:Retire` |
+| [`ap:Plan`](https://meta.linked.archi/arch-processes#Plan){:target="_blank"} | 1 | `closeMatch ConceptStage` | `closeMatch timefw:Plan` |
+| [`ap:PhaseIn`](https://meta.linked.archi/arch-processes#PhaseIn){:target="_blank"} | 2 | `broadMatch` of Development, Production | `closeMatch timefw:Build` |
+| [`ap:Active`](https://meta.linked.archi/arch-processes#Active){:target="_blank"} | 3 | `closeMatch UtilizationStage` | `closeMatch timefw:Run` |
+| [`ap:PhaseOut`](https://meta.linked.archi/arch-processes#PhaseOut){:target="_blank"} | 4 | `narrowMatch` of RetirementStage | `narrowMatch` of [`timefw:Retire`](https://meta.linked.archi/time-framework/onto#Retire){:target="_blank"} |
+| [`ap:Retired`](https://meta.linked.archi/arch-processes#Retired){:target="_blank"} | 5 | `narrowMatch` of RetirementStage | `narrowMatch` of [`timefw:Retire`](https://meta.linked.archi/time-framework/onto#Retire){:target="_blank"} |
 
 Mappings are asserted from the ISO 12207 and TIME files, which already import this extension, so the dependency direction stays consistent. `ap:PhaseOut` and `ap:Retired` are deliberately distinct where ISO 12207 and TIME each collapse withdrawal into a single stage.
 
@@ -771,9 +771,9 @@ Supplies the constraint [DD-23](design-decisions.md#dd-23-enumerated-state-vocab
 
 | Shape | Target | Enforces |
 |---|---|---|
-| `apsh:LifecycleStageAssignmentShape` | subjects of `ap:atLifecycleStage` | At most one current stage, value must be an IRI typed `ap:LifecycleStage` |
-| `apsh:LifecycleStageShape` | `ap:LifecycleStage` | Language-tagged label, single 1-based `ap:stageOrder`, single `ap:nextStage`; warns when a stage belongs to no model |
-| `apsh:LifecycleModelShape` | `ap:LifecycleModel` | Language-tagged label, at least one `ap:hasStage` |
+| `apsh:LifecycleStageAssignmentShape` | subjects of [`ap:atLifecycleStage`](https://meta.linked.archi/arch-processes#atLifecycleStage){:target="_blank"} | At most one current stage, value must be an IRI typed [`ap:LifecycleStage`](https://meta.linked.archi/arch-processes#LifecycleStage){:target="_blank"} |
+| `apsh:LifecycleStageShape` | [`ap:LifecycleStage`](https://meta.linked.archi/arch-processes#LifecycleStage){:target="_blank"} | Language-tagged label, single 1-based [`ap:stageOrder`](https://meta.linked.archi/arch-processes#stageOrder){:target="_blank"}, single [`ap:nextStage`](https://meta.linked.archi/arch-processes#nextStage){:target="_blank"}; warns when a stage belongs to no model |
+| `apsh:LifecycleModelShape` | [`ap:LifecycleModel`](https://meta.linked.archi/arch-processes#LifecycleModel){:target="_blank"} | Language-tagged label, at least one [`ap:hasStage`](https://meta.linked.archi/arch-processes#hasStage){:target="_blank"} |
 | `apsh:CanonicalLifecycleStageShape` | *(none — opt-in)* | Closes the value set to the five canonical stages |
 
 `apsh:CanonicalLifecycleStageShape` has no `sh:target*` by design, so it never fires on its own. The ISO 12207 stage model, the TIME framework states, and organisation-specific progressions are all legitimate alternatives; closing the vocabulary globally would report every one of them as a violation. Reference it via `sh:node` where your governance process requires the canonical set:
@@ -810,10 +810,10 @@ Defines concepts for reference architectures, reference models, patterns, and ta
 
 | Class | Parent | Description |
 |---|---|---|
-| `refa:ReferenceArchitecture` | `arch:Model` | Abstract architectural elements independent of specific technologies |
-| `refa:ReferenceModel` | `arch:Metamodel` | Abstract framework for understanding relationships in a domain |
-| `refa:Pattern` | `arch:Model` | General, reusable solution to a commonly occurring problem |
-| `refa:Tactic` | `arch:Element` | Design decision that influences a quality attribute response |
+| [`refa:ReferenceArchitecture`](https://meta.linked.archi/ref-arch#ReferenceArchitecture){:target="_blank"} | [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"} | Abstract architectural elements independent of specific technologies |
+| [`refa:ReferenceModel`](https://meta.linked.archi/ref-arch#ReferenceModel){:target="_blank"} | [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} | Abstract framework for understanding relationships in a domain |
+| [`refa:Pattern`](https://meta.linked.archi/ref-arch#Pattern){:target="_blank"} | [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"} | General, reusable solution to a commonly occurring problem |
+| [`refa:Tactic`](https://meta.linked.archi/ref-arch#Tactic){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | Design decision that influences a quality attribute response |
 
 ### Design Rationale
 
@@ -837,23 +837,23 @@ A complete OWL mapping of the ArchiMate modelling language using the three-decla
 
 | File | Version | Content |
 |---|---|---|
-| `archimate3.2-onto.ttl` | 3.2.0 | **Current.** Elements + relationships (three-declaration pattern) |
-| `archimate3.2-metamodel.ttl` | 3.2.0 | Metamodel manifest — ties together all ArchiMate resources via `arch:Metamodel` composition properties |
-| `archimate3.2-viewpoint-shapes.ttl` | 3.2.0 | Viewpoint conformance — imports the rules from `core-shapes`, adds none |
-| `archimate3.2-deliverable-templates.ttl` | 3.2.0 | ArchiMate-specific deliverable templates (ADD, Requirements Spec, Principles Doc) |
-| `archimate3.2-reference-data.ttl` | 3.2.0 | Reference data — environment types, criticality levels. Lifecycle stages live in [`ap:`](#7-architecture-processes-extension-extensionsprocessesarchprocessesttl) as `ap:LifecycleStage` instances; approval states in `arch:ApprovalState` |
-| `archimate3.2-reference-models.ttl` | 3.2.0 | Reference models — architecture patterns, industry reference models |
-| `archimate3.2-presentation-contexts.ttl` | 3.2.0 | Presentation contexts — stakeholder-specific rendering themes |
-| `archimate3.2-tax.ttl` | 3.2.0 | SKOS taxonomy — elements by layer, by aspect; relationships by category |
-| `archimate3.2-relationship-shapes.ttl` | 3.2.0 | SHACL shapes — per-relationship-type domain/range constraints (imports `core-shapes`) |
-| `archimate3.2-element-shapes.ttl` | 3.2.0 | SHACL shapes — what the relationship tables cannot express: names, self-loops and cycles, junctions, attributes (14 shapes, SPARQL-based) |
-| `archimate3.2-derivation-rules.ttl` | 3.2.0 | SHACL Rules — derivation rules DR1-DR8 + PDR1-PDR12 from Appendix B |
-| `archimate3.2-relationship-tables.ttl` | 3.2 | The relationship tables (Appendix B.5) as lookups — what is permitted, and what a modeller may draw directly — which the potential derivation rules read |
-| `crossmappings/archimate3-archimate4.ttl` | 0.1.0 | Type-level SKOS mappings from ArchiMate 3.2 to 4.0, namespace `https://meta.linked.archi/crossmappings/archimate3-archimate4#`. The mappings onto ArchiMate from other languages are in `crossmappings/` too; both manifests list them all ([Authoring Cross-Language Mappings](authoring-crossmappings.md)) |
-| `abstracts/archimate3.2-abstracts.ttl` | 3.2.0 | **Removed.** Abstract classes now live in `archimate3.2-onto.ttl`. Generated visualizations in `.generated/archimate/`. |
-| `archimate3.1-onto.ttl` | 3.1.0 | Prior version — elements only, no relationships |
-| `archimate3-onto.ttl` | 3.0.0 | **Deprecated.** Uses removed `arch:Relationship`, punning, `rdfs:label` |
-| `archimate3.1-tax.ttl` | 3.1 | Prior taxonomy |
+| [`archimate3.2-onto.ttl`](https://meta.linked.archi/archimate3/onto){:target="_blank"} | 3.2.0 | **Current.** Elements + relationships (three-declaration pattern) |
+| [`archimate3.2-metamodel.ttl`](https://meta.linked.archi/archimate3/metamodel){:target="_blank"} | 3.2.0 | Metamodel manifest — ties together all ArchiMate resources via [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} composition properties |
+| [`archimate3.2-viewpoint-shapes.ttl`](https://meta.linked.archi/archimate3/viewpoint-shapes){:target="_blank"} | 3.2.0 | Viewpoint conformance — imports the rules from `core-shapes`, adds none |
+| [`archimate3.2-deliverable-templates.ttl`](https://meta.linked.archi/archimate3/deliverable-templates){:target="_blank"} | 3.2.0 | ArchiMate-specific deliverable templates (ADD, Requirements Spec, Principles Doc) |
+| [`archimate3.2-reference-data.ttl`](https://meta.linked.archi/archimate3/reference-data){:target="_blank"} | 3.2.0 | Reference data — environment types, criticality levels. Lifecycle stages live in [`ap:`](#7-architecture-processes-extension-extensionsprocessesarchprocessesttl) as [`ap:LifecycleStage`](https://meta.linked.archi/arch-processes#LifecycleStage){:target="_blank"} instances; approval states in [`arch:ApprovalState`](https://meta.linked.archi/core#ApprovalState){:target="_blank"} |
+| [`archimate3.2-reference-models.ttl`](https://meta.linked.archi/archimate3/reference-models){:target="_blank"} | 3.2.0 | Reference models — architecture patterns, industry reference models |
+| [`archimate3.2-presentation-contexts.ttl`](https://meta.linked.archi/archimate3/presentation-contexts){:target="_blank"} | 3.2.0 | Presentation contexts — stakeholder-specific rendering themes |
+| [`archimate3.2-tax.ttl`](https://meta.linked.archi/archimate3/tax){:target="_blank"} | 3.2.0 | SKOS taxonomy — elements by layer, by aspect; relationships by category |
+| [`archimate3.2-relationship-shapes.ttl`](https://meta.linked.archi/archimate3/shapes){:target="_blank"} | 3.2.0 | SHACL shapes — per-relationship-type domain/range constraints (imports `core-shapes`) |
+| [`archimate3.2-element-shapes.ttl`](https://meta.linked.archi/archimate3/element-shapes){:target="_blank"} | 3.2.0 | SHACL shapes — what the relationship tables cannot express: names, self-loops and cycles, junctions, attributes (14 shapes, SPARQL-based) |
+| [`archimate3.2-derivation-rules.ttl`](https://meta.linked.archi/archimate3/derivation){:target="_blank"} | 3.2.0 | SHACL Rules — derivation rules DR1-DR8 + PDR1-PDR12 from Appendix B |
+| [`archimate3.2-relationship-tables.ttl`](https://meta.linked.archi/archimate3/relationship-tables){:target="_blank"} | 3.2 | The relationship tables (Appendix B.5) as lookups — what is permitted, and what a modeller may draw directly — which the potential derivation rules read |
+| [`crossmappings/archimate3-archimate4.ttl`](https://meta.linked.archi/crossmappings/archimate3-archimate4){:target="_blank"} | 0.1.0 | Type-level SKOS mappings from ArchiMate 3.2 to 4.0, namespace [`https://meta.linked.archi/crossmappings/archimate3-archimate4#`](https://meta.linked.archi/crossmappings/archimate3-archimate4#){:target="_blank"}. The mappings onto ArchiMate from other languages are in `crossmappings/` too; both manifests list them all ([Authoring Cross-Language Mappings](authoring-crossmappings.md)) |
+| `abstracts/archimate3.2-abstracts.ttl` | 3.2.0 | **Removed.** Abstract classes now live in [`archimate3.2-onto.ttl`](https://meta.linked.archi/archimate3/onto){:target="_blank"}. Generated visualizations in `.generated/archimate/`. |
+| [`archimate3.1-onto.ttl`](https://meta.linked.archi/archimate3/onto/3.1){:target="_blank"} | 3.1.0 | Prior version — elements only, no relationships |
+| [`archimate3-onto.ttl`](https://meta.linked.archi/archimate3/onto/3.0){:target="_blank"} | 3.0.0 | **Deprecated.** Uses removed `arch:Relationship`, punning, `rdfs:label` |
+| [`archimate3.1-tax.ttl`](https://meta.linked.archi/archimate3/tax/3.1){:target="_blank"} | 3.1 | Prior taxonomy |
 | `archimate3.1-inf.ttl` | 3.1 | Inference rules |
 
 ### Element Classes (62 elements across layers)
@@ -880,17 +880,17 @@ A complete OWL mapping of the ArchiMate modelling language using the three-decla
 
 | Category | Type | Unqualified Predicate | Qualified Class |
 |---|---|---|---|
-| Structural | Composition | `am:composedOf` | `am:Composition` |
-| Structural | Aggregation | `am:aggregates` | `am:Aggregation` |
-| Structural | Assignment | `am:assignedTo` | `am:Assignment` |
-| Structural | Realization | `am:realizes` | `am:Realization` |
-| Dependency | Serving | `am:serves` | `am:Serving` |
-| Dependency | Access | `am:accesses` | `am:Access` |
-| Dependency | Influence | `am:influences` | `am:Influence` |
-| Dynamic | Triggering | `am:triggers` | `am:Triggering` |
-| Dynamic | Flow | `am:flowsTo` | `am:Flow` |
-| Other | Specialization | `am:specializes` | `am:Specialization` |
-| Other | Association | `am:associatedWith` | `am:Association` |
+| Structural | Composition | [`am:composedOf`](https://meta.linked.archi/archimate3/onto#composedOf){:target="_blank"} | [`am:Composition`](https://meta.linked.archi/archimate3/onto#Composition){:target="_blank"} |
+| Structural | Aggregation | [`am:aggregates`](https://meta.linked.archi/archimate3/onto#aggregates){:target="_blank"} | [`am:Aggregation`](https://meta.linked.archi/archimate3/onto#Aggregation){:target="_blank"} |
+| Structural | Assignment | [`am:assignedTo`](https://meta.linked.archi/archimate3/onto#assignedTo){:target="_blank"} | [`am:Assignment`](https://meta.linked.archi/archimate3/onto#Assignment){:target="_blank"} |
+| Structural | Realization | [`am:realizes`](https://meta.linked.archi/archimate3/onto#realizes){:target="_blank"} | [`am:Realization`](https://meta.linked.archi/archimate3/onto#Realization){:target="_blank"} |
+| Dependency | Serving | [`am:serves`](https://meta.linked.archi/archimate3/onto#serves){:target="_blank"} | [`am:Serving`](https://meta.linked.archi/archimate3/onto#Serving){:target="_blank"} |
+| Dependency | Access | [`am:accesses`](https://meta.linked.archi/archimate3/onto#accesses){:target="_blank"} | [`am:Access`](https://meta.linked.archi/archimate3/onto#Access){:target="_blank"} |
+| Dependency | Influence | [`am:influences`](https://meta.linked.archi/archimate3/onto#influences){:target="_blank"} | [`am:Influence`](https://meta.linked.archi/archimate3/onto#Influence){:target="_blank"} |
+| Dynamic | Triggering | [`am:triggers`](https://meta.linked.archi/archimate3/onto#triggers){:target="_blank"} | [`am:Triggering`](https://meta.linked.archi/archimate3/onto#Triggering){:target="_blank"} |
+| Dynamic | Flow | [`am:flowsTo`](https://meta.linked.archi/archimate3/onto#flowsTo){:target="_blank"} | [`am:Flow`](https://meta.linked.archi/archimate3/onto#Flow){:target="_blank"} |
+| Other | Specialization | [`am:specializes`](https://meta.linked.archi/archimate3/onto#specializes){:target="_blank"} | [`am:Specialization`](https://meta.linked.archi/archimate3/onto#Specialization){:target="_blank"} |
+| Other | Association | [`am:associatedWith`](https://meta.linked.archi/archimate3/onto#associatedWith){:target="_blank"} | [`am:Association`](https://meta.linked.archi/archimate3/onto#Association){:target="_blank"} |
 
 The kind of access is a subclass of `am:Access` — `am:ReadAccess`, `am:WriteAccess`, `am:ReadWriteAccess` (a plain `am:Access` is unspecified) — and a directed association is an `am:DirectedAssociation`; each shares its class's predicates and has its own notation. `am:accessType` is deprecated in their favour. Influence has `am:influenceStrength` (+/++/-/--). `am:Association` is `arch:undirected` and `am:DirectedAssociation` is not, so the two are told apart by their class ([DD-51](design-decisions.md#dd-51-a-relationship-type-with-no-direction-says-so-on-its-class)).
 
@@ -978,21 +978,21 @@ Deliberately out of scope, each with its reasoning and an alternative in the sta
 |---|---|---|
 | `spec.parameters`, `spec.steps` on a `Template` | Unbounded plugin-defined JSON; the template's implementation, not an architectural fact | Declare a predicate you own |
 | `status.items[].error` | Shape not fixed upstream; a stack trace is a debugging artifact | The item's type, level and message *are* published |
-| Per-key `labels` / `annotations` predicates | Open key spaces organisations define | Per-key subproperty of `bs:label` / `bs:externalIdentifier` in your own namespace |
+| Per-key `labels` / `annotations` predicates | Open key spaces organisations define | Per-key subproperty of [`bs:label`](https://meta.linked.archi/backstage/onto#label){:target="_blank"} / [`bs:externalIdentifier`](https://meta.linked.archi/backstage/onto#externalIdentifier){:target="_blank"} in your own namespace |
 
 ### Files
 
 | File | Content |
 |---|---|
-| `backstage-onto.ttl` | Elements, relationships (three-declaration pattern), and value vocabularies (named individuals, DD-23) |
-| `backstage-metamodel.ttl` | Metamodel manifest — ties together all Backstage resources; restates the kind coverage decision |
-| `backstage-shapes.ttl` | SHACL shapes — per-relationship-type constraints, entity identity, naming, status items, kind-specific property placement, vocabulary closure (imports `core-shapes`) |
-| `backstage-tax.ttl` | SKOS taxonomy — software entities vs organizational entities |
-| `backstage-notation.ttl` | Visual notation set — one descriptor per element class (no relationship notation yet) |
-| `backstage-viewpoints.ttl` | 7 viewpoints (ServiceCatalog, SystemDependency, APIDependency, OwnershipMatrix, DomainOverview, OrganizationStructure, LifecyclePortfolio) |
-| `backstage-deliverable-templates.ttl` | Deliverable templates — Service Catalog Document, System Architecture Document, Organization Structure Document |
-| `backstage-reference-data.ttl` | Cross-module correspondences only (e.g. lifecycle ↔ Architecture Processes stages via `skos:closeMatch`) |
-| `backstage-presentation-contexts.ttl` | Presentation contexts — Developer, Platform Engineer, Engineering Manager |
+| [`backstage-onto.ttl`](https://meta.linked.archi/backstage/onto){:target="_blank"} | Elements, relationships (three-declaration pattern), and value vocabularies (named individuals, DD-23) |
+| [`backstage-metamodel.ttl`](https://meta.linked.archi/backstage/metamodel){:target="_blank"} | Metamodel manifest — ties together all Backstage resources; restates the kind coverage decision |
+| [`backstage-shapes.ttl`](https://meta.linked.archi/backstage/shapes){:target="_blank"} | SHACL shapes — per-relationship-type constraints, entity identity, naming, status items, kind-specific property placement, vocabulary closure (imports `core-shapes`) |
+| [`backstage-tax.ttl`](https://meta.linked.archi/backstage/tax){:target="_blank"} | SKOS taxonomy — software entities vs organizational entities |
+| [`backstage-notation.ttl`](https://meta.linked.archi/backstage/notation){:target="_blank"} | Visual notation set — one descriptor per element class (no relationship notation yet) |
+| [`backstage-viewpoints.ttl`](https://meta.linked.archi/backstage/viewpoints){:target="_blank"} | 7 viewpoints (ServiceCatalog, SystemDependency, APIDependency, OwnershipMatrix, DomainOverview, OrganizationStructure, LifecyclePortfolio) |
+| [`backstage-deliverable-templates.ttl`](https://meta.linked.archi/backstage/deliverable-templates){:target="_blank"} | Deliverable templates — Service Catalog Document, System Architecture Document, Organization Structure Document |
+| [`backstage-reference-data.ttl`](https://meta.linked.archi/backstage/reference-data){:target="_blank"} | Cross-module correspondences only (e.g. lifecycle ↔ Architecture Processes stages via `skos:closeMatch`) |
+| [`backstage-presentation-contexts.ttl`](https://meta.linked.archi/backstage/presentation-contexts){:target="_blank"} | Presentation contexts — Developer, Platform Engineer, Engineering Manager |
 
 ### Classes
 
@@ -1003,14 +1003,14 @@ recorded and may legitimately diverge.
 
 | Class | Parent | `skos:notation` | Description |
 |---|---|---|---|
-| `bs:Component` | `arch:Element` | `Component` | Deployable unit, service, library, or application |
-| `bs:System` | `arch:Element` | `System` | Set of components providing business/technical value |
-| `bs:API` | `arch:Element` | `API` | An API in the ecosystem |
-| `bs:Resource` | `arch:Element` | `Resource` | Resource used by components (database, bucket, etc.) |
-| `bs:Domain` | `arch:Element` | `Domain` | High-level business domain grouping |
-| `bs:User` | `arch:Element` | `User` | Human user |
-| `bs:Group` | `arch:Element` | `Group` | Group of users (team, department) |
-| `bs:Template` | `arch:Element` | `Template` | Scaffolder template — the parameters and steps used to create a component |
+| [`bs:Component`](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | `Component` | Deployable unit, service, library, or application |
+| [`bs:System`](https://meta.linked.archi/backstage/onto#System){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | `System` | Set of components providing business/technical value |
+| [`bs:API`](https://meta.linked.archi/backstage/onto#API){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | `API` | An API in the ecosystem |
+| [`bs:Resource`](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | `Resource` | Resource used by components (database, bucket, etc.) |
+| [`bs:Domain`](https://meta.linked.archi/backstage/onto#Domain){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | `Domain` | High-level business domain grouping |
+| [`bs:User`](https://meta.linked.archi/backstage/onto#User){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | `User` | Human user |
+| [`bs:Group`](https://meta.linked.archi/backstage/onto#Group){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | `Group` | Group of users (team, department) |
+| [`bs:Template`](https://meta.linked.archi/backstage/onto#Template){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | `Template` | Scaffolder template — the parameters and steps used to create a component |
 
 Two published classes are **not** `arch:Element`, deliberately: `bs:Link` and `bs:StatusItem`. A hyperlink and
 an ingestion diagnostic are metadata *about* a node rather than nodes, so neither appears in a viewpoint,
@@ -1049,30 +1049,30 @@ The identity fields are retained source data (DD-24), read from the descriptor r
 | Property | Role |
 |---|---|
 | `rdf:type` | How **this graph** classifies the entity — a modelling decision, revisable. Drives `sh:targetClass`/`sh:class` and the `rdfs:subClassOf` closure. |
-| `bs:apiVersion` | The descriptor schema version the entity declared. `maxCount 1`, not required. Worth keeping per entity because `Template` is on `scaffolder.backstage.io/v1beta3` while the rest are on `backstage.io/v1alpha1`. |
-| `bs:kind` | What the **catalogue** said (`kind` root field), title-case. Not a duplicate of `rdf:type` and not derived from it; divergence is reported at `sh:Info` by `bssh:KindTypeAlignmentShape`. `maxCount 1`, not required — a natively authored model has no descriptor to retain. |
-| `bs:name` | `metadata.name`. Required (Violation), `maxCount 1`. Half the entity reference; the cross-source join key. |
-| `bs:namespace` | `metadata.namespace`. Absent means `"default"`; a lift should materialise it (Warning if missing). |
-| `bs:entityRef` | The compact `kind:namespace/name` reference the catalogue circulates in `relations`, `spec.owner`, `spec.system`, `spec.dependsOn` and the techdocs-entity annotation. Under `dcterms:identifier`. `bssh:EntityRefConsistencyShape` checks it against `bs:kind`/`bs:namespace`/`bs:name` — **not** against `rdf:type`. |
-| `bs:uid` | Catalog-assigned, output-only, **not stable** across re-registration. Provenance only; never a join key or IRI source. |
+| [`bs:apiVersion`](https://meta.linked.archi/backstage/onto#apiVersion){:target="_blank"} | The descriptor schema version the entity declared. `maxCount 1`, not required. Worth keeping per entity because `Template` is on `scaffolder.backstage.io/v1beta3` while the rest are on `backstage.io/v1alpha1`. |
+| [`bs:kind`](https://meta.linked.archi/backstage/onto#kind){:target="_blank"} | What the **catalogue** said (`kind` root field), title-case. Not a duplicate of `rdf:type` and not derived from it; divergence is reported at `sh:Info` by `bssh:KindTypeAlignmentShape`. `maxCount 1`, not required — a natively authored model has no descriptor to retain. |
+| [`bs:name`](https://meta.linked.archi/backstage/onto#name){:target="_blank"} | `metadata.name`. Required (Violation), `maxCount 1`. Half the entity reference; the cross-source join key. |
+| [`bs:namespace`](https://meta.linked.archi/backstage/onto#namespace){:target="_blank"} | `metadata.namespace`. Absent means `"default"`; a lift should materialise it (Warning if missing). |
+| [`bs:entityRef`](https://meta.linked.archi/backstage/onto#entityRef){:target="_blank"} | The compact `kind:namespace/name` reference the catalogue circulates in `relations`, `spec.owner`, `spec.system`, `spec.dependsOn` and the techdocs-entity annotation. Under `dcterms:identifier`. `bssh:EntityRefConsistencyShape` checks it against [`bs:kind`](https://meta.linked.archi/backstage/onto#kind){:target="_blank"}/[`bs:namespace`](https://meta.linked.archi/backstage/onto#namespace){:target="_blank"}/[`bs:name`](https://meta.linked.archi/backstage/onto#name){:target="_blank"} — **not** against `rdf:type`. |
+| [`bs:uid`](https://meta.linked.archi/backstage/onto#uid){:target="_blank"} | Catalog-assigned, output-only, **not stable** across re-registration. Provenance only; never a join key or IRI source. |
 
 ### Relationship Types (13 types, three declarations each)
 
 | Type | Unqualified Predicate | Qualified Class |
 |---|---|---|
-| Ownership | `bs:ownedBy` | `bs:Ownership` |
-| System Membership | `bs:partOfSystem` | `bs:SystemMembership` |
-| API Provision | `bs:providesAPI` | `bs:APIProvision` |
-| API Consumption | `bs:consumesAPI` | `bs:APIConsumption` |
-| Dependency | `bs:dependsOn` | `bs:Dependency` |
-| Resource Usage | `bs:usesResource` (subproperty of `bs:dependsOn`) | `bs:ResourceUsage` |
-| Domain Membership | `bs:belongsToDomain` | `bs:DomainMembership` |
-| Group Membership | `bs:memberOf` | `bs:GroupMembership` |
-| Group Parentage | `bs:childOf` | `bs:GroupParentage` |
-| Component Composition | `bs:subcomponentOf` | `bs:ComponentComposition` |
-| Domain Hierarchy | `bs:subdomainOf` | `bs:DomainHierarchy` |
-| TechDocs Delegation | `bs:techdocsDelegatedTo` | `bs:TechDocsDelegation` |
-| Scaffolding | `bs:scaffoldedFrom` | `bs:Scaffolding` |
+| Ownership | [`bs:ownedBy`](https://meta.linked.archi/backstage/onto#ownedBy){:target="_blank"} | [`bs:Ownership`](https://meta.linked.archi/backstage/onto#Ownership){:target="_blank"} |
+| System Membership | [`bs:partOfSystem`](https://meta.linked.archi/backstage/onto#partOfSystem){:target="_blank"} | [`bs:SystemMembership`](https://meta.linked.archi/backstage/onto#SystemMembership){:target="_blank"} |
+| API Provision | [`bs:providesAPI`](https://meta.linked.archi/backstage/onto#providesAPI){:target="_blank"} | [`bs:APIProvision`](https://meta.linked.archi/backstage/onto#APIProvision){:target="_blank"} |
+| API Consumption | [`bs:consumesAPI`](https://meta.linked.archi/backstage/onto#consumesAPI){:target="_blank"} | [`bs:APIConsumption`](https://meta.linked.archi/backstage/onto#APIConsumption){:target="_blank"} |
+| Dependency | [`bs:dependsOn`](https://meta.linked.archi/backstage/onto#dependsOn){:target="_blank"} | [`bs:Dependency`](https://meta.linked.archi/backstage/onto#Dependency){:target="_blank"} |
+| Resource Usage | [`bs:usesResource`](https://meta.linked.archi/backstage/onto#usesResource){:target="_blank"} (subproperty of [`bs:dependsOn`](https://meta.linked.archi/backstage/onto#dependsOn){:target="_blank"}) | [`bs:ResourceUsage`](https://meta.linked.archi/backstage/onto#ResourceUsage){:target="_blank"} |
+| Domain Membership | [`bs:belongsToDomain`](https://meta.linked.archi/backstage/onto#belongsToDomain){:target="_blank"} | [`bs:DomainMembership`](https://meta.linked.archi/backstage/onto#DomainMembership){:target="_blank"} |
+| Group Membership | [`bs:memberOf`](https://meta.linked.archi/backstage/onto#memberOf){:target="_blank"} | [`bs:GroupMembership`](https://meta.linked.archi/backstage/onto#GroupMembership){:target="_blank"} |
+| Group Parentage | [`bs:childOf`](https://meta.linked.archi/backstage/onto#childOf){:target="_blank"} | [`bs:GroupParentage`](https://meta.linked.archi/backstage/onto#GroupParentage){:target="_blank"} |
+| Component Composition | [`bs:subcomponentOf`](https://meta.linked.archi/backstage/onto#subcomponentOf){:target="_blank"} | [`bs:ComponentComposition`](https://meta.linked.archi/backstage/onto#ComponentComposition){:target="_blank"} |
+| Domain Hierarchy | [`bs:subdomainOf`](https://meta.linked.archi/backstage/onto#subdomainOf){:target="_blank"} | [`bs:DomainHierarchy`](https://meta.linked.archi/backstage/onto#DomainHierarchy){:target="_blank"} |
+| TechDocs Delegation | [`bs:techdocsDelegatedTo`](https://meta.linked.archi/backstage/onto#techdocsDelegatedTo){:target="_blank"} | [`bs:TechDocsDelegation`](https://meta.linked.archi/backstage/onto#TechDocsDelegation){:target="_blank"} |
+| Scaffolding | [`bs:scaffoldedFrom`](https://meta.linked.archi/backstage/onto#scaffoldedFrom){:target="_blank"} | [`bs:Scaffolding`](https://meta.linked.archi/backstage/onto#Scaffolding){:target="_blank"} |
 
 `bs:scaffoldedFrom` runs from the created entity to the `bs:Template`, lifted from
 `backstage.io/source-template`. The annotation literal stays on `bs:sourceTemplate` alongside the edge rather
@@ -1088,11 +1088,11 @@ and the specification is explicit that several systems contribute items independ
 
 | Term | Role |
 |---|---|
-| `bs:StatusItem` | One entry in an entity's status. Not an `arch:Element`. |
-| `bs:hasStatusItem` | Entity → item. Multi-valued. |
-| `bs:statusType` | Which system contributed the item, e.g. `backstage.io/catalog-processing`. A literal, not a vocabulary: it identifies a source, the set is open, and every plugin extends it. Required on an item. |
-| `bs:statusLevel` | → `bs:InfoLevel` / `bs:WarningLevel` / `bs:ErrorLevel`. Closed at Violation. `Level` suffix because the bare tokens collide with SHACL severities. |
-| `bs:statusMessage` | Human-readable, not language-tagged (the catalogue emits no locale). Do not parse it. |
+| [`bs:StatusItem`](https://meta.linked.archi/backstage/onto#StatusItem){:target="_blank"} | One entry in an entity's status. Not an [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"}. |
+| [`bs:hasStatusItem`](https://meta.linked.archi/backstage/onto#hasStatusItem){:target="_blank"} | Entity → item. Multi-valued. |
+| [`bs:statusType`](https://meta.linked.archi/backstage/onto#statusType){:target="_blank"} | Which system contributed the item, e.g. `backstage.io/catalog-processing`. A literal, not a vocabulary: it identifies a source, the set is open, and every plugin extends it. Required on an item. |
+| [`bs:statusLevel`](https://meta.linked.archi/backstage/onto#statusLevel){:target="_blank"} | → [`bs:InfoLevel`](https://meta.linked.archi/backstage/onto#InfoLevel){:target="_blank"} / [`bs:WarningLevel`](https://meta.linked.archi/backstage/onto#WarningLevel){:target="_blank"} / [`bs:ErrorLevel`](https://meta.linked.archi/backstage/onto#ErrorLevel){:target="_blank"}. Closed at Violation. `Level` suffix because the bare tokens collide with SHACL severities. |
+| [`bs:statusMessage`](https://meta.linked.archi/backstage/onto#statusMessage){:target="_blank"} | Human-readable, not language-tagged (the catalogue emits no locale). Do not parse it. |
 
 Read an error item the right way round: where the type is `backstage.io/catalog-processing`, an error means
 the catalogue **could not** ingest the source and has deliberately kept the last version that did. The item
@@ -1102,15 +1102,15 @@ says the record beside it is *stale*, not that the record is wrong.
 
 | Vocabulary | Property | Individuals |
 |---|---|---|
-| `bs:LifecycleState` | `bs:lifecycleState` | `bs:Experimental`, `bs:Production`, `bs:DeprecatedState` — on Component, API and Template |
-| `bs:ApiVisibility` | `bs:apiVisibility` | `bs:Public`, `bs:Restricted`, `bs:Private` |
-| `bs:StatusLevel` | `bs:statusLevel` | `bs:InfoLevel`, `bs:WarningLevel`, `bs:ErrorLevel` — closed (Violation) |
-| `bs:ComponentType` | `bs:componentType` | `bs:ServiceType`, `bs:WebsiteType`, `bs:LibraryType` |
-| `bs:APIType` | `bs:apiType` | `bs:OpenAPI`, `bs:AsyncAPI`, `bs:GraphQL`, `bs:GRPC` |
-| `bs:ResourceType` | `bs:resourceType` | `bs:DatabaseResourceType`, `bs:S3BucketResourceType`, `bs:KubernetesClusterResourceType` |
-| `bs:GroupType` | `bs:groupType` | `bs:TeamGroupType`, `bs:BusinessUnitGroupType`, `bs:ProductAreaGroupType`, `bs:RootGroupType` |
-| `bs:SystemType` | `bs:systemType` | `bs:ProductSystemType`, `bs:ServiceSystemType`, `bs:FeatureSetSystemType` |
-| `bs:DomainType` | `bs:domainType` | `bs:ProductAreaDomainType`, `bs:ProductGroupDomainType`, `bs:BundleDomainType` |
+| [`bs:LifecycleState`](https://meta.linked.archi/backstage/onto#LifecycleState){:target="_blank"} | [`bs:lifecycleState`](https://meta.linked.archi/backstage/onto#lifecycleState){:target="_blank"} | [`bs:Experimental`](https://meta.linked.archi/backstage/onto#Experimental){:target="_blank"}, [`bs:Production`](https://meta.linked.archi/backstage/onto#Production){:target="_blank"}, [`bs:DeprecatedState`](https://meta.linked.archi/backstage/onto#DeprecatedState){:target="_blank"} — on Component, API and Template |
+| [`bs:ApiVisibility`](https://meta.linked.archi/backstage/onto#ApiVisibility){:target="_blank"} | [`bs:apiVisibility`](https://meta.linked.archi/backstage/onto#apiVisibility){:target="_blank"} | [`bs:Public`](https://meta.linked.archi/backstage/onto#Public){:target="_blank"}, [`bs:Restricted`](https://meta.linked.archi/backstage/onto#Restricted){:target="_blank"}, [`bs:Private`](https://meta.linked.archi/backstage/onto#Private){:target="_blank"} |
+| [`bs:StatusLevel`](https://meta.linked.archi/backstage/onto#StatusLevel){:target="_blank"} | [`bs:statusLevel`](https://meta.linked.archi/backstage/onto#statusLevel){:target="_blank"} | [`bs:InfoLevel`](https://meta.linked.archi/backstage/onto#InfoLevel){:target="_blank"}, [`bs:WarningLevel`](https://meta.linked.archi/backstage/onto#WarningLevel){:target="_blank"}, [`bs:ErrorLevel`](https://meta.linked.archi/backstage/onto#ErrorLevel){:target="_blank"} — closed (Violation) |
+| [`bs:ComponentType`](https://meta.linked.archi/backstage/onto#ComponentType){:target="_blank"} | [`bs:componentType`](https://meta.linked.archi/backstage/onto#componentType){:target="_blank"} | [`bs:ServiceType`](https://meta.linked.archi/backstage/onto#ServiceType){:target="_blank"}, [`bs:WebsiteType`](https://meta.linked.archi/backstage/onto#WebsiteType){:target="_blank"}, [`bs:LibraryType`](https://meta.linked.archi/backstage/onto#LibraryType){:target="_blank"} |
+| [`bs:APIType`](https://meta.linked.archi/backstage/onto#APIType){:target="_blank"} | [`bs:apiType`](https://meta.linked.archi/backstage/onto#apiType){:target="_blank"} | [`bs:OpenAPI`](https://meta.linked.archi/backstage/onto#OpenAPI){:target="_blank"}, [`bs:AsyncAPI`](https://meta.linked.archi/backstage/onto#AsyncAPI){:target="_blank"}, [`bs:GraphQL`](https://meta.linked.archi/backstage/onto#GraphQL){:target="_blank"}, [`bs:GRPC`](https://meta.linked.archi/backstage/onto#GRPC){:target="_blank"} |
+| [`bs:ResourceType`](https://meta.linked.archi/backstage/onto#ResourceType){:target="_blank"} | [`bs:resourceType`](https://meta.linked.archi/backstage/onto#resourceType){:target="_blank"} | [`bs:DatabaseResourceType`](https://meta.linked.archi/backstage/onto#DatabaseResourceType){:target="_blank"}, [`bs:S3BucketResourceType`](https://meta.linked.archi/backstage/onto#S3BucketResourceType){:target="_blank"}, [`bs:KubernetesClusterResourceType`](https://meta.linked.archi/backstage/onto#KubernetesClusterResourceType){:target="_blank"} |
+| [`bs:GroupType`](https://meta.linked.archi/backstage/onto#GroupType){:target="_blank"} | [`bs:groupType`](https://meta.linked.archi/backstage/onto#groupType){:target="_blank"} | [`bs:TeamGroupType`](https://meta.linked.archi/backstage/onto#TeamGroupType){:target="_blank"}, [`bs:BusinessUnitGroupType`](https://meta.linked.archi/backstage/onto#BusinessUnitGroupType){:target="_blank"}, [`bs:ProductAreaGroupType`](https://meta.linked.archi/backstage/onto#ProductAreaGroupType){:target="_blank"}, [`bs:RootGroupType`](https://meta.linked.archi/backstage/onto#RootGroupType){:target="_blank"} |
+| [`bs:SystemType`](https://meta.linked.archi/backstage/onto#SystemType){:target="_blank"} | [`bs:systemType`](https://meta.linked.archi/backstage/onto#systemType){:target="_blank"} | [`bs:ProductSystemType`](https://meta.linked.archi/backstage/onto#ProductSystemType){:target="_blank"}, [`bs:ServiceSystemType`](https://meta.linked.archi/backstage/onto#ServiceSystemType){:target="_blank"}, [`bs:FeatureSetSystemType`](https://meta.linked.archi/backstage/onto#FeatureSetSystemType){:target="_blank"} |
+| [`bs:DomainType`](https://meta.linked.archi/backstage/onto#DomainType){:target="_blank"} | [`bs:domainType`](https://meta.linked.archi/backstage/onto#domainType){:target="_blank"} | [`bs:ProductAreaDomainType`](https://meta.linked.archi/backstage/onto#ProductAreaDomainType){:target="_blank"}, [`bs:ProductGroupDomainType`](https://meta.linked.archi/backstage/onto#ProductGroupDomainType){:target="_blank"}, [`bs:BundleDomainType`](https://meta.linked.archi/backstage/onto#BundleDomainType){:target="_blank"} |
 
 `bs:componentType` serves two kinds. On a `Component` it describes the component; on a `Template` it describes
 the component the template **creates** — the descriptor format defines a template's `spec.type` that way and
@@ -1159,17 +1159,17 @@ elements in a namespace of their own (the C4 model does not standardise them). E
 
 | File | Content |
 |---|---|
-| `c4-onto.ttl` | Elements + relationships (three-declaration pattern) |
-| `structurizr-onto.ttl` | Structurizr's deployment nodes, infrastructure nodes and deployment relationship |
-| `c4-metamodel.ttl` | Metamodel manifest — ties together all C4 resources |
-| `c4-shapes.ttl` | SHACL shapes — per-relationship-type constraints, labels (imports `core-shapes`) |
-| `structurizr-shapes.ttl` | SHACL shapes for the Structurizr elements and the deployment relationship |
-| `c4-tax.ttl` | SKOS taxonomy — elements by abstraction level |
-| `c4-viewpoints.ttl` | 7 C4 viewpoints (4 core levels + 3 supplementary) with SKOS catalogue |
-| `c4-deliverable-templates.ttl` | Deliverable templates — System Overview, Component Design |
-| `c4-reference-data.ttl` | Reference data — container technologies, deployment environments |
-| `c4-presentation-contexts.ttl` | Presentation contexts — Product Owner, Dev Team, Platform Team |
-| `c4-notation.ttl` | Visual notation — Structurizr's look, with the person, cylinder, device-frame and browser-window shapes declared there |
+| [`c4-onto.ttl`](https://meta.linked.archi/c4/onto){:target="_blank"} | Elements + relationships (three-declaration pattern) |
+| [`structurizr-onto.ttl`](https://meta.linked.archi/c4/structurizr){:target="_blank"} | Structurizr's deployment nodes, infrastructure nodes and deployment relationship |
+| [`c4-metamodel.ttl`](https://meta.linked.archi/c4/metamodel){:target="_blank"} | Metamodel manifest — ties together all C4 resources |
+| [`c4-shapes.ttl`](https://meta.linked.archi/c4/shapes){:target="_blank"} | SHACL shapes — per-relationship-type constraints, labels (imports `core-shapes`) |
+| [`structurizr-shapes.ttl`](https://meta.linked.archi/c4/structurizr-shapes){:target="_blank"} | SHACL shapes for the Structurizr elements and the deployment relationship |
+| [`c4-tax.ttl`](https://meta.linked.archi/c4/tax){:target="_blank"} | SKOS taxonomy — elements by abstraction level |
+| [`c4-viewpoints.ttl`](https://meta.linked.archi/c4/viewpoints){:target="_blank"} | 7 C4 viewpoints (4 core levels + 3 supplementary) with SKOS catalogue |
+| [`c4-deliverable-templates.ttl`](https://meta.linked.archi/c4/deliverable-templates){:target="_blank"} | Deliverable templates — System Overview, Component Design |
+| [`c4-reference-data.ttl`](https://meta.linked.archi/c4/reference-data){:target="_blank"} | Reference data — container technologies, deployment environments |
+| [`c4-presentation-contexts.ttl`](https://meta.linked.archi/c4/presentation-contexts){:target="_blank"} | Presentation contexts — Product Owner, Dev Team, Platform Team |
+| [`c4-notation.ttl`](https://meta.linked.archi/c4/notation){:target="_blank"} | Visual notation — Structurizr's look, with the person, cylinder, device-frame and browser-window shapes declared there |
 
 ### Classes
 
@@ -1179,17 +1179,17 @@ a system context diagram.
 
 | Class | Parent | Description |
 |---|---|---|
-| `c4:Person` | `arch:Element` | A person who uses the software system |
-| `c4:ExternalPerson` | `c4:Person` | A person outside the organisation or team that owns the system in scope |
-| `c4:SoftwareSystem` | `arch:Element` | A software system in the C4 model |
-| `c4:ExternalSoftwareSystem` | `c4:SoftwareSystem` | A software system outside the scope of the one described — an external dependency |
-| `c4:Container` | `arch:Element` | A container (application, service, data store) within a software system |
-| `c4:Database` | `c4:Container` | A container that holds data — drawn as a cylinder |
-| `c4:MobileApp` | `c4:Container` | An app on a mobile device — drawn in a device frame |
-| `c4:ClientSideWebApp` | `c4:Container` | A container that runs in the user's browser — drawn in a browser window |
-| `c4:Component` | `arch:Element` | A component (code-level module) within a container |
-| `structurizr:DeploymentNode` | `arch:Element` | Physical or virtual infrastructure that runs container instances; nestable |
-| `structurizr:InfrastructureNode` | `arch:Element` | Supporting infrastructure inside a deployment node (load balancer, firewall, DNS) — not a deployment target |
+| [`c4:Person`](https://meta.linked.archi/c4/onto#Person){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | A person who uses the software system |
+| [`c4:ExternalPerson`](https://meta.linked.archi/c4/onto#ExternalPerson){:target="_blank"} | [`c4:Person`](https://meta.linked.archi/c4/onto#Person){:target="_blank"} | A person outside the organisation or team that owns the system in scope |
+| [`c4:SoftwareSystem`](https://meta.linked.archi/c4/onto#SoftwareSystem){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | A software system in the C4 model |
+| [`c4:ExternalSoftwareSystem`](https://meta.linked.archi/c4/onto#ExternalSoftwareSystem){:target="_blank"} | [`c4:SoftwareSystem`](https://meta.linked.archi/c4/onto#SoftwareSystem){:target="_blank"} | A software system outside the scope of the one described — an external dependency |
+| [`c4:Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | A container (application, service, data store) within a software system |
+| [`c4:Database`](https://meta.linked.archi/c4/onto#Database){:target="_blank"} | [`c4:Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | A container that holds data — drawn as a cylinder |
+| [`c4:MobileApp`](https://meta.linked.archi/c4/onto#MobileApp){:target="_blank"} | [`c4:Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | An app on a mobile device — drawn in a device frame |
+| [`c4:ClientSideWebApp`](https://meta.linked.archi/c4/onto#ClientSideWebApp){:target="_blank"} | [`c4:Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} | A container that runs in the user's browser — drawn in a browser window |
+| [`c4:Component`](https://meta.linked.archi/c4/onto#Component){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | A component (code-level module) within a container |
+| [`structurizr:DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | Physical or virtual infrastructure that runs container instances; nestable |
+| [`structurizr:InfrastructureNode`](https://meta.linked.archi/c4/structurizr#InfrastructureNode){:target="_blank"} | [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | Supporting infrastructure inside a deployment node (load balancer, firewall, DNS) — not a deployment target |
 
 `c4:technology` applies to containers, components and Using relationships, as c4model.com's notation rules ask.
 
@@ -1197,10 +1197,10 @@ a system context diagram.
 
 | Type | Unqualified Predicate | Qualified Class |
 |---|---|---|
-| Using | `c4:uses` | `c4:Using` |
-| Container Containment | `c4:hasContainer` | `c4:ContainerContainment` |
-| Component Containment | `c4:hasComponent` | `c4:ComponentContainment` |
-| Deployment | `structurizr:deployedOn` | `structurizr:Deployment` |
+| Using | [`c4:uses`](https://meta.linked.archi/c4/onto#uses){:target="_blank"} | [`c4:Using`](https://meta.linked.archi/c4/onto#Using){:target="_blank"} |
+| Container Containment | [`c4:hasContainer`](https://meta.linked.archi/c4/onto#hasContainer){:target="_blank"} | [`c4:ContainerContainment`](https://meta.linked.archi/c4/onto#ContainerContainment){:target="_blank"} |
+| Component Containment | [`c4:hasComponent`](https://meta.linked.archi/c4/onto#hasComponent){:target="_blank"} | [`c4:ComponentContainment`](https://meta.linked.archi/c4/onto#ComponentContainment){:target="_blank"} |
+| Deployment | [`structurizr:deployedOn`](https://meta.linked.archi/c4/structurizr#deployedOn){:target="_blank"} | [`structurizr:Deployment`](https://meta.linked.archi/c4/structurizr#Deployment){:target="_blank"} |
 
 ---
 
@@ -1216,15 +1216,15 @@ Ontology representations of the SAP LeanIX Meta Model fact sheets and relations.
 
 | File | Version | Content |
 |---|---|---|
-| `leanIX-v4-onto.ttl` | 4.2.0 | **Current.** 15 fact sheet types, 28 documented subtypes, 21 relationship types (three-declaration pattern) and the fact sheet attributes |
-| `leanIX-metamodel.ttl` | 0.2.0 | v4 metamodel manifest, and the home of the version-free `lmmmm:LeanIXFramework` |
-| `leanIX-v3-metamodel.ttl` | 0.1.0 | v3 metamodel manifest — what a v3-shaped workspace conforms to |
-| `leanIX-shapes.ttl` | 0.3.0 | Fact sheet naming for both namespaces, v4 attribute value sets, and one endpoint shape per relationship type |
-| `leanIX-viewpoints.ttl` | 0.2.0 | 5 viewpoints (ApplicationPortfolio, TechnologyLandscape, InterfaceMap, CapabilityMap, TransformationRoadmap) |
-| `leanIX-tax.ttl` | — | SKOS taxonomy — fact sheets by architecture layer (Strategy, Business, App & Data, Technical) |
-| `leanIX-notation.ttl` | 0.2.0 | Local appearance for all 43 current element classes |
-| `leanIX-deliverable-templates.ttl` | 0.1.0 | Application portfolio report, transformation plan document |
-| `leanIX-v3-onto.ttl` | 3 | Prior version — v3 fact sheet types, elements only |
+| [`leanIX-v4-onto.ttl`](https://meta.linked.archi/leanix/onto){:target="_blank"} | 4.2.0 | **Current.** 15 fact sheet types, 28 documented subtypes, 21 relationship types (three-declaration pattern) and the fact sheet attributes |
+| [`leanIX-metamodel.ttl`](https://meta.linked.archi/leanix/metamodel){:target="_blank"} | 0.2.0 | v4 metamodel manifest, and the home of the version-free `lmmmm:LeanIXFramework` |
+| [`leanIX-v3-metamodel.ttl`](https://meta.linked.archi/leanix/v3/metamodel){:target="_blank"} | 0.1.0 | v3 metamodel manifest — what a v3-shaped workspace conforms to |
+| [`leanIX-shapes.ttl`](https://meta.linked.archi/leanix/shapes){:target="_blank"} | 0.3.0 | Fact sheet naming for both namespaces, v4 attribute value sets, and one endpoint shape per relationship type |
+| [`leanIX-viewpoints.ttl`](https://meta.linked.archi/leanix/viewpoints){:target="_blank"} | 0.2.0 | 5 viewpoints (ApplicationPortfolio, TechnologyLandscape, InterfaceMap, CapabilityMap, TransformationRoadmap) |
+| [`leanIX-tax.ttl`](https://meta.linked.archi/leanix/tax){:target="_blank"} | — | SKOS taxonomy — fact sheets by architecture layer (Strategy, Business, App & Data, Technical) |
+| [`leanIX-notation.ttl`](https://meta.linked.archi/leanix/notation){:target="_blank"} | 0.2.0 | Local appearance for all 43 current element classes |
+| [`leanIX-deliverable-templates.ttl`](https://meta.linked.archi/leanix/deliverable-templates){:target="_blank"} | 0.1.0 | Application portfolio report, transformation plan document |
+| [`leanIX-v3-onto.ttl`](https://meta.linked.archi/leanix/v3/onto){:target="_blank"} | 3 | Prior version — v3 fact sheet types, elements only |
 
 Both meta model versions point `arch:basedOnFramework` at the single `lmmmm:LeanIXFramework`
 individual in `leanIX-metamodel.ttl`, which carries no version in its IRI or its label, per
@@ -1238,19 +1238,19 @@ The twelve default types and three optional types are classified by architecture
 
 | Layer | Default fact sheet types | Optional fact sheet types |
 |---|---|---|
-| Strategy & Transformation (across all layers) | Objective, Platform, Initiative | — |
-| Business Architecture | Organization, Business Capability, Business Context | — |
-| Application & Data Architecture | Data Object, Application, Interface | Data Product, Contract |
-| Technical Architecture | Provider, IT Component, Tech Category | System |
+| [Strategy & Transformation](https://meta.linked.archi/leanix/tax#StrategyTransformationLayer){:target="_blank"} (across all layers) | [Objective](https://meta.linked.archi/leanix/onto#Objective){:target="_blank"}, [Platform](https://meta.linked.archi/leanix/onto#Platform){:target="_blank"}, [Initiative](https://meta.linked.archi/leanix/onto#Initiative){:target="_blank"} | — |
+| [Business Architecture](https://meta.linked.archi/leanix/tax#BusinessLayer){:target="_blank"} | [Organization](https://meta.linked.archi/leanix/onto#Organization){:target="_blank"}, [Business Capability](https://meta.linked.archi/leanix/onto#BusinessCapability){:target="_blank"}, [Business Context](https://meta.linked.archi/leanix/onto#BusinessContext){:target="_blank"} | — |
+| [Application & Data Architecture](https://meta.linked.archi/leanix/tax#ApplicationDataLayer){:target="_blank"} | [Data Object](https://meta.linked.archi/leanix/onto#DataObject){:target="_blank"}, [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"}, [Interface](https://meta.linked.archi/leanix/onto#Interface){:target="_blank"} | [Data Product](https://meta.linked.archi/leanix/onto#DataProduct){:target="_blank"}, [Contract](https://meta.linked.archi/leanix/onto#Contract){:target="_blank"} |
+| [Technical Architecture](https://meta.linked.archi/leanix/tax#TechnicalLayer){:target="_blank"} | [Provider](https://meta.linked.archi/leanix/onto#Provider){:target="_blank"}, [IT Component](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"}, [Tech Category](https://meta.linked.archi/leanix/onto#TechCategory){:target="_blank"} | [System](https://meta.linked.archi/leanix/onto#System){:target="_blank"} |
 
 | Parent type | Documented subtypes |
 |---|---|
-| Application | Business Application, AI Agent, Microservice, Extension |
-| Business Context | Business Product (`lmm:Product`), Customer Journey, Process, Value Stream, ESG Capability |
-| Initiative | Idea, Program, Project, Epic |
-| Interface | Logical Interface, API, MCP Server |
-| IT Component | SaaS, PaaS, IaaS, Software, Hardware, Service, AI Model |
-| Organization | Business Unit, Customer, Region, Legal Entity, Team |
+| [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} | [Business Application](https://meta.linked.archi/leanix/onto#BusinessApplication){:target="_blank"}, [AI Agent](https://meta.linked.archi/leanix/onto#AIAgent){:target="_blank"}, [Microservice](https://meta.linked.archi/leanix/onto#Microservice){:target="_blank"}, [Extension](https://meta.linked.archi/leanix/onto#Extension){:target="_blank"} |
+| [Business Context](https://meta.linked.archi/leanix/onto#BusinessContext){:target="_blank"} | Business Product ([`lmm:Product`](https://meta.linked.archi/leanix/onto#Product){:target="_blank"}), Customer Journey, Process, Value Stream, ESG Capability |
+| [Initiative](https://meta.linked.archi/leanix/onto#Initiative){:target="_blank"} | [Idea](https://meta.linked.archi/leanix/onto#Idea){:target="_blank"}, [Program](https://meta.linked.archi/leanix/onto#Program){:target="_blank"}, [Project](https://meta.linked.archi/leanix/onto#Project){:target="_blank"}, [Epic](https://meta.linked.archi/leanix/onto#Epic){:target="_blank"} |
+| [Interface](https://meta.linked.archi/leanix/onto#Interface){:target="_blank"} | [Logical Interface](https://meta.linked.archi/leanix/onto#LogicalInterface){:target="_blank"}, [API](https://meta.linked.archi/leanix/onto#API){:target="_blank"}, [MCP Server](https://meta.linked.archi/leanix/onto#MCPServer){:target="_blank"} |
+| [IT Component](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"} | [SaaS](https://meta.linked.archi/leanix/onto#SaaS){:target="_blank"}, [PaaS](https://meta.linked.archi/leanix/onto#PaaS){:target="_blank"}, [IaaS](https://meta.linked.archi/leanix/onto#IaaS){:target="_blank"}, [Software](https://meta.linked.archi/leanix/onto#Software){:target="_blank"}, [Hardware](https://meta.linked.archi/leanix/onto#Hardware){:target="_blank"}, [Service](https://meta.linked.archi/leanix/onto#Service){:target="_blank"}, [AI Model](https://meta.linked.archi/leanix/onto#AIModel){:target="_blank"} |
+| [Organization](https://meta.linked.archi/leanix/onto#Organization){:target="_blank"} | [Business Unit](https://meta.linked.archi/leanix/onto#BusinessUnit){:target="_blank"}, [Customer](https://meta.linked.archi/leanix/onto#Customer){:target="_blank"}, [Region](https://meta.linked.archi/leanix/onto#Region){:target="_blank"}, [Legal Entity](https://meta.linked.archi/leanix/onto#LegalEntity){:target="_blank"}, [Team](https://meta.linked.archi/leanix/onto#Team){:target="_blank"} |
 
 Microservice, Extension and ESG Capability are optional subtypes. Business Application, AI Agent and
 MCP Server are default in new workspaces created after **May 11, 2026**; AI Model is default in new
@@ -1271,27 +1271,27 @@ SAP's subtype is not renamed in exported labels. `lmm:Service` also carries the 
 
 | SAP label | Unqualified Predicate | Qualified Class | Pairs (source → targets; * optional in Meta Model v4) |
 |---|---|---|---|
-| supports | `lmm:supports` | `lmm:Supports` | Application → BusinessCapability, BusinessContext; Platform → Objective; Initiative → Objective; BusinessCapability → Platform; DataProduct → Initiative *, BusinessCapability *; Provider → Initiative; Microservice → BusinessApplication *, Extension * |
-| uses | `lmm:uses` | `lmm:Uses` | Application → ITComponent; Organization → Application, DataProduct *; Interface → ITComponent; System → ITComponent * |
-| owns | `lmm:owns` | `lmm:Owns` | Organization → Objective, Initiative, BusinessContext, ITComponent; Team → Microservice * |
-| affects | `lmm:affects` | `lmm:Affects` | Initiative → Platform, Application, BusinessContext, DataObject, Interface, ITComponent, TechCategory, System *, ESGCapability * (inherited through BusinessContext) |
-| improves | `lmm:improves` | `lmm:Improves` | Objective → BusinessCapability, ESGCapability *; Initiative → BusinessCapability |
-| provides | `lmm:provides` | `lmm:Provides` | Application → Interface; Provider → Contract * |
-| consumes | `lmm:consumes` | `lmm:Consumes` | Application → Interface, DataProduct * |
-| CRUD | `lmm:crud` | `lmm:Crud` | Application → DataObject |
-| transfers | `lmm:transfers` | `lmm:Transfers` | Interface → DataObject |
-| offers | `lmm:offers` | `lmm:Offers` | Provider → ITComponent |
-| belongs to | `lmm:belongsTo` | `lmm:BelongsTo` | ITComponent → TechCategory |
-| implements | `lmm:implements` | `lmm:Implements` | ITComponent → Platform |
-| runs | `lmm:runs` | `lmm:Runs` | Platform → Application |
-| runs on | `lmm:runsOn` | `lmm:RunsOn` | Application → System *; AIAgent → BusinessApplication * |
-| is associated with | `lmm:isAssociatedWith` | `lmm:IsAssociatedWith` | BusinessContext → BusinessCapability; BusinessCapability → ESGCapability * |
-| produces | `lmm:produces` | `lmm:Produces` | Application → DataProduct * |
-| realizes | `lmm:realizes` | `lmm:Realizes` | DataProduct → DataObject * |
-| derives from | `lmm:derivesFrom` | `lmm:DerivesFrom` | DataProduct → DataProduct * |
-| is attached to | `lmm:isAttachedTo` | `lmm:IsAttachedTo` | Contract → Application * |
-| powers | `lmm:powers` | `lmm:Powers` | Extension → BusinessApplication * |
-| Fact Sheet Hierarchy | `lmm:parentOf` | `lmm:FactSheetHierarchy` | FactSheet → FactSheet of the same type |
+| supports | [`lmm:supports`](https://meta.linked.archi/leanix/onto#supports){:target="_blank"} | [`lmm:Supports`](https://meta.linked.archi/leanix/onto#Supports){:target="_blank"} | [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} → [BusinessCapability](https://meta.linked.archi/leanix/onto#BusinessCapability){:target="_blank"}, [BusinessContext](https://meta.linked.archi/leanix/onto#BusinessContext){:target="_blank"}; [Platform](https://meta.linked.archi/leanix/onto#Platform){:target="_blank"} → [Objective](https://meta.linked.archi/leanix/onto#Objective){:target="_blank"}; [Initiative](https://meta.linked.archi/leanix/onto#Initiative){:target="_blank"} → [Objective](https://meta.linked.archi/leanix/onto#Objective){:target="_blank"}; [BusinessCapability](https://meta.linked.archi/leanix/onto#BusinessCapability){:target="_blank"} → [Platform](https://meta.linked.archi/leanix/onto#Platform){:target="_blank"}; [DataProduct](https://meta.linked.archi/leanix/onto#DataProduct){:target="_blank"} → [Initiative](https://meta.linked.archi/leanix/onto#Initiative){:target="_blank"} *, [BusinessCapability](https://meta.linked.archi/leanix/onto#BusinessCapability){:target="_blank"} *; [Provider](https://meta.linked.archi/leanix/onto#Provider){:target="_blank"} → [Initiative](https://meta.linked.archi/leanix/onto#Initiative){:target="_blank"}; [Microservice](https://meta.linked.archi/leanix/onto#Microservice){:target="_blank"} → [BusinessApplication](https://meta.linked.archi/leanix/onto#BusinessApplication){:target="_blank"} *, [Extension](https://meta.linked.archi/leanix/onto#Extension){:target="_blank"} * |
+| uses | [`lmm:uses`](https://meta.linked.archi/leanix/onto#uses){:target="_blank"} | [`lmm:Uses`](https://meta.linked.archi/leanix/onto#Uses){:target="_blank"} | [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} → [ITComponent](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"}; [Organization](https://meta.linked.archi/leanix/onto#Organization){:target="_blank"} → [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"}, [DataProduct](https://meta.linked.archi/leanix/onto#DataProduct){:target="_blank"} *; [Interface](https://meta.linked.archi/leanix/onto#Interface){:target="_blank"} → [ITComponent](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"}; [System](https://meta.linked.archi/leanix/onto#System){:target="_blank"} → [ITComponent](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"} * |
+| owns | [`lmm:owns`](https://meta.linked.archi/leanix/onto#owns){:target="_blank"} | [`lmm:Owns`](https://meta.linked.archi/leanix/onto#Owns){:target="_blank"} | [Organization](https://meta.linked.archi/leanix/onto#Organization){:target="_blank"} → [Objective](https://meta.linked.archi/leanix/onto#Objective){:target="_blank"}, [Initiative](https://meta.linked.archi/leanix/onto#Initiative){:target="_blank"}, [BusinessContext](https://meta.linked.archi/leanix/onto#BusinessContext){:target="_blank"}, [ITComponent](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"}; [Team](https://meta.linked.archi/leanix/onto#Team){:target="_blank"} → [Microservice](https://meta.linked.archi/leanix/onto#Microservice){:target="_blank"} * |
+| affects | [`lmm:affects`](https://meta.linked.archi/leanix/onto#affects){:target="_blank"} | [`lmm:Affects`](https://meta.linked.archi/leanix/onto#Affects){:target="_blank"} | [Initiative](https://meta.linked.archi/leanix/onto#Initiative){:target="_blank"} → [Platform](https://meta.linked.archi/leanix/onto#Platform){:target="_blank"}, [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"}, [BusinessContext](https://meta.linked.archi/leanix/onto#BusinessContext){:target="_blank"}, [DataObject](https://meta.linked.archi/leanix/onto#DataObject){:target="_blank"}, [Interface](https://meta.linked.archi/leanix/onto#Interface){:target="_blank"}, [ITComponent](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"}, [TechCategory](https://meta.linked.archi/leanix/onto#TechCategory){:target="_blank"}, [System](https://meta.linked.archi/leanix/onto#System){:target="_blank"} *, [ESGCapability](https://meta.linked.archi/leanix/onto#ESGCapability){:target="_blank"} * (inherited through [BusinessContext](https://meta.linked.archi/leanix/onto#BusinessContext){:target="_blank"}) |
+| improves | [`lmm:improves`](https://meta.linked.archi/leanix/onto#improves){:target="_blank"} | [`lmm:Improves`](https://meta.linked.archi/leanix/onto#Improves){:target="_blank"} | [Objective](https://meta.linked.archi/leanix/onto#Objective){:target="_blank"} → [BusinessCapability](https://meta.linked.archi/leanix/onto#BusinessCapability){:target="_blank"}, [ESGCapability](https://meta.linked.archi/leanix/onto#ESGCapability){:target="_blank"} *; [Initiative](https://meta.linked.archi/leanix/onto#Initiative){:target="_blank"} → [BusinessCapability](https://meta.linked.archi/leanix/onto#BusinessCapability){:target="_blank"} |
+| provides | [`lmm:provides`](https://meta.linked.archi/leanix/onto#provides){:target="_blank"} | [`lmm:Provides`](https://meta.linked.archi/leanix/onto#Provides){:target="_blank"} | [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} → [Interface](https://meta.linked.archi/leanix/onto#Interface){:target="_blank"}; [Provider](https://meta.linked.archi/leanix/onto#Provider){:target="_blank"} → [Contract](https://meta.linked.archi/leanix/onto#Contract){:target="_blank"} * |
+| consumes | [`lmm:consumes`](https://meta.linked.archi/leanix/onto#consumes){:target="_blank"} | [`lmm:Consumes`](https://meta.linked.archi/leanix/onto#Consumes){:target="_blank"} | [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} → [Interface](https://meta.linked.archi/leanix/onto#Interface){:target="_blank"}, [DataProduct](https://meta.linked.archi/leanix/onto#DataProduct){:target="_blank"} * |
+| CRUD | [`lmm:crud`](https://meta.linked.archi/leanix/onto#crud){:target="_blank"} | [`lmm:Crud`](https://meta.linked.archi/leanix/onto#Crud){:target="_blank"} | [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} → [DataObject](https://meta.linked.archi/leanix/onto#DataObject){:target="_blank"} |
+| transfers | [`lmm:transfers`](https://meta.linked.archi/leanix/onto#transfers){:target="_blank"} | [`lmm:Transfers`](https://meta.linked.archi/leanix/onto#Transfers){:target="_blank"} | [Interface](https://meta.linked.archi/leanix/onto#Interface){:target="_blank"} → [DataObject](https://meta.linked.archi/leanix/onto#DataObject){:target="_blank"} |
+| offers | [`lmm:offers`](https://meta.linked.archi/leanix/onto#offers){:target="_blank"} | [`lmm:Offers`](https://meta.linked.archi/leanix/onto#Offers){:target="_blank"} | [Provider](https://meta.linked.archi/leanix/onto#Provider){:target="_blank"} → [ITComponent](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"} |
+| belongs to | [`lmm:belongsTo`](https://meta.linked.archi/leanix/onto#belongsTo){:target="_blank"} | [`lmm:BelongsTo`](https://meta.linked.archi/leanix/onto#BelongsTo){:target="_blank"} | [ITComponent](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"} → [TechCategory](https://meta.linked.archi/leanix/onto#TechCategory){:target="_blank"} |
+| implements | [`lmm:implements`](https://meta.linked.archi/leanix/onto#implements){:target="_blank"} | [`lmm:Implements`](https://meta.linked.archi/leanix/onto#Implements){:target="_blank"} | [ITComponent](https://meta.linked.archi/leanix/onto#ITComponent){:target="_blank"} → [Platform](https://meta.linked.archi/leanix/onto#Platform){:target="_blank"} |
+| runs | [`lmm:runs`](https://meta.linked.archi/leanix/onto#runs){:target="_blank"} | [`lmm:Runs`](https://meta.linked.archi/leanix/onto#Runs){:target="_blank"} | [Platform](https://meta.linked.archi/leanix/onto#Platform){:target="_blank"} → [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} |
+| runs on | [`lmm:runsOn`](https://meta.linked.archi/leanix/onto#runsOn){:target="_blank"} | [`lmm:RunsOn`](https://meta.linked.archi/leanix/onto#RunsOn){:target="_blank"} | [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} → [System](https://meta.linked.archi/leanix/onto#System){:target="_blank"} *; [AIAgent](https://meta.linked.archi/leanix/onto#AIAgent){:target="_blank"} → [BusinessApplication](https://meta.linked.archi/leanix/onto#BusinessApplication){:target="_blank"} * |
+| is associated with | [`lmm:isAssociatedWith`](https://meta.linked.archi/leanix/onto#isAssociatedWith){:target="_blank"} | [`lmm:IsAssociatedWith`](https://meta.linked.archi/leanix/onto#IsAssociatedWith){:target="_blank"} | [BusinessContext](https://meta.linked.archi/leanix/onto#BusinessContext){:target="_blank"} → [BusinessCapability](https://meta.linked.archi/leanix/onto#BusinessCapability){:target="_blank"}; [BusinessCapability](https://meta.linked.archi/leanix/onto#BusinessCapability){:target="_blank"} → [ESGCapability](https://meta.linked.archi/leanix/onto#ESGCapability){:target="_blank"} * |
+| produces | [`lmm:produces`](https://meta.linked.archi/leanix/onto#produces){:target="_blank"} | [`lmm:Produces`](https://meta.linked.archi/leanix/onto#Produces){:target="_blank"} | [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} → [DataProduct](https://meta.linked.archi/leanix/onto#DataProduct){:target="_blank"} * |
+| realizes | [`lmm:realizes`](https://meta.linked.archi/leanix/onto#realizes){:target="_blank"} | [`lmm:Realizes`](https://meta.linked.archi/leanix/onto#Realizes){:target="_blank"} | [DataProduct](https://meta.linked.archi/leanix/onto#DataProduct){:target="_blank"} → [DataObject](https://meta.linked.archi/leanix/onto#DataObject){:target="_blank"} * |
+| derives from | [`lmm:derivesFrom`](https://meta.linked.archi/leanix/onto#derivesFrom){:target="_blank"} | [`lmm:DerivesFrom`](https://meta.linked.archi/leanix/onto#DerivesFrom){:target="_blank"} | [DataProduct](https://meta.linked.archi/leanix/onto#DataProduct){:target="_blank"} → [DataProduct](https://meta.linked.archi/leanix/onto#DataProduct){:target="_blank"} * |
+| is attached to | [`lmm:isAttachedTo`](https://meta.linked.archi/leanix/onto#isAttachedTo){:target="_blank"} | [`lmm:IsAttachedTo`](https://meta.linked.archi/leanix/onto#IsAttachedTo){:target="_blank"} | [Contract](https://meta.linked.archi/leanix/onto#Contract){:target="_blank"} → [Application](https://meta.linked.archi/leanix/onto#Application){:target="_blank"} * |
+| powers | [`lmm:powers`](https://meta.linked.archi/leanix/onto#powers){:target="_blank"} | [`lmm:Powers`](https://meta.linked.archi/leanix/onto#Powers){:target="_blank"} | [Extension](https://meta.linked.archi/leanix/onto#Extension){:target="_blank"} → [BusinessApplication](https://meta.linked.archi/leanix/onto#BusinessApplication){:target="_blank"} * |
+| Fact Sheet Hierarchy | [`lmm:parentOf`](https://meta.linked.archi/leanix/onto#parentOf){:target="_blank"} | [`lmm:FactSheetHierarchy`](https://meta.linked.archi/leanix/onto#FactSheetHierarchy){:target="_blank"} | [FactSheet](https://meta.linked.archi/leanix/onto#FactSheet){:target="_blank"} → FactSheet of the same type |
 
 Each relationship type is a label of SAP's Meta Model v4 diagram, and admits the pairs of fact sheet
 types the diagram draws it between, pointing the way it draws it: an initiative *supports* an
@@ -1317,12 +1317,12 @@ consumers the tree for free.
 | `description` | `skos:definition` | |
 | `type` | `dcterms:type` | verbatim token, retained source data |
 | `createdAt` / `updatedAt` | `dcterms:created` / `dcterms:modified` | |
-| `status` | `lmm:factSheetStatus` | `lmm:StatusActive`, `lmm:StatusArchived`, `lmm:StatusBroken` |
-| `completion` | `lmm:completion` | `xsd:decimal` between 0 and 1 |
-| `lifecycle.asString` | `ap:atLifecycleStage` | an `ap:LifecycleStage` |
-| `lifecycle.phases[]` | `lmm:hasLifecyclePhase` → `lmm:LifecyclePhase` | `ap:atLifecycleStage` plus `lmm:phaseStart` |
-| `subscriptions[]` | `lmm:hasSubscription` → `lmm:Subscription` | `lmm:subscriber` (an `arch:Stakeholder`), `lmm:subscriberEmail`, `lmm:subscriptionType`, `lmm:subscriptionRole` |
-| `tags[]` | `lmm:hasTag` → `lmm:Tag` | `lmm:tagName`, `lmm:tagGroup` |
+| `status` | [`lmm:factSheetStatus`](https://meta.linked.archi/leanix/onto#factSheetStatus){:target="_blank"} | [`lmm:StatusActive`](https://meta.linked.archi/leanix/onto#StatusActive){:target="_blank"}, [`lmm:StatusArchived`](https://meta.linked.archi/leanix/onto#StatusArchived){:target="_blank"}, [`lmm:StatusBroken`](https://meta.linked.archi/leanix/onto#StatusBroken){:target="_blank"} |
+| `completion` | [`lmm:completion`](https://meta.linked.archi/leanix/onto#completion){:target="_blank"} | `xsd:decimal` between 0 and 1 |
+| `lifecycle.asString` | [`ap:atLifecycleStage`](https://meta.linked.archi/arch-processes#atLifecycleStage){:target="_blank"} | an [`ap:LifecycleStage`](https://meta.linked.archi/arch-processes#LifecycleStage){:target="_blank"} |
+| `lifecycle.phases[]` | [`lmm:hasLifecyclePhase`](https://meta.linked.archi/leanix/onto#hasLifecyclePhase){:target="_blank"} → [`lmm:LifecyclePhase`](https://meta.linked.archi/leanix/onto#LifecyclePhase){:target="_blank"} | [`ap:atLifecycleStage`](https://meta.linked.archi/arch-processes#atLifecycleStage){:target="_blank"} plus [`lmm:phaseStart`](https://meta.linked.archi/leanix/onto#phaseStart){:target="_blank"} |
+| `subscriptions[]` | [`lmm:hasSubscription`](https://meta.linked.archi/leanix/onto#hasSubscription){:target="_blank"} → [`lmm:Subscription`](https://meta.linked.archi/leanix/onto#Subscription){:target="_blank"} | [`lmm:subscriber`](https://meta.linked.archi/leanix/onto#subscriber){:target="_blank"} (an [`arch:Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"}), [`lmm:subscriberEmail`](https://meta.linked.archi/leanix/onto#subscriberEmail){:target="_blank"}, [`lmm:subscriptionType`](https://meta.linked.archi/leanix/onto#subscriptionType){:target="_blank"}, [`lmm:subscriptionRole`](https://meta.linked.archi/leanix/onto#subscriptionRole){:target="_blank"} |
+| `tags[]` | [`lmm:hasTag`](https://meta.linked.archi/leanix/onto#hasTag){:target="_blank"} → [`lmm:Tag`](https://meta.linked.archi/leanix/onto#Tag){:target="_blank"} | [`lmm:tagName`](https://meta.linked.archi/leanix/onto#tagName){:target="_blank"}, [`lmm:tagGroup`](https://meta.linked.archi/leanix/onto#tagGroup){:target="_blank"} |
 | workspace-defined fields | none | per-tenant by definition — use a namespace you own |
 
 ```turtle
@@ -1385,8 +1385,8 @@ A SKOS vocabulary representing the nine building blocks of the Business Model Ca
 
 | File | Content |
 |---|---|
-| `bmc.ttl` | SKOS vocabulary — the nine BMC building blocks |
-| `bmc-metamodel.ttl` | Metamodel manifest — minimal, links to the SKOS scheme |
+| [`bmc.ttl`](https://meta.linked.archi/bmc/onto){:target="_blank"} | SKOS vocabulary — the nine BMC building blocks |
+| [`bmc-metamodel.ttl`](https://meta.linked.archi/bmc/metamodel){:target="_blank"} | Metamodel manifest — minimal, links to the SKOS scheme |
 
 ### Concept Scheme
 
@@ -1410,21 +1410,21 @@ A comprehensive OWL mapping of the BPMN 2.0.2 specification, auto-generated from
 
 | File | Content |
 |---|---|
-| `bpmn-metamodel.ttl` | Metamodel manifest — ties together all BPMN modules |
-| `bpmn-viewpoints.ttl` | 4 viewpoints (ProcessFlow, Collaboration, Choreography, Conversation) |
-| `bpmn-deliverable-templates.ttl` | Deliverable templates for BPMN artifacts |
-| `linkedarchi-bpmn-onto.ttl` | BPMN semantic classes (Activity, Event, Gateway, Flow, etc.) |
-| `linkedarchi-bpmn-shacl.ttl` | SHACL shapes for BPMN semantic classes |
-| `linkedarchi-bpmn-infra-onto.ttl` | BPMN infrastructure (Definitions, Import) |
-| `linkedarchi-bpmn-infra-shacl.ttl` | SHACL shapes for infrastructure |
-| `linkedarchi-bpmndi-onto.ttl` | BPMNDI diagram interchange classes |
-| `linkedarchi-bpmndi-shacl.ttl` | SHACL shapes for BPMNDI |
-| `linkedarchi-di-onto.ttl` | DI (Diagram Interchange) abstract classes |
-| `linkedarchi-di-shacl.ttl` | SHACL shapes for DI |
-| `linkedarchi-dc-onto.ttl` | DC (Diagram Common) datatypes (Bounds, Point, Font) |
-| `linkedarchi-dc-shacl.ttl` | SHACL shapes for DC |
-| `linkedarchi-bpmn-suite-imports.ttl` | Import aggregator |
-| `linkedarchi-bpmn-suite-shapes.ttl` | Combined shapes aggregator |
+| [`bpmn-metamodel.ttl`](https://meta.linked.archi/bpmn/metamodel){:target="_blank"} | Metamodel manifest — ties together all BPMN modules |
+| [`bpmn-viewpoints.ttl`](https://meta.linked.archi/bpmn/viewpoints){:target="_blank"} | 4 viewpoints (ProcessFlow, Collaboration, Choreography, Conversation) |
+| [`bpmn-deliverable-templates.ttl`](https://meta.linked.archi/bpmn/deliverable-templates){:target="_blank"} | Deliverable templates for BPMN artifacts |
+| [`linkedarchi-bpmn-onto.ttl`](https://meta.linked.archi/bpmn/onto){:target="_blank"} | BPMN semantic classes (Activity, Event, Gateway, Flow, etc.) |
+| [`linkedarchi-bpmn-shacl.ttl`](https://meta.linked.archi/bpmn/onto-shapes){:target="_blank"} | SHACL shapes for BPMN semantic classes |
+| [`linkedarchi-bpmn-infra-onto.ttl`](https://meta.linked.archi/bpmn/infra){:target="_blank"} | BPMN infrastructure (Definitions, Import) |
+| [`linkedarchi-bpmn-infra-shacl.ttl`](https://meta.linked.archi/bpmn/infra-shapes){:target="_blank"} | SHACL shapes for infrastructure |
+| [`linkedarchi-bpmndi-onto.ttl`](https://meta.linked.archi/bpmn/di){:target="_blank"} | BPMNDI diagram interchange classes |
+| [`linkedarchi-bpmndi-shacl.ttl`](https://meta.linked.archi/bpmn/di-shapes){:target="_blank"} | SHACL shapes for BPMNDI |
+| [`linkedarchi-di-onto.ttl`](https://meta.linked.archi/bpmn/di-core){:target="_blank"} | DI (Diagram Interchange) abstract classes |
+| [`linkedarchi-di-shacl.ttl`](https://meta.linked.archi/bpmn/di-core-shapes){:target="_blank"} | SHACL shapes for DI |
+| [`linkedarchi-dc-onto.ttl`](https://meta.linked.archi/bpmn/dc){:target="_blank"} | DC (Diagram Common) datatypes (Bounds, Point, Font) |
+| [`linkedarchi-dc-shacl.ttl`](https://meta.linked.archi/bpmn/dc-shapes){:target="_blank"} | SHACL shapes for DC |
+| [`linkedarchi-bpmn-suite-imports.ttl`](https://meta.linked.archi/bpmn/suite){:target="_blank"} | Import aggregator |
+| [`linkedarchi-bpmn-suite-shapes.ttl`](https://meta.linked.archi/bpmn/suite-shapes){:target="_blank"} | Combined shapes aggregator |
 
 ### Alignment to Core
 
@@ -1497,23 +1497,23 @@ The U.S. Department of Defense Architecture Framework. DoDAF 2.0 shifted from ri
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `dodaf-onto.ttl` | `dodaf/onto#` | 22 entity types (Capability, OperationalActivity, System, Service, data entities, etc.) + 10 relationships |
-| `dodaf-tax.ttl` | `dodaf/tax#` | SKOS taxonomy classifying entities by the 8 DoDAF viewpoints |
-| `dodaf-vp.ttl` | `dodaf/viewpoints#` | 28 viewpoint individuals (AV-1/2, CV-1–7, DIV-1/2/3, OV-1–6c, PV-1/2/3, StdV-1/2) + 9 stakeholders |
-| `dodaf-metamodel.ttl` | `dodaf/metamodel#` | Metamodel manifest |
+| [`dodaf-onto.ttl`](https://meta.linked.archi/dodaf/onto){:target="_blank"} | `dodaf/onto#` | 22 entity types (Capability, OperationalActivity, System, Service, data entities, etc.) + 10 relationships |
+| [`dodaf-tax.ttl`](https://meta.linked.archi/dodaf/tax){:target="_blank"} | `dodaf/tax#` | SKOS taxonomy classifying entities by the 8 DoDAF viewpoints |
+| [`dodaf-vp.ttl`](https://meta.linked.archi/dodaf/viewpoints){:target="_blank"} | `dodaf/viewpoints#` | 28 viewpoint individuals (AV-1/2, CV-1–7, DIV-1/2/3, OV-1–6c, PV-1/2/3, StdV-1/2) + 9 stakeholders |
+| [`dodaf-metamodel.ttl`](https://meta.linked.archi/dodaf/metamodel){:target="_blank"} | `dodaf/metamodel#` | Metamodel manifest |
 
 ### Viewpoints (8 categories, 52 models)
 
 | Viewpoint | Prefix | Key Models |
 |-----------|--------|------------|
-| All (AV) | AV-1, AV-2 | Overview, Integrated Dictionary |
-| Capability (CV) | CV-1 through CV-7 | Vision, Taxonomy, Phasing, Dependencies, Mappings |
-| Data & Information (DIV) | DIV-1, DIV-2, DIV-3 | Conceptual, Logical, Physical data models |
-| Operational (OV) | OV-1 through OV-6c | Concept graphic, Resource flows, Activity models, Rules, State transitions |
-| Project (PV) | PV-1, PV-2, PV-3 | Portfolio relationships, Timelines, Capability mapping |
-| Services (SvcV) | SvcV-1 through SvcV-10c | Service context, Flows, Functionality, Traceability, Evolution |
-| Standards (StdV) | StdV-1, StdV-2 | Standards profile, Standards forecast |
-| Systems (SV) | SV-1 through SV-10c | System interfaces, Flows, Functionality, Traceability, Evolution |
+| [All (AV)](https://meta.linked.archi/dodaf/tax#AllViewpoint){:target="_blank"} | [AV-1](https://meta.linked.archi/dodaf/viewpoints#AV-1){:target="_blank"}, [AV-2](https://meta.linked.archi/dodaf/viewpoints#AV-2){:target="_blank"} | Overview, Integrated Dictionary |
+| [Capability (CV)](https://meta.linked.archi/dodaf/tax#CapabilityViewpoint){:target="_blank"} | [CV-1](https://meta.linked.archi/dodaf/viewpoints#CV-1){:target="_blank"} through [CV-7](https://meta.linked.archi/dodaf/viewpoints#CV-7){:target="_blank"} | Vision, Taxonomy, Phasing, Dependencies, Mappings |
+| [Data & Information (DIV)](https://meta.linked.archi/dodaf/tax#DataInformationViewpoint){:target="_blank"} | [DIV-1](https://meta.linked.archi/dodaf/viewpoints#DIV-1){:target="_blank"}, [DIV-2](https://meta.linked.archi/dodaf/viewpoints#DIV-2){:target="_blank"}, [DIV-3](https://meta.linked.archi/dodaf/viewpoints#DIV-3){:target="_blank"} | Conceptual, Logical, Physical data models |
+| [Operational (OV)](https://meta.linked.archi/dodaf/tax#OperationalViewpoint){:target="_blank"} | [OV-1](https://meta.linked.archi/dodaf/viewpoints#OV-1){:target="_blank"} through [OV-6c](https://meta.linked.archi/dodaf/viewpoints#OV-6c){:target="_blank"} | Concept graphic, Resource flows, Activity models, Rules, State transitions |
+| [Project (PV)](https://meta.linked.archi/dodaf/tax#ProjectViewpoint){:target="_blank"} | [PV-1](https://meta.linked.archi/dodaf/viewpoints#PV-1){:target="_blank"}, [PV-2](https://meta.linked.archi/dodaf/viewpoints#PV-2){:target="_blank"}, [PV-3](https://meta.linked.archi/dodaf/viewpoints#PV-3){:target="_blank"} | Portfolio relationships, Timelines, Capability mapping |
+| [Services (SvcV)](https://meta.linked.archi/dodaf/tax#ServicesViewpoint){:target="_blank"} | SvcV-1 through SvcV-10c | Service context, Flows, Functionality, Traceability, Evolution |
+| [Standards (StdV)](https://meta.linked.archi/dodaf/tax#StandardsViewpoint){:target="_blank"} | [StdV-1](https://meta.linked.archi/dodaf/viewpoints#StdV-1){:target="_blank"}, [StdV-2](https://meta.linked.archi/dodaf/viewpoints#StdV-2){:target="_blank"} | Standards profile, Standards forecast |
+| [Systems (SV)](https://meta.linked.archi/dodaf/tax#SystemsViewpoint){:target="_blank"} | SV-1 through SV-10c | System interfaces, Flows, Functionality, Traceability, Evolution |
 
 ### Data and Information Viewpoint (DIV)
 
@@ -1537,23 +1537,23 @@ SKOS taxonomy of the Zachman Framework 6×6 classification matrix. Models six As
 
 | Concept | Description |
 |---------|-------------|
-| What (Data) | Data and information entities |
-| How (Function) | Processes and functions |
-| Where (Network) | Locations and network topology |
-| Who (People) | People, roles, organizational units |
-| When (Time) | Events, cycles, schedules |
-| Why (Motivation) | Goals, strategies, business rules |
+| [What](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} ([Data](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}) | Data and information entities |
+| [How](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} ([Function](https://meta.linked.archi/zachman/tax#Process){:target="_blank"}) | Processes and functions |
+| [Where](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} ([Network](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"}) | Locations and network topology |
+| [Who](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"} ([People](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"}) | People, roles, organizational units |
+| [When](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"} ([Time](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"}) | Events, cycles, schedules |
+| [Why](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} ([Motivation](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"}) | Goals, strategies, business rules |
 
 ### Perspectives (Rows)
 
 | Concept | Stakeholder | Level |
 |---------|-------------|-------|
-| Executive (Planner) | Strategist | Scope / Contextual |
-| Business Management (Owner) | Domain Expert | Business Concepts |
-| Architect (Designer) | Systems Analyst | System Logic |
-| Engineer (Builder) | Developer | Technology Model |
-| Technician (Implementer) | Programmer, DBA | Tool Configuration |
-| User (Worker) | End User, Operator | Functioning Enterprise |
+| [Executive](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"} ([Planner](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"}) | Strategist | Scope / Contextual |
+| [Business Management](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"} ([Owner](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"}) | Domain Expert | [Business Concepts](https://meta.linked.archi/zachman/tax#BusinessConcepts){:target="_blank"} |
+| [Architect](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} ([Designer](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}) | Systems Analyst | [System Logic](https://meta.linked.archi/zachman/tax#SystemLogic){:target="_blank"} |
+| [Engineer](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} ([Builder](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"}) | Developer | Technology Model |
+| [Technician](https://meta.linked.archi/zachman/tax#Technician){:target="_blank"} ([Implementer](https://meta.linked.archi/zachman/tax#Technician){:target="_blank"}) | Programmer, DBA | Tool Configuration |
+| User ([Worker](https://meta.linked.archi/zachman/tax#Enterprise){:target="_blank"}) | End User, Operator | [Functioning Enterprise](https://meta.linked.archi/zachman/tax#Enterprise){:target="_blank"} |
 
 Use Zachman concepts to tag viewpoints and artifacts with their classification:
 
@@ -1576,9 +1576,9 @@ ex:DataModelViewpoint a arch:Viewpoint ;
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `admit-onto.ttl` | `admit/onto#` | 20 design force OWL classes (`rdfs:subClassOf ad:Force`) |
-| `admit-tax.ttl` | `admit/tax#` | SKOS taxonomy: architecture levels, domains, resource dimensions, design forces classification, ADLC lifecycle |
-| `admit-metamodel.ttl` | `admit/metamodel#` | Metamodel manifest |
+| [`admit-onto.ttl`](https://meta.linked.archi/admit/onto){:target="_blank"} | `admit/onto#` | 20 design force OWL classes (`rdfs:subClassOf ad:Force`) |
+| [`admit-tax.ttl`](https://meta.linked.archi/admit/tax){:target="_blank"} | `admit/tax#` | SKOS taxonomy: architecture levels, domains, resource dimensions, design forces classification, ADLC lifecycle |
+| [`admit-metamodel.ttl`](https://meta.linked.archi/admit/metamodel){:target="_blank"} | `admit/metamodel#` | Metamodel manifest |
 
 ### Design Forces (Ontology)
 
@@ -1611,12 +1611,12 @@ Models the Gartner TIME (Tolerate, Invest, Migrate, Eliminate) framework for app
 
 | File | Namespace | Layer | Purpose |
 |------|-----------|-------|---------|
-| `time-onto.ttl` | `time-framework/onto#` | **OWL** (reasoning) | Classes, properties, enumeration types with `owl:oneOf`, OWL equivalent class definitions that auto-classify assessments into TIME quadrants |
-| `time-shapes.ttl` | `time-framework/shapes#` | **SHACL** (validation) | Closed-world constraints — required fields, value ranges (scores 1-5), cardinalities, controlled vocabulary enforcement, disposition–rating consistency guard |
-| `time-tax.ttl` | `time-framework/tax#` | **SKOS** (navigation) | 7 ConceptSchemes organizing enumeration individuals for UI dropdowns, documentation, and faceted search |
-| `time-derivation.ttl` | `time-framework/derivation#` | **SHACL Rules** (derivation) | Disposition movement derivation with PROV-O provenance |
-| `crossmappings/time-archimate.ttl`, `time-togaf.ttl`, `time-backstage.ttl` | `crossmappings/time-archimate#`, … | **SKOS mappings** | Editorial correspondences to ArchiMate 3.2/4.0, TOGAF, Backstage |
-| `time-metamodel.ttl` | `time-framework/metamodel#` | Manifest | Ties together all layers into a single discoverable resource |
+| [`time-onto.ttl`](https://meta.linked.archi/time-framework/onto){:target="_blank"} | `time-framework/onto#` | **OWL** (reasoning) | Classes, properties, enumeration types with `owl:oneOf`, OWL equivalent class definitions that auto-classify assessments into TIME quadrants |
+| [`time-shapes.ttl`](https://meta.linked.archi/time-framework/shapes){:target="_blank"} | `time-framework/shapes#` | **SHACL** (validation) | Closed-world constraints — required fields, value ranges (scores 1-5), cardinalities, controlled vocabulary enforcement, disposition–rating consistency guard |
+| [`time-tax.ttl`](https://meta.linked.archi/time-framework/tax){:target="_blank"} | `time-framework/tax#` | **SKOS** (navigation) | 7 ConceptSchemes organizing enumeration individuals for UI dropdowns, documentation, and faceted search |
+| [`time-derivation.ttl`](https://meta.linked.archi/time-framework/derivation){:target="_blank"} | `time-framework/derivation#` | **SHACL Rules** (derivation) | Disposition movement derivation with PROV-O provenance |
+| [`crossmappings/time-archimate.ttl`](https://meta.linked.archi/crossmappings/time-archimate){:target="_blank"}, [`time-togaf.ttl`](https://meta.linked.archi/crossmappings/time-togaf){:target="_blank"}, [`time-backstage.ttl`](https://meta.linked.archi/crossmappings/time-backstage){:target="_blank"} | `crossmappings/time-archimate#`, … | **SKOS mappings** | Editorial correspondences to ArchiMate 3.2/4.0, TOGAF, Backstage |
+| [`time-metamodel.ttl`](https://meta.linked.archi/time-framework/metamodel){:target="_blank"} | `time-framework/metamodel#` | Manifest | Ties together all layers into a single discoverable resource |
 
 **Why multiple layers?** Each answers a different question:
 - **OWL** answers: "This assessment has High/High ratings → it *is* an InvestAssessment" (inference)
@@ -1628,29 +1628,29 @@ Models the Gartner TIME (Tolerate, Invest, Migrate, Eliminate) framework for app
 
 | Class | Description |
 |---|---|
-| `timefw:Application` | Application being assessed |
-| `timefw:FitAssessment` | Point-in-time assessment with functional/technical fit |
-| `timefw:BusinessCapability` | Business capability (SKOS concept) |
-| `timefw:TechnologyComponent` | Technology dependency |
-| `timefw:Person` | Assessor, business/IT owner |
-| `timefw:Evidence` | Supporting evidence for assessment decisions |
-| `timefw:FitCriterion` | Evaluation criterion |
-| `timefw:FitCriterionScore` | Scored evaluation of one criterion |
-| `timefw:TimeAssessmentModel` | Scoring model (scale, thresholds) |
-| `timefw:InvestAssessment` | OWL-classified: High functional + High technical |
-| `timefw:MigrateAssessment` | OWL-classified: High functional + Low technical |
-| `timefw:TolerateAssessment` | OWL-classified: Low functional + High technical |
-| `timefw:EliminateAssessment` | OWL-classified: Low functional + Low technical |
+| [`timefw:Application`](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | Application being assessed |
+| [`timefw:FitAssessment`](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | Point-in-time assessment with functional/technical fit |
+| [`timefw:BusinessCapability`](https://meta.linked.archi/time-framework/onto#BusinessCapability){:target="_blank"} | Business capability (SKOS concept) |
+| [`timefw:TechnologyComponent`](https://meta.linked.archi/time-framework/onto#TechnologyComponent){:target="_blank"} | Technology dependency |
+| [`timefw:Person`](https://meta.linked.archi/time-framework/onto#Person){:target="_blank"} | Assessor, business/IT owner |
+| [`timefw:Evidence`](https://meta.linked.archi/time-framework/onto#Evidence){:target="_blank"} | Supporting evidence for assessment decisions |
+| [`timefw:FitCriterion`](https://meta.linked.archi/time-framework/onto#FitCriterion){:target="_blank"} | Evaluation criterion |
+| [`timefw:FitCriterionScore`](https://meta.linked.archi/time-framework/onto#FitCriterionScore){:target="_blank"} | Scored evaluation of one criterion |
+| [`timefw:TimeAssessmentModel`](https://meta.linked.archi/time-framework/onto#TimeAssessmentModel){:target="_blank"} | Scoring model (scale, thresholds) |
+| [`timefw:InvestAssessment`](https://meta.linked.archi/time-framework/onto#InvestAssessment){:target="_blank"} | OWL-classified: High functional + High technical |
+| [`timefw:MigrateAssessment`](https://meta.linked.archi/time-framework/onto#MigrateAssessment){:target="_blank"} | OWL-classified: High functional + Low technical |
+| [`timefw:TolerateAssessment`](https://meta.linked.archi/time-framework/onto#TolerateAssessment){:target="_blank"} | OWL-classified: Low functional + High technical |
+| [`timefw:EliminateAssessment`](https://meta.linked.archi/time-framework/onto#EliminateAssessment){:target="_blank"} | OWL-classified: Low functional + Low technical |
 
 ### SHACL Validation
 
 | Shape | Target | Key Constraints |
 |---|---|---|
-| `ApplicationShape` | `timefw:Application` | Required: `skos:prefLabel`. Warning: should have assessment. Owner must be Person. |
-| `FitAssessmentShape` | `timefw:FitAssessment` | Required: application, date, disposition. Scores: integer 1-5. Ratings: High/Low. SPARQL guard: disposition must match ratings when both present. |
-| `EvidenceShape` | `timefw:Evidence` | Required: label, evidence type (from 8 valid values). |
-| `FitCriterionScoreShape` | `timefw:FitCriterionScore` | Required: criterion reference, score 1-5. |
-| `FitCriterionShape` | `timefw:FitCriterion` | Required: label, dimension (Functional/Technical/Cost). |
+| [`ApplicationShape`](https://meta.linked.archi/time-framework/shapes#ApplicationShape){:target="_blank"} | [`timefw:Application`](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | Required: `skos:prefLabel`. Warning: should have assessment. Owner must be Person. |
+| [`FitAssessmentShape`](https://meta.linked.archi/time-framework/shapes#FitAssessmentShape){:target="_blank"} | [`timefw:FitAssessment`](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | Required: application, date, disposition. Scores: integer 1-5. Ratings: High/Low. SPARQL guard: disposition must match ratings when both present. |
+| [`EvidenceShape`](https://meta.linked.archi/time-framework/shapes#EvidenceShape){:target="_blank"} | [`timefw:Evidence`](https://meta.linked.archi/time-framework/onto#Evidence){:target="_blank"} | Required: label, evidence type (from 8 valid values). |
+| [`FitCriterionScoreShape`](https://meta.linked.archi/time-framework/shapes#FitCriterionScoreShape){:target="_blank"} | [`timefw:FitCriterionScore`](https://meta.linked.archi/time-framework/onto#FitCriterionScore){:target="_blank"} | Required: criterion reference, score 1-5. |
+| [`FitCriterionShape`](https://meta.linked.archi/time-framework/shapes#FitCriterionShape){:target="_blank"} | [`timefw:FitCriterion`](https://meta.linked.archi/time-framework/onto#FitCriterion){:target="_blank"} | Required: label, dimension (Functional/Technical/Cost). |
 
 ### Controlled Vocabularies
 

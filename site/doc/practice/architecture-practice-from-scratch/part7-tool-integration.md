@@ -198,9 +198,9 @@ The ACME Corp catalogue (currently static HTML in `examples/acme-corp/`) becomes
 | Current State (Parts 1–4) | Target State (Part 7) |
 |--------------------------|----------------------|
 | Hand-authored `index.html` | Generated from `acme-deliverable-templates.ttl` → SPARQL on model data |
-| Hardcoded artifact tables | `arch:sectionQuery` results → Handlebars → Markdown → HTML |
+| Hardcoded artifact tables | [`arch:sectionQuery`](https://meta.linked.archi/core#sectionQuery){:target="_blank"} results → Handlebars → Markdown → HTML |
 | Static viewpoint cards | Viewpoint definitions from `acme-viewpoints.ttl` rendered via template |
-| Manual governance metadata | `dcterms:modified`, `ap:atLifecycleStage` queried from the graph |
+| Manual governance metadata | `dcterms:modified`, [`ap:atLifecycleStage`](https://meta.linked.archi/arch-processes#atLifecycleStage){:target="_blank"} queried from the graph |
 
 The static HTML prototype served its purpose — validating the structure and content. With the TTL files from Part 5 and shapes from Part 6 in place, the generation pipeline can now produce the same output (and keep it current) from the single source of truth.
 
