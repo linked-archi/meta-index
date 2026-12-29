@@ -1,0 +1,76 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am:       <https://meta.linked.archi/archimate3/onto#> .
+@prefix ammm:     <https://meta.linked.archi/archimate3/metamodel#> .
+@prefix amvp:     <https://meta.linked.archi/archimate3/viewpoints#> .
+@prefix m:        <https://example.org/acme/ordering/> .
+
+m:model a arch:Model ;
+    skos:prefLabel "Acme ordering"@en ;
+    arch:modelConformsToMetamodel ammm:ArchiMate3.2 .
+
+# Elements
+m:order-clerk        a am:BusinessRole ;         skos:prefLabel "Order clerk"@en ;        arch:inModel m:model .
+m:place-order        a am:BusinessProcess ;      skos:prefLabel "Place order"@en ;        arch:inModel m:model .
+m:order              a am:BusinessObject ;       skos:prefLabel "Order"@en ;              arch:inModel m:model .
+m:order-confirmation a am:Representation ;       skos:prefLabel "Order confirmation"@en ; arch:inModel m:model .
+m:terms-of-sale      a am:Contract ;             skos:prefLabel "Terms of sale"@en ;      arch:inModel m:model .
+m:payment            a am:BusinessService ;      skos:prefLabel "Payment"@en ;            arch:inModel m:model .
+m:web-shop           a am:ApplicationComponent ; skos:prefLabel "Web shop"@en ;           arch:inModel m:model .
+m:place-order-online a am:ApplicationProcess ;   skos:prefLabel "Place order online"@en ; arch:inModel m:model .
+m:card-payment       a am:ApplicationService ;   skos:prefLabel "Card payment"@en ;       arch:inModel m:model .
+m:payments           a am:ApplicationComponent ; skos:prefLabel "Payments"@en ;           arch:inModel m:model .
+
+# Relationships: each a plain triple, and a resource that says more about it
+m:order-clerk        am:assignedTo m:place-order .
+m:place-order        am:accesses   m:order, m:terms-of-sale .
+m:order-confirmation am:realizes   m:order .
+m:payment            am:serves     m:place-order .
+m:web-shop           am:assignedTo m:place-order-online .
+m:place-order-online am:realizes   m:place-order .
+m:card-payment       am:realizes   m:payment .
+m:payments           am:realizes   m:card-payment .
+
+m:clerk-places-order   a am:Assignment ;  arch:inModel m:model ; arch:source m:order-clerk ;        arch:target m:place-order .
+m:order-written        a am:WriteAccess ; arch:inModel m:model ; arch:source m:place-order ;        arch:target m:order .
+m:terms-read           a am:ReadAccess ;  arch:inModel m:model ; arch:source m:place-order ;        arch:target m:terms-of-sale .
+m:order-confirmed      a am:Realization ; arch:inModel m:model ; arch:source m:order-confirmation ; arch:target m:order .
+m:payment-serves-order a am:Serving ;     arch:inModel m:model ; arch:source m:payment ;            arch:target m:place-order .
+m:shop-places-order    a am:Assignment ;  arch:inModel m:model ; arch:source m:web-shop ;           arch:target m:place-order-online .
+m:order-placed-online  a am:Realization ; arch:inModel m:model ; arch:source m:place-order-online ; arch:target m:place-order .
+m:card-pays            a am:Realization ; arch:inModel m:model ; arch:source m:card-payment ;       arch:target m:payment .
+m:payments-provides    a am:Realization ; arch:inModel m:model ; arch:source m:payments ;           arch:target m:card-payment ;
+    rdf:reifies <<( m:payments am:realizes m:card-payment )>> .
+
+# A view, with five of the elements and four of the relationships on it
+m:ordering a arch:Diagram, arch:View ;
+    skos:prefLabel "Ordering"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint amvp:BusinessProcessCooperationViewpoint .
+
+m:order-clerk arch:inView m:ordering . m:place-order arch:inView m:ordering . m:payment arch:inView m:ordering .
+m:web-shop arch:inView m:ordering . m:place-order-online arch:inView m:ordering .
+m:clerk-places-order arch:inView m:ordering . m:payment-serves-order arch:inView m:ordering .
+m:shop-places-order arch:inView m:ordering . m:order-placed-online arch:inView m:ordering .
+
+m:node-clerk   a arch-vis:ArchNode ; arch-vis:archElement m:order-clerk ; arch-vis:view m:ordering ;
+    arch-vis:bounds-x "40"^^xsd:double ;  arch-vis:bounds-y "40"^^xsd:double ;  arch-vis:bounds-w "120"^^xsd:double ; arch-vis:bounds-h "55"^^xsd:double .
+m:node-order   a arch-vis:ArchNode ; arch-vis:archElement m:place-order ; arch-vis:view m:ordering ;
+    arch-vis:bounds-x "240"^^xsd:double ; arch-vis:bounds-y "40"^^xsd:double ;  arch-vis:bounds-w "120"^^xsd:double ; arch-vis:bounds-h "55"^^xsd:double .
+m:node-payment a arch-vis:ArchNode ; arch-vis:archElement m:payment ;     arch-vis:view m:ordering ;
+    arch-vis:bounds-x "240"^^xsd:double ; arch-vis:bounds-y "160"^^xsd:double ; arch-vis:bounds-w "120"^^xsd:double ; arch-vis:bounds-h "55"^^xsd:double .
+m:node-online  a arch-vis:ArchNode ; arch-vis:archElement m:place-order-online ; arch-vis:view m:ordering ;
+    arch-vis:bounds-x "440"^^xsd:double ; arch-vis:bounds-y "40"^^xsd:double ;  arch-vis:bounds-w "120"^^xsd:double ; arch-vis:bounds-h "55"^^xsd:double .
+m:node-shop    a arch-vis:ArchNode ; arch-vis:archElement m:web-shop ;    arch-vis:view m:ordering ;
+    arch-vis:bounds-x "640"^^xsd:double ; arch-vis:bounds-y "40"^^xsd:double ;  arch-vis:bounds-w "120"^^xsd:double ; arch-vis:bounds-h "55"^^xsd:double .
+m:link-clerk   a arch-vis:Link ; arch-vis:archRelationship m:clerk-places-order ;   arch-vis:view m:ordering ;
+    arch-vis:source m:node-clerk ;   arch-vis:target m:node-order .
+m:link-payment a arch-vis:Link ; arch-vis:archRelationship m:payment-serves-order ; arch-vis:view m:ordering ;
+    arch-vis:source m:node-payment ; arch-vis:target m:node-order .
+m:link-shop    a arch-vis:Link ; arch-vis:archRelationship m:shop-places-order ;    arch-vis:view m:ordering ;
+    arch-vis:source m:node-shop ;    arch-vis:target m:node-online .
+m:link-online  a arch-vis:Link ; arch-vis:archRelationship m:order-placed-online ;  arch-vis:view m:ordering ;
+    arch-vis:source m:node-online ;  arch-vis:target m:node-order .

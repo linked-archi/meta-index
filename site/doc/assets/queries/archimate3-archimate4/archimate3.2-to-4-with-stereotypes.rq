@@ -1,0 +1,96 @@
+# Converts a model from ArchiMate 3.2 to ArchiMate 4, in Linked.Archi RDF, and keeps each 3.2 type
+# that ArchiMate 4 folds into another as a stereotype of the model.
+#
+# As archimate3.2-to-4.rq, with one difference: an element of a type that has no ArchiMate 4 type of
+# its own (a Business Process, a Contract, a Gap) becomes an element of a class the model declares
+# for itself, under the ArchiMate 4 type: «Business Process», a kind of Process.
+#
+# An element that a person has decided to merge with another (merge.rq) gets the ArchiMate 4 type
+# alone: a stereotype names one layer, and the element merged is performed in both.
+#
+# Reads:  the model, as the default graph;
+#         the Linked.Archi ArchiMate 3.2 to 4.0 mappings, as the named graph
+#         <https://meta.linked.archi/crossmappings/archimate3-archimate4#>;
+#         the merges decided, if there are any: owl:sameAs in a graph whose IRI ends with
+#         /graph/reconciliation.
+# Needs SPARQL 1.2 (triple terms), for a relationship that reifies its triple.
+#
+# ArchiMate is a registered trademark of The Open Group in the United States and other countries.
+
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX arch:    <https://meta.linked.archi/core#>
+PREFIX am:      <https://meta.linked.archi/archimate3/onto#>
+PREFIX am4:     <https://meta.linked.archi/archimate4/onto#>
+PREFIX ammm:    <https://meta.linked.archi/archimate3/metamodel#>
+PREFIX am4mm:   <https://meta.linked.archi/archimate4/metamodel#>
+PREFIX amvp:    <https://meta.linked.archi/archimate3/viewpoints#>
+PREFIX am4vp:   <https://meta.linked.archi/archimate4/viewpoints#>
+PREFIX map:     <https://meta.linked.archi/crossmappings/archimate3-archimate4#>
+
+CONSTRUCT {
+  ?s ?p4 ?o4 .
+  ?stereotype a owl:Class ;
+      rdfs:subClassOf ?folded4 ;
+      skos:prefLabel ?name ;
+      dcterms:identifier ?id .
+}
+WHERE {
+  ?s ?p ?o .
+
+  # A relationship may reify its triple: rdf:reifies <<( s p o )>>. ?q is the predicate inside
+  # that triple, and for any other object the triple's own predicate.
+  BIND (IF(isTRIPLE(?o), PREDICATE(?o), ?p) AS ?q)
+
+  # 1. What the mappings say.
+  OPTIONAL { GRAPH map: { ?p skos:exactMatch ?pMapped } }
+  OPTIONAL { GRAPH map: { ?q skos:exactMatch ?qMapped } }
+  OPTIONAL { GRAPH map: { ?o skos:exactMatch|skos:closeMatch ?oMapped } }
+  OPTIONAL { GRAPH map: { ?o skos:broadMatch ?oBroad } }
+
+  # 2. What the modeller decides, where the mappings give a related match only.
+  OPTIONAL {
+    VALUES (?o ?oDecided) {
+      (am:BusinessInteraction    am4:Process)
+      (am:ApplicationInteraction am4:Process)
+      (am:TechnologyInteraction  am4:Process)
+      (am:Gap                    am4:Assessment)   # or am4:Deliverable
+      (am:Representation         am4:DataObject)   # or am4:Artifact, am4:Material
+    }
+  }
+
+  # 3. What the mappings do not hold: the metamodel and the viewpoints.
+  OPTIONAL {
+    VALUES (?o ?oOther) {
+      (ammm:ArchiMate3.2                        am4mm:ArchiMate4)
+      (amvp:BusinessProcessCooperationViewpoint am4vp:ProcessCooperationViewpoint)
+    }
+  }
+  BIND (IF(STRSTARTS(STR(?o), STR(amvp:)),
+           IRI(CONCAT(STR(am4vp:), STRAFTER(STR(?o), STR(amvp:)))), ?none) AS ?oViewpoint)
+
+  # 4. The stereotype: for a concept of a folded type, a class of its model, named after the 3.2
+  #    type, under the ArchiMate 4 type. {model}/profile/BusinessProcess/Process. None for an
+  #    element a merge names, merged or kept.
+  BIND (COALESCE(?oDecided, ?oBroad) AS ?folded4)
+  OPTIONAL { ?s arch:inModel ?model }
+  OPTIONAL {
+    SELECT DISTINCT (?e AS ?s) (true AS ?merging) WHERE {
+      GRAPH ?decided { { ?e owl:sameAs [] } UNION { [] owl:sameAs ?e } }
+      FILTER (STRENDS(STR(?decided), "/graph/reconciliation"))
+    }
+  }
+  BIND (IF(?p = rdf:type && BOUND(?folded4) && BOUND(?model) && !BOUND(?merging),
+           IRI(CONCAT(STR(?model), "/profile/", STRAFTER(STR(?o), STR(am:)),
+                      "/", STRAFTER(STR(?folded4), STR(am4:)))), ?none) AS ?stereotype)
+  BIND (STRAFTER(STR(?o), STR(am:)) AS ?id)
+  BIND (STRLANG(REPLACE(?id, "([a-z])([A-Z])", "$1 $2"), "en") AS ?name)
+
+  BIND (COALESCE(?pMapped, ?p) AS ?p4)
+  BIND (IF(isTRIPLE(?o),
+           TRIPLE(SUBJECT(?o), COALESCE(?qMapped, ?q), OBJECT(?o)),
+           COALESCE(?stereotype, ?folded4, ?oMapped, ?oOther, ?oViewpoint, ?o)) AS ?o4)
+}

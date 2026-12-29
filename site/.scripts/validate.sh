@@ -6,7 +6,9 @@
 # the derivation rules.
 # Designed for both local development and CI/CD pipelines.
 #
-# Prerequisites: Java 25+; Python 3 for --strength, --crossmappings and --ci (standard library only).
+# Prerequisites: Java 25+; Python 3 for --strength, --crossmappings and --ci (standard library only);
+# for --crossmapping-queries and --ci also pyoxigraph (requirements.txt), in the Python that PYTHON
+# names, else python3.
 # RDF4J SDK auto-downloaded on first run.
 #
 # Usage:
@@ -18,6 +20,7 @@
 #   ./validate.sh --registration               # docgen-index.yaml vs. the sources
 #   ./validate.sh --references                 # every referenced IRI is declared
 #   ./validate.sh --crossmappings              # mapping documents follow the rules, manifests list them
+#   ./validate.sh --crossmapping-queries       # the queries beside the mappings give what their tests expect
 #   ./validate.sh --questions                 # model questions answer their example model as expected
 #   ./validate.sh --ci                         # full CI run (syntax + registration + references + SHACL)
 #
@@ -362,6 +365,25 @@ validate_crossmappings() {
     echo "Mapped IRIs: $undeclared undeclared."
     [ "$failed" -eq 0 ] && return 0
     return 1
+}
+
+# ── Queries beside the mappings ──────────────────────────────────
+#
+# doc/assets/queries/<mapping>/ publishes SPARQL queries that work with a mapping document, such
+# as one that converts an ArchiMate 3.2 model to ArchiMate 4. crossmapping-queries.py runs each
+# over the test models in fixtures/<mapping>/ and compares what it gives with the tests listed in
+# tests.tsv there. It runs them with pyoxigraph, the engine they are written for: they use
+# SPARQL 1.2 triple terms, and RDF4J 6.1 does not run them as they are written.
+
+validate_crossmapping_queries() {
+    local python="${PYTHON:-python3}"
+    echo "═══ Cross-Language Mapping Queries ═══"
+    echo ""
+    if ! "$python" -c 'import pyoxigraph' >/dev/null 2>&1; then
+        echo "  ✗ The queries beside the mappings need pyoxigraph in $python: install requirements.txt, or set PYTHON to a Python that has it." >&2
+        return 1
+    fi
+    "$python" "$SCRIPT_DIR/crossmapping-queries.py"
 }
 
 # ── SHACL validation ─────────────────────────────────────────────
@@ -1322,6 +1344,8 @@ run_ci() {
     echo ""
     validate_crossmappings || total_errors=$((total_errors + $?))
     echo ""
+    validate_crossmapping_queries || total_errors=$((total_errors + $?))
+    echo ""
     validate_strength || total_errors=$((total_errors + $?))
     echo ""
     validate_proposal_order || total_errors=$((total_errors + $?))
@@ -1396,6 +1420,10 @@ main() {
             validate_crossmappings
             exit $?
             ;;
+        --crossmapping-queries)
+            validate_crossmapping_queries
+            exit $?
+            ;;
         --strength)
             validate_strength
             exit $?
@@ -1434,12 +1462,13 @@ Usage:
   validate.sh --registration               Check docgen-index.yaml against the sources
   validate.sh --references                 Check every referenced IRI is declared somewhere
   validate.sh --crossmappings              Check the mapping documents and the manifests' generated registrations
+  validate.sh --crossmapping-queries       Run the queries beside the mappings over their test models and check what they give
   validate.sh --strength                   Check ArchiMate's order of strength: taxonomy vs derivation rules
   validate.sh --proposal-order             Check ArchiMate's order of proposal against the relationship tables
   validate.sh --arrays                     Check each thesaurus array lists exactly the concepts under its superordinate
   validate.sh --hierarchy                  Check each typed (ISO 25964) hierarchical link sits next to its SKOS link
   validate.sh --questions                  Ask every model question of its example model and check the answers
-  validate.sh --ci                         Full CI run (syntax + shapes documents + registration + references + crossmappings + strength + proposal order + arrays + hierarchy + questions + SHACL)
+  validate.sh --ci                         Full CI run (syntax + shapes documents + registration + references + crossmappings + crossmapping queries + strength + proposal order + arrays + hierarchy + questions + SHACL)
 
 Profiles: $PROFILES
 

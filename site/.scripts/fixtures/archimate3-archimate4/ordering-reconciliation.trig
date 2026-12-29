@@ -1,0 +1,16 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix m:    <https://example.org/acme/ordering/> .
+
+<https://example.org/acme/graph/reconciliation> {
+    m:place-order-online owl:sameAs m:place-order .
+
+    <https://example.org/acme/reconciliation/link-0001> a prov:Entity ;
+        rdf:reifies <<( m:place-order-online owl:sameAs m:place-order )>> ;
+        prov:wasAttributedTo <https://example.org/acme/agent/lead-architect> ;
+        prov:generatedAtTime "2026-12-15T10:00:00Z"^^xsd:dateTime ;
+        skos:scopeNote "Place order online realizes Place order in ArchiMate 3.2: the part the web shop performs. In ArchiMate 4 one process, performed by the order clerk and by the web shop."@en .
+}

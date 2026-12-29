@@ -1,0 +1,19 @@
+# What archimate3.2-to-4-preview.rq says the conversion does to ordering-3.2.ttl.
+# The rows are compared in any order (.scripts/crossmapping-queries.py).
+type	concepts	match	becomes
+am:Representation	1	skos:relatedMatch	am4:Artifact
+am:Representation	1	skos:relatedMatch	am4:DataObject
+am:Representation	1	skos:relatedMatch	am4:Material
+am:ApplicationComponent	2	skos:exactMatch	am4:ApplicationComponent
+am:Assignment	2	skos:exactMatch	am4:Assignment
+am:BusinessObject	1	skos:exactMatch	am4:BusinessObject
+am:ReadAccess	1	skos:exactMatch	am4:ReadAccess
+am:Realization	4	skos:exactMatch	am4:Realization
+am:Serving	1	skos:exactMatch	am4:Serving
+am:WriteAccess	1	skos:exactMatch	am4:WriteAccess
+am:ApplicationProcess	1	skos:broadMatch	am4:Process
+am:ApplicationService	1	skos:broadMatch	am4:Service
+am:BusinessProcess	1	skos:broadMatch	am4:Process
+am:BusinessRole	1	skos:broadMatch	am4:Role
+am:BusinessService	1	skos:broadMatch	am4:Service
+am:Contract	1	skos:broadMatch	am4:BusinessObject

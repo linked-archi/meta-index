@@ -1,0 +1,42 @@
+# Which relationships ArchiMate 3.2 permits a modeller to draw that ArchiMate 4 does not permit once
+# both ends have their ArchiMate 4 types. Asked of the two languages' relationship tables and the
+# mappings: no model is read.
+#
+# A row: a relationship, from a 3.2 type to a 3.2 type, that the 3.2 tables give as direct, with the
+# 4.0 types the mappings give the two ends, between which the 4.0 tables do not give it, directly or
+# as a derivation. A model with such a relationship fails ArchiMate 4's relationship shapes after the
+# conversion, and a person decides what replaces it.
+#
+# Reads, each as the named graph of its own IRI:
+#   <https://meta.linked.archi/archimate3/relationship-tables#>
+#   <https://meta.linked.archi/archimate4/relationship-tables#>
+#   <https://meta.linked.archi/crossmappings/archimate3-archimate4#>
+#
+# ArchiMate is a registered trademark of The Open Group in the United States and other countries.
+
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+PREFIX arch:  <https://meta.linked.archi/core#>
+PREFIX amrt:  <https://meta.linked.archi/archimate3/relationship-tables#>
+PREFIX am4rt: <https://meta.linked.archi/archimate4/relationship-tables#>
+PREFIX map:   <https://meta.linked.archi/crossmappings/archimate3-archimate4#>
+
+SELECT DISTINCT ?relationship ?from ?to ?from4 ?to4
+WHERE {
+  GRAPH amrt: {
+    ?relationship amrt:permittedDirectlyBy ?direct .
+    ?from ?direct ?to .
+  }
+  GRAPH map: {
+    ?relationship skos:exactMatch ?relationship4 .
+    ?from skos:exactMatch|skos:closeMatch|skos:broadMatch ?from4 .
+    ?to   skos:exactMatch|skos:closeMatch|skos:broadMatch ?to4 .
+  }
+  GRAPH am4rt: { ?relationship4 am4rt:permittedBy ?permits4 }
+  # arch:Element and arch:ModelConcept stand for every element, and every concept, in the tables.
+  FILTER NOT EXISTS {
+    VALUES ?any { arch:Element arch:ModelConcept }
+    GRAPH am4rt: { ?from4 ?permits4 ?target }
+    FILTER (?target = ?to4 || ?target = ?any)
+  }
+}
+ORDER BY ?relationship ?from4 ?to4 ?from ?to

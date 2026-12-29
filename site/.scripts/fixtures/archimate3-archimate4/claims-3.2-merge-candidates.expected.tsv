@@ -1,0 +1,7 @@
+# What archimate3.2-to-4-merge-candidates.rq proposes for claims-3.2.ttl: Payments API realizes two
+# services, so merging it into one merges the two (alsoRealizes).
+# The rows are compared in any order (.scripts/crossmapping-queries.py).
+merged	mergedName	from	kept	keptName	to	type4	evidence	alsoRealizes
+m:score-claim	"Score claim"@en	"ApplicationProcess"	m:assess-claim	"Assess claim"@en	"BusinessProcess"	am4:Process	"realizes"	
+m:payments-api	"Payments API"@en	"ApplicationService"	m:payout	"Payout"@en	"BusinessService"	am4:Service	"realizes"	"Refund"@en
+m:payments-api	"Payments API"@en	"ApplicationService"	m:refund	"Refund"@en	"BusinessService"	am4:Service	"realizes"	"Payout"@en

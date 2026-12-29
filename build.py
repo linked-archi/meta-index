@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -58,7 +59,14 @@ def main():
         tree = output / "tree"
         stage_site(tree)
         if args.command == "build":
-            subprocess.run(["bash", ".scripts/validate.sh", "--ci"], cwd=tree, check=True)
+            # validate.sh runs the mapping queries with pyoxigraph, which this Python has
+            # (requirements.txt).
+            subprocess.run(
+                ["bash", ".scripts/validate.sh", "--ci"],
+                cwd=tree,
+                check=True,
+                env={**os.environ, "PYTHON": sys.executable},
+            )
             subprocess.run(
                 ["bash", str(ROOT / "build-site.sh"), str(output), sys.executable],
                 check=True,

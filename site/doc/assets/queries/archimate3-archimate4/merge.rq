@@ -1,0 +1,109 @@
+# Merges the elements a person has decided are one. A decision is an identity link as Linked.Archi
+# records one (DD-11, DD-27): an owl:sameAs in a reconciliation graph, {base}graph/reconciliation, from
+# the element merged (its subject) to the element kept (its object), which may itself be merged into a
+# third. Nothing else is read as a decision: not a skos:exactMatch, which links two resources without
+# making them one, and not a model's own owl:sameAs, to an identifier kept elsewhere say.
+#
+# Every statement about the element merged, or naming it, is then about the element kept: its
+# relationships, its documentation, its membership of the model and of views, the triples relationships
+# reify. Its name becomes a skos:altLabel where the element kept has a name in that language.
+# A relationship between the two would be a loop, and goes: with it, the links that draw it, and their
+# parts. Where a view shows both, the kept element's node takes the merged one's links, and the merged
+# one's node goes. The merged element's IRI stays as a former name, as the converters keep one:
+# owl:sameAs and dcterms:isReplacedBy to the element kept, dcterms:replaces back.
+#
+# Reads: the model, as the default graph; the reconciliation graph, as a named graph.
+# It names no term of any one language. Needs SPARQL 1.2 (triple terms), for a relationship that
+# reifies its triple.
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl:      <http://www.w3.org/2002/07/owl#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX arch:     <https://meta.linked.archi/core#>
+PREFIX arch-vis: <https://meta.linked.archi/core-vis#>
+
+CONSTRUCT {
+  ?s2 ?p2 ?o2 .
+  ?merged owl:sameAs ?kept ; dcterms:isReplacedBy ?kept .
+  ?kept dcterms:replaces ?merged .
+}
+WHERE {
+  {
+    ?s ?p ?o .
+    # A former name's statements stay as they are.
+    BIND (?p IN (dcterms:replaces, dcterms:isReplacedBy)
+          || (?p = owl:sameAs && EXISTS { { ?s dcterms:isReplacedBy [] } UNION { [] dcterms:replaces ?s } })
+          AS ?lineage)
+    # Inside a reified triple: its subject and its object. Else rdf:nil, which nothing is merged into.
+    BIND (IF(isTRIPLE(?o), SUBJECT(?o), rdf:nil) AS ?ts)
+    BIND (IF(isTRIPLE(?o), OBJECT(?o), rdf:nil) AS ?to)
+
+    # 1. The element each term is merged into: where its decisions end.
+    OPTIONAL { SELECT (?m AS ?s) (?k AS ?sKept) WHERE {
+      GRAPH ?d { ?m owl:sameAs+ ?k } FILTER (STRENDS(STR(?d), "/graph/reconciliation"))
+      FILTER NOT EXISTS { GRAPH ?e { ?k owl:sameAs [] } FILTER (STRENDS(STR(?e), "/graph/reconciliation")) }
+    } }
+    OPTIONAL { SELECT (?m AS ?o) (?k AS ?oKept) WHERE {
+      GRAPH ?d { ?m owl:sameAs+ ?k } FILTER (STRENDS(STR(?d), "/graph/reconciliation"))
+      FILTER NOT EXISTS { GRAPH ?e { ?k owl:sameAs [] } FILTER (STRENDS(STR(?e), "/graph/reconciliation")) }
+    } }
+    OPTIONAL { SELECT (?m AS ?ts) (?k AS ?tsKept) WHERE {
+      GRAPH ?d { ?m owl:sameAs+ ?k } FILTER (STRENDS(STR(?d), "/graph/reconciliation"))
+      FILTER NOT EXISTS { GRAPH ?e { ?k owl:sameAs [] } FILTER (STRENDS(STR(?e), "/graph/reconciliation")) }
+    } }
+    OPTIONAL { SELECT (?m AS ?to) (?k AS ?toKept) WHERE {
+      GRAPH ?d { ?m owl:sameAs+ ?k } FILTER (STRENDS(STR(?d), "/graph/reconciliation"))
+      FILTER NOT EXISTS { GRAPH ?e { ?k owl:sameAs [] } FILTER (STRENDS(STR(?e), "/graph/reconciliation")) }
+    } }
+
+    # 2. The node that takes the links of a merged element's node: the kept element's, in that view.
+    OPTIONAL { SELECT ?o (MIN(?keptNode) AS ?oNode) WHERE {
+      GRAPH ?d { ?m owl:sameAs+ ?k } FILTER (STRENDS(STR(?d), "/graph/reconciliation"))
+      FILTER NOT EXISTS { GRAPH ?e { ?k owl:sameAs [] } FILTER (STRENDS(STR(?e), "/graph/reconciliation")) }
+      ?o arch-vis:archElement ?m ; arch-vis:view ?v .
+      ?keptNode arch-vis:archElement ?k ; arch-vis:view ?v .
+    } GROUP BY ?o }
+
+    # 3. What goes: a relationship the merge makes a loop, a link that draws one and that link's parts,
+    #    a node another node takes the links of and its style.
+    OPTIONAL { SELECT DISTINCT (?gone AS ?s) (true AS ?sGone) WHERE {
+      {   # a relationship between the two, a link that draws it, the link's style and points
+        GRAPH ?d { ?m owl:sameAs+ ?k } FILTER (STRENDS(STR(?d), "/graph/reconciliation"))
+        FILTER NOT EXISTS { GRAPH ?e { ?k owl:sameAs [] } FILTER (STRENDS(STR(?e), "/graph/reconciliation")) }
+        ?r arch:source|arch:target ?m ; arch:source ?a ; arch:target ?b . FILTER (?a != ?b)
+        OPTIONAL { GRAPH ?da { ?a owl:sameAs+ ?aKept } FILTER (STRENDS(STR(?da), "/graph/reconciliation")) }
+        OPTIONAL { GRAPH ?db { ?b owl:sameAs+ ?bKept } FILTER (STRENDS(STR(?db), "/graph/reconciliation")) }
+        FILTER (COALESCE(?aKept, ?a) = ?k && COALESCE(?bKept, ?b) = ?k)
+        ?r (^arch-vis:archRelationship/(arch-vis:style|arch-vis:points/rdf:rest*|arch-vis:points/rdf:rest*/rdf:first)?)? ?gone .
+      } UNION {   # the merged element's node in a view that shows the kept one, and its style
+        GRAPH ?d { ?m owl:sameAs+ ?k } FILTER (STRENDS(STR(?d), "/graph/reconciliation"))
+        FILTER NOT EXISTS { GRAPH ?e { ?k owl:sameAs [] } FILTER (STRENDS(STR(?e), "/graph/reconciliation")) }
+        ?node arch-vis:archElement ?m ; arch-vis:view ?v .
+        ?keptNode arch-vis:archElement ?k ; arch-vis:view ?v .
+        ?node (arch-vis:style)? ?gone .
+      }
+    } }
+    OPTIONAL { SELECT DISTINCT (?gone AS ?o) (true AS ?oGone) WHERE {
+      GRAPH ?d { ?m owl:sameAs+ ?k } FILTER (STRENDS(STR(?d), "/graph/reconciliation"))
+      FILTER NOT EXISTS { GRAPH ?e { ?k owl:sameAs [] } FILTER (STRENDS(STR(?e), "/graph/reconciliation")) }
+      ?r arch:source|arch:target ?m ; arch:source ?a ; arch:target ?b . FILTER (?a != ?b)
+      OPTIONAL { GRAPH ?da { ?a owl:sameAs+ ?aKept } FILTER (STRENDS(STR(?da), "/graph/reconciliation")) }
+      OPTIONAL { GRAPH ?db { ?b owl:sameAs+ ?bKept } FILTER (STRENDS(STR(?db), "/graph/reconciliation")) }
+      FILTER (COALESCE(?aKept, ?a) = ?k && COALESCE(?bKept, ?b) = ?k)
+      ?r (^arch-vis:archRelationship)? ?gone .
+    } }
+    FILTER (?lineage || (!BOUND(?sGone) && !BOUND(?oGone)))
+
+    BIND (IF(?lineage, ?s, COALESCE(?sKept, ?s)) AS ?s2)
+    BIND (IF(?lineage, ?o,
+             IF(isTRIPLE(?o), TRIPLE(COALESCE(?tsKept, ?ts), PREDICATE(?o), COALESCE(?toKept, ?to)),
+                COALESCE(?oKept, ?oNode, ?o))) AS ?o2)
+    # Nothing else between the two either: a statement the merge makes a loop goes.
+    FILTER (?lineage || ?s = ?o || ?s2 != ?o2)
+    BIND (IF(?p = skos:prefLabel && BOUND(?sKept)
+             && EXISTS { ?sKept skos:prefLabel ?name FILTER (LANG(?name) = LANG(?o) && ?name != ?o) },
+             skos:altLabel, ?p) AS ?p2)
+  }
+  UNION
+  { GRAPH ?decided { ?merged owl:sameAs ?kept } FILTER (STRENDS(STR(?decided), "/graph/reconciliation")) }
+}

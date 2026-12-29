@@ -1,0 +1,28 @@
+# The tests of the queries in doc/assets/queries/archimate3-archimate4/, run by
+# .scripts/crossmapping-queries.py (validate.sh --crossmapping-queries). One test per line, four
+# tab-separated columns: the model, the merges decided (a reconciliation graph), the queries in
+# turn, and what the last one gives.
+#
+# model	decisions	queries	expected
+shop-3.2.ttl	-	archimate3.2-to-4-merge-candidates.rq	shop-3.2-merge-candidates.expected.tsv
+shop-3.2.ttl	-	archimate3.2-to-4.rq	237 triples
+shop-3.2.ttl	-	archimate3.2-to-4.rq > archimate3.2-to-4-leftovers.rq	0 rows
+shop-3.2.ttl	-	archimate3.2-to-4.rq > merge.rq	237 triples
+shop-3.2.ttl	-	archimate3.2-to-4-with-stereotypes.rq	289 triples
+shop-3.2.ttl	-	archimate3.2-to-4-with-stereotypes.rq > archimate3.2-to-4-leftovers.rq	0 rows
+ordering-3.2.ttl	-	archimate3.2-to-4-preview.rq	ordering-3.2-preview.expected.tsv
+ordering-3.2.ttl	-	archimate3.2-to-4-merge-candidates.rq	ordering-3.2-merge-candidates.expected.tsv
+ordering-3.2.ttl	-	archimate3.2-to-4.rq	148 triples
+ordering-3.2.ttl	-	archimate3.2-to-4.rq > archimate3.2-to-4-leftovers.rq	0 rows
+ordering-3.2.ttl	ordering-reconciliation.trig	archimate3.2-to-4.rq > merge.rq	130 triples
+ordering-3.2.ttl	ordering-reconciliation.trig	archimate3.2-to-4.rq > merge.rq > archimate3.2-to-4-leftovers.rq	0 rows
+ordering-3.2.ttl	-	archimate3.2-to-4-with-stereotypes.rq	176 triples
+ordering-3.2.ttl	ordering-reconciliation.trig	archimate3.2-to-4-with-stereotypes.rq	168 triples
+ordering-3.2.ttl	ordering-reconciliation.trig	archimate3.2-to-4-with-stereotypes.rq > merge.rq	150 triples
+claims-3.2.ttl	-	archimate3.2-to-4-merge-candidates.rq	claims-3.2-merge-candidates.expected.tsv
+claims-3.2.ttl	-	archimate3.2-to-4.rq	124 triples
+claims-3.2.ttl	claims-reconciliation.trig	archimate3.2-to-4.rq > merge.rq	105 triples
+claims-3.2.ttl	-	archimate3.2-to-4-with-stereotypes.rq	148 triples
+claims-3.2.ttl	claims-reconciliation.trig	archimate3.2-to-4-with-stereotypes.rq	140 triples
+claims-3.2.ttl	claims-reconciliation.trig	archimate3.2-to-4-with-stereotypes.rq > merge.rq	121 triples
+-	-	relationships-no-longer-permitted.rq	relationships-no-longer-permitted.expected.tsv

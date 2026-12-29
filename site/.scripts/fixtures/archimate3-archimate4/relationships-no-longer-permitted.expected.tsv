@@ -1,0 +1,34 @@
+# The relationships ArchiMate 3.2 permits that ArchiMate 4 does not once both ends have their
+# ArchiMate 4 types (relationships-no-longer-permitted.rq): no model is read.
+# The rows are compared in any order (.scripts/crossmapping-queries.py).
+relationship	from	to	from4	to4
+am:aggregates	am:Device	am:SystemSoftware	am4:Device	am4:SystemSoftware
+am:aggregates	am:Path	am:TechnologyCollaboration	am4:Path	am4:Collaboration
+am:aggregates	am:Path	am:Device	am4:Path	am4:Device
+am:aggregates	am:Path	am:Equipment	am4:Path	am4:Equipment
+am:aggregates	am:Path	am:Facility	am4:Path	am4:Facility
+am:aggregates	am:Path	am:Node	am4:Path	am4:Node
+am:aggregates	am:Path	am:SystemSoftware	am4:Path	am4:SystemSoftware
+am:assignedTo	am:Facility	am:BusinessCollaboration	am4:Facility	am4:Collaboration
+am:assignedTo	am:BusinessRole	am:Stakeholder	am4:Role	am4:Stakeholder
+am:composedOf	am:Device	am:SystemSoftware	am4:Device	am4:SystemSoftware
+am:realizes	am:ApplicationComponent	am:ApplicationComponent	am4:ApplicationComponent	am4:ApplicationComponent
+am:realizes	am:Artifact	am:ApplicationCollaboration	am4:Artifact	am4:Collaboration
+am:realizes	am:ApplicationEvent	am:BusinessEvent	am4:Event	am4:Event
+am:realizes	am:TechnologyEvent	am:ApplicationEvent	am4:Event	am4:Event
+am:realizes	am:TechnologyEvent	am:BusinessEvent	am4:Event	am4:Event
+am:realizes	am:ApplicationFunction	am:BusinessFunction	am4:Function	am4:Function
+am:realizes	am:TechnologyFunction	am:ApplicationFunction	am4:Function	am4:Function
+am:realizes	am:TechnologyFunction	am:BusinessFunction	am4:Function	am4:Function
+am:realizes	am:ApplicationFunction	am:BusinessProcess	am4:Function	am4:Process
+am:realizes	am:TechnologyFunction	am:ApplicationProcess	am4:Function	am4:Process
+am:realizes	am:TechnologyFunction	am:BusinessProcess	am4:Function	am4:Process
+am:realizes	am:ApplicationProcess	am:BusinessFunction	am4:Process	am4:Function
+am:realizes	am:TechnologyProcess	am:ApplicationFunction	am4:Process	am4:Function
+am:realizes	am:TechnologyProcess	am:BusinessFunction	am4:Process	am4:Function
+am:realizes	am:ApplicationProcess	am:BusinessProcess	am4:Process	am4:Process
+am:realizes	am:TechnologyProcess	am:ApplicationProcess	am4:Process	am4:Process
+am:realizes	am:TechnologyProcess	am:BusinessProcess	am4:Process	am4:Process
+am:realizes	am:ApplicationService	am:BusinessService	am4:Service	am4:Service
+am:realizes	am:TechnologyService	am:ApplicationService	am4:Service	am4:Service
+am:realizes	am:TechnologyService	am:BusinessService	am4:Service	am4:Service

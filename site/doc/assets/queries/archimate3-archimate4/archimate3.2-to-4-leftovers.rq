@@ -1,0 +1,21 @@
+# What a converted model still says in ArchiMate 3.2 terms: every triple that names a term of the
+# ArchiMate 3.2 assets, as its predicate, as its object, or in the triple a relationship reifies.
+# No rows: nothing is left.
+#
+# A row is a term the conversion had no ArchiMate 4 term for: a notation descriptor or a palette
+# group of ArchiMate 3.2 that a model's own class names, for one.
+#
+# Reads:  the converted model, as the default graph.
+#
+# ArchiMate is a registered trademark of The Open Group in the United States and other countries.
+
+SELECT ?s ?p ?o
+WHERE {
+  ?s ?p ?o .
+  BIND ("https://meta.linked.archi/archimate3/" AS ?am3)
+  FILTER (STRSTARTS(STR(?p), ?am3)
+       || (isIRI(?o) && STRSTARTS(STR(?o), ?am3))
+       || (isTRIPLE(?o) && (STRSTARTS(STR(PREDICATE(?o)), ?am3)
+                         || STRSTARTS(STR(OBJECT(?o)), ?am3))))
+}
+ORDER BY ?s ?p

@@ -1,0 +1,242 @@
+@prefix arch: <https://meta.linked.archi/core#>.
+@prefix arch-vis: <https://meta.linked.archi/core-vis#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix vann: <http://purl.org/vocab/vann/>.
+@prefix am: <https://meta.linked.archi/archimate3/onto#>.
+@prefix ammm: <https://meta.linked.archi/archimate3/metamodel#>.
+@prefix amvp: <https://meta.linked.archi/archimate3/viewpoints#>.
+@prefix m: <https://example.org/acme/shop32/>.
+
+m:card-data-rule a am:Constraint;
+    skos:prefLabel "Card data stays with the payment provider"@en;
+    arch:inModel m:model.
+m:card-fraud a am:Driver;
+    skos:prefLabel "Card fraud"@en;
+    am:influences m:secure-payments;
+    arch:inModel m:model.
+m:card-payment a am:ApplicationService;
+    skos:prefLabel "Card payment"@en;
+    am:realizes m:payment;
+    arch:inModel m:model.
+m:checkout-gap a am:Gap;
+    skos:prefLabel "No saved baskets"@en;
+    am:associatedWith m:one-page-checkout;
+    arch:inModel m:model.
+m:checkout-redesign a am:WorkPackage;
+    skos:prefLabel "Checkout redesign"@en;
+    am:triggers m:go-live;
+    arch:inModel m:model.
+m:cluster a am:Node;
+    skos:prefLabel "Cluster"@en;
+    am:realizes m:hosting;
+    arch:inModel m:model.
+m:customer a am:BusinessActor;
+    skos:prefLabel "Customer"@en;
+    am:assignedTo m:handle-return, m:place-order;
+    arch:inModel m:model;
+    arch:inView m:view-ordering, m:view-who-is-who.
+m:fork a am:Junction_And;
+    am:triggers m:place-order, m:take-payment;
+    arch:inModel m:model.
+m:gift-wrapping a am:BusinessService;
+    skos:prefLabel "Gift wrapping"@en;
+    am:serves m:customer;
+    arch:inModel m:model.
+m:go-live a am:ImplementationEvent;
+    skos:prefLabel "Go-live"@en;
+    arch:inModel m:model.
+m:handle-return a am:BusinessInteraction;
+    skos:prefLabel "Handle return"@en;
+    arch:inModel m:model.
+m:hosting a am:TechnologyService;
+    skos:prefLabel "Hosting"@en;
+    am:qualifiedServing m:r-hosting-web-shop;
+    am:serves m:web-shop;
+    arch:inModel m:model.
+m:link-customer-place-order a arch-vis:Link;
+    arch-vis:archRelationship m:r-customer-place-order;
+    arch-vis:source m:node-customer;
+    arch-vis:target m:node-place-order;
+    arch-vis:view m:view-ordering.
+m:link-ordering-place-order a arch-vis:Link;
+    arch-vis:archRelationship m:r-ordering-place-order;
+    arch-vis:source m:node-online-ordering;
+    arch-vis:target m:node-place-order;
+    arch-vis:view m:view-ordering.
+m:model a arch:Model;
+    vann:preferredNamespaceUri "https://example.org/acme/shop32/";
+    skos:prefLabel "Acme online shop (ArchiMate 3.2)"@en;
+    arch:modelConformsToMetamodel ammm:ArchiMate3.2.
+m:node-customer a arch-vis:ArchNode;
+    arch-vis:archElement m:customer;
+    arch-vis:bounds-h "55"^^xsd:double;
+    arch-vis:bounds-w "120"^^xsd:double;
+    arch-vis:bounds-x "40"^^xsd:double;
+    arch-vis:bounds-y "40"^^xsd:double;
+    arch-vis:view m:view-ordering.
+m:node-online-ordering a arch-vis:ArchNode;
+    arch-vis:archElement m:online-ordering;
+    arch-vis:bounds-h "55"^^xsd:double;
+    arch-vis:bounds-w "120"^^xsd:double;
+    arch-vis:bounds-x "240"^^xsd:double;
+    arch-vis:bounds-y "160"^^xsd:double;
+    arch-vis:view m:view-ordering.
+m:node-place-order a arch-vis:ArchNode;
+    arch-vis:archElement m:place-order;
+    arch-vis:bounds-h "55"^^xsd:double;
+    arch-vis:bounds-w "120"^^xsd:double;
+    arch-vis:bounds-x "240"^^xsd:double;
+    arch-vis:bounds-y "40"^^xsd:double;
+    arch-vis:view m:view-ordering.
+m:one-page-checkout a am:Plateau;
+    skos:prefLabel "One-page checkout"@en;
+    arch:inModel m:model.
+m:online-ordering a am:ApplicationService;
+    skos:prefLabel "Online ordering"@en;
+    am:serves m:place-order;
+    arch:inModel m:model;
+    arch:inView m:view-ordering.
+m:order a am:BusinessObject;
+    skos:prefLabel "Order"@en;
+    arch:inModel m:model.
+m:order-clerk a am:BusinessRole;
+    skos:prefLabel "Order clerk"@en;
+    am:assignedTo m:handle-return;
+    arch:inModel m:model.
+m:order-confirmation a am:Representation;
+    skos:prefLabel "Order confirmation"@en;
+    am:realizes m:order;
+    arch:inModel m:model.
+m:order-placed a am:BusinessEvent;
+    skos:prefLabel "Order placed"@en;
+    am:triggers m:fork;
+    arch:inModel m:model.
+m:payment a am:BusinessService;
+    skos:prefLabel "Payment"@en;
+    am:serves m:customer;
+    arch:inModel m:model.
+m:payments a am:ApplicationComponent;
+    skos:prefLabel "Payments"@en;
+    am:realizes m:card-data-rule, m:card-payment;
+    arch:inModel m:model.
+m:place-order a am:BusinessProcess;
+    skos:prefLabel "Place order"@en;
+    am:accesses m:order;
+    arch:inModel m:model;
+    arch:inView m:view-ordering.
+m:r-card-payment-payment a am:Realization;
+    arch:inModel m:model;
+    arch:source m:card-payment;
+    arch:target m:payment.
+m:r-clerk-handle-return a am:Assignment;
+    arch:inModel m:model;
+    arch:source m:order-clerk;
+    arch:target m:handle-return.
+m:r-cluster-hosting a am:Realization;
+    arch:inModel m:model;
+    arch:source m:cluster;
+    arch:target m:hosting.
+m:r-confirmation-order a am:Realization;
+    arch:inModel m:model;
+    arch:source m:order-confirmation;
+    arch:target m:order.
+m:r-customer-handle-return a am:Assignment;
+    arch:inModel m:model;
+    arch:source m:customer;
+    arch:target m:handle-return.
+m:r-customer-place-order a am:Assignment;
+    arch:inModel m:model;
+    arch:inView m:view-ordering;
+    arch:source m:customer;
+    arch:target m:place-order.
+m:r-fork-place-order a am:Triggering;
+    arch:inModel m:model;
+    arch:source m:fork;
+    arch:target m:place-order.
+m:r-fork-take-payment a am:Triggering;
+    arch:inModel m:model;
+    arch:source m:fork;
+    arch:target m:take-payment.
+m:r-fraud-secure a am:Influence;
+    am:influenceStrength "+";
+    arch:inModel m:model;
+    arch:source m:card-fraud;
+    arch:target m:secure-payments.
+m:r-gap-plateau a am:Association;
+    arch:inModel m:model;
+    arch:source m:checkout-gap;
+    arch:target m:one-page-checkout.
+m:r-gift-customer a am:Serving;
+    arch:inModel m:model;
+    arch:source m:gift-wrapping;
+    arch:target m:customer.
+m:r-hosting-web-shop a am:Serving;
+    rdf:reifies <<(m:hosting am:serves m:web-shop)>>;
+    arch:inModel m:model;
+    arch:source m:hosting;
+    arch:target m:web-shop.
+m:r-ordering-place-order a am:Serving;
+    arch:inModel m:model;
+    arch:inView m:view-ordering;
+    arch:source m:online-ordering;
+    arch:target m:place-order.
+m:r-payment-customer a am:Serving;
+    arch:inModel m:model;
+    arch:source m:payment;
+    arch:target m:customer.
+m:r-payments-card-payment a am:Realization;
+    arch:inModel m:model;
+    arch:source m:payments;
+    arch:target m:card-payment.
+m:r-payments-rule a am:Realization;
+    arch:inModel m:model;
+    arch:source m:payments;
+    arch:target m:card-data-rule.
+m:r-place-order-order a am:WriteAccess;
+    arch:inModel m:model;
+    arch:source m:place-order;
+    arch:target m:order.
+m:r-placed-fork a am:Triggering;
+    arch:inModel m:model;
+    arch:source m:order-placed;
+    arch:target m:fork.
+m:r-redesign-go-live a am:Triggering;
+    arch:inModel m:model;
+    arch:source m:checkout-redesign;
+    arch:target m:go-live.
+m:r-team-clerk a am:Assignment;
+    arch:inModel m:model;
+    arch:source m:shop-team;
+    arch:target m:order-clerk.
+m:r-web-shop-ordering a am:Realization;
+    arch:inModel m:model;
+    arch:source m:web-shop;
+    arch:target m:online-ordering.
+m:secure-payments a am:Goal;
+    skos:prefLabel "Secure payments"@en;
+    arch:inModel m:model.
+m:shop-team a am:BusinessActor;
+    skos:prefLabel "Shop team"@en;
+    am:assignedTo m:order-clerk;
+    arch:inModel m:model;
+    arch:inView m:view-who-is-who.
+m:take-payment a am:ApplicationProcess;
+    skos:prefLabel "Take payment"@en;
+    arch:inModel m:model.
+m:terms-of-sale a am:Contract;
+    skos:prefLabel "Terms of sale"@en;
+    arch:inModel m:model.
+m:view-ordering a arch:Diagram, arch:View;
+    skos:prefLabel "Ordering"@en;
+    arch:inModel m:model;
+    arch:viewConformsToViewpoint amvp:BusinessProcessCooperationViewpoint.
+m:view-who-is-who a arch:Catalog, arch:View;
+    skos:prefLabel "Who is who"@en;
+    arch:inModel m:model;
+    arch:viewConformsToViewpoint amvp:OrganizationViewpoint.
+m:web-shop a am:ApplicationComponent;
+    skos:prefLabel "Web shop"@en;
+    am:realizes m:online-ordering;
+    arch:inModel m:model.

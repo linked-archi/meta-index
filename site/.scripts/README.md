@@ -4,8 +4,9 @@ Run the tools from a combined scratch tree containing the assembled module sourc
 
 | Tool | Purpose |
 | --- | --- |
-| `validate.sh --ci` | Syntax, SHACL profiles, registration, references, mappings, relationship order, taxonomies and model questions |
+| `validate.sh --ci` | Syntax, SHACL profiles, registration, references, mappings and the queries beside them, relationship order, taxonomies and model questions |
 | `crossmappings.py --check` | Verify each mapping document and the registrations in its metamodel manifests |
+| `crossmapping-queries.py` | Run the queries published beside a mapping document (`doc/assets/queries/`) over their test models in `fixtures/`, with pyoxigraph |
 | [`docgen/generate-docs.sh`](docgen/README.md) | Generate asset pages and the DCAT catalogue, then validate the catalogue |
 | `copy-ttl-sources.sh` and `copy-icon-assets.sh` | Copy Turtle sources and SVGs into the public tree |
 | `build-webmcp.py` | Generate the WebMCP index and add the tool loader to the public HTML |

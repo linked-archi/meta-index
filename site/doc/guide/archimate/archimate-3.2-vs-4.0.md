@@ -340,6 +340,68 @@ This retains backward traceability — you can still distinguish "business-level
 7. **Implementation Event** → Event
 8. **Invalid relationships** → Association (or restructure per the new validity matrix)
 
+### Converting a model with SPARQL
+
+The [cross-version mapping](#cross-version-mapping) holds these rules as data, so a Linked.Archi model converts with SPARQL queries that read it. The queries below are published for that. Each reads a model as the default graph and the mapping as the named graph of its own IRI, `https://meta.linked.archi/crossmappings/archimate3-archimate4#`; the header of each query says what it reads. They use SPARQL 1.2 triple terms, for the relationships that reify their triple, and are tested with [Oxigraph](https://github.com/oxigraph/oxigraph).
+
+| Query | Run on | Gives |
+|-------|--------|-------|
+| [`archimate3.2-to-4-preview.rq`](../../assets/queries/archimate3-archimate4/archimate3.2-to-4-preview.rq) | a 3.2 model | each 3.2 type the model uses, how many of its concepts have it, and what the mapping makes of it |
+| [`relationships-no-longer-permitted.rq`](../../assets/queries/archimate3-archimate4/relationships-no-longer-permitted.rq) | no model: the relationship tables of both releases, and the mapping | each relationship 3.2 permits between two types that 4.0 does not permit between their 4.0 types |
+| [`archimate3.2-to-4-merge-candidates.rq`](../../assets/queries/archimate3-archimate4/archimate3.2-to-4-merge-candidates.rq) | a 3.2 model | pairs of elements that may be one element in 4.0 ([below](#merging-elements-that-become-one)) |
+| [`archimate3.2-to-4.rq`](../../assets/queries/archimate3-archimate4/archimate3.2-to-4.rq) | a 3.2 model | the model in 4.0 terms, as in Option 1; every resource keeps its IRI |
+| [`archimate3.2-to-4-with-stereotypes.rq`](../../assets/queries/archimate3-archimate4/archimate3.2-to-4-with-stereotypes.rq) | a 3.2 model | the same as in Option 2: an element whose 3.2 type 4.0 folds into another gets a class the model declares under the 4.0 type |
+| [`merge.rq`](../../assets/queries/archimate3-archimate4/merge.rq) | a converted model, with its reconciliation graph | the model with the elements decided to be one merged ([below](#merging-elements-that-become-one)) |
+| [`archimate3.2-to-4-leftovers.rq`](../../assets/queries/archimate3-archimate4/archimate3.2-to-4-leftovers.rq) | a converted model | each triple that still names an ArchiMate 3.2 term: none, once the conversion is complete |
+
+Where the mapping gives a related match only, as for rules 3 to 5, the conversion takes the choice written in the query's `VALUES` block: an Interaction becomes a Process, a Gap an Assessment, a Representation a Data Object. Change a row there to choose another. With pyoxigraph, for example, where `archimate3-archimate4.ttl` is the mapping as `https://meta.linked.archi/crossmappings/archimate3-archimate4` serves it for `Accept: text/turtle`:
+
+```python
+from pyoxigraph import NamedNode, RdfFormat, Store, serialize
+
+store = Store()
+store.load(path="model-3.2.ttl", format=RdfFormat.TURTLE)
+store.load(path="archimate3-archimate4.ttl", format=RdfFormat.TURTLE,
+           to_graph=NamedNode("https://meta.linked.archi/crossmappings/archimate3-archimate4#"))
+with open("archimate3.2-to-4.rq", encoding="utf-8") as query:
+    serialize(store.query(query.read()), output="model-4.ttl", format=RdfFormat.TURTLE)
+```
+
+#### Merging elements that become one
+
+A 3.2 model often holds one behaviour twice: a business process, say, and the application process that realizes it. In 4.0 both are a Process, and the 4.0 relationship tables do not give a realization from one Process to another. There are two ways on. The two elements stay two, and the realization is replaced, as [§10](#10-relationship-changes) describes for services. Or a person decides that they are one Process, performed by the business role and by the application alike.
+
+That decision is about identity, which Linked.Archi leaves to people and records ([DD-11](../design-decisions.md#dd-11-identity-mechanism-correspondence-vs-merge)). It is taken on the 3.2 model, where the two types still tell the elements apart, and carried out after the conversion:
+
+1. **Propose.** `archimate3.2-to-4-merge-candidates.rq` lists the pairs of elements whose 3.2 types differ and become the same 4.0 type, where one realizes the other or the two have the same name.
+2. **Record.** Each merge a person decides is an `owl:sameAs` from the element merged to the element kept, in the model's reconciliation graph, `{base}graph/reconciliation`, with who decided it, when and why ([DD-27](../design-decisions.md#dd-27-three-provenance-layers-distinguished-by-graph-and-by-activity); [how reconciliation works](../how-linked-archi-bridges-the-gap.md#how-reconciliation-actually-works)).
+3. **Convert** with either conversion query. The stereotype variant reads the reconciliation graph too, and gives both elements of a merge their 4.0 type alone: a stereotype names one layer, and the merged element is performed in both.
+4. **Merge** with `merge.rq`, on the converted model and the same reconciliation graph. Every statement about the element merged becomes a statement about the element kept: its relationships, its documentation, its place in the model and in views. The relationship between the two goes, with what draws it in a view. The merged element's name stays as an alternative label, and its IRI as a former name, with `owl:sameAs` and `dcterms:isReplacedBy` to the element kept.
+5. **Check** the result against the ArchiMate 4 shapes. What still fails is a relationship that 4.0 does not permit between two elements that stay two, for a person to replace; `relationships-no-longer-permitted.rq` lists every pair of types where that can happen.
+
+One decision, in the form [DD-27](../design-decisions.md#dd-27-three-provenance-layers-distinguished-by-graph-and-by-activity) gives every identity link:
+
+```trig
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ex:   <https://example.org/acme/ordering/> .
+
+<https://example.org/acme/graph/reconciliation> {
+    ex:place-order-online owl:sameAs ex:place-order .
+
+    <https://example.org/acme/reconciliation/link-0001> a prov:Entity ;
+        rdf:reifies <<( ex:place-order-online owl:sameAs ex:place-order )>> ;
+        prov:wasAttributedTo <https://example.org/acme/agent/lead-architect> ;
+        prov:generatedAtTime "2026-12-15T10:00:00Z"^^xsd:dateTime ;
+        skos:scopeNote "One process in ArchiMate 4, performed by the order clerk and by the web shop."@en .
+}
+```
+
+Merging after the conversion keeps the conversion a mechanical step that anyone can repeat, and the decisions a record that can be reviewed, revised or revoked on its own.
+
 ---
 
 ## 12. Implications for Linked.Archi Ontologies

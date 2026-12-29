@@ -1,0 +1,74 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix arch:     <https://meta.linked.archi/core#> .
+@prefix arch-vis: <https://meta.linked.archi/core-vis#> .
+@prefix am:       <https://meta.linked.archi/archimate3/onto#> .
+@prefix ammm:     <https://meta.linked.archi/archimate3/metamodel#> .
+@prefix amvp:     <https://meta.linked.archi/archimate3/viewpoints#> .
+@prefix m:        <https://example.org/acme/claims/> .
+
+# A process that is partly manual and partly automated, drawn as ArchiMate 3.2 requires: a business
+# process, an application process that realizes it, a performer for each. And an application service
+# that realizes two business services.
+
+m:model a arch:Model ;
+    skos:prefLabel "Acme claims"@en ;
+    arch:modelConformsToMetamodel ammm:ArchiMate3.2 .
+
+# Elements
+m:claims-handler a am:BusinessRole ;         skos:prefLabel "Claims handler"@en ; arch:inModel m:model .
+m:claims-system  a am:ApplicationComponent ; skos:prefLabel "Claims system"@en ;  arch:inModel m:model .
+m:assess-claim   a am:BusinessProcess ;      skos:prefLabel "Assess claim"@en ;   arch:inModel m:model ;
+    dcterms:description "Decide whether a claim is paid, and how much."@en .
+m:score-claim    a am:ApplicationProcess ;   skos:prefLabel "Score claim"@en ;    arch:inModel m:model ;
+    dcterms:description "Score the claim's risk from the claim file."@en .
+m:claim-received a am:BusinessEvent ;        skos:prefLabel "Claim received"@en ; arch:inModel m:model .
+m:claim-file     a am:DataObject ;           skos:prefLabel "Claim file"@en ;     arch:inModel m:model .
+m:payout         a am:BusinessService ;      skos:prefLabel "Payout"@en ;         arch:inModel m:model .
+m:refund         a am:BusinessService ;      skos:prefLabel "Refund"@en ;         arch:inModel m:model .
+m:payments-api   a am:ApplicationService ;   skos:prefLabel "Payments API"@en ;   arch:inModel m:model .
+
+# Relationships: each a plain triple, and a resource that says more about it
+m:claims-handler am:assignedTo m:assess-claim .
+m:claims-system  am:assignedTo m:score-claim .
+m:score-claim    am:realizes   m:assess-claim .
+m:score-claim    am:accesses   m:claim-file .
+m:claim-received am:triggers   m:assess-claim .
+m:payments-api   am:realizes   m:payout, m:refund .
+
+m:handler-assesses a am:Assignment ;  arch:inModel m:model ; arch:source m:claims-handler ; arch:target m:assess-claim .
+m:system-scores    a am:Assignment ;  arch:inModel m:model ; arch:source m:claims-system ;  arch:target m:score-claim ;
+    rdf:reifies <<( m:claims-system am:assignedTo m:score-claim )>> .
+m:scoring-realizes a am:Realization ; arch:inModel m:model ; arch:source m:score-claim ;    arch:target m:assess-claim ;
+    rdf:reifies <<( m:score-claim am:realizes m:assess-claim )>> .
+m:scoring-reads    a am:ReadAccess ;  arch:inModel m:model ; arch:source m:score-claim ;    arch:target m:claim-file .
+m:received-starts  a am:Triggering ;  arch:inModel m:model ; arch:source m:claim-received ; arch:target m:assess-claim .
+m:api-pays-out     a am:Realization ; arch:inModel m:model ; arch:source m:payments-api ;   arch:target m:payout .
+m:api-refunds      a am:Realization ; arch:inModel m:model ; arch:source m:payments-api ;   arch:target m:refund .
+
+# A view, as ArchiMate 3.2 draws the process: the business row above, the application row below
+m:claims a arch:Diagram, arch:View ;
+    skos:prefLabel "Claims"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint amvp:ApplicationUsageViewpoint .
+
+m:claims-handler arch:inView m:claims . m:assess-claim arch:inView m:claims .
+m:score-claim arch:inView m:claims .    m:claims-system arch:inView m:claims .
+m:handler-assesses arch:inView m:claims . m:system-scores arch:inView m:claims . m:scoring-realizes arch:inView m:claims .
+
+m:node-handler a arch-vis:ArchNode ; arch-vis:archElement m:claims-handler ; arch-vis:view m:claims ;
+    arch-vis:bounds-x "40"^^xsd:double ;  arch-vis:bounds-y "40"^^xsd:double ;  arch-vis:bounds-w "120"^^xsd:double ; arch-vis:bounds-h "55"^^xsd:double .
+m:node-assess  a arch-vis:ArchNode ; arch-vis:archElement m:assess-claim ;   arch-vis:view m:claims ;
+    arch-vis:bounds-x "240"^^xsd:double ; arch-vis:bounds-y "40"^^xsd:double ;  arch-vis:bounds-w "120"^^xsd:double ; arch-vis:bounds-h "55"^^xsd:double .
+m:node-score   a arch-vis:ArchNode ; arch-vis:archElement m:score-claim ;    arch-vis:view m:claims ;
+    arch-vis:bounds-x "240"^^xsd:double ; arch-vis:bounds-y "200"^^xsd:double ; arch-vis:bounds-w "120"^^xsd:double ; arch-vis:bounds-h "55"^^xsd:double .
+m:node-system  a arch-vis:ArchNode ; arch-vis:archElement m:claims-system ;  arch-vis:view m:claims ;
+    arch-vis:bounds-x "440"^^xsd:double ; arch-vis:bounds-y "200"^^xsd:double ; arch-vis:bounds-w "120"^^xsd:double ; arch-vis:bounds-h "55"^^xsd:double .
+m:link-handler a arch-vis:Link ; arch-vis:archRelationship m:handler-assesses ; arch-vis:view m:claims ;
+    arch-vis:source m:node-handler ; arch-vis:target m:node-assess .
+m:link-system  a arch-vis:Link ; arch-vis:archRelationship m:system-scores ;    arch-vis:view m:claims ;
+    arch-vis:source m:node-system ;  arch-vis:target m:node-score .
+m:link-realize a arch-vis:Link ; arch-vis:archRelationship m:scoring-realizes ; arch-vis:view m:claims ;
+    arch-vis:source m:node-score ;   arch-vis:target m:node-assess .

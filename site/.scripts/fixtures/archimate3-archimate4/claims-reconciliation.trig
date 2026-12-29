@@ -1,0 +1,21 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix m:    <https://example.org/acme/claims/> .
+
+# The merge decided for claims-3.2.ttl's move to ArchiMate 4, from archimate3.2-to-4-merge-candidates.rq's
+# proposals, recorded as Linked.Archi records an identity link (DD-11, DD-27). Payments API is not merged:
+# it realizes Payout and Refund, and merging it into both would make those two one.
+
+<https://example.org/acme/graph/reconciliation> {
+    m:score-claim owl:sameAs m:assess-claim .
+
+    <https://example.org/acme/reconciliation/link-0001>
+        a                    prov:Entity ;
+        rdf:reifies          <<( m:score-claim owl:sameAs m:assess-claim )>> ;
+        prov:wasAttributedTo <https://example.org/acme/agent/lead-architect> ;
+        prov:generatedAtTime "2026-12-15T10:00:00Z"^^xsd:dateTime ;
+        skos:scopeNote       "Score claim realizes Assess claim in ArchiMate 3.2: the part the claims system performs. In ArchiMate 4 one process, performed by the claims handler and the claims system."@en .
+}

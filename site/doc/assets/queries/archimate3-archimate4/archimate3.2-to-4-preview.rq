@@ -1,0 +1,28 @@
+# What the conversion from ArchiMate 3.2 to ArchiMate 4 does to a model: each ArchiMate 3.2 type the
+# model uses, how many of its concepts are of it, and what the mappings say it becomes.
+#
+# A row with a related match is a type ArchiMate 4 has no type of the same kind for: the conversion
+# takes the decision written in its VALUES block. Two rows for one type are a choice between two.
+# A row with no match is a type the mappings do not know.
+#
+# Reads:  the model, as the default graph;
+#         the Linked.Archi ArchiMate 3.2 to 4.0 mappings, as the named graph
+#         <https://meta.linked.archi/crossmappings/archimate3-archimate4#>.
+#
+# ArchiMate is a registered trademark of The Open Group in the United States and other countries.
+
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX am:   <https://meta.linked.archi/archimate3/onto#>
+PREFIX map:  <https://meta.linked.archi/crossmappings/archimate3-archimate4#>
+
+SELECT ?type ?concepts ?match ?becomes
+WHERE {
+  { SELECT ?type (COUNT(DISTINCT ?concept) AS ?concepts)
+    WHERE { ?concept a ?type . FILTER (STRSTARTS(STR(?type), STR(am:))) }
+    GROUP BY ?type }
+  OPTIONAL {
+    GRAPH map: { ?type ?match ?becomes }
+    FILTER (?match IN (skos:exactMatch, skos:closeMatch, skos:broadMatch, skos:relatedMatch))
+  }
+}
+ORDER BY DESC(?match) ?type ?becomes

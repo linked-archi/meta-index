@@ -1,0 +1,65 @@
+# Converts a model from ArchiMate 3.2 to ArchiMate 4, in Linked.Archi RDF.
+#
+# Reads:  the model, as the default graph;
+#         the Linked.Archi ArchiMate 3.2 to 4.0 mappings, as the named graph
+#         <https://meta.linked.archi/crossmappings/archimate3-archimate4#>.
+# Gives:  the model's triples, with each ArchiMate 3.2 term replaced by its ArchiMate 4 term.
+#         Every resource of the model keeps its IRI.
+#
+# Needs SPARQL 1.2 (triple terms), for a relationship that reifies its triple.
+#
+# ArchiMate is a registered trademark of The Open Group in the United States and other countries.
+
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+PREFIX am:    <https://meta.linked.archi/archimate3/onto#>
+PREFIX am4:   <https://meta.linked.archi/archimate4/onto#>
+PREFIX ammm:  <https://meta.linked.archi/archimate3/metamodel#>
+PREFIX am4mm: <https://meta.linked.archi/archimate4/metamodel#>
+PREFIX amvp:  <https://meta.linked.archi/archimate3/viewpoints#>
+PREFIX am4vp: <https://meta.linked.archi/archimate4/viewpoints#>
+PREFIX map:   <https://meta.linked.archi/crossmappings/archimate3-archimate4#>
+
+CONSTRUCT { ?s ?p4 ?o4 }
+WHERE {
+  ?s ?p ?o .
+
+  # A relationship may reify its triple: rdf:reifies <<( s p o )>>. ?q is the predicate inside
+  # that triple, and for any other object the triple's own predicate.
+  BIND (IF(isTRIPLE(?o), PREDICATE(?o), ?p) AS ?q)
+
+  # 1. What the mappings say. A predicate has an exact match or none. A type may also have a
+  #    close match, or a broad one: a per-layer type folded into a generic one.
+  OPTIONAL { GRAPH map: { ?p skos:exactMatch ?pMapped } }
+  OPTIONAL { GRAPH map: { ?q skos:exactMatch ?qMapped } }
+  OPTIONAL { GRAPH map: { ?o skos:exactMatch|skos:closeMatch|skos:broadMatch ?oMapped } }
+
+  # 2. What the modeller decides. The mappings give these types a related match only, and two of
+  #    them more than one: ArchiMate 4 has no type of the same kind. Change a row to choose another.
+  OPTIONAL {
+    VALUES (?o ?oDecided) {
+      (am:BusinessInteraction    am4:Process)
+      (am:ApplicationInteraction am4:Process)
+      (am:TechnologyInteraction  am4:Process)
+      (am:Gap                    am4:Assessment)   # or am4:Deliverable
+      (am:Representation         am4:DataObject)   # or am4:Artifact, am4:Material
+    }
+  }
+
+  # 3. What the mappings do not hold: the metamodel the model conforms to, and its views'
+  #    viewpoints.
+  OPTIONAL {
+    VALUES (?o ?oOther) {
+      (ammm:ArchiMate3.2                        am4mm:ArchiMate4)
+      (amvp:BusinessProcessCooperationViewpoint am4vp:ProcessCooperationViewpoint)
+    }
+  }
+  # Any other 3.2 viewpoint: the 4.0 viewpoint of the same name.
+  BIND (IF(STRSTARTS(STR(?o), STR(amvp:)),
+           IRI(CONCAT(STR(am4vp:), STRAFTER(STR(?o), STR(amvp:)))), ?none) AS ?oViewpoint)
+
+  BIND (COALESCE(?pMapped, ?p) AS ?p4)
+  BIND (IF(isTRIPLE(?o),
+           TRIPLE(SUBJECT(?o), COALESCE(?qMapped, ?q), OBJECT(?o)),
+           COALESCE(?oDecided, ?oMapped, ?oOther, ?oViewpoint, ?o)) AS ?o4)
+}

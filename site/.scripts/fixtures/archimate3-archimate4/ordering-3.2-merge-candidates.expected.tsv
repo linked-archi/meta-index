@@ -1,0 +1,5 @@
+# What archimate3.2-to-4-merge-candidates.rq proposes for ordering-3.2.ttl.
+# The rows are compared in any order (.scripts/crossmapping-queries.py).
+merged	mergedName	from	kept	keptName	to	type4	evidence	alsoRealizes
+m:place-order-online	"Place order online"@en	"ApplicationProcess"	m:place-order	"Place order"@en	"BusinessProcess"	am4:Process	"realizes"	
+m:card-payment	"Card payment"@en	"ApplicationService"	m:payment	"Payment"@en	"BusinessService"	am4:Service	"realizes"	
