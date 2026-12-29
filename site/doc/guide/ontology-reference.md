@@ -1527,7 +1527,7 @@ The three-level data modelling pattern is particularly relevant for ML-enabled s
 
 ## 14. Zachman Framework (`frameworks/zachman/zachman-onto.ttl`, `zachman-tax.ttl`)
 
-**Namespace:** `https://meta.linked.archi/zachman/onto#` (prefix: `zach:`) — concepts in `https://meta.linked.archi/zachman/onto#`
+**Namespace:** `https://meta.linked.archi/zachman/onto#` (prefix: `zach:`) — concepts in `https://meta.linked.archi/zachman/tax#`
 **Version:** 0.5.0
 **Derived from:** [Zachman International](https://www.zachman.com/about-the-zachman-framework), [FEAC Institute](https://zachman-feac.com/zachman/about-the-zachman-framework/)
 
