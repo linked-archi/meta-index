@@ -92,14 +92,14 @@ ODM is relevant when building data models and vocabularies for datasets — for 
 
 | UML Construct | ODM Maps To | How We Use It |
 |---|---|---|
-| `Package` | `owl:Ontology` (D.3.2) | The metamodel is an `owl:Ontology` |
-| `Class` | `owl:Class` (D.3.3) | Metaclasses become `owl:Class` + `rdfs:subClassOf arch:Element` |
-| `Generalization` | `rdfs:subClassOf` (D.3.3) | Metaclass hierarchy: `uml:Component rdfs:subClassOf uml:Class` |
-| `Property` (attribute) | `owl:DatatypeProperty` (D.3.4) | Metaclass features: `uml:isAbstract a owl:DatatypeProperty` |
-| `Association` (binary) | `owl:ObjectProperty` pair (D.3.5) | Three-declaration pattern (extends this — see DD-10) |
-| `AssociationClass` / N-ary | `owl:Class` + functional properties (D.3.6) | Closest ODM precedent for `arch:QualifiedRelationship` |
+| [`Package`](https://meta.linked.archi/uml/onto#Package){:target="_blank"} | `owl:Ontology` (D.3.2) | The metamodel is an `owl:Ontology` |
+| [`Class`](https://meta.linked.archi/uml/onto#Class){:target="_blank"} | `owl:Class` (D.3.3) | Metaclasses become `owl:Class` + `rdfs:subClassOf arch:Element` |
+| [`Generalization`](https://meta.linked.archi/uml/onto#Generalization){:target="_blank"} | `rdfs:subClassOf` (D.3.3) | Metaclass hierarchy: `uml:Component rdfs:subClassOf uml:Class` |
+| [`Property`](https://meta.linked.archi/uml/onto#Property){:target="_blank"} (attribute) | `owl:DatatypeProperty` (D.3.4) | Metaclass features: `uml:isAbstract a owl:DatatypeProperty` |
+| [`Association`](https://meta.linked.archi/uml/onto#Association){:target="_blank"} (binary) | `owl:ObjectProperty` pair (D.3.5) | Three-declaration pattern (extends this — see DD-10) |
+| `AssociationClass` / N-ary | `owl:Class` + functional properties (D.3.6) | Closest ODM precedent for [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} |
 | `Multiplicity` | OWL cardinality restrictions (D.3.7) | SHACL shapes instead (DD-2) |
-| `Enumeration` | `owl:oneOf` (D.3.9) | SKOS ConceptScheme, optionally combined with `owl:oneOf` |
+| [`Enumeration`](https://meta.linked.archi/uml/onto#Enumeration){:target="_blank"} | `owl:oneOf` (D.3.9) | SKOS ConceptScheme, optionally combined with `owl:oneOf` |
 
 **The key difference:** ODM maps UML model instances (M1) to OWL for dataset/vocabulary use. We represent the UML metamodel (M2) in OWL so that architecture model data can be typed in a knowledge graph. A UML model instance becomes `ex:OrderService a uml:Component` — not `ex:OrderService a owl:Class`.
 
@@ -198,10 +198,10 @@ The shared `arch:Element` superclass and the common `arch:source`/`arch:target` 
 |---|---|
 | `uml-onto.ttl` | Element classes (70+ metaclasses), relationship types (14, three-declaration pattern), attribute properties (20+) |
 | `uml-metamodel.ttl` | Metamodel manifest aggregating all constituent resources |
-| `uml-alignment.ttl` | Alignment axioms mapping UML metaclasses to `arch:Element` / `arch:QualifiedRelationship` |
+| `uml-alignment.ttl` | Alignment axioms mapping UML metaclasses to [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} / [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} |
 | `uml-shapes.ttl` | SHACL shapes for relationship domain/range and element property constraints |
 | `uml-tax.ttl` | SKOS taxonomy classifying metaclasses by diagram type and by category |
-| `uml-viewpoints.ttl` | All 14 UML diagram types as `arch:Viewpoint` instances |
+| `uml-viewpoints.ttl` | All 14 UML diagram types as [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} instances |
 | ~~`uml-reference-data.ttl`~~ | Retired in 0.2.0 — the nine UML enumerations are now named individuals in `uml-onto.ttl`, grouped for navigation in `uml-tax.ttl` |
 | `README.md` | Module overview, ODM mapping table, cross-language integration |
 
@@ -240,16 +240,16 @@ flowchart TD
 
 | Category | Classes | UML Chapter |
 |---|---|---|
-| Simple Classifiers | Class, Interface, DataType, PrimitiveType, Enumeration, Signal | Ch. 10 |
-| Structured Classifiers | Component, Port, Connector, Collaboration | Ch. 11 |
-| Packages | Package, Model, Profile, Stereotype | Ch. 12 |
-| Use Cases | Actor, UseCase, ExtensionPoint | Ch. 18 |
-| Deployments | Node, Device, ExecutionEnvironment, Artifact, DeploymentSpecification | Ch. 19 |
-| Common Behavior | Behavior, Event, Trigger, OpaqueBehavior, FunctionBehavior | Ch. 13 |
-| Activities | Activity, Action, ControlNode (Initial, Final, Decision, Merge, Fork, Join), ObjectNode, ActivityPartition | Ch. 15-16 |
-| State Machines | StateMachine, State, FinalState, Pseudostate, Region, Transition | Ch. 14 |
-| Interactions | Interaction, Lifeline, Message, MessageOccurrenceSpecification, OccurrenceSpecification, InteractionFragment, MessageEnd, CombinedFragment, InteractionOperand, InteractionUse, ExecutionSpecification, BehaviorExecutionSpecification, StateInvariant, GeneralOrdering, Gate, InteractionConstraint, DestructionOccurrenceSpecification, Continuation | Ch. 17 |
-| Information Flows | InformationItem, InformationFlow | Ch. 20 |
+| Simple Classifiers | [Class](https://meta.linked.archi/uml/onto#Class){:target="_blank"}, [Interface](https://meta.linked.archi/uml/onto#Interface){:target="_blank"}, [DataType](https://meta.linked.archi/uml/onto#DataType){:target="_blank"}, [PrimitiveType](https://meta.linked.archi/uml/onto#PrimitiveType){:target="_blank"}, [Enumeration](https://meta.linked.archi/uml/onto#Enumeration){:target="_blank"}, [Signal](https://meta.linked.archi/uml/onto#Signal){:target="_blank"} | Ch. 10 |
+| Structured Classifiers | [Component](https://meta.linked.archi/uml/onto#Component){:target="_blank"}, [Port](https://meta.linked.archi/uml/onto#Port){:target="_blank"}, [Connector](https://meta.linked.archi/uml/onto#Connector){:target="_blank"}, [Collaboration](https://meta.linked.archi/uml/onto#Collaboration){:target="_blank"} | Ch. 11 |
+| Packages | [Package](https://meta.linked.archi/uml/onto#Package){:target="_blank"}, [Model](https://meta.linked.archi/uml/onto#Model){:target="_blank"}, [Profile](https://meta.linked.archi/uml/onto#Profile){:target="_blank"}, [Stereotype](https://meta.linked.archi/uml/onto#Stereotype){:target="_blank"} | Ch. 12 |
+| Use Cases | [Actor](https://meta.linked.archi/uml/onto#Actor){:target="_blank"}, [UseCase](https://meta.linked.archi/uml/onto#UseCase){:target="_blank"}, [ExtensionPoint](https://meta.linked.archi/uml/onto#ExtensionPoint){:target="_blank"} | Ch. 18 |
+| Deployments | [Node](https://meta.linked.archi/uml/onto#Node){:target="_blank"}, [Device](https://meta.linked.archi/uml/onto#Device){:target="_blank"}, [ExecutionEnvironment](https://meta.linked.archi/uml/onto#ExecutionEnvironment){:target="_blank"}, [Artifact](https://meta.linked.archi/uml/onto#Artifact){:target="_blank"}, [DeploymentSpecification](https://meta.linked.archi/uml/onto#DeploymentSpecification){:target="_blank"} | Ch. 19 |
+| Common Behavior | [Behavior](https://meta.linked.archi/uml/onto#Behavior){:target="_blank"}, [Event](https://meta.linked.archi/uml/onto#Event){:target="_blank"}, [Trigger](https://meta.linked.archi/uml/onto#Trigger){:target="_blank"}, [OpaqueBehavior](https://meta.linked.archi/uml/onto#OpaqueBehavior){:target="_blank"}, [FunctionBehavior](https://meta.linked.archi/uml/onto#FunctionBehavior){:target="_blank"} | Ch. 13 |
+| Activities | [Activity](https://meta.linked.archi/uml/onto#Activity){:target="_blank"}, [Action](https://meta.linked.archi/uml/onto#Action){:target="_blank"}, [ControlNode](https://meta.linked.archi/uml/onto#ControlNode){:target="_blank"} ([Initial](https://meta.linked.archi/uml/onto#InitialNode){:target="_blank"}, [Final](https://meta.linked.archi/uml/onto#FinalNode){:target="_blank"}, [Decision](https://meta.linked.archi/uml/onto#DecisionNode){:target="_blank"}, [Merge](https://meta.linked.archi/uml/onto#MergeNode){:target="_blank"}, [Fork](https://meta.linked.archi/uml/onto#ForkNode){:target="_blank"}, [Join](https://meta.linked.archi/uml/onto#JoinNode){:target="_blank"}), [ObjectNode](https://meta.linked.archi/uml/onto#ObjectNode){:target="_blank"}, [ActivityPartition](https://meta.linked.archi/uml/onto#ActivityPartition){:target="_blank"} | Ch. 15-16 |
+| State Machines | [StateMachine](https://meta.linked.archi/uml/onto#StateMachine){:target="_blank"}, [State](https://meta.linked.archi/uml/onto#State){:target="_blank"}, [FinalState](https://meta.linked.archi/uml/onto#FinalState){:target="_blank"}, [Pseudostate](https://meta.linked.archi/uml/onto#Pseudostate){:target="_blank"}, [Region](https://meta.linked.archi/uml/onto#Region){:target="_blank"}, [Transition](https://meta.linked.archi/uml/onto#Transition){:target="_blank"} | Ch. 14 |
+| Interactions | [Interaction](https://meta.linked.archi/uml/onto#Interaction){:target="_blank"}, [Lifeline](https://meta.linked.archi/uml/onto#Lifeline){:target="_blank"}, [Message](https://meta.linked.archi/uml/onto#Message){:target="_blank"}, [MessageOccurrenceSpecification](https://meta.linked.archi/uml/onto#MessageOccurrenceSpecification){:target="_blank"}, [OccurrenceSpecification](https://meta.linked.archi/uml/onto#OccurrenceSpecification){:target="_blank"}, [InteractionFragment](https://meta.linked.archi/uml/onto#InteractionFragment){:target="_blank"}, [MessageEnd](https://meta.linked.archi/uml/onto#MessageEnd){:target="_blank"}, [CombinedFragment](https://meta.linked.archi/uml/onto#CombinedFragment){:target="_blank"}, [InteractionOperand](https://meta.linked.archi/uml/onto#InteractionOperand){:target="_blank"}, [InteractionUse](https://meta.linked.archi/uml/onto#InteractionUse){:target="_blank"}, [ExecutionSpecification](https://meta.linked.archi/uml/onto#ExecutionSpecification){:target="_blank"}, [BehaviorExecutionSpecification](https://meta.linked.archi/uml/onto#BehaviorExecutionSpecification){:target="_blank"}, [StateInvariant](https://meta.linked.archi/uml/onto#StateInvariant){:target="_blank"}, [GeneralOrdering](https://meta.linked.archi/uml/onto#GeneralOrdering){:target="_blank"}, [Gate](https://meta.linked.archi/uml/onto#Gate){:target="_blank"}, [InteractionConstraint](https://meta.linked.archi/uml/onto#InteractionConstraint){:target="_blank"}, [DestructionOccurrenceSpecification](https://meta.linked.archi/uml/onto#DestructionOccurrenceSpecification){:target="_blank"}, [Continuation](https://meta.linked.archi/uml/onto#Continuation){:target="_blank"} | Ch. 17 |
+| Information Flows | [InformationItem](https://meta.linked.archi/uml/onto#InformationItem){:target="_blank"}, [InformationFlow](https://meta.linked.archi/uml/onto#InformationFlow){:target="_blank"} | Ch. 20 |
 
 ### 4.3 How UML Metaclass Categories Map to OWL
 
@@ -339,20 +339,20 @@ All UML relationship types follow the Linked.Archi three-declaration pattern (DD
 
 | Unqualified Predicate | Qualified Class | Qualified Predicate | UML Source |
 |---|---|---|---|
-| `uml:associatedWith` | `uml:Association` | `uml:qualifiedAssociation` | §11.5 |
-| `uml:aggregates` | `uml:Aggregation` | `uml:qualifiedAggregation` | §11.5 (shared) |
-| `uml:composedOf` | `uml:Composition` | `uml:qualifiedComposition` | §11.5 (composite) |
-| `uml:generalizes` | `uml:Generalization` | `uml:qualifiedGeneralization` | §9.7 |
-| `uml:realizes` | `uml:Realization` | `uml:qualifiedRealization` | §7.7 |
-| `uml:realizesInterface` | `uml:InterfaceRealization` | `uml:qualifiedInterfaceRealization` | §10.4 |
-| `uml:dependsOn` | `uml:Dependency` | `uml:qualifiedDependency` | §7.7 |
-| `uml:uses` | `uml:Usage` | `uml:qualifiedUsage` | §7.7 |
-| `uml:abstracts` | `uml:Abstraction` | `uml:qualifiedAbstraction` | §7.7 |
-| `uml:includes` | `uml:Include` | `uml:qualifiedInclude` | §18.2 |
-| `uml:extends` | `uml:Extend` | `uml:qualifiedExtend` | §18.2 |
-| `uml:deployedOn` | `uml:Deployment` | `uml:qualifiedDeployment` | §19.2 |
-| `uml:importsPackage` | `uml:PackageImport` | `uml:qualifiedPackageImport` | §12.2 |
-| `uml:mergesPackage` | `uml:PackageMerge` | `uml:qualifiedPackageMerge` | §12.2 |
+| [`uml:associatedWith`](https://meta.linked.archi/uml/onto#associatedWith){:target="_blank"} | [`uml:Association`](https://meta.linked.archi/uml/onto#Association){:target="_blank"} | [`uml:qualifiedAssociation`](https://meta.linked.archi/uml/onto#qualifiedAssociation){:target="_blank"} | §11.5 |
+| [`uml:aggregates`](https://meta.linked.archi/uml/onto#aggregates){:target="_blank"} | [`uml:Aggregation`](https://meta.linked.archi/uml/onto#Aggregation){:target="_blank"} | [`uml:qualifiedAggregation`](https://meta.linked.archi/uml/onto#qualifiedAggregation){:target="_blank"} | §11.5 (shared) |
+| [`uml:composedOf`](https://meta.linked.archi/uml/onto#composedOf){:target="_blank"} | [`uml:Composition`](https://meta.linked.archi/uml/onto#Composition){:target="_blank"} | [`uml:qualifiedComposition`](https://meta.linked.archi/uml/onto#qualifiedComposition){:target="_blank"} | §11.5 (composite) |
+| [`uml:generalizes`](https://meta.linked.archi/uml/onto#generalizes){:target="_blank"} | [`uml:Generalization`](https://meta.linked.archi/uml/onto#Generalization){:target="_blank"} | [`uml:qualifiedGeneralization`](https://meta.linked.archi/uml/onto#qualifiedGeneralization){:target="_blank"} | §9.7 |
+| [`uml:realizes`](https://meta.linked.archi/uml/onto#realizes){:target="_blank"} | [`uml:Realization`](https://meta.linked.archi/uml/onto#Realization){:target="_blank"} | [`uml:qualifiedRealization`](https://meta.linked.archi/uml/onto#qualifiedRealization){:target="_blank"} | §7.7 |
+| [`uml:realizesInterface`](https://meta.linked.archi/uml/onto#realizesInterface){:target="_blank"} | [`uml:InterfaceRealization`](https://meta.linked.archi/uml/onto#InterfaceRealization){:target="_blank"} | [`uml:qualifiedInterfaceRealization`](https://meta.linked.archi/uml/onto#qualifiedInterfaceRealization){:target="_blank"} | §10.4 |
+| [`uml:dependsOn`](https://meta.linked.archi/uml/onto#dependsOn){:target="_blank"} | [`uml:Dependency`](https://meta.linked.archi/uml/onto#Dependency){:target="_blank"} | [`uml:qualifiedDependency`](https://meta.linked.archi/uml/onto#qualifiedDependency){:target="_blank"} | §7.7 |
+| [`uml:uses`](https://meta.linked.archi/uml/onto#uses){:target="_blank"} | [`uml:Usage`](https://meta.linked.archi/uml/onto#Usage){:target="_blank"} | [`uml:qualifiedUsage`](https://meta.linked.archi/uml/onto#qualifiedUsage){:target="_blank"} | §7.7 |
+| [`uml:abstracts`](https://meta.linked.archi/uml/onto#abstracts){:target="_blank"} | [`uml:Abstraction`](https://meta.linked.archi/uml/onto#Abstraction){:target="_blank"} | [`uml:qualifiedAbstraction`](https://meta.linked.archi/uml/onto#qualifiedAbstraction){:target="_blank"} | §7.7 |
+| [`uml:includes`](https://meta.linked.archi/uml/onto#includes){:target="_blank"} | [`uml:Include`](https://meta.linked.archi/uml/onto#Include){:target="_blank"} | [`uml:qualifiedInclude`](https://meta.linked.archi/uml/onto#qualifiedInclude){:target="_blank"} | §18.2 |
+| [`uml:extends`](https://meta.linked.archi/uml/onto#extends){:target="_blank"} | [`uml:Extend`](https://meta.linked.archi/uml/onto#Extend){:target="_blank"} | [`uml:qualifiedExtend`](https://meta.linked.archi/uml/onto#qualifiedExtend){:target="_blank"} | §18.2 |
+| [`uml:deployedOn`](https://meta.linked.archi/uml/onto#deployedOn){:target="_blank"} | [`uml:Deployment`](https://meta.linked.archi/uml/onto#Deployment){:target="_blank"} | [`uml:qualifiedDeployment`](https://meta.linked.archi/uml/onto#qualifiedDeployment){:target="_blank"} | §19.2 |
+| [`uml:importsPackage`](https://meta.linked.archi/uml/onto#importsPackage){:target="_blank"} | [`uml:PackageImport`](https://meta.linked.archi/uml/onto#PackageImport){:target="_blank"} | [`uml:qualifiedPackageImport`](https://meta.linked.archi/uml/onto#qualifiedPackageImport){:target="_blank"} | §12.2 |
+| [`uml:mergesPackage`](https://meta.linked.archi/uml/onto#mergesPackage){:target="_blank"} | [`uml:PackageMerge`](https://meta.linked.archi/uml/onto#PackageMerge){:target="_blank"} | [`uml:qualifiedPackageMerge`](https://meta.linked.archi/uml/onto#qualifiedPackageMerge){:target="_blank"} | §12.2 |
 
 ### 5.2 Association Mapping Pattern
 
@@ -518,25 +518,25 @@ All 14 UML diagram types are formalized as `arch:Viewpoint` instances:
 
 | Viewpoint | Included Concepts | Purpose | Concern |
 |---|---|---|---|
-| Class Diagram | Class, Interface, DataType, Enumeration, Property, Operation | Designing | Structure |
-| Object Diagram | Class | Informing | Structure |
-| Component Diagram | Component, Interface, Port, Connector | Designing | Structure, Dependency |
-| Deployment Diagram | Node, Device, ExecutionEnvironment, Artifact | Designing | Deployment |
-| Package Diagram | Package, Model | Designing | Structure, Dependency |
-| Composite Structure Diagram | Class, Port, Connector, Collaboration | Designing | Structure |
-| Profile Diagram | Profile, Stereotype | Designing | Structure |
+| [Class Diagram](https://meta.linked.archi/uml/viewpoints#ClassDiagram){:target="_blank"} | [Class](https://meta.linked.archi/uml/onto#Class){:target="_blank"}, [Interface](https://meta.linked.archi/uml/onto#Interface){:target="_blank"}, [DataType](https://meta.linked.archi/uml/onto#DataType){:target="_blank"}, [Enumeration](https://meta.linked.archi/uml/onto#Enumeration){:target="_blank"}, [Property](https://meta.linked.archi/uml/onto#Property){:target="_blank"}, [Operation](https://meta.linked.archi/uml/onto#Operation){:target="_blank"} | Designing | Structure |
+| [Object Diagram](https://meta.linked.archi/uml/viewpoints#ObjectDiagram){:target="_blank"} | [Class](https://meta.linked.archi/uml/onto#Class){:target="_blank"} | Informing | Structure |
+| [Component Diagram](https://meta.linked.archi/uml/viewpoints#ComponentDiagram){:target="_blank"} | [Component](https://meta.linked.archi/uml/onto#Component){:target="_blank"}, [Interface](https://meta.linked.archi/uml/onto#Interface){:target="_blank"}, [Port](https://meta.linked.archi/uml/onto#Port){:target="_blank"}, [Connector](https://meta.linked.archi/uml/onto#Connector){:target="_blank"} | Designing | Structure, Dependency |
+| [Deployment Diagram](https://meta.linked.archi/uml/viewpoints#DeploymentDiagram){:target="_blank"} | [Node](https://meta.linked.archi/uml/onto#Node){:target="_blank"}, [Device](https://meta.linked.archi/uml/onto#Device){:target="_blank"}, [ExecutionEnvironment](https://meta.linked.archi/uml/onto#ExecutionEnvironment){:target="_blank"}, [Artifact](https://meta.linked.archi/uml/onto#Artifact){:target="_blank"} | Designing | Deployment |
+| [Package Diagram](https://meta.linked.archi/uml/viewpoints#PackageDiagram){:target="_blank"} | [Package](https://meta.linked.archi/uml/onto#Package){:target="_blank"}, [Model](https://meta.linked.archi/uml/onto#Model){:target="_blank"} | Designing | Structure, Dependency |
+| [Composite Structure Diagram](https://meta.linked.archi/uml/viewpoints#CompositeStructureDiagram){:target="_blank"} | [Class](https://meta.linked.archi/uml/onto#Class){:target="_blank"}, [Port](https://meta.linked.archi/uml/onto#Port){:target="_blank"}, [Connector](https://meta.linked.archi/uml/onto#Connector){:target="_blank"}, [Collaboration](https://meta.linked.archi/uml/onto#Collaboration){:target="_blank"} | Designing | Structure |
+| [Profile Diagram](https://meta.linked.archi/uml/viewpoints#ProfileDiagram){:target="_blank"} | [Profile](https://meta.linked.archi/uml/onto#Profile){:target="_blank"}, [Stereotype](https://meta.linked.archi/uml/onto#Stereotype){:target="_blank"} | Designing | Structure |
 
 ### 8.2 Behavioural Viewpoints (7)
 
 | Viewpoint | Included Concepts | Purpose | Concern |
 |---|---|---|---|
-| Use Case Diagram | Actor, UseCase | Informing | Stakeholder, Behavior |
-| Activity Diagram | Activity, Action, ControlNode, ObjectNode, ActivityPartition | Designing | Behavior |
-| State Machine Diagram | StateMachine, State, Pseudostate, Region, Transition | Designing | Behavior |
-| Sequence Diagram | Interaction, Lifeline, Message, CombinedFragment, ExecutionSpecification | Designing | Behavior, Integration |
-| Communication Diagram | Interaction, Lifeline, Message | Designing | Behavior, Integration |
-| Timing Diagram | Interaction, Lifeline, State | Designing | Behavior |
-| Interaction Overview Diagram | Interaction, InteractionUse | Designing | Behavior |
+| [Use Case Diagram](https://meta.linked.archi/uml/viewpoints#UseCaseDiagram){:target="_blank"} | [Actor](https://meta.linked.archi/uml/onto#Actor){:target="_blank"}, [UseCase](https://meta.linked.archi/uml/onto#UseCase){:target="_blank"} | Informing | Stakeholder, Behavior |
+| [Activity Diagram](https://meta.linked.archi/uml/viewpoints#ActivityDiagram){:target="_blank"} | [Activity](https://meta.linked.archi/uml/onto#Activity){:target="_blank"}, [Action](https://meta.linked.archi/uml/onto#Action){:target="_blank"}, [ControlNode](https://meta.linked.archi/uml/onto#ControlNode){:target="_blank"}, [ObjectNode](https://meta.linked.archi/uml/onto#ObjectNode){:target="_blank"}, [ActivityPartition](https://meta.linked.archi/uml/onto#ActivityPartition){:target="_blank"} | Designing | Behavior |
+| [State Machine Diagram](https://meta.linked.archi/uml/viewpoints#StateMachineDiagram){:target="_blank"} | [StateMachine](https://meta.linked.archi/uml/onto#StateMachine){:target="_blank"}, [State](https://meta.linked.archi/uml/onto#State){:target="_blank"}, [Pseudostate](https://meta.linked.archi/uml/onto#Pseudostate){:target="_blank"}, [Region](https://meta.linked.archi/uml/onto#Region){:target="_blank"}, [Transition](https://meta.linked.archi/uml/onto#Transition){:target="_blank"} | Designing | Behavior |
+| [Sequence Diagram](https://meta.linked.archi/uml/viewpoints#SequenceDiagram){:target="_blank"} | [Interaction](https://meta.linked.archi/uml/onto#Interaction){:target="_blank"}, [Lifeline](https://meta.linked.archi/uml/onto#Lifeline){:target="_blank"}, [Message](https://meta.linked.archi/uml/onto#Message){:target="_blank"}, [CombinedFragment](https://meta.linked.archi/uml/onto#CombinedFragment){:target="_blank"}, [ExecutionSpecification](https://meta.linked.archi/uml/onto#ExecutionSpecification){:target="_blank"} | Designing | Behavior, Integration |
+| [Communication Diagram](https://meta.linked.archi/uml/viewpoints#CommunicationDiagram){:target="_blank"} | [Interaction](https://meta.linked.archi/uml/onto#Interaction){:target="_blank"}, [Lifeline](https://meta.linked.archi/uml/onto#Lifeline){:target="_blank"}, [Message](https://meta.linked.archi/uml/onto#Message){:target="_blank"} | Designing | Behavior, Integration |
+| [Timing Diagram](https://meta.linked.archi/uml/viewpoints#TimingDiagram){:target="_blank"} | [Interaction](https://meta.linked.archi/uml/onto#Interaction){:target="_blank"}, [Lifeline](https://meta.linked.archi/uml/onto#Lifeline){:target="_blank"}, [State](https://meta.linked.archi/uml/onto#State){:target="_blank"} | Designing | Behavior |
+| [Interaction Overview Diagram](https://meta.linked.archi/uml/viewpoints#InteractionOverviewDiagram){:target="_blank"} | [Interaction](https://meta.linked.archi/uml/onto#Interaction){:target="_blank"}, [InteractionUse](https://meta.linked.archi/uml/onto#InteractionUse){:target="_blank"} | Designing | Behavior |
 
 ---
 
@@ -546,15 +546,15 @@ Nine UML enumerations (ODM Annex D.3.9). Each is an `owl:Class` closed with `owl
 
 | Enumeration | UML Source | Carrier property | Values |
 |---|---|---|---|
-| VisibilityKind | §7.4 | `uml:visibility` | public (+), private (-), protected (#), package (~) — the last is `uml:PackageVisibility` |
-| AggregationKind | §9.5 | `uml:aggregationKind` | none, shared, composite |
-| ParameterDirectionKind | §9.4 | `uml:parameterDirection` | in, out, inout, return |
-| MessageSort | §17.4 | `uml:messageSort` | synchCall, asynchCall, asynchSignal, createMessage, deleteMessage, reply |
-| MessageKind | §17.4 | `uml:messageKind` | complete, lost, found, unknown |
-| PseudostateKind | §14.3 | `uml:pseudostateKind` | initial, deepHistory, shallowHistory, join, fork, junction, choice, entryPoint, exitPoint, terminate |
-| TransitionKind | §14.2 | `uml:transitionKind` | external, internal, local |
-| InteractionOperatorKind | §17.6 | `uml:interactionOperator` | alt, opt, loop, break, par, seq, strict, critical, neg, assert, ignore, consider |
-| ConnectorKind | §11.2 | `uml:connectorKind` | assembly, delegation |
+| [VisibilityKind](https://meta.linked.archi/uml/onto#VisibilityKind){:target="_blank"} | §7.4 | [`uml:visibility`](https://meta.linked.archi/uml/onto#visibility){:target="_blank"} | [public](https://meta.linked.archi/uml/onto#Public){:target="_blank"} (+), [private](https://meta.linked.archi/uml/onto#Private){:target="_blank"} (-), [protected](https://meta.linked.archi/uml/onto#Protected){:target="_blank"} (#), [package](https://meta.linked.archi/uml/onto#PackageVisibility){:target="_blank"} (~) — the last is [`uml:PackageVisibility`](https://meta.linked.archi/uml/onto#PackageVisibility){:target="_blank"} |
+| [AggregationKind](https://meta.linked.archi/uml/onto#AggregationKind){:target="_blank"} | §9.5 | [`uml:aggregationKind`](https://meta.linked.archi/uml/onto#aggregationKind){:target="_blank"} | [none](https://meta.linked.archi/uml/onto#None){:target="_blank"}, [shared](https://meta.linked.archi/uml/onto#Shared){:target="_blank"}, [composite](https://meta.linked.archi/uml/onto#Composite){:target="_blank"} |
+| [ParameterDirectionKind](https://meta.linked.archi/uml/onto#ParameterDirectionKind){:target="_blank"} | §9.4 | [`uml:parameterDirection`](https://meta.linked.archi/uml/onto#parameterDirection){:target="_blank"} | [in](https://meta.linked.archi/uml/onto#In){:target="_blank"}, [out](https://meta.linked.archi/uml/onto#Out){:target="_blank"}, [inout](https://meta.linked.archi/uml/onto#InOut){:target="_blank"}, [return](https://meta.linked.archi/uml/onto#Return){:target="_blank"} |
+| [MessageSort](https://meta.linked.archi/uml/onto#MessageSort){:target="_blank"} | §17.4 | [`uml:messageSort`](https://meta.linked.archi/uml/onto#messageSort){:target="_blank"} | [synchCall](https://meta.linked.archi/uml/onto#SynchCall){:target="_blank"}, [asynchCall](https://meta.linked.archi/uml/onto#AsynchCall){:target="_blank"}, [asynchSignal](https://meta.linked.archi/uml/onto#AsynchSignal){:target="_blank"}, [createMessage](https://meta.linked.archi/uml/onto#CreateMessage){:target="_blank"}, [deleteMessage](https://meta.linked.archi/uml/onto#DeleteMessage){:target="_blank"}, [reply](https://meta.linked.archi/uml/onto#Reply){:target="_blank"} |
+| [MessageKind](https://meta.linked.archi/uml/onto#MessageKind){:target="_blank"} | §17.4 | [`uml:messageKind`](https://meta.linked.archi/uml/onto#messageKind){:target="_blank"} | [complete](https://meta.linked.archi/uml/onto#Complete){:target="_blank"}, [lost](https://meta.linked.archi/uml/onto#Lost){:target="_blank"}, [found](https://meta.linked.archi/uml/onto#Found){:target="_blank"}, [unknown](https://meta.linked.archi/uml/onto#Unknown){:target="_blank"} |
+| [PseudostateKind](https://meta.linked.archi/uml/onto#PseudostateKind){:target="_blank"} | §14.3 | [`uml:pseudostateKind`](https://meta.linked.archi/uml/onto#pseudostateKind){:target="_blank"} | [initial](https://meta.linked.archi/uml/onto#InitialPseudostate){:target="_blank"}, [deepHistory](https://meta.linked.archi/uml/onto#DeepHistory){:target="_blank"}, [shallowHistory](https://meta.linked.archi/uml/onto#ShallowHistory){:target="_blank"}, [join](https://meta.linked.archi/uml/onto#JoinPseudostate){:target="_blank"}, [fork](https://meta.linked.archi/uml/onto#ForkPseudostate){:target="_blank"}, [junction](https://meta.linked.archi/uml/onto#JunctionPseudostate){:target="_blank"}, [choice](https://meta.linked.archi/uml/onto#ChoicePseudostate){:target="_blank"}, [entryPoint](https://meta.linked.archi/uml/onto#EntryPoint){:target="_blank"}, [exitPoint](https://meta.linked.archi/uml/onto#ExitPoint){:target="_blank"}, [terminate](https://meta.linked.archi/uml/onto#Terminate){:target="_blank"} |
+| [TransitionKind](https://meta.linked.archi/uml/onto#TransitionKind){:target="_blank"} | §14.2 | [`uml:transitionKind`](https://meta.linked.archi/uml/onto#transitionKind){:target="_blank"} | [external](https://meta.linked.archi/uml/onto#ExternalTransition){:target="_blank"}, [internal](https://meta.linked.archi/uml/onto#InternalTransition){:target="_blank"}, [local](https://meta.linked.archi/uml/onto#LocalTransition){:target="_blank"} |
+| [InteractionOperatorKind](https://meta.linked.archi/uml/onto#InteractionOperatorKind){:target="_blank"} | §17.6 | [`uml:interactionOperator`](https://meta.linked.archi/uml/onto#interactionOperator){:target="_blank"} | [alt](https://meta.linked.archi/uml/onto#Alt){:target="_blank"}, [opt](https://meta.linked.archi/uml/onto#Opt){:target="_blank"}, [loop](https://meta.linked.archi/uml/onto#Loop){:target="_blank"}, [break](https://meta.linked.archi/uml/onto#Break){:target="_blank"}, [par](https://meta.linked.archi/uml/onto#Par){:target="_blank"}, [seq](https://meta.linked.archi/uml/onto#Seq){:target="_blank"}, [strict](https://meta.linked.archi/uml/onto#Strict){:target="_blank"}, [critical](https://meta.linked.archi/uml/onto#Critical){:target="_blank"}, [neg](https://meta.linked.archi/uml/onto#Neg){:target="_blank"}, [assert](https://meta.linked.archi/uml/onto#Assert){:target="_blank"}, [ignore](https://meta.linked.archi/uml/onto#Ignore){:target="_blank"}, [consider](https://meta.linked.archi/uml/onto#Consider){:target="_blank"} |
+| [ConnectorKind](https://meta.linked.archi/uml/onto#ConnectorKind){:target="_blank"} | §11.2 | [`uml:connectorKind`](https://meta.linked.archi/uml/onto#connectorKind){:target="_blank"} | [assembly](https://meta.linked.archi/uml/onto#AssemblyConnector){:target="_blank"}, [delegation](https://meta.linked.archi/uml/onto#DelegationConnector){:target="_blank"} |
 
 Three of these attributes are called simply `kind` in the specification (Pseudostate, Transition, Connector). They are disambiguated in RDF because a single `uml:kind` predicate would carry three unrelated value sets, which no SHACL shape or tool palette could interpret without knowing the subject's type first.
 
@@ -621,13 +621,13 @@ answer wherever the abstractions differ in kind, which across UML and ArchiMate 
 
 | UML Concept | ArchiMate | C4 | Backstage | Type-level correspondence |
 |---|---|---|---|---|
-| `uml:Component` | `am:ApplicationComponent` | `c4:Container` / `c4:Component` | `bs:Component` | `skos:closeMatch` |
-| `uml:Interface` | `am:ApplicationInterface` | — | `bs:API` | `skos:closeMatch` — a UML interface is a set of operations; an ArchiMate interface is a point of access |
-| `uml:Node` | `am:Node` | `structurizr:DeploymentNode` | `bs:Resource` | `skos:closeMatch` |
-| `uml:Actor` | `am:BusinessActor` / `am:BusinessRole` | `c4:Person` | `bs:User` | `skos:relatedMatch` — a UML actor is a role external to the system, so `am:BusinessRole` is often the closer fit |
-| `uml:Package` | — | `c4:SoftwareSystem` | `bs:System` | `skos:relatedMatch` — a package is a namespace; a system is an ownership and deployment boundary |
-| `uml:Artifact` | `am:Artifact` | — | — | `skos:closeMatch` |
-| `uml:Activity` | `am:BusinessProcess` | — | — | `skos:relatedMatch` — control-flow behaviour against business behaviour, at different granularities |
+| [`uml:Component`](https://meta.linked.archi/uml/onto#Component){:target="_blank"} | [`am:ApplicationComponent`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} | [`c4:Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} / [`c4:Component`](https://meta.linked.archi/c4/onto#Component){:target="_blank"} | [`bs:Component`](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} | `skos:closeMatch` |
+| [`uml:Interface`](https://meta.linked.archi/uml/onto#Interface){:target="_blank"} | [`am:ApplicationInterface`](https://meta.linked.archi/archimate3/onto#ApplicationInterface){:target="_blank"} | — | [`bs:API`](https://meta.linked.archi/backstage/onto#API){:target="_blank"} | `skos:closeMatch` — a UML interface is a set of operations; an ArchiMate interface is a point of access |
+| [`uml:Node`](https://meta.linked.archi/uml/onto#Node){:target="_blank"} | [`am:Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} | [`structurizr:DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} | [`bs:Resource`](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} | `skos:closeMatch` |
+| [`uml:Actor`](https://meta.linked.archi/uml/onto#Actor){:target="_blank"} | [`am:BusinessActor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} / [`am:BusinessRole`](https://meta.linked.archi/archimate3/onto#BusinessRole){:target="_blank"} | [`c4:Person`](https://meta.linked.archi/c4/onto#Person){:target="_blank"} | [`bs:User`](https://meta.linked.archi/backstage/onto#User){:target="_blank"} | `skos:relatedMatch` — a UML actor is a role external to the system, so [`am:BusinessRole`](https://meta.linked.archi/archimate3/onto#BusinessRole){:target="_blank"} is often the closer fit |
+| [`uml:Package`](https://meta.linked.archi/uml/onto#Package){:target="_blank"} | — | [`c4:SoftwareSystem`](https://meta.linked.archi/c4/onto#SoftwareSystem){:target="_blank"} | [`bs:System`](https://meta.linked.archi/backstage/onto#System){:target="_blank"} | `skos:relatedMatch` — a package is a namespace; a system is an ownership and deployment boundary |
+| [`uml:Artifact`](https://meta.linked.archi/uml/onto#Artifact){:target="_blank"} | [`am:Artifact`](https://meta.linked.archi/archimate3/onto#Artifact){:target="_blank"} | — | — | `skos:closeMatch` |
+| [`uml:Activity`](https://meta.linked.archi/uml/onto#Activity){:target="_blank"} | [`am:BusinessProcess`](https://meta.linked.archi/archimate3/onto#BusinessProcess){:target="_blank"} | — | — | `skos:relatedMatch` — control-flow behaviour against business behaviour, at different granularities |
 
 `skos:exactMatch` is deliberately absent from that column. It claims the two concepts coincide in
 scope, and no pairing above survives that test — which is the normal state of affairs across
@@ -940,8 +940,8 @@ ex:msg-token
 
 | Aspect | UML XMI | Linked.Archi RDF |
 |--------|---------|-----------------|
-| **Primary ordering** | Document order of `<fragment>` elements (implicit) | `uml:sequenceNumber` integer on each fragment (explicit) |
-| **Secondary ordering** | `GeneralOrdering` element with `before`/`after` attributes | `uml:GeneralOrdering` instance with `uml:orderingBefore`/`uml:orderingAfter` properties |
+| **Primary ordering** | Document order of `<fragment>` elements (implicit) | [`uml:sequenceNumber`](https://meta.linked.archi/uml/onto#sequenceNumber){:target="_blank"} integer on each fragment (explicit) |
+| **Secondary ordering** | `GeneralOrdering` element with `before`/`after` attributes | [`uml:GeneralOrdering`](https://meta.linked.archi/uml/onto#GeneralOrdering){:target="_blank"} instance with [`uml:orderingBefore`](https://meta.linked.archi/uml/onto#orderingBefore){:target="_blank"}/[`uml:orderingAfter`](https://meta.linked.archi/uml/onto#orderingAfter){:target="_blank"} properties |
 | **Message ordering** | Derived from fragment position of sendEvent | Derived: `ORDER BY` the `sequenceNumber` of the `sendEvent` |
 | **Scope** | Per Interaction or InteractionOperand | Per Interaction or InteractionOperand (same) |
 | **Insertion** | Requires rewriting XML (all subsequent elements shift) | Use gaps (10, 20, 30...) — insert at 15 without renumbering |

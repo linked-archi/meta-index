@@ -90,7 +90,7 @@ Lightweight metamodel for software architecture visualization.
 | Aspect | Content |
 |--------|---------|
 | Elements | 11 types: Person, SoftwareSystem, Container, Component; the container kinds Database, MobileApp and ClientSideWebApp and the external ExternalPerson and ExternalSoftwareSystem, as subclasses; DeploymentNode and InfrastructureNode (Structurizr) |
-| Relationships | 4 types: Using, Container Containment, Component Containment (`c4:`), Deployment (`structurizr:deployedOn`) |
+| Relationships | 4 types: Using, Container Containment, Component Containment (`c4:`), Deployment ([`structurizr:deployedOn`](https://meta.linked.archi/c4/structurizr#deployedOn){:target="_blank"}) |
 | Viewpoints | 10 viewpoints (SystemContext, ContainerView, ComponentView, DeploymentView, SystemLandscape, DynamicView, plus filtered variants) |
 | SHACL shapes | Per-relationship-type domain/range constraints |
 | Taxonomy | SKOS classification by C4 level |
@@ -118,7 +118,7 @@ schemas disagree, the schemas win and the term records the divergence.
 | Relationships | 13 types: Ownership, SystemMembership, APIProvision, APIConsumption, Dependency, ResourceUsage, DomainMembership, GroupMembership, GroupParentage, ComponentComposition, DomainHierarchy, TechDocsDelegation, Scaffolding |
 | Value vocabularies | 11, as named individuals (DD-23): LifecycleState, ApiVisibility, StatusLevel, ComponentType, APIType, ResourceType, GroupType, SystemType, DomainType, LocationType, LocationPresence |
 | Viewpoints | 7 viewpoints: ServiceCatalog, SystemDependency, APIDependency, OwnershipMatrix, DomainOverview, OrganizationStructure, LifecyclePortfolio |
-| SHACL shapes | Per-relationship-type domain/range constraints, entity identity (`bs:name`), naming (`skos:prefLabel`), status items, kind-specific property placement, vocabulary closure |
+| SHACL shapes | Per-relationship-type domain/range constraints, entity identity ([`bs:name`](https://meta.linked.archi/backstage/onto#name){:target="_blank"}), naming (`skos:prefLabel`), status items, kind-specific property placement, vocabulary closure |
 | Taxonomy | Software, organizational and catalog configuration entities |
 | Reference data | Cross-module correspondences only (e.g. lifecycle ↔ Architecture Processes stages via `skos:closeMatch`) — the value vocabularies themselves live in the ontology as of 0.3.0 |
 | Scope | All 9 of the descriptor format's kinds. A Template's `spec.parameters`/`spec.steps` and a status item's `error` object are deliberately not modelled — see the **SCOPE STATEMENT** on the ontology header, which gives the reasoning and an alternative for each |
@@ -140,7 +140,7 @@ Full OWL mapping of the [BPMN 2.0.2 specification](https://www.omg.org/spec/BPMN
 | Ontologies | Core BPMN (130+ classes), Infrastructure, BPMNDI (diagram interchange), DC (diagram common), DI (diagram interchange base) |
 | SHACL shapes | One document per ontology module — 156 node shapes in total |
 | Viewpoints | 4 viewpoints: Process, Collaboration, Choreography, Conversation |
-| Alignment | Declared inline in `linkedarchi-bpmn-onto.ttl` — 11 roots reach 49 `arch:Element` classes; 12 connector classes are `arch:QualifiedRelationship` |
+| Alignment | Declared inline in `linkedarchi-bpmn-onto.ttl` — 11 roots reach 49 [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} classes; 12 connector classes are [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"} |
 | Reference | [OMG BPMN 2.0.2](https://www.omg.org/spec/BPMN/2.0.2/) formal/2013-12-09 |
 
 **Use when:** You need detailed behavioural process modelling — lanes, gateways, events, sub-processes, message flows. Complements ArchiMate (which models processes at a higher abstraction) and C4 (which doesn't model processes at all).
@@ -345,13 +345,13 @@ Where a specification requires no name anywhere — UML is the case — the rule
 
 | Integration Point | Languages | How |
 |-------------------|-----------|-----|
-| System identity | ArchiMate `am:ApplicationComponent` ↔ C4 `c4:SoftwareSystem` ↔ Backstage `bs:System` | Same IRI or `owl:sameAs` / `skos:exactMatch` |
-| Deployable unit | ArchiMate `am:ApplicationComponent` (nested) ↔ C4 `c4:Container` ↔ Backstage `bs:Component` | Same IRI or naming convention |
-| API contract | ArchiMate `am:ApplicationInterface` + `am:ApplicationService` ↔ Backstage `bs:API` | Same IRI or `skos:exactMatch` |
-| Infrastructure | ArchiMate `am:Node` / `am:Device` / `am:SystemSoftware` ↔ C4 `structurizr:DeploymentNode` ↔ Backstage `bs:Resource` | Same IRI or naming convention |
-| Business process | ArchiMate `am:BusinessProcess` ↔ BPMN `bpmn:Process` | `arch:refines` or `owl:sameAs` |
-| Ownership | Backstage `bs:ownedBy` → `bs:Group` or `bs:User` | Backstage is authoritative for ownership |
-| Lifecycle | Backstage `bs:lifecycleState` → `bs:LifecycleState` individual | Backstage is authoritative for runtime lifecycle; `bs:lifecycle` (plain string) is deprecated as of 0.3.0 |
+| System identity | ArchiMate [`am:ApplicationComponent`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} ↔ C4 [`c4:SoftwareSystem`](https://meta.linked.archi/c4/onto#SoftwareSystem){:target="_blank"} ↔ Backstage [`bs:System`](https://meta.linked.archi/backstage/onto#System){:target="_blank"} | Same IRI or `owl:sameAs` / `skos:exactMatch` |
+| Deployable unit | ArchiMate [`am:ApplicationComponent`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} (nested) ↔ C4 [`c4:Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} ↔ Backstage [`bs:Component`](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} | Same IRI or naming convention |
+| API contract | ArchiMate [`am:ApplicationInterface`](https://meta.linked.archi/archimate3/onto#ApplicationInterface){:target="_blank"} + [`am:ApplicationService`](https://meta.linked.archi/archimate3/onto#ApplicationService){:target="_blank"} ↔ Backstage [`bs:API`](https://meta.linked.archi/backstage/onto#API){:target="_blank"} | Same IRI or `skos:exactMatch` |
+| Infrastructure | ArchiMate [`am:Node`](https://meta.linked.archi/archimate3/onto#Node){:target="_blank"} / [`am:Device`](https://meta.linked.archi/archimate3/onto#Device){:target="_blank"} / [`am:SystemSoftware`](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"} ↔ C4 [`structurizr:DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} ↔ Backstage [`bs:Resource`](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} | Same IRI or naming convention |
+| Business process | ArchiMate [`am:BusinessProcess`](https://meta.linked.archi/archimate3/onto#BusinessProcess){:target="_blank"} ↔ BPMN [`bpmn:Process`](https://meta.linked.archi/bpmn/onto#Process){:target="_blank"} | [`arch:refines`](https://meta.linked.archi/core#refines){:target="_blank"} or `owl:sameAs` |
+| Ownership | Backstage [`bs:ownedBy`](https://meta.linked.archi/backstage/onto#ownedBy){:target="_blank"} → [`bs:Group`](https://meta.linked.archi/backstage/onto#Group){:target="_blank"} or [`bs:User`](https://meta.linked.archi/backstage/onto#User){:target="_blank"} | Backstage is authoritative for ownership |
+| Lifecycle | Backstage [`bs:lifecycleState`](https://meta.linked.archi/backstage/onto#lifecycleState){:target="_blank"} → [`bs:LifecycleState`](https://meta.linked.archi/backstage/onto#LifecycleState){:target="_blank"} individual | Backstage is authoritative for runtime lifecycle; [`bs:lifecycle`](https://meta.linked.archi/backstage/onto#lifecycle){:target="_blank"} (plain string) is deprecated as of 0.3.0 |
 
 ### 3.3 Choosing languages for your metamodel
 

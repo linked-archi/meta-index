@@ -84,15 +84,15 @@ graph TD
 
 | Entity | What it represents |
 |--------|-------------------|
-| **Component** | A deployable unit — service, library, website, or application |
-| **System** | A set of components that provide business or technical value together |
-| **API** | An interface owned and maintained in the ecosystem (OpenAPI, AsyncAPI, gRPC, GraphQL) |
-| **Resource** | Infrastructure used by components — databases, buckets, queues, external services |
-| **Domain** | A high-level business domain grouping systems and components |
-| **User** | A human user in the ecosystem |
-| **Group** | A team, department, or tribe that owns entities |
-| **Template** | A scaffolder template — the prescribed way to create a component of some type |
-| **Location** | A marker telling the catalogue where to read more descriptors — catalogue configuration, not a part of the architecture |
+| [**Component**](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} | A deployable unit — service, library, website, or application |
+| [**System**](https://meta.linked.archi/backstage/onto#System){:target="_blank"} | A set of components that provide business or technical value together |
+| [**API**](https://meta.linked.archi/backstage/onto#API){:target="_blank"} | An interface owned and maintained in the ecosystem (OpenAPI, AsyncAPI, gRPC, GraphQL) |
+| [**Resource**](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} | Infrastructure used by components — databases, buckets, queues, external services |
+| [**Domain**](https://meta.linked.archi/backstage/onto#Domain){:target="_blank"} | A high-level business domain grouping systems and components |
+| [**User**](https://meta.linked.archi/backstage/onto#User){:target="_blank"} | A human user in the ecosystem |
+| [**Group**](https://meta.linked.archi/backstage/onto#Group){:target="_blank"} | A team, department, or tribe that owns entities |
+| [**Template**](https://meta.linked.archi/backstage/onto#Template){:target="_blank"} | A scaffolder template — the prescribed way to create a component of some type |
+| [**Location**](https://meta.linked.archi/backstage/onto#Location){:target="_blank"} | A marker telling the catalogue where to read more descriptors — catalogue configuration, not a part of the architecture |
 
 All nine of the descriptor format's kinds. **Location** is the one that is not a part of the
 architecture: it tells the catalogue where to look for more catalogue data, which is ingestion
@@ -120,19 +120,19 @@ qualified class, qualified property — see the [Relationship Modelling Guide](.
 
 | Relationship | From → To | Meaning |
 |-------------|-----------|---------|
-| **ownedBy** | Any Element → Group or User | Entity is owned by a team or, in smaller organisations, a person |
-| **partOfSystem** | Component, API, Resource → System | Entity belongs to a system |
-| **providesAPI** | Component, System → API | Component or system exposes an API |
-| **consumesAPI** | Component, System → API | Component or system depends on an API |
-| **dependsOn** | Component, Resource → Component, Resource | General dependency — `spec.dependsOn`, deliberately broad |
-| **usesResource** | Component, Resource → Resource | Resource-facing subproperty of `dependsOn`, kept for continuity |
-| **belongsToDomain** | System → Domain | System belongs to a business domain |
-| **memberOf** | User → Group | User belongs to a team |
-| **childOf** | Group → Group | Group organisational hierarchy, stored child-to-parent |
-| **subcomponentOf** | Component → Component | Component nesting, e.g. a scoring sub-service packaged separately |
-| **subdomainOf** | Domain → Domain | Domain nesting, for organisations with a large domain landscape |
-| **techdocsDelegatedTo** | Any Element → Any Element | Documentation ownership, from the `backstage.io/techdocs-entity` annotation |
-| **scaffoldedFrom** | Any Element → Template | Entity was created from a scaffolder template, from the `backstage.io/source-template` annotation |
+| [**ownedBy**](https://meta.linked.archi/backstage/onto#ownedBy){:target="_blank"} | Any Element → Group or User | Entity is owned by a team or, in smaller organisations, a person |
+| [**partOfSystem**](https://meta.linked.archi/backstage/onto#partOfSystem){:target="_blank"} | [Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"}, [API](https://meta.linked.archi/backstage/onto#API){:target="_blank"}, [Resource](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} → [System](https://meta.linked.archi/backstage/onto#System){:target="_blank"} | Entity belongs to a system |
+| [**providesAPI**](https://meta.linked.archi/backstage/onto#providesAPI){:target="_blank"} | [Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"}, [System](https://meta.linked.archi/backstage/onto#System){:target="_blank"} → [API](https://meta.linked.archi/backstage/onto#API){:target="_blank"} | Component or system exposes an API |
+| [**consumesAPI**](https://meta.linked.archi/backstage/onto#consumesAPI){:target="_blank"} | [Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"}, [System](https://meta.linked.archi/backstage/onto#System){:target="_blank"} → [API](https://meta.linked.archi/backstage/onto#API){:target="_blank"} | Component or system depends on an API |
+| [**dependsOn**](https://meta.linked.archi/backstage/onto#dependsOn){:target="_blank"} | [Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"}, [Resource](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} → [Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"}, [Resource](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} | General dependency — `spec.dependsOn`, deliberately broad |
+| [**usesResource**](https://meta.linked.archi/backstage/onto#usesResource){:target="_blank"} | [Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"}, [Resource](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} → [Resource](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} | Resource-facing subproperty of `dependsOn`, kept for continuity |
+| [**belongsToDomain**](https://meta.linked.archi/backstage/onto#belongsToDomain){:target="_blank"} | [System](https://meta.linked.archi/backstage/onto#System){:target="_blank"} → [Domain](https://meta.linked.archi/backstage/onto#Domain){:target="_blank"} | System belongs to a business domain |
+| [**memberOf**](https://meta.linked.archi/backstage/onto#memberOf){:target="_blank"} | [User](https://meta.linked.archi/backstage/onto#User){:target="_blank"} → [Group](https://meta.linked.archi/backstage/onto#Group){:target="_blank"} | User belongs to a team |
+| [**childOf**](https://meta.linked.archi/backstage/onto#childOf){:target="_blank"} | [Group](https://meta.linked.archi/backstage/onto#Group){:target="_blank"} → [Group](https://meta.linked.archi/backstage/onto#Group){:target="_blank"} | Group organisational hierarchy, stored child-to-parent |
+| [**subcomponentOf**](https://meta.linked.archi/backstage/onto#subcomponentOf){:target="_blank"} | [Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} → [Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} | Component nesting, e.g. a scoring sub-service packaged separately |
+| [**subdomainOf**](https://meta.linked.archi/backstage/onto#subdomainOf){:target="_blank"} | [Domain](https://meta.linked.archi/backstage/onto#Domain){:target="_blank"} → [Domain](https://meta.linked.archi/backstage/onto#Domain){:target="_blank"} | Domain nesting, for organisations with a large domain landscape |
+| [**techdocsDelegatedTo**](https://meta.linked.archi/backstage/onto#techdocsDelegatedTo){:target="_blank"} | Any Element → Any Element | Documentation ownership, from the `backstage.io/techdocs-entity` annotation |
+| [**scaffoldedFrom**](https://meta.linked.archi/backstage/onto#scaffoldedFrom){:target="_blank"} | Any Element → [Template](https://meta.linked.archi/backstage/onto#Template){:target="_blank"} | Entity was created from a scaffolder template, from the `backstage.io/source-template` annotation |
 
 Two long-standing relations are wider than they first look, because of how the descriptor format
 declares the underlying `spec` field: `spec.system` is declared on `Component`, `API` and `Resource`,
@@ -161,17 +161,17 @@ own namespace without forking a published axiom:
 
 | Vocabulary | Property | Individuals (documented examples) | Closure |
 |------------|----------|-------------------------------------|---------|
-| `bs:LifecycleState` | `bs:lifecycleState` | `bs:Experimental`, `bs:Production`, `bs:DeprecatedState` | Open (Warning if outside the set) |
-| `bs:ApiVisibility` | `bs:apiVisibility` | `bs:Public`, `bs:Restricted`, `bs:Private` | Closed (Violation if outside the set — fixed by the system model) |
-| `bs:StatusLevel` | `bs:statusLevel` | `bs:InfoLevel`, `bs:WarningLevel`, `bs:ErrorLevel` | Closed (Violation — fixed by the descriptor format) |
-| `bs:ComponentType` | `bs:componentType` | `bs:ServiceType`, `bs:WebsiteType`, `bs:LibraryType` | Open |
-| `bs:APIType` | `bs:apiType` | `bs:OpenAPI`, `bs:AsyncAPI`, `bs:GraphQL`, `bs:GRPC` | Open |
-| `bs:ResourceType` | `bs:resourceType` | `bs:DatabaseResourceType`, `bs:S3BucketResourceType`, `bs:KubernetesClusterResourceType` | Open, illustrative only |
-| `bs:GroupType` | `bs:groupType` | `bs:TeamGroupType`, `bs:BusinessUnitGroupType`, `bs:ProductAreaGroupType`, `bs:RootGroupType` | Open, illustrative only |
-| `bs:SystemType` | `bs:systemType` | `bs:ProductSystemType`, `bs:ServiceSystemType`, `bs:FeatureSetSystemType` | Open, illustrative only |
-| `bs:DomainType` | `bs:domainType` | `bs:ProductAreaDomainType`, `bs:ProductGroupDomainType`, `bs:BundleDomainType` | Open, illustrative only |
-| `bs:LocationType` | `bs:locationType` | `bs:UrlLocationType`, `bs:FileLocationType` | Open — integrations add their own types |
-| `bs:LocationPresence` | `bs:locationPresence` | `bs:RequiredPresence`, `bs:OptionalPresence` | Closed (Violation — fixed by the schema) |
+| [`bs:LifecycleState`](https://meta.linked.archi/backstage/onto#LifecycleState){:target="_blank"} | [`bs:lifecycleState`](https://meta.linked.archi/backstage/onto#lifecycleState){:target="_blank"} | [`bs:Experimental`](https://meta.linked.archi/backstage/onto#Experimental){:target="_blank"}, [`bs:Production`](https://meta.linked.archi/backstage/onto#Production){:target="_blank"}, [`bs:DeprecatedState`](https://meta.linked.archi/backstage/onto#DeprecatedState){:target="_blank"} | Open (Warning if outside the set) |
+| [`bs:ApiVisibility`](https://meta.linked.archi/backstage/onto#ApiVisibility){:target="_blank"} | [`bs:apiVisibility`](https://meta.linked.archi/backstage/onto#apiVisibility){:target="_blank"} | [`bs:Public`](https://meta.linked.archi/backstage/onto#Public){:target="_blank"}, [`bs:Restricted`](https://meta.linked.archi/backstage/onto#Restricted){:target="_blank"}, [`bs:Private`](https://meta.linked.archi/backstage/onto#Private){:target="_blank"} | Closed (Violation if outside the set — fixed by the system model) |
+| [`bs:StatusLevel`](https://meta.linked.archi/backstage/onto#StatusLevel){:target="_blank"} | [`bs:statusLevel`](https://meta.linked.archi/backstage/onto#statusLevel){:target="_blank"} | [`bs:InfoLevel`](https://meta.linked.archi/backstage/onto#InfoLevel){:target="_blank"}, [`bs:WarningLevel`](https://meta.linked.archi/backstage/onto#WarningLevel){:target="_blank"}, [`bs:ErrorLevel`](https://meta.linked.archi/backstage/onto#ErrorLevel){:target="_blank"} | Closed (Violation — fixed by the descriptor format) |
+| [`bs:ComponentType`](https://meta.linked.archi/backstage/onto#ComponentType){:target="_blank"} | [`bs:componentType`](https://meta.linked.archi/backstage/onto#componentType){:target="_blank"} | [`bs:ServiceType`](https://meta.linked.archi/backstage/onto#ServiceType){:target="_blank"}, [`bs:WebsiteType`](https://meta.linked.archi/backstage/onto#WebsiteType){:target="_blank"}, [`bs:LibraryType`](https://meta.linked.archi/backstage/onto#LibraryType){:target="_blank"} | Open |
+| [`bs:APIType`](https://meta.linked.archi/backstage/onto#APIType){:target="_blank"} | [`bs:apiType`](https://meta.linked.archi/backstage/onto#apiType){:target="_blank"} | [`bs:OpenAPI`](https://meta.linked.archi/backstage/onto#OpenAPI){:target="_blank"}, [`bs:AsyncAPI`](https://meta.linked.archi/backstage/onto#AsyncAPI){:target="_blank"}, [`bs:GraphQL`](https://meta.linked.archi/backstage/onto#GraphQL){:target="_blank"}, [`bs:GRPC`](https://meta.linked.archi/backstage/onto#GRPC){:target="_blank"} | Open |
+| [`bs:ResourceType`](https://meta.linked.archi/backstage/onto#ResourceType){:target="_blank"} | [`bs:resourceType`](https://meta.linked.archi/backstage/onto#resourceType){:target="_blank"} | [`bs:DatabaseResourceType`](https://meta.linked.archi/backstage/onto#DatabaseResourceType){:target="_blank"}, [`bs:S3BucketResourceType`](https://meta.linked.archi/backstage/onto#S3BucketResourceType){:target="_blank"}, [`bs:KubernetesClusterResourceType`](https://meta.linked.archi/backstage/onto#KubernetesClusterResourceType){:target="_blank"} | Open, illustrative only |
+| [`bs:GroupType`](https://meta.linked.archi/backstage/onto#GroupType){:target="_blank"} | [`bs:groupType`](https://meta.linked.archi/backstage/onto#groupType){:target="_blank"} | [`bs:TeamGroupType`](https://meta.linked.archi/backstage/onto#TeamGroupType){:target="_blank"}, [`bs:BusinessUnitGroupType`](https://meta.linked.archi/backstage/onto#BusinessUnitGroupType){:target="_blank"}, [`bs:ProductAreaGroupType`](https://meta.linked.archi/backstage/onto#ProductAreaGroupType){:target="_blank"}, [`bs:RootGroupType`](https://meta.linked.archi/backstage/onto#RootGroupType){:target="_blank"} | Open, illustrative only |
+| [`bs:SystemType`](https://meta.linked.archi/backstage/onto#SystemType){:target="_blank"} | [`bs:systemType`](https://meta.linked.archi/backstage/onto#systemType){:target="_blank"} | [`bs:ProductSystemType`](https://meta.linked.archi/backstage/onto#ProductSystemType){:target="_blank"}, [`bs:ServiceSystemType`](https://meta.linked.archi/backstage/onto#ServiceSystemType){:target="_blank"}, [`bs:FeatureSetSystemType`](https://meta.linked.archi/backstage/onto#FeatureSetSystemType){:target="_blank"} | Open, illustrative only |
+| [`bs:DomainType`](https://meta.linked.archi/backstage/onto#DomainType){:target="_blank"} | [`bs:domainType`](https://meta.linked.archi/backstage/onto#domainType){:target="_blank"} | [`bs:ProductAreaDomainType`](https://meta.linked.archi/backstage/onto#ProductAreaDomainType){:target="_blank"}, [`bs:ProductGroupDomainType`](https://meta.linked.archi/backstage/onto#ProductGroupDomainType){:target="_blank"}, [`bs:BundleDomainType`](https://meta.linked.archi/backstage/onto#BundleDomainType){:target="_blank"} | Open, illustrative only |
+| [`bs:LocationType`](https://meta.linked.archi/backstage/onto#LocationType){:target="_blank"} | [`bs:locationType`](https://meta.linked.archi/backstage/onto#locationType){:target="_blank"} | [`bs:UrlLocationType`](https://meta.linked.archi/backstage/onto#UrlLocationType){:target="_blank"}, [`bs:FileLocationType`](https://meta.linked.archi/backstage/onto#FileLocationType){:target="_blank"} | Open — integrations add their own types |
+| [`bs:LocationPresence`](https://meta.linked.archi/backstage/onto#LocationPresence){:target="_blank"} | [`bs:locationPresence`](https://meta.linked.archi/backstage/onto#locationPresence){:target="_blank"} | [`bs:RequiredPresence`](https://meta.linked.archi/backstage/onto#RequiredPresence){:target="_blank"}, [`bs:OptionalPresence`](https://meta.linked.archi/backstage/onto#OptionalPresence){:target="_blank"} | Closed (Violation — fixed by the schema) |
 
 Each individual carries `skos:notation` with the exact YAML token (e.g. `"openapi"`, `"database"`) —
 that is the value a lift matches against when converting `catalog-info.yaml` to RDF.
@@ -195,11 +195,11 @@ requires them.
 
 | Term | Role |
 |------|------|
-| `bs:StatusItem` | One entry in an entity's status. Not an `arch:Element` |
-| `bs:hasStatusItem` | Entity → item. Multi-valued |
-| `bs:statusType` | Which system contributed the item, e.g. `backstage.io/catalog-processing`. Required |
-| `bs:statusLevel` | → `bs:InfoLevel` / `bs:WarningLevel` / `bs:ErrorLevel` |
-| `bs:statusMessage` | Human-readable, not language-tagged. Do not parse it |
+| [`bs:StatusItem`](https://meta.linked.archi/backstage/onto#StatusItem){:target="_blank"} | One entry in an entity's status. Not an [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} |
+| [`bs:hasStatusItem`](https://meta.linked.archi/backstage/onto#hasStatusItem){:target="_blank"} | Entity → item. Multi-valued |
+| [`bs:statusType`](https://meta.linked.archi/backstage/onto#statusType){:target="_blank"} | Which system contributed the item, e.g. `backstage.io/catalog-processing`. Required |
+| [`bs:statusLevel`](https://meta.linked.archi/backstage/onto#statusLevel){:target="_blank"} | → [`bs:InfoLevel`](https://meta.linked.archi/backstage/onto#InfoLevel){:target="_blank"} / [`bs:WarningLevel`](https://meta.linked.archi/backstage/onto#WarningLevel){:target="_blank"} / [`bs:ErrorLevel`](https://meta.linked.archi/backstage/onto#ErrorLevel){:target="_blank"} |
+| [`bs:statusMessage`](https://meta.linked.archi/backstage/onto#statusMessage){:target="_blank"} | Human-readable, not language-tagged. Do not parse it |
 
 ```turtle
 :reporting-service bs:hasStatusItem :reporting-service-status-1 .
@@ -278,11 +278,11 @@ fields are **retained source data** (DD-24) — read from `catalog-info.yaml`, n
 
 | Field | Property | Required by the shapes |
 |---|---|---|
-| `apiVersion` | `bs:apiVersion` (e.g. `"backstage.io/v1alpha1"`) | No — `maxCount 1` only |
-| `kind` | `bs:kind` (a plain string, title-case: `"Component"`, `"API"`) | No — `maxCount 1` only |
-| `namespace` | `bs:namespace` (absent means `"default"`) | Recommended — Warning if absent |
-| `name` | `bs:name` | Yes — Violation if absent |
-| the whole reference | `bs:entityRef` | No — `maxCount 1` only |
+| `apiVersion` | [`bs:apiVersion`](https://meta.linked.archi/backstage/onto#apiVersion){:target="_blank"} (e.g. `"backstage.io/v1alpha1"`) | No — `maxCount 1` only |
+| `kind` | [`bs:kind`](https://meta.linked.archi/backstage/onto#kind){:target="_blank"} (a plain string, title-case: `"Component"`, `"API"`) | No — `maxCount 1` only |
+| `namespace` | [`bs:namespace`](https://meta.linked.archi/backstage/onto#namespace){:target="_blank"} (absent means `"default"`) | Recommended — Warning if absent |
+| `name` | [`bs:name`](https://meta.linked.archi/backstage/onto#name){:target="_blank"} | Yes — Violation if absent |
+| the whole reference | [`bs:entityRef`](https://meta.linked.archi/backstage/onto#entityRef){:target="_blank"} | No — `maxCount 1` only |
 
 ```turtle
 :payment-processor
@@ -403,15 +403,15 @@ IRIs for one value was the failure mode this reconciliation removed.
 
 | Backstage Concept | Semantic Representation | File |
 |------------------|------------------------|------|
-| Entity types (Component, System, etc.) | `owl:Class rdfs:subClassOf arch:Element` | `backstage-onto.ttl` |
-| Relationships (ownedBy, providesAPI, dependsOn, childOf, etc.) | Three-declaration pattern | `backstage-onto.ttl` |
+| Entity types ([Component](https://meta.linked.archi/backstage/onto#Component){:target="_blank"}, [System](https://meta.linked.archi/backstage/onto#System){:target="_blank"}, etc.) | `owl:Class rdfs:subClassOf arch:Element` | `backstage-onto.ttl` |
+| Relationships ([ownedBy](https://meta.linked.archi/backstage/onto#ownedBy){:target="_blank"}, [providesAPI](https://meta.linked.archi/backstage/onto#providesAPI){:target="_blank"}, [dependsOn](https://meta.linked.archi/backstage/onto#dependsOn){:target="_blank"}, [childOf](https://meta.linked.archi/backstage/onto#childOf){:target="_blank"}, etc.) | Three-declaration pattern | `backstage-onto.ttl` |
 | Lifecycle, visibility, component/API/resource/group/system/domain/location types, location presence | `owl:NamedIndividual` (DD-23, no `owl:oneOf`) | `backstage-onto.ttl` |
-| `status.items[]` | `bs:StatusItem` node per item (not an `arch:Element`) | `backstage-onto.ttl` |
-| `metadata.links[]` | `bs:Link` node per link (not an `arch:Element`) | `backstage-onto.ttl` |
-| `metadata.labels` / `metadata.annotations` | Per-key subproperty of `bs:label` / `bs:externalIdentifier`, **in your namespace** | your own vocabulary |
+| `status.items[]` | [`bs:StatusItem`](https://meta.linked.archi/backstage/onto#StatusItem){:target="_blank"} node per item (not an [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"}) | `backstage-onto.ttl` |
+| `metadata.links[]` | [`bs:Link`](https://meta.linked.archi/backstage/onto#Link){:target="_blank"} node per link (not an [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"}) | `backstage-onto.ttl` |
+| `metadata.labels` / `metadata.annotations` | Per-key subproperty of [`bs:label`](https://meta.linked.archi/backstage/onto#label){:target="_blank"} / [`bs:externalIdentifier`](https://meta.linked.archi/backstage/onto#externalIdentifier){:target="_blank"}, **in your namespace** | your own vocabulary |
 | Cross-vocabulary correspondences (e.g. lifecycle ↔ arch-processes stages) | `skos:closeMatch` | `backstage-reference-data.ttl` |
 | Validation (identity, naming, relationship domain/range, status items, property placement, vocabulary closure) | `sh:NodeShape` | `backstage-shapes.ttl` |
-| Viewpoints | `arch:Viewpoint` | `backstage-viewpoints.ttl` |
+| Viewpoints | [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} | `backstage-viewpoints.ttl` |
 | A Template's `spec.parameters`/`spec.steps`, `status.items[].error` | Deliberately nothing — see the SCOPE STATEMENT on the ontology header | — |
 
 ### Cross-Language Integration
@@ -420,11 +420,11 @@ Backstage entities map naturally to ArchiMate and C4:
 
 | Backstage | ArchiMate 4.0 | C4 |
 |-----------|--------------|-----|
-| `bs:Component` | `am4:ApplicationComponent` | `c4:Container` or `c4:Component` |
-| `bs:System` | (group of components) | `c4:SoftwareSystem` |
-| `bs:API` | `am4:ApplicationInterface` | — |
-| `bs:Resource` | `am4:Node` / `am4:Artifact` | `structurizr:DeploymentNode` |
-| `bs:Group` | `am4:Role` | — |
+| [`bs:Component`](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} | [`c4:Container`](https://meta.linked.archi/c4/onto#Container){:target="_blank"} or [`c4:Component`](https://meta.linked.archi/c4/onto#Component){:target="_blank"} |
+| [`bs:System`](https://meta.linked.archi/backstage/onto#System){:target="_blank"} | (group of components) | [`c4:SoftwareSystem`](https://meta.linked.archi/c4/onto#SoftwareSystem){:target="_blank"} |
+| [`bs:API`](https://meta.linked.archi/backstage/onto#API){:target="_blank"} | [`am4:ApplicationInterface`](https://meta.linked.archi/archimate4/onto#ApplicationInterface){:target="_blank"} | — |
+| [`bs:Resource`](https://meta.linked.archi/backstage/onto#Resource){:target="_blank"} | [`am4:Node`](https://meta.linked.archi/archimate4/onto#Node){:target="_blank"} / [`am4:Artifact`](https://meta.linked.archi/archimate4/onto#Artifact){:target="_blank"} | [`structurizr:DeploymentNode`](https://meta.linked.archi/c4/structurizr#DeploymentNode){:target="_blank"} |
+| [`bs:Group`](https://meta.linked.archi/backstage/onto#Group){:target="_blank"} | [`am4:Role`](https://meta.linked.archi/archimate4/onto#Role){:target="_blank"} | — |
 
 ## Worked Example: PayFlow (Fintech Platform)
 

@@ -41,7 +41,7 @@ We say: "The UML metaclass `Class` is `uml:Class a owl:Class ; rdfs:subClassOf a
 | Associations | `owl:ObjectProperty` pair (D.3.5) | Three-declaration pattern | Architecture needs first-class relationship objects (DD-10) |
 | Enumerations | `owl:oneOf` (D.3.9) | SKOS ConceptScheme **and** `owl:oneOf` | Hierarchy and multilingual labels from SKOS (DD-7); closure from `owl:oneOf`, because UML Enumerations are closed by the specification — the [closed enumeration pattern](../design-decisions.md#the-closed-enumeration-pattern), see [UML-DD-12](#uml-dd-12-enumeration-values-as-named-individuals-in-the-ontology) |
 | Multiplicity | OWL restrictions (D.3.7) | SHACL shapes | Closed-world validation (DD-2) |
-| Domain/Range | `rdfs:domain`/`rdfs:range` (D.3.4) | `arch:domainIncludes`/`arch:rangeIncludes` | Avoids unintended inference ([DD-8](../design-decisions.md#dd-8-domainincludes-rangeincludes-instead-of-rdfsdomain-rdfsrange), [guide](../domain-range-guide.md)) |
+| Domain/Range | `rdfs:domain`/`rdfs:range` (D.3.4) | [`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"}/[`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"} | Avoids unintended inference ([DD-8](../design-decisions.md#dd-8-domainincludes-rangeincludes-instead-of-rdfsdomain-rdfsrange), [guide](../domain-range-guide.md)) |
 | Naming | className+propertyName fragments (D.3.1) | Standalone IRIs in `uml:` namespace | Simpler, consistent with other Linked.Archi ontologies |
 | Scope | One-off transformation per application | Reusable shared metamodel | The ontology is infrastructure, not a project artifact |
 
@@ -329,16 +329,16 @@ are not.
 
 | Class | UML superclasses | Named? | Spec |
 |---|---|---|---|
-| `uml:Association` | `Classifier`, `Relationship` | yes | §11.5 |
-| `uml:Generalization` | `DirectedRelationship` | **no** | §9.9 |
-| `uml:Dependency` | `PackageableElement`, `DirectedRelationship` | yes | §7.8.3 |
-| `uml:Realization` | `Abstraction` (→ `Dependency`) | yes | §7.8.5 |
-| `uml:Deployment` | `Dependency` | yes | §19.2 |
-| `uml:Include`, `uml:Extend` | `NamedElement`, `DirectedRelationship` | yes | §18.2 |
-| `uml:PackageImport`, `uml:PackageMerge` | `DirectedRelationship` | **no** | §12.2 |
-| `uml:InformationFlow` | `PackageableElement`, `DirectedRelationship` | yes | §20.2 |
-| `uml:Transition` | `Namespace`, `RedefinableElement` | yes | §14.2 |
-| `uml:ActivityEdge` | `RedefinableElement` | yes | §15.2 |
+| [`uml:Association`](https://meta.linked.archi/uml/onto#Association){:target="_blank"} | [`Classifier`](https://meta.linked.archi/uml/onto#Classifier){:target="_blank"}, [`Relationship`](https://meta.linked.archi/uml/onto#Relationship){:target="_blank"} | yes | §11.5 |
+| [`uml:Generalization`](https://meta.linked.archi/uml/onto#Generalization){:target="_blank"} | [`DirectedRelationship`](https://meta.linked.archi/uml/onto#DirectedRelationship){:target="_blank"} | **no** | §9.9 |
+| [`uml:Dependency`](https://meta.linked.archi/uml/onto#Dependency){:target="_blank"} | [`PackageableElement`](https://meta.linked.archi/uml/onto#PackageableElement){:target="_blank"}, [`DirectedRelationship`](https://meta.linked.archi/uml/onto#DirectedRelationship){:target="_blank"} | yes | §7.8.3 |
+| [`uml:Realization`](https://meta.linked.archi/uml/onto#Realization){:target="_blank"} | [`Abstraction`](https://meta.linked.archi/uml/onto#Abstraction){:target="_blank"} (→ [`Dependency`](https://meta.linked.archi/uml/onto#Dependency){:target="_blank"}) | yes | §7.8.5 |
+| [`uml:Deployment`](https://meta.linked.archi/uml/onto#Deployment){:target="_blank"} | [`Dependency`](https://meta.linked.archi/uml/onto#Dependency){:target="_blank"} | yes | §19.2 |
+| [`uml:Include`](https://meta.linked.archi/uml/onto#Include){:target="_blank"}, [`uml:Extend`](https://meta.linked.archi/uml/onto#Extend){:target="_blank"} | [`NamedElement`](https://meta.linked.archi/uml/onto#NamedElement){:target="_blank"}, [`DirectedRelationship`](https://meta.linked.archi/uml/onto#DirectedRelationship){:target="_blank"} | yes | §18.2 |
+| [`uml:PackageImport`](https://meta.linked.archi/uml/onto#PackageImport){:target="_blank"}, [`uml:PackageMerge`](https://meta.linked.archi/uml/onto#PackageMerge){:target="_blank"} | [`DirectedRelationship`](https://meta.linked.archi/uml/onto#DirectedRelationship){:target="_blank"} | **no** | §12.2 |
+| [`uml:InformationFlow`](https://meta.linked.archi/uml/onto#InformationFlow){:target="_blank"} | [`PackageableElement`](https://meta.linked.archi/uml/onto#PackageableElement){:target="_blank"}, [`DirectedRelationship`](https://meta.linked.archi/uml/onto#DirectedRelationship){:target="_blank"} | yes | §20.2 |
+| [`uml:Transition`](https://meta.linked.archi/uml/onto#Transition){:target="_blank"} | [`Namespace`](https://meta.linked.archi/uml/onto#Namespace){:target="_blank"}, [`RedefinableElement`](https://meta.linked.archi/uml/onto#RedefinableElement){:target="_blank"} | yes | §14.2 |
+| [`uml:ActivityEdge`](https://meta.linked.archi/uml/onto#ActivityEdge){:target="_blank"} | [`RedefinableElement`](https://meta.linked.archi/uml/onto#RedefinableElement){:target="_blank"} | yes | §15.2 |
 
 A `Generalization` is a `DirectedRelationship` and nothing more — UML gives it no name, deliberately, and
 no shape should ask for one. `uml:Realization` moved under `uml:Abstraction` rather than staying a

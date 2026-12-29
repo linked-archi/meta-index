@@ -76,7 +76,7 @@ UAF uses a grid of **Viewpoints × Aspects**:
 | `uaf-onto.ttl` | Main ontology — UAF metaclasses and relationships |
 | `uaf-metamodel.ttl` | Metamodel manifest — aggregates all resources |
 | `uaf-tax.ttl` | SKOS taxonomy — classification by viewpoint and aspect |
-| `uaf-viewpoints.ttl` | Viewpoint definitions — `arch:Viewpoint` instances |
+| `uaf-viewpoints.ttl` | Viewpoint definitions — [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} instances |
 | `uaf-shapes.ttl` | SHACL shapes — domain/range constraints |
 | `crossmappings/uaf-archimate.ttl`, `uaf-dodaf.ttl`, `togaf-uaf.ttl` | Cross-language SKOS mappings — UAF ↔ ArchiMate 3.2 / 4.0, UAF ↔ DoDAF, TOGAF ↔ UAF |
 

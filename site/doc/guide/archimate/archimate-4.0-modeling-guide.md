@@ -195,13 +195,13 @@ ArchiMate 4.0 classifies every element along **two orthogonal dimensions**: by *
 
 | Domain | Scope | Key elements |
 | --- | --- | --- |
-| **Common** | Domain-independent | Process, Function, Event, Service, Role, Collaboration, Path, Grouping, Location |
-| **Business** | Business-specific | Business Actor, Business Interface, Business Object, Product |
-| **Application** | Software systems | Application Component, Application Interface, Data Object |
-| **Technology** | Infrastructure & physical | Node, Device, System Software, Technology Interface, Communication Network, Distribution Network, Equipment, Facility, Artifact, Material |
-| **Strategy** | Strategic planning | Resource, Capability, Value Stream, Course of Action |
-| **Motivation** | Why architecture exists | Stakeholder, Driver, Assessment, Goal, Outcome, Principle, Requirement, Meaning, Value |
-| **Implementation & Migration** | Change management | Work Package, Deliverable, Plateau |
+| [**Common**](https://meta.linked.archi/archimate4/tax#CommonDomain){:target="_blank"} | Domain-independent | [Process](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"}, [Function](https://meta.linked.archi/archimate4/onto#Function){:target="_blank"}, [Event](https://meta.linked.archi/archimate4/onto#Event){:target="_blank"}, [Service](https://meta.linked.archi/archimate4/onto#Service){:target="_blank"}, [Role](https://meta.linked.archi/archimate4/onto#Role){:target="_blank"}, [Collaboration](https://meta.linked.archi/archimate4/onto#Collaboration){:target="_blank"}, [Path](https://meta.linked.archi/archimate4/onto#Path){:target="_blank"}, [Grouping](https://meta.linked.archi/archimate4/onto#Grouping){:target="_blank"}, [Location](https://meta.linked.archi/archimate4/onto#Location){:target="_blank"} |
+| [**Business**](https://meta.linked.archi/archimate4/tax#BusinessDomain){:target="_blank"} | Business-specific | [Business Actor](https://meta.linked.archi/archimate4/onto#BusinessActor){:target="_blank"}, [Business Interface](https://meta.linked.archi/archimate4/onto#BusinessInterface){:target="_blank"}, [Business Object](https://meta.linked.archi/archimate4/onto#BusinessObject){:target="_blank"}, [Product](https://meta.linked.archi/archimate4/onto#Product){:target="_blank"} |
+| [**Application**](https://meta.linked.archi/archimate4/tax#ApplicationDomain){:target="_blank"} | Software systems | [Application Component](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"}, [Application Interface](https://meta.linked.archi/archimate4/onto#ApplicationInterface){:target="_blank"}, [Data Object](https://meta.linked.archi/archimate4/onto#DataObject){:target="_blank"} |
+| [**Technology**](https://meta.linked.archi/archimate4/tax#TechnologyDomain){:target="_blank"} | Infrastructure & physical | [Node](https://meta.linked.archi/archimate4/onto#Node){:target="_blank"}, [Device](https://meta.linked.archi/archimate4/onto#Device){:target="_blank"}, [System Software](https://meta.linked.archi/archimate4/onto#SystemSoftware){:target="_blank"}, [Technology Interface](https://meta.linked.archi/archimate4/onto#TechnologyInterface){:target="_blank"}, [Communication Network](https://meta.linked.archi/archimate4/onto#CommunicationNetwork){:target="_blank"}, [Distribution Network](https://meta.linked.archi/archimate4/onto#DistributionNetwork){:target="_blank"}, [Equipment](https://meta.linked.archi/archimate4/onto#Equipment){:target="_blank"}, [Facility](https://meta.linked.archi/archimate4/onto#Facility){:target="_blank"}, [Artifact](https://meta.linked.archi/archimate4/onto#Artifact){:target="_blank"}, [Material](https://meta.linked.archi/archimate4/onto#Material){:target="_blank"} |
+| [**Strategy**](https://meta.linked.archi/archimate4/tax#StrategyDomain){:target="_blank"} | Strategic planning | [Resource](https://meta.linked.archi/archimate4/onto#Resource){:target="_blank"}, [Capability](https://meta.linked.archi/archimate4/onto#Capability){:target="_blank"}, [Value Stream](https://meta.linked.archi/archimate4/onto#ValueStream){:target="_blank"}, [Course of Action](https://meta.linked.archi/archimate4/onto#CourseOfAction){:target="_blank"} |
+| [**Motivation**](https://meta.linked.archi/archimate4/tax#MotivationDomain){:target="_blank"} | Why architecture exists | [Stakeholder](https://meta.linked.archi/archimate4/onto#Stakeholder){:target="_blank"}, [Driver](https://meta.linked.archi/archimate4/onto#Driver){:target="_blank"}, [Assessment](https://meta.linked.archi/archimate4/onto#Assessment){:target="_blank"}, [Goal](https://meta.linked.archi/archimate4/onto#Goal){:target="_blank"}, [Outcome](https://meta.linked.archi/archimate4/onto#Outcome){:target="_blank"}, [Principle](https://meta.linked.archi/archimate4/onto#Principle){:target="_blank"}, [Requirement](https://meta.linked.archi/archimate4/onto#Requirement){:target="_blank"}, [Meaning](https://meta.linked.archi/archimate4/onto#Meaning){:target="_blank"}, [Value](https://meta.linked.archi/archimate4/onto#Value){:target="_blank"} |
+| [**Implementation & Migration**](https://meta.linked.archi/archimate4/tax#ImplementationAndMigrationDomain){:target="_blank"} | Change management | [Work Package](https://meta.linked.archi/archimate4/onto#WorkPackage){:target="_blank"}, [Deliverable](https://meta.linked.archi/archimate4/onto#Deliverable){:target="_blank"}, [Plateau](https://meta.linked.archi/archimate4/onto#Plateau){:target="_blank"} |
 
 **The bridge — these dimensions are an asset.** Both dimensions are published as one SKOS concept scheme (`tax`). Each element is classified twice — once under a domain, once under an aspect — so a single SPARQL query can ask "every Behaviour element" *or* "every Common-Domain element" without enumerating types by hand. Each dimension is a concept — Domain and Aspect — its groups narrower than it; the order of the groups is kept apart, in an ISO 25964 thesaurus array that `iso-thes:superOrdinate` attaches to the dimension:
 
@@ -262,15 +262,15 @@ Below, each domain's concrete elements are shown with their notation. Under each
 
 | Element | Notation | Aspect | IRI |
 |---------|:-:|--------|-----|
-| Process | ![Process](https://meta.linked.archi/archimate4/icons/process.svg) | Internal Behaviour | [`am4:Process`](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"} |
-| Function | ![Function](https://meta.linked.archi/archimate4/icons/function.svg) | Internal Behaviour | [`am4:Function`](https://meta.linked.archi/archimate4/onto#Function){:target="_blank"} |
-| Event | ![Event](https://meta.linked.archi/archimate4/icons/event.svg) | Event | [`am4:Event`](https://meta.linked.archi/archimate4/onto#Event){:target="_blank"} |
-| Service | ![Service](https://meta.linked.archi/archimate4/icons/service.svg) | External Behaviour | [`am4:Service`](https://meta.linked.archi/archimate4/onto#Service){:target="_blank"} |
-| Role | ![Role](https://meta.linked.archi/archimate4/icons/role.svg) | Internal Active Structure | [`am4:Role`](https://meta.linked.archi/archimate4/onto#Role){:target="_blank"} |
-| Collaboration | ![Collaboration](https://meta.linked.archi/archimate4/icons/collaboration.svg) | Internal Active Structure | [`am4:Collaboration`](https://meta.linked.archi/archimate4/onto#Collaboration){:target="_blank"} |
-| Path | ![Path](https://meta.linked.archi/archimate4/icons/path.svg) | Active Structure | [`am4:Path`](https://meta.linked.archi/archimate4/onto#Path){:target="_blank"} |
-| Grouping | ![Grouping](https://meta.linked.archi/archimate4/icons/grouping.svg) | Composite | [`am4:Grouping`](https://meta.linked.archi/archimate4/onto#Grouping){:target="_blank"} |
-| Location | ![Location](https://meta.linked.archi/archimate4/icons/location.svg) | Composite | [`am4:Location`](https://meta.linked.archi/archimate4/onto#Location){:target="_blank"} |
+| Process | ![Process](https://meta.linked.archi/archimate4/icons/process.svg) | [Internal Behaviour](https://meta.linked.archi/archimate4/tax#InternalBehavior){:target="_blank"} | [`am4:Process`](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"} |
+| Function | ![Function](https://meta.linked.archi/archimate4/icons/function.svg) | [Internal Behaviour](https://meta.linked.archi/archimate4/tax#InternalBehavior){:target="_blank"} | [`am4:Function`](https://meta.linked.archi/archimate4/onto#Function){:target="_blank"} |
+| Event | ![Event](https://meta.linked.archi/archimate4/icons/event.svg) | [Event](https://meta.linked.archi/archimate4/tax#EventAspect){:target="_blank"} | [`am4:Event`](https://meta.linked.archi/archimate4/onto#Event){:target="_blank"} |
+| Service | ![Service](https://meta.linked.archi/archimate4/icons/service.svg) | [External Behaviour](https://meta.linked.archi/archimate4/tax#ExternalBehavior){:target="_blank"} | [`am4:Service`](https://meta.linked.archi/archimate4/onto#Service){:target="_blank"} |
+| Role | ![Role](https://meta.linked.archi/archimate4/icons/role.svg) | [Internal Active Structure](https://meta.linked.archi/archimate4/tax#InternalActiveStructure){:target="_blank"} | [`am4:Role`](https://meta.linked.archi/archimate4/onto#Role){:target="_blank"} |
+| Collaboration | ![Collaboration](https://meta.linked.archi/archimate4/icons/collaboration.svg) | [Internal Active Structure](https://meta.linked.archi/archimate4/tax#InternalActiveStructure){:target="_blank"} | [`am4:Collaboration`](https://meta.linked.archi/archimate4/onto#Collaboration){:target="_blank"} |
+| Path | ![Path](https://meta.linked.archi/archimate4/icons/path.svg) | [Active Structure](https://meta.linked.archi/archimate4/tax#ActiveStructureAspect){:target="_blank"} | [`am4:Path`](https://meta.linked.archi/archimate4/onto#Path){:target="_blank"} |
+| Grouping | ![Grouping](https://meta.linked.archi/archimate4/icons/grouping.svg) | [Composite](https://meta.linked.archi/archimate4/tax#CompositeAspect){:target="_blank"} | [`am4:Grouping`](https://meta.linked.archi/archimate4/onto#Grouping){:target="_blank"} |
+| Location | ![Location](https://meta.linked.archi/archimate4/icons/location.svg) | [Composite](https://meta.linked.archi/archimate4/tax#CompositeAspect){:target="_blank"} | [`am4:Location`](https://meta.linked.archi/archimate4/onto#Location){:target="_blank"} |
 
 ```turtle
 am4:Process a owl:Class ;
@@ -286,10 +286,10 @@ am4:Process a owl:Class ;
 
 | Element | Notation | Aspect | IRI |
 |---------|:-:|--------|-----|
-| Business Actor | ![Business Actor](https://meta.linked.archi/archimate4/icons/business-actor.svg) | Internal Active Structure | [`am4:BusinessActor`](https://meta.linked.archi/archimate4/onto#BusinessActor){:target="_blank"} |
-| Business Interface | ![Business Interface](https://meta.linked.archi/archimate4/icons/business-interface.svg) | External Active Structure | [`am4:BusinessInterface`](https://meta.linked.archi/archimate4/onto#BusinessInterface){:target="_blank"} |
-| Business Object | ![Business Object](https://meta.linked.archi/archimate4/icons/business-object.svg) | Passive Structure | [`am4:BusinessObject`](https://meta.linked.archi/archimate4/onto#BusinessObject){:target="_blank"} |
-| Product | ![Product](https://meta.linked.archi/archimate4/icons/product.svg) | Composite | [`am4:Product`](https://meta.linked.archi/archimate4/onto#Product){:target="_blank"} |
+| Business Actor | ![Business Actor](https://meta.linked.archi/archimate4/icons/business-actor.svg) | [Internal Active Structure](https://meta.linked.archi/archimate4/tax#InternalActiveStructure){:target="_blank"} | [`am4:BusinessActor`](https://meta.linked.archi/archimate4/onto#BusinessActor){:target="_blank"} |
+| Business Interface | ![Business Interface](https://meta.linked.archi/archimate4/icons/business-interface.svg) | [External Active Structure](https://meta.linked.archi/archimate4/tax#ExternalActiveStructure){:target="_blank"} | [`am4:BusinessInterface`](https://meta.linked.archi/archimate4/onto#BusinessInterface){:target="_blank"} |
+| Business Object | ![Business Object](https://meta.linked.archi/archimate4/icons/business-object.svg) | [Passive Structure](https://meta.linked.archi/archimate4/tax#PassiveStructureAspect){:target="_blank"} | [`am4:BusinessObject`](https://meta.linked.archi/archimate4/onto#BusinessObject){:target="_blank"} |
+| Product | ![Product](https://meta.linked.archi/archimate4/icons/product.svg) | [Composite](https://meta.linked.archi/archimate4/tax#CompositeAspect){:target="_blank"} | [`am4:Product`](https://meta.linked.archi/archimate4/onto#Product){:target="_blank"} |
 
 ```turtle
 am4:BusinessObject a owl:Class ;
@@ -302,9 +302,9 @@ am4:BusinessObject a owl:Class ;
 
 | Element | Notation | Aspect | IRI |
 |---------|:-:|--------|-----|
-| Application Component | ![Application Component](https://meta.linked.archi/archimate4/icons/application-component.svg) | Internal Active Structure | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} |
-| Application Interface | ![Application Interface](https://meta.linked.archi/archimate4/icons/application-interface.svg) | External Active Structure | [`am4:ApplicationInterface`](https://meta.linked.archi/archimate4/onto#ApplicationInterface){:target="_blank"} |
-| Data Object | ![Data Object](https://meta.linked.archi/archimate4/icons/data-object.svg) | Passive Structure | [`am4:DataObject`](https://meta.linked.archi/archimate4/onto#DataObject){:target="_blank"} |
+| Application Component | ![Application Component](https://meta.linked.archi/archimate4/icons/application-component.svg) | [Internal Active Structure](https://meta.linked.archi/archimate4/tax#InternalActiveStructure){:target="_blank"} | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} |
+| Application Interface | ![Application Interface](https://meta.linked.archi/archimate4/icons/application-interface.svg) | [External Active Structure](https://meta.linked.archi/archimate4/tax#ExternalActiveStructure){:target="_blank"} | [`am4:ApplicationInterface`](https://meta.linked.archi/archimate4/onto#ApplicationInterface){:target="_blank"} |
+| Data Object | ![Data Object](https://meta.linked.archi/archimate4/icons/data-object.svg) | [Passive Structure](https://meta.linked.archi/archimate4/tax#PassiveStructureAspect){:target="_blank"} | [`am4:DataObject`](https://meta.linked.archi/archimate4/onto#DataObject){:target="_blank"} |
 
 ```turtle
 am4:ApplicationComponent a owl:Class ;
@@ -317,16 +317,16 @@ am4:ApplicationComponent a owl:Class ;
 
 | Element | Notation | Aspect | IRI |
 |---------|:-:|--------|-----|
-| Node | ![Node](https://meta.linked.archi/archimate4/icons/node.svg) | Internal Active Structure | [`am4:Node`](https://meta.linked.archi/archimate4/onto#Node){:target="_blank"} |
-| Device | ![Device](https://meta.linked.archi/archimate4/icons/device.svg) | Internal Active Structure | [`am4:Device`](https://meta.linked.archi/archimate4/onto#Device){:target="_blank"} |
-| System Software | ![System Software](https://meta.linked.archi/archimate4/icons/system-software.svg) | Internal Active Structure | [`am4:SystemSoftware`](https://meta.linked.archi/archimate4/onto#SystemSoftware){:target="_blank"} |
-| Technology Interface | ![Technology Interface](https://meta.linked.archi/archimate4/icons/technology-interface.svg) | External Active Structure | [`am4:TechnologyInterface`](https://meta.linked.archi/archimate4/onto#TechnologyInterface){:target="_blank"} |
-| Communication Network | ![Communication Network](https://meta.linked.archi/archimate4/icons/communication-network.svg) | Active Structure | [`am4:CommunicationNetwork`](https://meta.linked.archi/archimate4/onto#CommunicationNetwork){:target="_blank"} |
-| Distribution Network | ![Distribution Network](https://meta.linked.archi/archimate4/icons/distribution-network.svg) | Active Structure | [`am4:DistributionNetwork`](https://meta.linked.archi/archimate4/onto#DistributionNetwork){:target="_blank"} |
-| Equipment | ![Equipment](https://meta.linked.archi/archimate4/icons/equipment.svg) | Internal Active Structure | [`am4:Equipment`](https://meta.linked.archi/archimate4/onto#Equipment){:target="_blank"} |
-| Facility | ![Facility](https://meta.linked.archi/archimate4/icons/facility.svg) | Internal Active Structure | [`am4:Facility`](https://meta.linked.archi/archimate4/onto#Facility){:target="_blank"} |
-| Artifact | ![Artifact](https://meta.linked.archi/archimate4/icons/artifact.svg) | Passive Structure | [`am4:Artifact`](https://meta.linked.archi/archimate4/onto#Artifact){:target="_blank"} |
-| Material | ![Material](https://meta.linked.archi/archimate4/icons/material.svg) | Passive Structure | [`am4:Material`](https://meta.linked.archi/archimate4/onto#Material){:target="_blank"} |
+| Node | ![Node](https://meta.linked.archi/archimate4/icons/node.svg) | [Internal Active Structure](https://meta.linked.archi/archimate4/tax#InternalActiveStructure){:target="_blank"} | [`am4:Node`](https://meta.linked.archi/archimate4/onto#Node){:target="_blank"} |
+| Device | ![Device](https://meta.linked.archi/archimate4/icons/device.svg) | [Internal Active Structure](https://meta.linked.archi/archimate4/tax#InternalActiveStructure){:target="_blank"} | [`am4:Device`](https://meta.linked.archi/archimate4/onto#Device){:target="_blank"} |
+| System Software | ![System Software](https://meta.linked.archi/archimate4/icons/system-software.svg) | [Internal Active Structure](https://meta.linked.archi/archimate4/tax#InternalActiveStructure){:target="_blank"} | [`am4:SystemSoftware`](https://meta.linked.archi/archimate4/onto#SystemSoftware){:target="_blank"} |
+| Technology Interface | ![Technology Interface](https://meta.linked.archi/archimate4/icons/technology-interface.svg) | [External Active Structure](https://meta.linked.archi/archimate4/tax#ExternalActiveStructure){:target="_blank"} | [`am4:TechnologyInterface`](https://meta.linked.archi/archimate4/onto#TechnologyInterface){:target="_blank"} |
+| Communication Network | ![Communication Network](https://meta.linked.archi/archimate4/icons/communication-network.svg) | [Active Structure](https://meta.linked.archi/archimate4/tax#ActiveStructureAspect){:target="_blank"} | [`am4:CommunicationNetwork`](https://meta.linked.archi/archimate4/onto#CommunicationNetwork){:target="_blank"} |
+| Distribution Network | ![Distribution Network](https://meta.linked.archi/archimate4/icons/distribution-network.svg) | [Active Structure](https://meta.linked.archi/archimate4/tax#ActiveStructureAspect){:target="_blank"} | [`am4:DistributionNetwork`](https://meta.linked.archi/archimate4/onto#DistributionNetwork){:target="_blank"} |
+| Equipment | ![Equipment](https://meta.linked.archi/archimate4/icons/equipment.svg) | [Internal Active Structure](https://meta.linked.archi/archimate4/tax#InternalActiveStructure){:target="_blank"} | [`am4:Equipment`](https://meta.linked.archi/archimate4/onto#Equipment){:target="_blank"} |
+| Facility | ![Facility](https://meta.linked.archi/archimate4/icons/facility.svg) | [Internal Active Structure](https://meta.linked.archi/archimate4/tax#InternalActiveStructure){:target="_blank"} | [`am4:Facility`](https://meta.linked.archi/archimate4/onto#Facility){:target="_blank"} |
+| Artifact | ![Artifact](https://meta.linked.archi/archimate4/icons/artifact.svg) | [Passive Structure](https://meta.linked.archi/archimate4/tax#PassiveStructureAspect){:target="_blank"} | [`am4:Artifact`](https://meta.linked.archi/archimate4/onto#Artifact){:target="_blank"} |
+| Material | ![Material](https://meta.linked.archi/archimate4/icons/material.svg) | [Passive Structure](https://meta.linked.archi/archimate4/tax#PassiveStructureAspect){:target="_blank"} | [`am4:Material`](https://meta.linked.archi/archimate4/onto#Material){:target="_blank"} |
 
 ```turtle
 am4:Node a owl:Class ;
@@ -340,7 +340,7 @@ am4:Node a owl:Class ;
 | Element | Notation | Aspect | IRI |
 |---------|:-:|--------|-----|
 | Capability | ![Capability](https://meta.linked.archi/archimate4/icons/capability.svg) | Strategy Behaviour | [`am4:Capability`](https://meta.linked.archi/archimate4/onto#Capability){:target="_blank"} |
-| Resource | ![Resource](https://meta.linked.archi/archimate4/icons/resource.svg) | Structure | [`am4:Resource`](https://meta.linked.archi/archimate4/onto#Resource){:target="_blank"} |
+| Resource | ![Resource](https://meta.linked.archi/archimate4/icons/resource.svg) | [Structure](https://meta.linked.archi/archimate4/tax#StructureAspect){:target="_blank"} | [`am4:Resource`](https://meta.linked.archi/archimate4/onto#Resource){:target="_blank"} |
 | Value Stream | ![Value Stream](https://meta.linked.archi/archimate4/icons/value-stream.svg) | Strategy Behaviour | [`am4:ValueStream`](https://meta.linked.archi/archimate4/onto#ValueStream){:target="_blank"} |
 | Course of Action | ![Course of Action](https://meta.linked.archi/archimate4/icons/course-of-action.svg) | Strategy Behaviour | [`am4:CourseOfAction`](https://meta.linked.archi/archimate4/onto#CourseOfAction){:target="_blank"} |
 
@@ -354,15 +354,15 @@ am4:Capability a owl:Class ;
 
 | Element | Notation | Aspect | IRI |
 |---------|:-:|--------|-----|
-| Stakeholder | ![Stakeholder](https://meta.linked.archi/archimate4/icons/stakeholder.svg) | Motivation | [`am4:Stakeholder`](https://meta.linked.archi/archimate4/onto#Stakeholder){:target="_blank"} |
-| Driver | ![Driver](https://meta.linked.archi/archimate4/icons/driver.svg) | Motivation | [`am4:Driver`](https://meta.linked.archi/archimate4/onto#Driver){:target="_blank"} |
-| Assessment | ![Assessment](https://meta.linked.archi/archimate4/icons/assessment.svg) | Motivation | [`am4:Assessment`](https://meta.linked.archi/archimate4/onto#Assessment){:target="_blank"} |
-| Goal | ![Goal](https://meta.linked.archi/archimate4/icons/goal.svg) | Motivation | [`am4:Goal`](https://meta.linked.archi/archimate4/onto#Goal){:target="_blank"} |
-| Outcome | ![Outcome](https://meta.linked.archi/archimate4/icons/outcome.svg) | Motivation | [`am4:Outcome`](https://meta.linked.archi/archimate4/onto#Outcome){:target="_blank"} |
-| Principle | ![Principle](https://meta.linked.archi/archimate4/icons/principle.svg) | Motivation | [`am4:Principle`](https://meta.linked.archi/archimate4/onto#Principle){:target="_blank"} |
-| Requirement | ![Requirement](https://meta.linked.archi/archimate4/icons/requirement.svg) | Motivation | [`am4:Requirement`](https://meta.linked.archi/archimate4/onto#Requirement){:target="_blank"} |
-| Meaning | ![Meaning](https://meta.linked.archi/archimate4/icons/meaning.svg) | Motivation | [`am4:Meaning`](https://meta.linked.archi/archimate4/onto#Meaning){:target="_blank"} |
-| Value | ![Value](https://meta.linked.archi/archimate4/icons/value.svg) | Motivation | [`am4:Value`](https://meta.linked.archi/archimate4/onto#Value){:target="_blank"} |
+| Stakeholder | ![Stakeholder](https://meta.linked.archi/archimate4/icons/stakeholder.svg) | [Motivation](https://meta.linked.archi/archimate4/tax#MotivationAspect){:target="_blank"} | [`am4:Stakeholder`](https://meta.linked.archi/archimate4/onto#Stakeholder){:target="_blank"} |
+| Driver | ![Driver](https://meta.linked.archi/archimate4/icons/driver.svg) | [Motivation](https://meta.linked.archi/archimate4/tax#MotivationAspect){:target="_blank"} | [`am4:Driver`](https://meta.linked.archi/archimate4/onto#Driver){:target="_blank"} |
+| Assessment | ![Assessment](https://meta.linked.archi/archimate4/icons/assessment.svg) | [Motivation](https://meta.linked.archi/archimate4/tax#MotivationAspect){:target="_blank"} | [`am4:Assessment`](https://meta.linked.archi/archimate4/onto#Assessment){:target="_blank"} |
+| Goal | ![Goal](https://meta.linked.archi/archimate4/icons/goal.svg) | [Motivation](https://meta.linked.archi/archimate4/tax#MotivationAspect){:target="_blank"} | [`am4:Goal`](https://meta.linked.archi/archimate4/onto#Goal){:target="_blank"} |
+| Outcome | ![Outcome](https://meta.linked.archi/archimate4/icons/outcome.svg) | [Motivation](https://meta.linked.archi/archimate4/tax#MotivationAspect){:target="_blank"} | [`am4:Outcome`](https://meta.linked.archi/archimate4/onto#Outcome){:target="_blank"} |
+| Principle | ![Principle](https://meta.linked.archi/archimate4/icons/principle.svg) | [Motivation](https://meta.linked.archi/archimate4/tax#MotivationAspect){:target="_blank"} | [`am4:Principle`](https://meta.linked.archi/archimate4/onto#Principle){:target="_blank"} |
+| Requirement | ![Requirement](https://meta.linked.archi/archimate4/icons/requirement.svg) | [Motivation](https://meta.linked.archi/archimate4/tax#MotivationAspect){:target="_blank"} | [`am4:Requirement`](https://meta.linked.archi/archimate4/onto#Requirement){:target="_blank"} |
+| Meaning | ![Meaning](https://meta.linked.archi/archimate4/icons/meaning.svg) | [Motivation](https://meta.linked.archi/archimate4/tax#MotivationAspect){:target="_blank"} | [`am4:Meaning`](https://meta.linked.archi/archimate4/onto#Meaning){:target="_blank"} |
+| Value | ![Value](https://meta.linked.archi/archimate4/icons/value.svg) | [Motivation](https://meta.linked.archi/archimate4/tax#MotivationAspect){:target="_blank"} | [`am4:Value`](https://meta.linked.archi/archimate4/onto#Value){:target="_blank"} |
 
 ```turtle
 am4:Requirement a owl:Class ;
@@ -374,9 +374,9 @@ am4:Requirement a owl:Class ;
 
 | Element | Notation | Aspect | IRI |
 |---------|:-:|--------|-----|
-| Work Package | ![Work Package](https://meta.linked.archi/archimate4/icons/work-package.svg) | Behaviour | [`am4:WorkPackage`](https://meta.linked.archi/archimate4/onto#WorkPackage){:target="_blank"} |
-| Deliverable | ![Deliverable](https://meta.linked.archi/archimate4/icons/deliverable.svg) | Passive Structure | [`am4:Deliverable`](https://meta.linked.archi/archimate4/onto#Deliverable){:target="_blank"} |
-| Plateau | ![Plateau](https://meta.linked.archi/archimate4/icons/plateau.svg) | Composite | [`am4:Plateau`](https://meta.linked.archi/archimate4/onto#Plateau){:target="_blank"} |
+| Work Package | ![Work Package](https://meta.linked.archi/archimate4/icons/work-package.svg) | [Behaviour](https://meta.linked.archi/archimate4/tax#BehaviorAspect){:target="_blank"} | [`am4:WorkPackage`](https://meta.linked.archi/archimate4/onto#WorkPackage){:target="_blank"} |
+| Deliverable | ![Deliverable](https://meta.linked.archi/archimate4/icons/deliverable.svg) | [Passive Structure](https://meta.linked.archi/archimate4/tax#PassiveStructureAspect){:target="_blank"} | [`am4:Deliverable`](https://meta.linked.archi/archimate4/onto#Deliverable){:target="_blank"} |
+| Plateau | ![Plateau](https://meta.linked.archi/archimate4/icons/plateau.svg) | [Composite](https://meta.linked.archi/archimate4/tax#CompositeAspect){:target="_blank"} | [`am4:Plateau`](https://meta.linked.archi/archimate4/onto#Plateau){:target="_blank"} |
 
 ```turtle
 am4:WorkPackage a owl:Class ;
@@ -390,14 +390,14 @@ The two hierarchies above are anchored by **abstract** classes — marked `arch:
 
 | Abstract (by aspect) | Abstract (by domain) | Concrete examples |
 |---|---|---|
-| `BehaviorElement` | `CommonDomainElement` | Process, Function, Event, Service |
-| `ActiveStructureElement` | `BusinessDomainElement` | Business Actor, Business Interface |
-| `InternalActiveStructureElement` | `ApplicationDomainElement` | Application Component |
-| `ExternalActiveStructureElement` | `TechnologyDomainElement` | Node, Device, System Software |
-| `PassiveStructureElement` | `StrategyElement` | Resource, Capability, Value Stream |
-| `StrategyBehaviorElement` | | Capability, Value Stream, Course of Action |
-| `MotivationElement` | `ImplementationAndMigrationDomainElement` | Work Package, Plateau |
-| `CompositeElement` | | Grouping, Location |
+| [`BehaviorElement`](https://meta.linked.archi/archimate4/onto#BehaviorElement){:target="_blank"} | [`CommonDomainElement`](https://meta.linked.archi/archimate4/onto#CommonDomainElement){:target="_blank"} | [Process](https://meta.linked.archi/archimate4/onto#Process){:target="_blank"}, [Function](https://meta.linked.archi/archimate4/onto#Function){:target="_blank"}, [Event](https://meta.linked.archi/archimate4/onto#Event){:target="_blank"}, [Service](https://meta.linked.archi/archimate4/onto#Service){:target="_blank"} |
+| [`ActiveStructureElement`](https://meta.linked.archi/archimate4/onto#ActiveStructureElement){:target="_blank"} | [`BusinessDomainElement`](https://meta.linked.archi/archimate4/onto#BusinessDomainElement){:target="_blank"} | [Business Actor](https://meta.linked.archi/archimate4/onto#BusinessActor){:target="_blank"}, [Business Interface](https://meta.linked.archi/archimate4/onto#BusinessInterface){:target="_blank"} |
+| [`InternalActiveStructureElement`](https://meta.linked.archi/archimate4/onto#InternalActiveStructureElement){:target="_blank"} | [`ApplicationDomainElement`](https://meta.linked.archi/archimate4/onto#ApplicationDomainElement){:target="_blank"} | [Application Component](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} |
+| [`ExternalActiveStructureElement`](https://meta.linked.archi/archimate4/onto#ExternalActiveStructureElement){:target="_blank"} | [`TechnologyDomainElement`](https://meta.linked.archi/archimate4/onto#TechnologyDomainElement){:target="_blank"} | [Node](https://meta.linked.archi/archimate4/onto#Node){:target="_blank"}, [Device](https://meta.linked.archi/archimate4/onto#Device){:target="_blank"}, [System Software](https://meta.linked.archi/archimate4/onto#SystemSoftware){:target="_blank"} |
+| [`PassiveStructureElement`](https://meta.linked.archi/archimate4/onto#PassiveStructureElement){:target="_blank"} | [`StrategyElement`](https://meta.linked.archi/archimate4/onto#StrategyElement){:target="_blank"} | [Resource](https://meta.linked.archi/archimate4/onto#Resource){:target="_blank"}, [Capability](https://meta.linked.archi/archimate4/onto#Capability){:target="_blank"}, [Value Stream](https://meta.linked.archi/archimate4/onto#ValueStream){:target="_blank"} |
+| [`StrategyBehaviorElement`](https://meta.linked.archi/archimate4/onto#StrategyBehaviorElement){:target="_blank"} | | [Capability](https://meta.linked.archi/archimate4/onto#Capability){:target="_blank"}, [Value Stream](https://meta.linked.archi/archimate4/onto#ValueStream){:target="_blank"}, [Course of Action](https://meta.linked.archi/archimate4/onto#CourseOfAction){:target="_blank"} |
+| [`MotivationElement`](https://meta.linked.archi/archimate4/onto#MotivationElement){:target="_blank"} | [`ImplementationAndMigrationDomainElement`](https://meta.linked.archi/archimate4/onto#ImplementationAndMigrationDomainElement){:target="_blank"} | [Work Package](https://meta.linked.archi/archimate4/onto#WorkPackage){:target="_blank"}, [Plateau](https://meta.linked.archi/archimate4/onto#Plateau){:target="_blank"} |
+| [`CompositeElement`](https://meta.linked.archi/archimate4/onto#CompositeElement){:target="_blank"} | | [Grouping](https://meta.linked.archi/archimate4/onto#Grouping){:target="_blank"}, [Location](https://meta.linked.archi/archimate4/onto#Location){:target="_blank"} |
 
 ### Relationships (11 types)
 
@@ -442,17 +442,17 @@ on it.
 
 | Category | Relationship | Meaning | IRI |
 |----------|-------------|---------|-----|
-| Structural | **Composition** | Element consists of other elements (existence dependency) | [`am4:composedOf`](https://meta.linked.archi/archimate4/onto#composedOf){:target="_blank"} |
-| Structural | **Aggregation** | Element combines other elements | [`am4:aggregates`](https://meta.linked.archi/archimate4/onto#aggregates){:target="_blank"} |
-| Structural | **Assignment** | Active structure performs behaviour — or is responsible for, stores or deploys passive structure ([below](#assignment-or-access)) | [`am4:assignedTo`](https://meta.linked.archi/archimate4/onto#assignedTo){:target="_blank"} |
-| Structural | **Realization** | Element plays a critical role in creation or operation of another | [`am4:realizes`](https://meta.linked.archi/archimate4/onto#realizes){:target="_blank"} |
-| Dependency | **Serving** | Element provides its functionality to another | [`am4:serves`](https://meta.linked.archi/archimate4/onto#serves){:target="_blank"} |
-| Dependency | **Access** | Behaviour or active structure observes or acts upon passive structure | [`am4:accesses`](https://meta.linked.archi/archimate4/onto#accesses){:target="_blank"} |
-| Dependency | **Influence** | Element affects the implementation or achievement of a motivation element | [`am4:influences`](https://meta.linked.archi/archimate4/onto#influences){:target="_blank"} |
-| Dependency | **Association** | Unspecified relationship, or one not represented by another type | [`am4:associatedWith`](https://meta.linked.archi/archimate4/onto#associatedWith){:target="_blank"} |
-| Dynamic | **Triggering** | Temporal or causal relationship between elements | [`am4:triggers`](https://meta.linked.archi/archimate4/onto#triggers){:target="_blank"} |
-| Dynamic | **Flow** | Transfer from one element to another | [`am4:flowsTo`](https://meta.linked.archi/archimate4/onto#flowsTo){:target="_blank"} |
-| Other | **Specialization** | Element is a particular kind of another element | [`am4:specializes`](https://meta.linked.archi/archimate4/onto#specializes){:target="_blank"} |
+| Structural | [**Composition**](https://meta.linked.archi/archimate4/onto#Composition){:target="_blank"} | Element consists of other elements (existence dependency) | [`am4:composedOf`](https://meta.linked.archi/archimate4/onto#composedOf){:target="_blank"} |
+| Structural | [**Aggregation**](https://meta.linked.archi/archimate4/onto#Aggregation){:target="_blank"} | Element combines other elements | [`am4:aggregates`](https://meta.linked.archi/archimate4/onto#aggregates){:target="_blank"} |
+| Structural | [**Assignment**](https://meta.linked.archi/archimate4/onto#Assignment){:target="_blank"} | Active structure performs behaviour — or is responsible for, stores or deploys passive structure ([below](#assignment-or-access)) | [`am4:assignedTo`](https://meta.linked.archi/archimate4/onto#assignedTo){:target="_blank"} |
+| Structural | [**Realization**](https://meta.linked.archi/archimate4/onto#Realization){:target="_blank"} | Element plays a critical role in creation or operation of another | [`am4:realizes`](https://meta.linked.archi/archimate4/onto#realizes){:target="_blank"} |
+| Dependency | [**Serving**](https://meta.linked.archi/archimate4/onto#Serving){:target="_blank"} | Element provides its functionality to another | [`am4:serves`](https://meta.linked.archi/archimate4/onto#serves){:target="_blank"} |
+| Dependency | [**Access**](https://meta.linked.archi/archimate4/onto#Access){:target="_blank"} | Behaviour or active structure observes or acts upon passive structure | [`am4:accesses`](https://meta.linked.archi/archimate4/onto#accesses){:target="_blank"} |
+| Dependency | [**Influence**](https://meta.linked.archi/archimate4/onto#Influence){:target="_blank"} | Element affects the implementation or achievement of a motivation element | [`am4:influences`](https://meta.linked.archi/archimate4/onto#influences){:target="_blank"} |
+| Dependency | [**Association**](https://meta.linked.archi/archimate4/onto#Association){:target="_blank"} | Unspecified relationship, or one not represented by another type | [`am4:associatedWith`](https://meta.linked.archi/archimate4/onto#associatedWith){:target="_blank"} |
+| Dynamic | [**Triggering**](https://meta.linked.archi/archimate4/onto#Triggering){:target="_blank"} | Temporal or causal relationship between elements | [`am4:triggers`](https://meta.linked.archi/archimate4/onto#triggers){:target="_blank"} |
+| Dynamic | [**Flow**](https://meta.linked.archi/archimate4/onto#Flow){:target="_blank"} | Transfer from one element to another | [`am4:flowsTo`](https://meta.linked.archi/archimate4/onto#flowsTo){:target="_blank"} |
+| Other | [**Specialization**](https://meta.linked.archi/archimate4/onto#Specialization){:target="_blank"} | Element is a particular kind of another element | [`am4:specializes`](https://meta.linked.archi/archimate4/onto#specializes){:target="_blank"} |
 
 **Kinds of access and of association.** The kind of access is a subclass of `am4:Access`:
 [`am4:ReadAccess`](https://meta.linked.archi/archimate4/onto#ReadAccess){:target="_blank"},
@@ -666,8 +666,8 @@ The two say different things, so choose by what you mean:
 
 | You mean | Relationship | |
 |---|---|---|
-| this application is where the data lives — its system of record | Assignment | direct; what the metamodel draws |
-| this application reads or writes the data | Access (or Read / Write / Read-Write Access) | derived: the component's function accesses it |
+| this application is where the data lives — its system of record | [Assignment](https://meta.linked.archi/archimate4/onto#Assignment){:target="_blank"} | direct; what the metamodel draws |
+| this application reads or writes the data | [Access](https://meta.linked.archi/archimate4/onto#Access){:target="_blank"} (or Read / Write / [Read-Write Access](https://meta.linked.archi/archimate4/onto#ReadWriteAccess){:target="_blank"}) | derived: the component's function accesses it |
 
 A modelling tool that follows the tables proposes Assignment first for this pair, and la-gram does. Modellers used to 3.2
 expect Access there; pick it from the list when the component only uses the data.
@@ -1241,23 +1241,23 @@ Selected viewpoints (the full catalogue is the SKOS `ViewpointCatalog`):
 
 | Viewpoint | Focus |
 |-----------|-------|
-| Organization | Business actors, roles, collaborations |
-| Application Structure | Application components, interfaces, data objects |
-| Technology | Nodes, devices, system software, networks, equipment, facilities |
-| Information Structure | Business objects, data objects, and their relationships |
-| Process Cooperation | Processes, triggering, information exchange, supporting services |
-| Service Realization | How services are realized by processes and active structure |
-| Stakeholder | Stakeholders, drivers, assessments, goals, principles |
-| Goal Realization | Goals refined into sub-goals and realized by requirements |
-| Requirements Realization | Requirements realized by processes, components, services |
-| Motivation | Full motivation structure (stakeholders through values) |
-| Strategy | Resources, capabilities, value streams, courses of action |
-| Capability Map | Capability hierarchy and composition |
-| Outcome Realization | Outcomes realized by capabilities and core elements |
-| Resource Map | Resources assigned to capabilities |
-| Implementation and Deployment | Artifacts deployed on technology infrastructure |
-| Migration | Baseline-to-target transition via plateaus and work packages |
-| Cross-Domain (Layered) | Cross-domain traceability across all domains |
+| [Organization](https://meta.linked.archi/archimate4/viewpoints#OrganizationViewpoint){:target="_blank"} | Business actors, roles, collaborations |
+| [Application Structure](https://meta.linked.archi/archimate4/viewpoints#ApplicationStructureViewpoint){:target="_blank"} | Application components, interfaces, data objects |
+| [Technology](https://meta.linked.archi/archimate4/viewpoints#TechnologyViewpoint){:target="_blank"} | Nodes, devices, system software, networks, equipment, facilities |
+| [Information Structure](https://meta.linked.archi/archimate4/viewpoints#InformationStructureViewpoint){:target="_blank"} | Business objects, data objects, and their relationships |
+| [Process Cooperation](https://meta.linked.archi/archimate4/viewpoints#ProcessCooperationViewpoint){:target="_blank"} | Processes, triggering, information exchange, supporting services |
+| [Service Realization](https://meta.linked.archi/archimate4/viewpoints#ServiceRealizationViewpoint){:target="_blank"} | How services are realized by processes and active structure |
+| [Stakeholder](https://meta.linked.archi/archimate4/viewpoints#StakeholderViewpoint){:target="_blank"} | Stakeholders, drivers, assessments, goals, principles |
+| [Goal Realization](https://meta.linked.archi/archimate4/viewpoints#GoalRealizationViewpoint){:target="_blank"} | Goals refined into sub-goals and realized by requirements |
+| [Requirements Realization](https://meta.linked.archi/archimate4/viewpoints#RequirementsRealizationViewpoint){:target="_blank"} | Requirements realized by processes, components, services |
+| [Motivation](https://meta.linked.archi/archimate4/viewpoints#MotivationViewpoint){:target="_blank"} | Full motivation structure (stakeholders through values) |
+| [Strategy](https://meta.linked.archi/archimate4/viewpoints#StrategyViewpoint){:target="_blank"} | Resources, capabilities, value streams, courses of action |
+| [Capability Map](https://meta.linked.archi/archimate4/viewpoints#CapabilityMapViewpoint){:target="_blank"} | Capability hierarchy and composition |
+| [Outcome Realization](https://meta.linked.archi/archimate4/viewpoints#OutcomeRealizationViewpoint){:target="_blank"} | Outcomes realized by capabilities and core elements |
+| [Resource Map](https://meta.linked.archi/archimate4/viewpoints#ResourceMapViewpoint){:target="_blank"} | Resources assigned to capabilities |
+| [Implementation and Deployment](https://meta.linked.archi/archimate4/viewpoints#ImplementationAndDeploymentViewpoint){:target="_blank"} | Artifacts deployed on technology infrastructure |
+| [Migration](https://meta.linked.archi/archimate4/viewpoints#MigrationViewpoint){:target="_blank"} | Baseline-to-target transition via plateaus and work packages |
+| Cross-Domain ([Layered](https://meta.linked.archi/archimate4/viewpoints#LayeredViewpoint){:target="_blank"}) | Cross-domain traceability across all domains |
 
 ### Presentation Contexts — One Model, Many Renderings
 
@@ -1475,7 +1475,7 @@ Cross-mapping happens at two levels, and they use different mechanisms:
 | Level | What it relates | Mechanism | Where it is authored |
 |---|---|---|---|
 | **Instance** | this ArchiMate component ↔ that Backstage component | `skos:exactMatch` by default; `owl:sameAs` for the documented subset where identity is confirmed and a property merge is wanted | reviewed by hand, recorded in the reconciliation graph |
-| **Type** | `am4:ApplicationComponent` ↔ `togaf:LogicalApplicationComponent` | `skos:closeMatch`, `skos:relatedMatch`, `skos:broadMatch`, `skos:narrowMatch` — `skos:exactMatch` only where the two genuinely coincide in scope | a metamodel's cross-language mapping document |
+| **Type** | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} ↔ [`togaf:LogicalApplicationComponent`](https://meta.linked.archi/togaf/onto#LogicalApplicationComponent){:target="_blank"} | `skos:closeMatch`, `skos:relatedMatch`, `skos:broadMatch`, `skos:narrowMatch` — `skos:exactMatch` only where the two genuinely coincide in scope | a metamodel's cross-language mapping document |
 
 Neither is produced by a converter: mappings are editorial judgements, not derivations. Instance
 links are authored and reviewed per

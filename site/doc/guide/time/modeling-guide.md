@@ -50,10 +50,10 @@ The TIME model forms a 2x2 matrix:
 
 | Disposition | Functional Fit | Technical Fit | Action |
 |-------------|---------------|---------------|--------|
-| **Invest** | High | High | Strategic and healthy — continue investing and enhancing |
-| **Migrate** | High | Low | Important to business but technically weak — modernize, replace, or replatform |
-| **Tolerate** | Low | High | Technically acceptable but limited strategic value — keep as-is, avoid further investment |
-| **Eliminate** | Low | Low | Low value and low health — retire and decommission |
+| [**Invest**](https://meta.linked.archi/time-framework/onto#Invest){:target="_blank"} | [High](https://meta.linked.archi/time-framework/onto#High){:target="_blank"} | [High](https://meta.linked.archi/time-framework/onto#High){:target="_blank"} | Strategic and healthy — continue investing and enhancing |
+| [**Migrate**](https://meta.linked.archi/time-framework/onto#Migrate){:target="_blank"} | [High](https://meta.linked.archi/time-framework/onto#High){:target="_blank"} | [Low](https://meta.linked.archi/time-framework/onto#Low){:target="_blank"} | Important to business but technically weak — modernize, replace, or replatform |
+| [**Tolerate**](https://meta.linked.archi/time-framework/onto#Tolerate){:target="_blank"} | [Low](https://meta.linked.archi/time-framework/onto#Low){:target="_blank"} | [High](https://meta.linked.archi/time-framework/onto#High){:target="_blank"} | Technically acceptable but limited strategic value — keep as-is, avoid further investment |
+| [**Eliminate**](https://meta.linked.archi/time-framework/onto#Eliminate){:target="_blank"} | [Low](https://meta.linked.archi/time-framework/onto#Low){:target="_blank"} | [Low](https://meta.linked.archi/time-framework/onto#Low){:target="_blank"} | Low value and low health — retire and decommission |
 
 ### Disposition Is a Decision, Not a Label
 
@@ -74,8 +74,8 @@ A common source of confusion: disposition and lifecycle state are **separate axe
 
 | Concept | Question it answers | Example |
 |---------|-------------------|---------|
-| `timefw:timeDisposition` | What *should* happen? (strategic decision) | Eliminate |
-| `timefw:lifecycleState` | Where *is* it operationally? (current state) | Run |
+| [`timefw:timeDisposition`](https://meta.linked.archi/time-framework/onto#timeDisposition){:target="_blank"} | What *should* happen? (strategic decision) | Eliminate |
+| [`timefw:lifecycleState`](https://meta.linked.archi/time-framework/onto#lifecycleState){:target="_blank"} | Where *is* it operationally? (current state) | Run |
 
 An application can be dispositioned Eliminate while still in lifecycle state Run for 18 months — the disposition drives the *transition toward* Retire, but the operational state hasn't changed yet. Similarly, a Migrate disposition doesn't mean the application is in Build — it means a replacement initiative should be planned.
 
@@ -83,10 +83,10 @@ The lifecycle states (Plan, Build, Run, Retire) are grounded in the `arch-proces
 
 | TIME State | ISO 12207 Stage | LeanIX Equivalent |
 |---|---|---|
-| Plan | Concept | Plan |
-| Build | Development | Phase In |
-| Run | Utilization | Active |
-| Retire | Retirement | Phase Out / End of Life |
+| [Plan](https://meta.linked.archi/time-framework/onto#Plan){:target="_blank"} | Concept | Plan |
+| [Build](https://meta.linked.archi/time-framework/onto#Build){:target="_blank"} | Development | Phase In |
+| [Run](https://meta.linked.archi/time-framework/onto#Run){:target="_blank"} | Utilization | Active |
+| [Retire](https://meta.linked.archi/time-framework/onto#Retire){:target="_blank"} | Retirement | Phase Out / End of Life |
 
 Model both:
 
@@ -137,10 +137,10 @@ TIME assessments are collaborative — no single role can judge both business va
 
 | Role | Responsibility | Ontology property |
 |------|---------------|-------------------|
-| **Business owner** | Provides functional fit judgement — they understand the application's business value, capability coverage, and strategic relevance. Answers: "How well does this serve our needs?" | `timefw:businessOwner` |
-| **IT owner / Platform lead** | Provides technical fit judgement — they understand the application's technical health, maintainability, security posture, and integration quality. Answers: "How healthy is this technically?" | `timefw:itOwner` |
-| **Enterprise architect** | Facilitates the assessment, ensures consistency across the portfolio, owns the assessment model (scoring scale, thresholds), and resolves disagreements. Records the assessment. | `timefw:assessor` |
-| **Architecture governance board** | Reviews and approves dispositions. Transitions assessments from Draft to Approved. Ensures dispositions are actionable and budgeted. | (represented by `timefw:assessmentStatus` transitions) |
+| **Business owner** | Provides functional fit judgement — they understand the application's business value, capability coverage, and strategic relevance. Answers: "How well does this serve our needs?" | [`timefw:businessOwner`](https://meta.linked.archi/time-framework/onto#businessOwner){:target="_blank"} |
+| **IT owner / Platform lead** | Provides technical fit judgement — they understand the application's technical health, maintainability, security posture, and integration quality. Answers: "How healthy is this technically?" | [`timefw:itOwner`](https://meta.linked.archi/time-framework/onto#itOwner){:target="_blank"} |
+| **Enterprise architect** | Facilitates the assessment, ensures consistency across the portfolio, owns the assessment model (scoring scale, thresholds), and resolves disagreements. Records the assessment. | [`timefw:assessor`](https://meta.linked.archi/time-framework/onto#assessor){:target="_blank"} |
+| **Architecture governance board** | Reviews and approves dispositions. Transitions assessments from Draft to Approved. Ensures dispositions are actionable and budgeted. | (represented by [`timefw:assessmentStatus`](https://meta.linked.archi/time-framework/onto#assessmentStatus){:target="_blank"} transitions) |
 
 **Why this matters:** Functional fit scored by IT alone tends to undervalue business-critical applications that happen to be ugly. Technical fit scored by business alone tends to overlook serious operability and security risks. The assessment is reliable only when both perspectives contribute.
 
@@ -201,15 +201,15 @@ TIME is the only framework in Linked.Archi that uses OWL restrictions beyond the
 
 | Class | Description |
 |-------|-------------|
-| `timefw:Application` | An application in the portfolio being assessed |
-| `timefw:FitAssessment` | A point-in-time assessment with functional and technical fit scores |
-| `timefw:FitCriterion` | A criterion used to evaluate fit (e.g., capability coverage, maintainability) |
-| `timefw:FitCriterionScore` | A scored evaluation of one criterion within an assessment |
-| `timefw:Evidence` | Supporting evidence (security reports, vendor roadmaps, operations metrics) |
-| `timefw:TimeAssessmentModel` | The scoring model (scale, thresholds for HIGH/LOW derivation) |
-| `timefw:BusinessCapability` | A business capability supported by applications |
-| `timefw:TechnologyComponent` | A technology dependency used by applications |
-| `timefw:Person` | Assessors, business owners, IT owners |
+| [`timefw:Application`](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | An application in the portfolio being assessed |
+| [`timefw:FitAssessment`](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | A point-in-time assessment with functional and technical fit scores |
+| [`timefw:FitCriterion`](https://meta.linked.archi/time-framework/onto#FitCriterion){:target="_blank"} | A criterion used to evaluate fit (e.g., capability coverage, maintainability) |
+| [`timefw:FitCriterionScore`](https://meta.linked.archi/time-framework/onto#FitCriterionScore){:target="_blank"} | A scored evaluation of one criterion within an assessment |
+| [`timefw:Evidence`](https://meta.linked.archi/time-framework/onto#Evidence){:target="_blank"} | Supporting evidence (security reports, vendor roadmaps, operations metrics) |
+| [`timefw:TimeAssessmentModel`](https://meta.linked.archi/time-framework/onto#TimeAssessmentModel){:target="_blank"} | The scoring model (scale, thresholds for HIGH/LOW derivation) |
+| [`timefw:BusinessCapability`](https://meta.linked.archi/time-framework/onto#BusinessCapability){:target="_blank"} | A business capability supported by applications |
+| [`timefw:TechnologyComponent`](https://meta.linked.archi/time-framework/onto#TechnologyComponent){:target="_blank"} | A technology dependency used by applications |
+| [`timefw:Person`](https://meta.linked.archi/time-framework/onto#Person){:target="_blank"} | Assessors, business owners, IT owners |
 
 ### Classified Assessment Types (OWL)
 
@@ -217,10 +217,10 @@ The ontology defines four OWL equivalent classes that enable automatic quadrant 
 
 | Class | Condition | Disposition |
 |-------|-----------|-------------|
-| `timefw:InvestAssessment` | functionalFitRating = High AND technicalFitRating = High | Invest |
-| `timefw:MigrateAssessment` | functionalFitRating = High AND technicalFitRating = Low | Migrate |
-| `timefw:TolerateAssessment` | functionalFitRating = Low AND technicalFitRating = High | Tolerate |
-| `timefw:EliminateAssessment` | functionalFitRating = Low AND technicalFitRating = Low | Eliminate |
+| [`timefw:InvestAssessment`](https://meta.linked.archi/time-framework/onto#InvestAssessment){:target="_blank"} | functionalFitRating = High AND technicalFitRating = High | [Invest](https://meta.linked.archi/time-framework/onto#Invest){:target="_blank"} |
+| [`timefw:MigrateAssessment`](https://meta.linked.archi/time-framework/onto#MigrateAssessment){:target="_blank"} | functionalFitRating = High AND technicalFitRating = Low | [Migrate](https://meta.linked.archi/time-framework/onto#Migrate){:target="_blank"} |
+| [`timefw:TolerateAssessment`](https://meta.linked.archi/time-framework/onto#TolerateAssessment){:target="_blank"} | functionalFitRating = Low AND technicalFitRating = High | [Tolerate](https://meta.linked.archi/time-framework/onto#Tolerate){:target="_blank"} |
+| [`timefw:EliminateAssessment`](https://meta.linked.archi/time-framework/onto#EliminateAssessment){:target="_blank"} | functionalFitRating = Low AND technicalFitRating = Low | [Eliminate](https://meta.linked.archi/time-framework/onto#Eliminate){:target="_blank"} |
 
 ### Controlled Vocabularies
 
@@ -228,13 +228,13 @@ Six enumeration types, each defined as `owl:oneOf` in the ontology and organized
 
 | Vocabulary | Values |
 |-----------|--------|
-| `timefw:TimeDisposition` | Tolerate, Invest, Migrate, Eliminate |
-| `timefw:FitRating` | High, Low |
-| `timefw:FitDimension` | Functional, Technical, Cost |
-| `timefw:AssessmentStatus` | Draft, Approved, Superseded, Rejected |
-| `timefw:EvidenceType` | ArchitectureReview, SecurityAssessment, OperationsMetrics, CostAnalysis, BusinessStakeholderInput, VendorRoadmap, TechnicalDebtRegister, OtherEvidence |
-| `timefw:LifecycleState` | Plan, Build, Run, Retire |
-| `timefw:DispositionMovement` | Improved, Degraded, Unchanged, NewAssessment |
+| [`timefw:TimeDisposition`](https://meta.linked.archi/time-framework/onto#TimeDisposition){:target="_blank"} | [Tolerate](https://meta.linked.archi/time-framework/onto#Tolerate){:target="_blank"}, [Invest](https://meta.linked.archi/time-framework/onto#Invest){:target="_blank"}, [Migrate](https://meta.linked.archi/time-framework/onto#Migrate){:target="_blank"}, [Eliminate](https://meta.linked.archi/time-framework/onto#Eliminate){:target="_blank"} |
+| [`timefw:FitRating`](https://meta.linked.archi/time-framework/onto#FitRating){:target="_blank"} | [High](https://meta.linked.archi/time-framework/onto#High){:target="_blank"}, [Low](https://meta.linked.archi/time-framework/onto#Low){:target="_blank"} |
+| [`timefw:FitDimension`](https://meta.linked.archi/time-framework/onto#FitDimension){:target="_blank"} | [Functional](https://meta.linked.archi/time-framework/onto#Functional){:target="_blank"}, [Technical](https://meta.linked.archi/time-framework/onto#Technical){:target="_blank"}, [Cost](https://meta.linked.archi/time-framework/onto#Cost){:target="_blank"} |
+| [`timefw:AssessmentStatus`](https://meta.linked.archi/time-framework/onto#AssessmentStatus){:target="_blank"} | [Draft](https://meta.linked.archi/time-framework/onto#Draft){:target="_blank"}, [Approved](https://meta.linked.archi/time-framework/onto#Approved){:target="_blank"}, [Superseded](https://meta.linked.archi/time-framework/onto#Superseded){:target="_blank"}, [Rejected](https://meta.linked.archi/time-framework/onto#Rejected){:target="_blank"} |
+| [`timefw:EvidenceType`](https://meta.linked.archi/time-framework/onto#EvidenceType){:target="_blank"} | [ArchitectureReview](https://meta.linked.archi/time-framework/onto#ArchitectureReview){:target="_blank"}, [SecurityAssessment](https://meta.linked.archi/time-framework/onto#SecurityAssessment){:target="_blank"}, [OperationsMetrics](https://meta.linked.archi/time-framework/onto#OperationsMetrics){:target="_blank"}, [CostAnalysis](https://meta.linked.archi/time-framework/onto#CostAnalysis){:target="_blank"}, [BusinessStakeholderInput](https://meta.linked.archi/time-framework/onto#BusinessStakeholderInput){:target="_blank"}, [VendorRoadmap](https://meta.linked.archi/time-framework/onto#VendorRoadmap){:target="_blank"}, [TechnicalDebtRegister](https://meta.linked.archi/time-framework/onto#TechnicalDebtRegister){:target="_blank"}, [OtherEvidence](https://meta.linked.archi/time-framework/onto#OtherEvidence){:target="_blank"} |
+| [`timefw:LifecycleState`](https://meta.linked.archi/time-framework/onto#LifecycleState){:target="_blank"} | [Plan](https://meta.linked.archi/time-framework/onto#Plan){:target="_blank"}, [Build](https://meta.linked.archi/time-framework/onto#Build){:target="_blank"}, [Run](https://meta.linked.archi/time-framework/onto#Run){:target="_blank"}, [Retire](https://meta.linked.archi/time-framework/onto#Retire){:target="_blank"} |
+| [`timefw:DispositionMovement`](https://meta.linked.archi/time-framework/onto#DispositionMovement){:target="_blank"} | [Improved](https://meta.linked.archi/time-framework/onto#Improved){:target="_blank"}, [Degraded](https://meta.linked.archi/time-framework/onto#Degraded){:target="_blank"}, [Unchanged](https://meta.linked.archi/time-framework/onto#Unchanged){:target="_blank"}, [NewAssessment](https://meta.linked.archi/time-framework/onto#NewAssessment){:target="_blank"} |
 
 ### Key Properties
 
@@ -242,32 +242,32 @@ Six enumeration types, each defined as `owl:oneOf` in the ontology and organized
 
 | Property | Domain | Range | Description |
 |----------|--------|-------|-------------|
-| `timefw:hasFitAssessment` | Application | FitAssessment | Links app to assessments over time |
-| `timefw:assessedApplication` | FitAssessment | Application | Inverse — which app was assessed |
-| `timefw:timeDisposition` | FitAssessment | TimeDisposition | The TIME classification outcome |
-| `timefw:functionalFitRating` | FitAssessment | FitRating | HIGH/LOW functional fit |
-| `timefw:technicalFitRating` | FitAssessment | FitRating | HIGH/LOW technical fit |
-| `timefw:supportsCapability` | Application | BusinessCapability | Business capabilities served |
-| `timefw:usesTechnologyComponent` | Application | TechnologyComponent | Technology dependencies |
-| `timefw:businessOwner` | Application | Person | Accountable business owner |
-| `timefw:itOwner` | Application | Person | Accountable IT owner |
-| `timefw:hasEvidence` | FitAssessment | Evidence | Supporting evidence items |
-| `timefw:usesAssessmentModel` | FitAssessment | TimeAssessmentModel | Scoring model used |
-| `timefw:dispositionMovement` | FitAssessment | DispositionMovement | Direction of change vs previous assessment (manual or derived) |
-| `timefw:previousDisposition` | FitAssessment | TimeDisposition | Disposition from the prior assessment (manual or derived) |
+| [`timefw:hasFitAssessment`](https://meta.linked.archi/time-framework/onto#hasFitAssessment){:target="_blank"} | [Application](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | Links app to assessments over time |
+| [`timefw:assessedApplication`](https://meta.linked.archi/time-framework/onto#assessedApplication){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | [Application](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | Inverse — which app was assessed |
+| [`timefw:timeDisposition`](https://meta.linked.archi/time-framework/onto#timeDisposition){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | [TimeDisposition](https://meta.linked.archi/time-framework/onto#TimeDisposition){:target="_blank"} | The TIME classification outcome |
+| [`timefw:functionalFitRating`](https://meta.linked.archi/time-framework/onto#functionalFitRating){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | [FitRating](https://meta.linked.archi/time-framework/onto#FitRating){:target="_blank"} | HIGH/LOW functional fit |
+| [`timefw:technicalFitRating`](https://meta.linked.archi/time-framework/onto#technicalFitRating){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | [FitRating](https://meta.linked.archi/time-framework/onto#FitRating){:target="_blank"} | HIGH/LOW technical fit |
+| [`timefw:supportsCapability`](https://meta.linked.archi/time-framework/onto#supportsCapability){:target="_blank"} | [Application](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | [BusinessCapability](https://meta.linked.archi/time-framework/onto#BusinessCapability){:target="_blank"} | Business capabilities served |
+| [`timefw:usesTechnologyComponent`](https://meta.linked.archi/time-framework/onto#usesTechnologyComponent){:target="_blank"} | [Application](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | [TechnologyComponent](https://meta.linked.archi/time-framework/onto#TechnologyComponent){:target="_blank"} | Technology dependencies |
+| [`timefw:businessOwner`](https://meta.linked.archi/time-framework/onto#businessOwner){:target="_blank"} | [Application](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | [Person](https://meta.linked.archi/time-framework/onto#Person){:target="_blank"} | Accountable business owner |
+| [`timefw:itOwner`](https://meta.linked.archi/time-framework/onto#itOwner){:target="_blank"} | [Application](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | [Person](https://meta.linked.archi/time-framework/onto#Person){:target="_blank"} | Accountable IT owner |
+| [`timefw:hasEvidence`](https://meta.linked.archi/time-framework/onto#hasEvidence){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | [Evidence](https://meta.linked.archi/time-framework/onto#Evidence){:target="_blank"} | Supporting evidence items |
+| [`timefw:usesAssessmentModel`](https://meta.linked.archi/time-framework/onto#usesAssessmentModel){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | [TimeAssessmentModel](https://meta.linked.archi/time-framework/onto#TimeAssessmentModel){:target="_blank"} | Scoring model used |
+| [`timefw:dispositionMovement`](https://meta.linked.archi/time-framework/onto#dispositionMovement){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | [DispositionMovement](https://meta.linked.archi/time-framework/onto#DispositionMovement){:target="_blank"} | Direction of change vs previous assessment (manual or derived) |
+| [`timefw:previousDisposition`](https://meta.linked.archi/time-framework/onto#previousDisposition){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | [TimeDisposition](https://meta.linked.archi/time-framework/onto#TimeDisposition){:target="_blank"} | Disposition from the prior assessment (manual or derived) |
 
 **Datatype properties:**
 
 | Property | Domain | Range | Description |
 |----------|--------|-------|-------------|
-| `timefw:assessmentDate` | FitAssessment | xsd:date | When the assessment was performed |
-| `timefw:functionalFitScore` | FitAssessment | xsd:integer | Numeric score (typically 1-5) |
-| `timefw:technicalFitScore` | FitAssessment | xsd:integer | Numeric score (typically 1-5) |
-| `timefw:costFitScore` | FitAssessment | xsd:integer | Numeric score (typically 1-5) |
-| `timefw:rationale` | FitAssessment | xsd:string | Justification narrative |
-| `timefw:scaleMin` | TimeAssessmentModel | xsd:integer | Minimum on the scale (e.g., 1) |
-| `timefw:scaleMax` | TimeAssessmentModel | xsd:integer | Maximum on the scale (e.g., 5) |
-| `timefw:highThreshold` | TimeAssessmentModel | xsd:integer | Score at or above = HIGH (e.g., 4) |
+| [`timefw:assessmentDate`](https://meta.linked.archi/time-framework/onto#assessmentDate){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | xsd:date | When the assessment was performed |
+| [`timefw:functionalFitScore`](https://meta.linked.archi/time-framework/onto#functionalFitScore){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | xsd:integer | Numeric score (typically 1-5) |
+| [`timefw:technicalFitScore`](https://meta.linked.archi/time-framework/onto#technicalFitScore){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | xsd:integer | Numeric score (typically 1-5) |
+| [`timefw:costFitScore`](https://meta.linked.archi/time-framework/onto#costFitScore){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | xsd:integer | Numeric score (typically 1-5) |
+| [`timefw:rationale`](https://meta.linked.archi/time-framework/onto#rationale){:target="_blank"} | [FitAssessment](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | xsd:string | Justification narrative |
+| [`timefw:scaleMin`](https://meta.linked.archi/time-framework/onto#scaleMin){:target="_blank"} | [TimeAssessmentModel](https://meta.linked.archi/time-framework/onto#TimeAssessmentModel){:target="_blank"} | xsd:integer | Minimum on the scale (e.g., 1) |
+| [`timefw:scaleMax`](https://meta.linked.archi/time-framework/onto#scaleMax){:target="_blank"} | [TimeAssessmentModel](https://meta.linked.archi/time-framework/onto#TimeAssessmentModel){:target="_blank"} | xsd:integer | Maximum on the scale (e.g., 5) |
+| [`timefw:highThreshold`](https://meta.linked.archi/time-framework/onto#highThreshold){:target="_blank"} | [TimeAssessmentModel](https://meta.linked.archi/time-framework/onto#TimeAssessmentModel){:target="_blank"} | xsd:integer | Score at or above = HIGH (e.g., 4) |
 
 ### Validate Assessments with SHACL
 
@@ -275,11 +275,11 @@ The shapes layer enforces data quality:
 
 | Shape | Target | Key Constraints |
 |-------|--------|-----------------|
-| `ApplicationShape` | `timefw:Application` | Required: `skos:prefLabel`. Warning: should have assessment. Owner must be Person. |
-| `FitAssessmentShape` | `timefw:FitAssessment` | Required: application, date, disposition. Scores: integer 1-5. Ratings: High/Low. |
-| `EvidenceShape` | `timefw:Evidence` | Required: label, evidence type (from 8 valid values). |
-| `FitCriterionScoreShape` | `timefw:FitCriterionScore` | Required: criterion reference, score 1-5. |
-| `FitCriterionShape` | `timefw:FitCriterion` | Required: label, dimension (Functional/Technical/Cost). |
+| `ApplicationShape` | [`timefw:Application`](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | Required: `skos:prefLabel`. Warning: should have assessment. Owner must be Person. |
+| `FitAssessmentShape` | [`timefw:FitAssessment`](https://meta.linked.archi/time-framework/onto#FitAssessment){:target="_blank"} | Required: application, date, disposition. Scores: integer 1-5. Ratings: High/Low. |
+| `EvidenceShape` | [`timefw:Evidence`](https://meta.linked.archi/time-framework/onto#Evidence){:target="_blank"} | Required: label, evidence type (from 8 valid values). |
+| `FitCriterionScoreShape` | [`timefw:FitCriterionScore`](https://meta.linked.archi/time-framework/onto#FitCriterionScore){:target="_blank"} | Required: criterion reference, score 1-5. |
+| `FitCriterionShape` | [`timefw:FitCriterion`](https://meta.linked.archi/time-framework/onto#FitCriterion){:target="_blank"} | Required: label, dimension (Functional/Technical/Cost). |
 
 Validate the assessments against the TIME shapes, `frameworks/TIME/time-shapes.ttl`, with the core
 shapes (`core/core-shapes.ttl`), in a SHACL engine.
@@ -290,10 +290,10 @@ Beyond basic field validation, the shapes file includes a SPARQL-based constrain
 
 | Ratings | Required Disposition |
 |---------|---------------------|
-| Low + High | Tolerate |
-| High + High | Invest |
-| High + Low | Migrate |
-| Low + Low | Eliminate |
+| Low + High | [Tolerate](https://meta.linked.archi/time-framework/onto#Tolerate){:target="_blank"} |
+| High + High | [Invest](https://meta.linked.archi/time-framework/onto#Invest){:target="_blank"} |
+| High + Low | [Migrate](https://meta.linked.archi/time-framework/onto#Migrate){:target="_blank"} |
+| Low + Low | [Eliminate](https://meta.linked.archi/time-framework/onto#Eliminate){:target="_blank"} |
 
 This fires only when both ratings are asserted — assessments that state a disposition without ratings (e.g., from manual governance judgement) pass without error.
 
@@ -314,10 +314,10 @@ Three documents in `crossmappings/` — `time-archimate.ttl`, `time-togaf.ttl` a
 
 | TIME Concept | ArchiMate 3.2 | ArchiMate 4.0 | Backstage | TOGAF |
 |---|---|---|---|---|
-| `timefw:Application` | `am:ApplicationComponent` | `am4:ApplicationComponent` | `bs:Component` | `togaf:LogicalApplicationComponent` |
-| `timefw:BusinessCapability` | `am:Capability` | `am4:Capability` | — | `togaf:Capability` |
-| `timefw:TechnologyComponent` | `am:SystemSoftware` | `am4:SystemSoftware` | — | — |
-| `timefw:Person` | `am:BusinessActor` | `am4:BusinessActor` | — | — |
+| [`timefw:Application`](https://meta.linked.archi/time-framework/onto#Application){:target="_blank"} | [`am:ApplicationComponent`](https://meta.linked.archi/archimate3/onto#ApplicationComponent){:target="_blank"} | [`am4:ApplicationComponent`](https://meta.linked.archi/archimate4/onto#ApplicationComponent){:target="_blank"} | [`bs:Component`](https://meta.linked.archi/backstage/onto#Component){:target="_blank"} | [`togaf:LogicalApplicationComponent`](https://meta.linked.archi/togaf/onto#LogicalApplicationComponent){:target="_blank"} |
+| [`timefw:BusinessCapability`](https://meta.linked.archi/time-framework/onto#BusinessCapability){:target="_blank"} | [`am:Capability`](https://meta.linked.archi/archimate3/onto#Capability){:target="_blank"} | [`am4:Capability`](https://meta.linked.archi/archimate4/onto#Capability){:target="_blank"} | — | [`togaf:Capability`](https://meta.linked.archi/togaf/onto#Capability){:target="_blank"} |
+| [`timefw:TechnologyComponent`](https://meta.linked.archi/time-framework/onto#TechnologyComponent){:target="_blank"} | [`am:SystemSoftware`](https://meta.linked.archi/archimate3/onto#SystemSoftware){:target="_blank"} | [`am4:SystemSoftware`](https://meta.linked.archi/archimate4/onto#SystemSoftware){:target="_blank"} | — | — |
+| [`timefw:Person`](https://meta.linked.archi/time-framework/onto#Person){:target="_blank"} | [`am:BusinessActor`](https://meta.linked.archi/archimate3/onto#BusinessActor){:target="_blank"} | [`am4:BusinessActor`](https://meta.linked.archi/archimate4/onto#BusinessActor){:target="_blank"} | — | — |
 
 In practice, you use these mappings by multi-typing the same IRI:
 
@@ -342,8 +342,8 @@ The TIME framework has two co-existing naming conventions for its axes:
 
 | Linked.Archi | Gartner (original) | SAP LeanIX |
 |---|---|---|
-| `timefw:Functional` (prefLabel) | Business fitness / Business value | Functional fit |
-| `timefw:Technical` (prefLabel) | Technical fitness / IT quality | Technical fit |
+| [`timefw:Functional`](https://meta.linked.archi/time-framework/onto#Functional){:target="_blank"} (prefLabel) | Business fitness / Business value | Functional fit |
+| [`timefw:Technical`](https://meta.linked.archi/time-framework/onto#Technical){:target="_blank"} (prefLabel) | Technical fitness / IT quality | Technical fit |
 
 The ontology uses SAP LeanIX's "Functional/Technical" as `skos:prefLabel` (this is what we implemented) and provides the Gartner terminology as `skos:altLabel`:
 
@@ -826,10 +826,10 @@ Each assessment can carry a `timefw:dispositionMovement` indicating how the disp
 
 | Movement | Meaning |
 |----------|---------|
-| `timefw:Improved` | Moved toward a more favourable quadrant (e.g., Eliminate -> Tolerate, Migrate -> Invest) |
-| `timefw:Degraded` | Moved toward a less favourable quadrant (e.g., Invest -> Migrate, Tolerate -> Eliminate) |
-| `timefw:Unchanged` | Same disposition as the previous assessment |
-| `timefw:NewAssessment` | First assessment for this application — no prior to compare against |
+| [`timefw:Improved`](https://meta.linked.archi/time-framework/onto#Improved){:target="_blank"} | Moved toward a more favourable quadrant (e.g., Eliminate -> Tolerate, Migrate -> Invest) |
+| [`timefw:Degraded`](https://meta.linked.archi/time-framework/onto#Degraded){:target="_blank"} | Moved toward a less favourable quadrant (e.g., Invest -> Migrate, Tolerate -> Eliminate) |
+| [`timefw:Unchanged`](https://meta.linked.archi/time-framework/onto#Unchanged){:target="_blank"} | Same disposition as the previous assessment |
+| [`timefw:NewAssessment`](https://meta.linked.archi/time-framework/onto#NewAssessment){:target="_blank"} | First assessment for this application — no prior to compare against |
 
 Favourability ranking: Eliminate(1) < Tolerate(2) < Migrate(3) < Invest(4). Migrate ranks above Tolerate because functional fit (business value) is preserved.
 
@@ -971,12 +971,12 @@ ex:CRM-Assess-2026 a timefw:FitAssessment ;
 | LeanIX Field | TIME Property |
 |---|---|
 | Application name | `skos:prefLabel` |
-| IT Owner | `timefw:itOwner` |
-| Business Owner | `timefw:businessOwner` |
-| Functional Fit | `timefw:functionalFitRating` (map Excellent/Adequate -> High, Insufficient/Unreasonable -> Low) |
-| Technical Fit | `timefw:technicalFitRating` |
-| TIME classification | `timefw:timeDisposition` |
-| Lifecycle (Plan/Phase In/Active/Phase Out/End of Life) | `timefw:lifecycleState` (map to Plan/Build/Run/Retire) |
+| IT Owner | [`timefw:itOwner`](https://meta.linked.archi/time-framework/onto#itOwner){:target="_blank"} |
+| Business Owner | [`timefw:businessOwner`](https://meta.linked.archi/time-framework/onto#businessOwner){:target="_blank"} |
+| Functional Fit | [`timefw:functionalFitRating`](https://meta.linked.archi/time-framework/onto#functionalFitRating){:target="_blank"} (map Excellent/Adequate -> High, Insufficient/Unreasonable -> Low) |
+| Technical Fit | [`timefw:technicalFitRating`](https://meta.linked.archi/time-framework/onto#technicalFitRating){:target="_blank"} |
+| TIME classification | [`timefw:timeDisposition`](https://meta.linked.archi/time-framework/onto#timeDisposition){:target="_blank"} |
+| Lifecycle (Plan/Phase In/Active/Phase Out/End of Life) | [`timefw:lifecycleState`](https://meta.linked.archi/time-framework/onto#lifecycleState){:target="_blank"} (map to Plan/Build/Run/Retire) |
 
 ### From Spreadsheets
 
@@ -985,11 +985,11 @@ For organizations tracking TIME in spreadsheets, the JSON-LD format (Example 5) 
 | Spreadsheet Column | JSON-LD Property |
 |---|---|
 | App Name | `skos:prefLabel` |
-| Functional Score (1-5) | `timefw:functionalFitScore` |
-| Technical Score (1-5) | `timefw:technicalFitScore` |
-| Disposition | `timefw:timeDisposition` (prefix with `timefw:`) |
-| Assessment Date | `timefw:assessmentDate` |
-| Rationale | `timefw:rationale` |
+| Functional Score (1-5) | [`timefw:functionalFitScore`](https://meta.linked.archi/time-framework/onto#functionalFitScore){:target="_blank"} |
+| Technical Score (1-5) | [`timefw:technicalFitScore`](https://meta.linked.archi/time-framework/onto#technicalFitScore){:target="_blank"} |
+| Disposition | [`timefw:timeDisposition`](https://meta.linked.archi/time-framework/onto#timeDisposition){:target="_blank"} (prefix with `timefw:`) |
+| Assessment Date | [`timefw:assessmentDate`](https://meta.linked.archi/time-framework/onto#assessmentDate){:target="_blank"} |
+| Rationale | [`timefw:rationale`](https://meta.linked.archi/time-framework/onto#rationale){:target="_blank"} |
 
 ---
 

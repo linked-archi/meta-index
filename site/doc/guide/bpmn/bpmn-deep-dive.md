@@ -43,9 +43,9 @@ The density difference is dramatic. A single ArchiMate Business Process element 
 |-----------|-----------|------|
 | Purpose | Cross-layer governance | Process execution |
 | Process granularity | 1 element per process | 10–100 elements per process |
-| Relationships | Typed (Triggering, Flow, Access) | Sequence Flow, Message Flow, Data Association |
+| Relationships | Typed (Triggering, Flow, Access) | [Sequence Flow](https://meta.linked.archi/bpmn/onto#SequenceFlow){:target="_blank"}, [Message Flow](https://meta.linked.archi/bpmn/onto#MessageFlow){:target="_blank"}, [Data Association](https://meta.linked.archi/bpmn/onto#DataAssociation){:target="_blank"} |
 | Events | Not modelled | 13 event types × 3 positions (start/intermediate/end) |
-| Data | DataObject (passive structure) | DataObject, DataInput, DataOutput, DataStore, DataState, ItemDefinition, I/O Specifications |
+| Data | DataObject (passive structure) | [DataObject](https://meta.linked.archi/bpmn/onto#DataObject){:target="_blank"}, [DataInput](https://meta.linked.archi/bpmn/onto#DataInput){:target="_blank"}, [DataOutput](https://meta.linked.archi/bpmn/onto#DataOutput){:target="_blank"}, [DataStore](https://meta.linked.archi/bpmn/onto#DataStore){:target="_blank"}, [DataState](https://meta.linked.archi/bpmn/onto#DataState){:target="_blank"}, [ItemDefinition](https://meta.linked.archi/bpmn/onto#ItemDefinition){:target="_blank"}, I/O Specifications |
 | Diagram interchange | Not in the standard | Full geometry model (BPMNDI/DI/DC) |
 
 This density difference has direct implications for ontology design.
@@ -160,7 +160,7 @@ Note the distinction: **being an element and being required to have a name are s
 `arch:Element` classes; `bpmnsh:RequiredNameShape` requires a label on 33 of them. The other 16 are the `Gateway` and
 `Event` subtypes.
 
-| | `skos:prefLabel` | `bpmn:name` |
+| | `skos:prefLabel` | [`bpmn:name`](https://meta.linked.archi/bpmn/onto#name){:target="_blank"} |
 |---|---|---|
 | Purpose | canonical Linked.Archi label | verbatim BPMN XML `name` attribute |
 | Datatype | `rdf:langString` — **language tag mandatory** | plain `xsd:string` |
@@ -463,8 +463,8 @@ Relating *this* task to *that* ArchiMate element is a separate, per-pair decisio
 |-----------|---------|-------------|
 | `skos:exactMatch` | `ex:bpmn_task skos:exactMatch ex:archi_service` | The default: two nodes describing the same real-world thing |
 | `owl:sameAs` | `ex:bpmn_task owl:sameAs ex:archi_service` | Only where identity is confirmed and a property merge is wanted — see [DD-11](../design-decisions.md#dd-11-identity-mechanism-correspondence-vs-merge) |
-| `arch:refines` / `arch:refinedInto` | `ex:bpmn_process arch:refines ex:archi_bp` | Refinement across abstraction levels, where the two are *not* the same node |
-| `arch:partOf` / `arch:hasPart` | `ex:task arch:partOf ex:capability` | Structural decomposition |
+| [`arch:refines`](https://meta.linked.archi/core#refines){:target="_blank"} / [`arch:refinedInto`](https://meta.linked.archi/core#refinedInto){:target="_blank"} | `ex:bpmn_process arch:refines ex:archi_bp` | Refinement across abstraction levels, where the two are *not* the same node |
+| [`arch:partOf`](https://meta.linked.archi/core#partOf){:target="_blank"} / [`arch:hasPart`](https://meta.linked.archi/core#hasPart){:target="_blank"} | `ex:task arch:partOf ex:capability` | Structural decomposition |
 | Project-specific IDs | `ex:task ex:camundaId "proc-123"` | Tool integration |
 
 These can be authored in the `.bpmn` file itself, under `bpmn:extensionElements`, and lifted by the converter's `--emit-extension-data` — the extension element's own qualified name becomes the predicate. Converters never invent such links; identity decisions are authored and reviewed.

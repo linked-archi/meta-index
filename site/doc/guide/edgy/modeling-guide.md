@@ -100,15 +100,15 @@ graph TD
 
 | Facet | Questions | Elements |
 |-------|-----------|----------|
-| **Identity** | Why do we exist? Who are we? What matters to us? | Purpose, Story, Content |
-| **Architecture** | How do we run? What are we capable of? | Capability, Process, Asset |
-| **Experience** | What role do we play in people's lives? | Task, Journey, Channel |
+| [**Identity**](https://meta.linked.archi/edgy/tax#IdentityElements){:target="_blank"} | Why do we exist? Who are we? What matters to us? | [Purpose](https://meta.linked.archi/edgy/onto#Purpose){:target="_blank"}, [Story](https://meta.linked.archi/edgy/onto#Story){:target="_blank"}, [Content](https://meta.linked.archi/edgy/onto#Content){:target="_blank"} |
+| [**Architecture**](https://meta.linked.archi/edgy/tax#ArchitectureElements){:target="_blank"} | How do we run? What are we capable of? | [Capability](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"}, [Process](https://meta.linked.archi/edgy/onto#Process){:target="_blank"}, [Asset](https://meta.linked.archi/edgy/onto#Asset){:target="_blank"} |
+| [**Experience**](https://meta.linked.archi/edgy/tax#ExperienceElements){:target="_blank"} | What role do we play in people's lives? | [Task](https://meta.linked.archi/edgy/onto#Task){:target="_blank"}, [Journey](https://meta.linked.archi/edgy/onto#Journey){:target="_blank"}, [Channel](https://meta.linked.archi/edgy/onto#Channel){:target="_blank"} |
 
 | Intersection | Connects | Element |
 |--------------|----------|---------|
-| **Organisation** | Identity ∩ Architecture | Organisation |
-| **Product** | Architecture ∩ Experience | Product |
-| **Brand** | Identity ∩ Experience | Brand |
+| **Organisation** | [Identity](https://meta.linked.archi/edgy/tax#IdentityElements){:target="_blank"} ∩ [Architecture](https://meta.linked.archi/edgy/tax#ArchitectureElements){:target="_blank"} | [Organisation](https://meta.linked.archi/edgy/onto#Organisation){:target="_blank"} |
+| **Product** | [Architecture](https://meta.linked.archi/edgy/tax#ArchitectureElements){:target="_blank"} ∩ [Experience](https://meta.linked.archi/edgy/tax#ExperienceElements){:target="_blank"} | [Product](https://meta.linked.archi/edgy/onto#Product){:target="_blank"} |
+| **Brand** | [Identity](https://meta.linked.archi/edgy/tax#IdentityElements){:target="_blank"} ∩ [Experience](https://meta.linked.archi/edgy/tax#ExperienceElements){:target="_blank"} | [Brand](https://meta.linked.archi/edgy/onto#Brand){:target="_blank"} |
 
 ### Base Elements
 
@@ -116,10 +116,10 @@ EDGY is built on four generic base elements:
 
 | Element | Visual Notation | Meaning |
 |---------|:-:|---------|
-| **People** | ![People](https://meta.linked.archi/edgy/icons/people.svg) | Individuals co-creating the enterprise or using products |
-| **Outcome** | ![Outcome](https://meta.linked.archi/edgy/icons/outcome.svg) | A result or change in the enterprise or ecosystem |
-| **Activity** | ![Activity](https://meta.linked.archi/edgy/icons/activity.svg) | What is being done or going on |
-| **Object** | ![Object](https://meta.linked.archi/edgy/icons/object.svg) | A structure relevant to the enterprise |
+| [**People**](https://meta.linked.archi/edgy/onto#People){:target="_blank"} | ![People](https://meta.linked.archi/edgy/icons/people.svg) | Individuals co-creating the enterprise or using products |
+| [**Outcome**](https://meta.linked.archi/edgy/onto#Outcome){:target="_blank"} | ![Outcome](https://meta.linked.archi/edgy/icons/outcome.svg) | A result or change in the enterprise or ecosystem |
+| [**Activity**](https://meta.linked.archi/edgy/onto#Activity){:target="_blank"} | ![Activity](https://meta.linked.archi/edgy/icons/activity.svg) | What is being done or going on |
+| [**Object**](https://meta.linked.archi/edgy/onto#Object){:target="_blank"} | ![Object](https://meta.linked.archi/edgy/icons/object.svg) | A structure relevant to the enterprise |
 
 > **People** perform **activities**, using and creating **objects**, to achieve **outcomes**.
 
@@ -131,33 +131,33 @@ Each facet specializes the base elements — outcomes are rounded, activities ar
 
 | Element | Visual Notation | Base | Definition |
 |---------|:-:|------|------------|
-| **Purpose** | ![Purpose](https://meta.linked.archi/edgy/icons/purpose.svg) | Outcome | A reason why the enterprise exists and what people pursue |
-| **Story** | ![Story](https://meta.linked.archi/edgy/icons/story.svg) | Activity | How we make sense of our enterprise and communicate it |
-| **Content** | ![Content](https://meta.linked.archi/edgy/icons/content.svg) | Object | What is being communicated to people |
+| [**Purpose**](https://meta.linked.archi/edgy/onto#Purpose){:target="_blank"} | ![Purpose](https://meta.linked.archi/edgy/icons/purpose.svg) | [Outcome](https://meta.linked.archi/edgy/onto#Outcome){:target="_blank"} | A reason why the enterprise exists and what people pursue |
+| [**Story**](https://meta.linked.archi/edgy/onto#Story){:target="_blank"} | ![Story](https://meta.linked.archi/edgy/icons/story.svg) | [Activity](https://meta.linked.archi/edgy/onto#Activity){:target="_blank"} | How we make sense of our enterprise and communicate it |
+| [**Content**](https://meta.linked.archi/edgy/onto#Content){:target="_blank"} | ![Content](https://meta.linked.archi/edgy/icons/content.svg) | [Object](https://meta.linked.archi/edgy/onto#Object){:target="_blank"} | What is being communicated to people |
 
 #### Architecture Facet (blue `#9DB9F6`)
 
 | Element | Visual Notation | Base | Definition |
 |---------|:-:|------|------------|
-| **Capability** | ![Capability](https://meta.linked.archi/edgy/icons/capability.svg) | Outcome | What we are able to do by orchestrating people and assets |
-| **Process** | ![Process](https://meta.linked.archi/edgy/icons/process.svg) | Activity | A set of related activities our enterprise carries out |
-| **Asset** | ![Asset](https://meta.linked.archi/edgy/icons/asset.svg) | Object | An object we need and use to perform our capabilities |
+| [**Capability**](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"} | ![Capability](https://meta.linked.archi/edgy/icons/capability.svg) | [Outcome](https://meta.linked.archi/edgy/onto#Outcome){:target="_blank"} | What we are able to do by orchestrating people and assets |
+| [**Process**](https://meta.linked.archi/edgy/onto#Process){:target="_blank"} | ![Process](https://meta.linked.archi/edgy/icons/process.svg) | [Activity](https://meta.linked.archi/edgy/onto#Activity){:target="_blank"} | A set of related activities our enterprise carries out |
+| [**Asset**](https://meta.linked.archi/edgy/onto#Asset){:target="_blank"} | ![Asset](https://meta.linked.archi/edgy/icons/asset.svg) | [Object](https://meta.linked.archi/edgy/onto#Object){:target="_blank"} | An object we need and use to perform our capabilities |
 
 #### Experience Facet (pink `#F985B4`)
 
 | Element | Visual Notation | Base | Definition |
 |---------|:-:|------|------------|
-| **Task** | ![Task](https://meta.linked.archi/edgy/icons/task.svg) | Outcome | What people want to achieve and get done |
-| **Journey** | ![Journey](https://meta.linked.archi/edgy/icons/journey.svg) | Activity | The events and activities people experience in their lives |
-| **Channel** | ![Channel](https://meta.linked.archi/edgy/icons/channel.svg) | Object | The means people use to engage and interact with us |
+| [**Task**](https://meta.linked.archi/edgy/onto#Task){:target="_blank"} | ![Task](https://meta.linked.archi/edgy/icons/task.svg) | [Outcome](https://meta.linked.archi/edgy/onto#Outcome){:target="_blank"} | What people want to achieve and get done |
+| [**Journey**](https://meta.linked.archi/edgy/onto#Journey){:target="_blank"} | ![Journey](https://meta.linked.archi/edgy/icons/journey.svg) | [Activity](https://meta.linked.archi/edgy/onto#Activity){:target="_blank"} | The events and activities people experience in their lives |
+| [**Channel**](https://meta.linked.archi/edgy/onto#Channel){:target="_blank"} | ![Channel](https://meta.linked.archi/edgy/icons/channel.svg) | [Object](https://meta.linked.archi/edgy/onto#Object){:target="_blank"} | The means people use to engage and interact with us |
 
 #### Intersection Elements
 
 | Element | Visual Notation | Intersection | Definition |
 |---------|:-:|-------------|------------|
-| **Organisation** | ![Organisation](https://meta.linked.archi/edgy/icons/organisation.svg) | Identity ∩ Architecture | A group of people working together |
-| **Product** | ![Product](https://meta.linked.archi/edgy/icons/product.svg) | Architecture ∩ Experience | What we make, offer and deliver for people's benefit |
-| **Brand** | ![Brand](https://meta.linked.archi/edgy/icons/brand.svg) | Identity ∩ Experience | Our name and what it stands for |
+| [**Organisation**](https://meta.linked.archi/edgy/onto#Organisation){:target="_blank"} | ![Organisation](https://meta.linked.archi/edgy/icons/organisation.svg) | Identity ∩ Architecture | A group of people working together |
+| [**Product**](https://meta.linked.archi/edgy/onto#Product){:target="_blank"} | ![Product](https://meta.linked.archi/edgy/icons/product.svg) | Architecture ∩ Experience | What we make, offer and deliver for people's benefit |
+| [**Brand**](https://meta.linked.archi/edgy/onto#Brand){:target="_blank"} | ![Brand](https://meta.linked.archi/edgy/icons/brand.svg) | Identity ∩ Experience | Our name and what it stands for |
 
 ### Relationships
 
@@ -165,9 +165,9 @@ EDGY has three relationship types:
 
 | Relationship | Visual Notation | Meaning | Constraint |
 |-------------|:-:|---------|------------|
-| **Link** | ![Link](https://meta.linked.archi/edgy/icons/link.svg) | A meaningful structural association | Between any two EDGY elements |
-| **Flow** | ![Flow](https://meta.linked.archi/edgy/icons/flow.svg) | An element influences another by passing objects | Between any two EDGY elements |
-| **Tree** | ![Tree](https://meta.linked.archi/edgy/icons/tree.svg) | An element is part of another of the same type | Same-type elements only |
+| [**Link**](https://meta.linked.archi/edgy/onto#Link){:target="_blank"} | ![Link](https://meta.linked.archi/edgy/icons/link.svg) | A meaningful structural association | Between any two EDGY elements |
+| [**Flow**](https://meta.linked.archi/edgy/onto#Flow){:target="_blank"} | ![Flow](https://meta.linked.archi/edgy/icons/flow.svg) | An element influences another by passing objects | Between any two EDGY elements |
+| [**Tree**](https://meta.linked.archi/edgy/onto#Tree){:target="_blank"} | ![Tree](https://meta.linked.archi/edgy/icons/tree.svg) | An element is part of another of the same type | Same-type elements only |
 
 ### Core Links
 
@@ -203,8 +203,8 @@ Labels add information to elements without changing their type:
 
 | Label | Visual Notation | Purpose |
 |-------|:-:|---------|
-| **Tagging** | ![Tagging](https://meta.linked.archi/edgy/icons/tagging.svg) | Differentiate elements by type, priority, category |
-| **Metrics** | ![Metrics](https://meta.linked.archi/edgy/icons/metrics.svg) | Add measurable quantity or quality (RAG status, KPIs) |
+| [**Tagging**](https://meta.linked.archi/edgy/onto#Tagging){:target="_blank"} | ![Tagging](https://meta.linked.archi/edgy/icons/tagging.svg) | Differentiate elements by type, priority, category |
+| [**Metrics**](https://meta.linked.archi/edgy/onto#Metrics){:target="_blank"} | ![Metrics](https://meta.linked.archi/edgy/icons/metrics.svg) | Add measurable quantity or quality (RAG status, KPIs) |
 
 ### The Enterprise Design Sentence
 
@@ -239,17 +239,17 @@ graph LR
 
 | EDGY Concept | Semantic Representation | File |
 |-------------|------------------------|------|
-| Element types (People, Capability, etc.) | `owl:Class rdfs:subClassOf arch:Element` | `edgy-onto.ttl` |
-| Abstract groupings (BaseElement, FacetElement) | `owl:Class` with `arch:isAbstractClass true` | `edgy-onto.ttl` |
-| Relationship types (Link, Flow, Tree) | Three-declaration pattern | `edgy-onto.ttl` |
-| Core links (24 named associations) | `owl:ObjectProperty` with `arch:domainIncludes`/`arch:rangeIncludes` | `edgy-onto.ttl` |
+| Element types ([People](https://meta.linked.archi/edgy/onto#People){:target="_blank"}, [Capability](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"}, etc.) | `owl:Class rdfs:subClassOf arch:Element` | `edgy-onto.ttl` |
+| Abstract groupings ([BaseElement](https://meta.linked.archi/edgy/onto#BaseElement){:target="_blank"}, [FacetElement](https://meta.linked.archi/edgy/onto#FacetElement){:target="_blank"}) | `owl:Class` with `arch:isAbstractClass true` | `edgy-onto.ttl` |
+| Relationship types ([Link](https://meta.linked.archi/edgy/onto#Link){:target="_blank"}, [Flow](https://meta.linked.archi/edgy/onto#Flow){:target="_blank"}, [Tree](https://meta.linked.archi/edgy/onto#Tree){:target="_blank"}) | Three-declaration pattern | `edgy-onto.ttl` |
+| Core links (24 named associations) | `owl:ObjectProperty` with [`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"}/[`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"} | `edgy-onto.ttl` |
 | Element classification | `skos:ConceptScheme` — 5 top concepts with `skos:narrower` | `edgy-tax.ttl` |
 | Validation rules | `sh:NodeShape` with property constraints | `edgy-shapes.ttl` |
-| Viewpoints | `arch:Viewpoint` with `arch:includesConcept` | `edgy-viewpoints.ttl` |
-| Visual appearance | `arch-vis:VisualNotation` + `arch-vis:Style` | `edgy-notation.ttl` |
+| Viewpoints | [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} with [`arch:includesConcept`](https://meta.linked.archi/core#includesConcept){:target="_blank"} | `edgy-viewpoints.ttl` |
+| Visual appearance | [`arch-vis:VisualNotation`](https://meta.linked.archi/core-vis#VisualNotation){:target="_blank"} + [`arch-vis:Style`](https://meta.linked.archi/core-vis#Style){:target="_blank"} | `edgy-notation.ttl` |
 | Asset types, metric categories | `skos:ConceptScheme` enumerations | `edgy-reference-data.ttl` |
-| Document templates | `arch:DeliverableTemplate` | `edgy-deliverable-templates.ttl` |
-| Entry point | `arch:Metamodel` instance | `edgy-metamodel.ttl` |
+| Document templates | [`arch:DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | `edgy-deliverable-templates.ttl` |
+| Entry point | [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} instance | `edgy-metamodel.ttl` |
 
 ### The Complete Asset Set
 
@@ -272,23 +272,23 @@ modelingLanguages/edgy/
 
 | Abstract (not instantiable) | Concrete (palette items) |
 |----------------------------|------------------------|
-| `edgy:EnterpriseElement` | `edgy:People` |
-| `edgy:BaseElement` | `edgy:Outcome`, `edgy:Activity`, `edgy:Object` |
-| `edgy:FacetElement` | (parent of facet groups) |
-| `edgy:IdentityElement` | `edgy:Purpose`, `edgy:Story`, `edgy:Content` |
-| `edgy:ArchitectureElement` | `edgy:Capability`, `edgy:Process`, `edgy:Asset` |
-| `edgy:ExperienceElement` | `edgy:Task`, `edgy:Journey`, `edgy:Channel` |
-| `edgy:IntersectionElement` | `edgy:Organisation`, `edgy:Product`, `edgy:Brand` |
-| `edgy:EnterpriseRelationship` | `edgy:Link`, `edgy:Flow`, `edgy:Tree` |
-| `edgy:EnterpriseLabel` | `edgy:Tagging`, `edgy:Metrics` |
+| [`edgy:EnterpriseElement`](https://meta.linked.archi/edgy/onto#EnterpriseElement){:target="_blank"} | [`edgy:People`](https://meta.linked.archi/edgy/onto#People){:target="_blank"} |
+| [`edgy:BaseElement`](https://meta.linked.archi/edgy/onto#BaseElement){:target="_blank"} | [`edgy:Outcome`](https://meta.linked.archi/edgy/onto#Outcome){:target="_blank"}, [`edgy:Activity`](https://meta.linked.archi/edgy/onto#Activity){:target="_blank"}, [`edgy:Object`](https://meta.linked.archi/edgy/onto#Object){:target="_blank"} |
+| [`edgy:FacetElement`](https://meta.linked.archi/edgy/onto#FacetElement){:target="_blank"} | (parent of facet groups) |
+| [`edgy:IdentityElement`](https://meta.linked.archi/edgy/onto#IdentityElement){:target="_blank"} | [`edgy:Purpose`](https://meta.linked.archi/edgy/onto#Purpose){:target="_blank"}, [`edgy:Story`](https://meta.linked.archi/edgy/onto#Story){:target="_blank"}, [`edgy:Content`](https://meta.linked.archi/edgy/onto#Content){:target="_blank"} |
+| [`edgy:ArchitectureElement`](https://meta.linked.archi/edgy/onto#ArchitectureElement){:target="_blank"} | [`edgy:Capability`](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"}, [`edgy:Process`](https://meta.linked.archi/edgy/onto#Process){:target="_blank"}, [`edgy:Asset`](https://meta.linked.archi/edgy/onto#Asset){:target="_blank"} |
+| [`edgy:ExperienceElement`](https://meta.linked.archi/edgy/onto#ExperienceElement){:target="_blank"} | [`edgy:Task`](https://meta.linked.archi/edgy/onto#Task){:target="_blank"}, [`edgy:Journey`](https://meta.linked.archi/edgy/onto#Journey){:target="_blank"}, [`edgy:Channel`](https://meta.linked.archi/edgy/onto#Channel){:target="_blank"} |
+| [`edgy:IntersectionElement`](https://meta.linked.archi/edgy/onto#IntersectionElement){:target="_blank"} | [`edgy:Organisation`](https://meta.linked.archi/edgy/onto#Organisation){:target="_blank"}, [`edgy:Product`](https://meta.linked.archi/edgy/onto#Product){:target="_blank"}, [`edgy:Brand`](https://meta.linked.archi/edgy/onto#Brand){:target="_blank"} |
+| [`edgy:EnterpriseRelationship`](https://meta.linked.archi/edgy/onto#EnterpriseRelationship){:target="_blank"} | [`edgy:Link`](https://meta.linked.archi/edgy/onto#Link){:target="_blank"}, [`edgy:Flow`](https://meta.linked.archi/edgy/onto#Flow){:target="_blank"}, [`edgy:Tree`](https://meta.linked.archi/edgy/onto#Tree){:target="_blank"} |
+| [`edgy:EnterpriseLabel`](https://meta.linked.archi/edgy/onto#EnterpriseLabel){:target="_blank"} | [`edgy:Tagging`](https://meta.linked.archi/edgy/onto#Tagging){:target="_blank"}, [`edgy:Metrics`](https://meta.linked.archi/edgy/onto#Metrics){:target="_blank"} |
 
 ### Three-Declaration Relationship Pattern
 
 | Declaration | Example (Tree) | Purpose |
 |------------|----------------|---------|
-| Unqualified predicate | `edgy:partOf` | Direct triple for graph traversal |
-| Qualified class | `edgy:Tree` (subClassOf `arch:QualifiedRelationship`) | The relationship's resource, where its metadata goes |
-| Qualified property | `edgy:qualifiedTree` (range `edgy:Tree`) | Navigation to qualified resource |
+| Unqualified predicate | [`edgy:partOf`](https://meta.linked.archi/edgy/onto#partOf){:target="_blank"} | Direct triple for graph traversal |
+| Qualified class | [`edgy:Tree`](https://meta.linked.archi/edgy/onto#Tree){:target="_blank"} (subClassOf [`arch:QualifiedRelationship`](https://meta.linked.archi/core#QualifiedRelationship){:target="_blank"}) | The relationship's resource, where its metadata goes |
+| Qualified property | [`edgy:qualifiedTree`](https://meta.linked.archi/edgy/onto#qualifiedTree){:target="_blank"} (range [`edgy:Tree`](https://meta.linked.archi/edgy/onto#Tree){:target="_blank"}) | Navigation to qualified resource |
 
 ```turtle
 # Every relationship: its direct triple …
@@ -307,15 +307,15 @@ ex:tree-001 a edgy:Tree ;
 
 | Viewpoint | Focus | Key Elements |
 |-----------|-------|-------------|
-| Full Enterprise Map | Everything | All 16 elements + all relationships |
-| Identity Map | Why we exist | Purpose, Story, Content, Organisation, Brand |
-| Architecture Map | How we run | Capability, Process, Asset, Organisation, Product |
-| Experience Map | Role in lives | Task, Journey, Channel, Product, Brand |
-| Capability Map | What we can do | Capability, Process, Asset, Organisation, Product |
-| Journey Map | Customer experience | Task, Journey, Channel, Product, Brand, People |
-| Organisation Map | How we are structured | Organisation, Purpose, Story, Capability, Process |
-| Product Map | What we offer | Product, Capability, Task, Journey, Organisation |
-| Brand Map | What we stand for | Brand, Purpose, Story, Task, Journey |
+| [Full Enterprise Map](https://meta.linked.archi/edgy/viewpoints#FullEnterpriseMap){:target="_blank"} | Everything | All 16 elements + all relationships |
+| [Identity Map](https://meta.linked.archi/edgy/viewpoints#IdentityMap){:target="_blank"} | Why we exist | [Purpose](https://meta.linked.archi/edgy/onto#Purpose){:target="_blank"}, [Story](https://meta.linked.archi/edgy/onto#Story){:target="_blank"}, [Content](https://meta.linked.archi/edgy/onto#Content){:target="_blank"}, [Organisation](https://meta.linked.archi/edgy/onto#Organisation){:target="_blank"}, [Brand](https://meta.linked.archi/edgy/onto#Brand){:target="_blank"} |
+| [Architecture Map](https://meta.linked.archi/edgy/viewpoints#ArchitectureMap){:target="_blank"} | How we run | [Capability](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"}, [Process](https://meta.linked.archi/edgy/onto#Process){:target="_blank"}, [Asset](https://meta.linked.archi/edgy/onto#Asset){:target="_blank"}, [Organisation](https://meta.linked.archi/edgy/onto#Organisation){:target="_blank"}, [Product](https://meta.linked.archi/edgy/onto#Product){:target="_blank"} |
+| [Experience Map](https://meta.linked.archi/edgy/viewpoints#ExperienceMap){:target="_blank"} | Role in lives | [Task](https://meta.linked.archi/edgy/onto#Task){:target="_blank"}, [Journey](https://meta.linked.archi/edgy/onto#Journey){:target="_blank"}, [Channel](https://meta.linked.archi/edgy/onto#Channel){:target="_blank"}, [Product](https://meta.linked.archi/edgy/onto#Product){:target="_blank"}, [Brand](https://meta.linked.archi/edgy/onto#Brand){:target="_blank"} |
+| [Capability Map](https://meta.linked.archi/edgy/viewpoints#CapabilityMap){:target="_blank"} | What we can do | [Capability](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"}, [Process](https://meta.linked.archi/edgy/onto#Process){:target="_blank"}, [Asset](https://meta.linked.archi/edgy/onto#Asset){:target="_blank"}, [Organisation](https://meta.linked.archi/edgy/onto#Organisation){:target="_blank"}, [Product](https://meta.linked.archi/edgy/onto#Product){:target="_blank"} |
+| [Journey Map](https://meta.linked.archi/edgy/viewpoints#JourneyMap){:target="_blank"} | Customer experience | [Task](https://meta.linked.archi/edgy/onto#Task){:target="_blank"}, [Journey](https://meta.linked.archi/edgy/onto#Journey){:target="_blank"}, [Channel](https://meta.linked.archi/edgy/onto#Channel){:target="_blank"}, [Product](https://meta.linked.archi/edgy/onto#Product){:target="_blank"}, [Brand](https://meta.linked.archi/edgy/onto#Brand){:target="_blank"}, [People](https://meta.linked.archi/edgy/onto#People){:target="_blank"} |
+| [Organisation Map](https://meta.linked.archi/edgy/viewpoints#OrganisationMap){:target="_blank"} | How we are structured | [Organisation](https://meta.linked.archi/edgy/onto#Organisation){:target="_blank"}, [Purpose](https://meta.linked.archi/edgy/onto#Purpose){:target="_blank"}, [Story](https://meta.linked.archi/edgy/onto#Story){:target="_blank"}, [Capability](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"}, [Process](https://meta.linked.archi/edgy/onto#Process){:target="_blank"} |
+| [Product Map](https://meta.linked.archi/edgy/viewpoints#ProductMap){:target="_blank"} | What we offer | [Product](https://meta.linked.archi/edgy/onto#Product){:target="_blank"}, [Capability](https://meta.linked.archi/edgy/onto#Capability){:target="_blank"}, [Task](https://meta.linked.archi/edgy/onto#Task){:target="_blank"}, [Journey](https://meta.linked.archi/edgy/onto#Journey){:target="_blank"}, [Organisation](https://meta.linked.archi/edgy/onto#Organisation){:target="_blank"} |
+| [Brand Map](https://meta.linked.archi/edgy/viewpoints#BrandMap){:target="_blank"} | What we stand for | [Brand](https://meta.linked.archi/edgy/onto#Brand){:target="_blank"}, [Purpose](https://meta.linked.archi/edgy/onto#Purpose){:target="_blank"}, [Story](https://meta.linked.archi/edgy/onto#Story){:target="_blank"}, [Task](https://meta.linked.archi/edgy/onto#Task){:target="_blank"}, [Journey](https://meta.linked.archi/edgy/onto#Journey){:target="_blank"} |
 
 ## Worked Example: Meridian Insurance Group
 
@@ -643,15 +643,15 @@ Declare views that conform to EDGY viewpoints so tools know which slice of the m
 
 | Viewpoint | Use when |
 |-----------|----------|
-| `edgyvp:FullEnterpriseMap` | Holistic workshop — all facets visible |
-| `edgyvp:IdentityMap` | Purpose, brand strategy, storytelling |
-| `edgyvp:ArchitectureMap` | Capability planning, operating model |
-| `edgyvp:ExperienceMap` | Customer experience, service design |
-| `edgyvp:CapabilityMap` | Capability decomposition, investment decisions |
-| `edgyvp:JourneyMap` | Customer journey mapping, touchpoint analysis |
-| `edgyvp:OrganisationMap` | Org design, operating model, governance |
-| `edgyvp:ProductMap` | Product portfolio, product-capability alignment |
-| `edgyvp:BrandMap` | Brand architecture, brand-experience alignment |
+| [`edgyvp:FullEnterpriseMap`](https://meta.linked.archi/edgy/viewpoints#FullEnterpriseMap){:target="_blank"} | Holistic workshop — all facets visible |
+| [`edgyvp:IdentityMap`](https://meta.linked.archi/edgy/viewpoints#IdentityMap){:target="_blank"} | Purpose, brand strategy, storytelling |
+| [`edgyvp:ArchitectureMap`](https://meta.linked.archi/edgy/viewpoints#ArchitectureMap){:target="_blank"} | Capability planning, operating model |
+| [`edgyvp:ExperienceMap`](https://meta.linked.archi/edgy/viewpoints#ExperienceMap){:target="_blank"} | Customer experience, service design |
+| [`edgyvp:CapabilityMap`](https://meta.linked.archi/edgy/viewpoints#CapabilityMap){:target="_blank"} | Capability decomposition, investment decisions |
+| [`edgyvp:JourneyMap`](https://meta.linked.archi/edgy/viewpoints#JourneyMap){:target="_blank"} | Customer journey mapping, touchpoint analysis |
+| [`edgyvp:OrganisationMap`](https://meta.linked.archi/edgy/viewpoints#OrganisationMap){:target="_blank"} | Org design, operating model, governance |
+| [`edgyvp:ProductMap`](https://meta.linked.archi/edgy/viewpoints#ProductMap){:target="_blank"} | Product portfolio, product-capability alignment |
+| [`edgyvp:BrandMap`](https://meta.linked.archi/edgy/viewpoints#BrandMap){:target="_blank"} | Brand architecture, brand-experience alignment |
 
 ### Validate the Model with SHACL
 

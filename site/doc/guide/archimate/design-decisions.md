@@ -37,10 +37,10 @@ The OWL classes and the SKOS concepts in the taxonomy are NOT duplicates. They s
 
 | | OWL classes (`am:` in onto) | SKOS concepts (`amtax:` in tax) |
 |---|---|---|
-| Example | `am:ActiveStructureElement` | `amtax:ActiveStructureAspect` |
+| Example | [`am:ActiveStructureElement`](https://meta.linked.archi/archimate3/onto#ActiveStructureElement){:target="_blank"} | [`amtax:ActiveStructureAspect`](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} |
 | Purpose | Formal semantics — determines what relationships an element can participate in | Navigation — organizes elements for UI palettes, filtering, and visualization tools |
 | Used by | SHACL shapes via `rdf:type/rdfs:subClassOf*` | Modelling tools via `skos:broader`/`skos:narrower` |
-| Use case | "In core layers, assignment can only originate from ActiveStructureElements" — SHACL walks the class hierarchy to enforce this | "Show all Business Layer elements in the palette" — tool queries `skos:narrower` of `amtax:BusinessLayer` |
+| Use case | "In core layers, assignment can only originate from ActiveStructureElements" — SHACL walks the class hierarchy to enforce this | "Show all Business Layer elements in the palette" — tool queries `skos:narrower` of [`amtax:BusinessLayer`](https://meta.linked.archi/archimate3/tax#BusinessLayer){:target="_blank"} |
 | Linked via | `rdfs:seeAlso` on each SKOS concept pointing to its OWL class | |
 
 The OWL hierarchy defines what things ARE. The SKOS taxonomy defines how things are PRESENTED. A `BusinessActor` IS-A `ActiveStructureElement` (formal, used in constraints). A `BusinessActor` is FILED UNDER `ActiveStructureAspect` (navigational, used in UIs).

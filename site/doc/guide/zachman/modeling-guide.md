@@ -44,12 +44,12 @@ The six primitive questions that can be asked about any complex thing:
 
 | Column | Interrogative | Abstraction Name | What it describes |
 |--------|--------------|------------------|-------------------|
-| 1 | **What** | Inventory | The things of the enterprise — material compositions, inventory sets |
-| 2 | **How** | Process | The functioning of the enterprise — process transformations, process flows |
-| 3 | **Where** | Distribution | The locations and connectivity — distribution networks, geographic topology |
-| 4 | **Who** | Responsibility | The people and organizations — responsibility assignments, authority structures |
-| 5 | **When** | Timing | The events, cycles, and schedules — timing cycles, temporal ordering |
-| 6 | **Why** | Motivation | The goals, strategies, and rules — motivation intentions, ends and means |
+| 1 | **What** | [Inventory](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"} | The things of the enterprise — material compositions, inventory sets |
+| 2 | **How** | [Process](https://meta.linked.archi/zachman/tax#Process){:target="_blank"} | The functioning of the enterprise — process transformations, process flows |
+| 3 | **Where** | [Distribution](https://meta.linked.archi/zachman/tax#Distribution){:target="_blank"} | The locations and connectivity — distribution networks, geographic topology |
+| 4 | **Who** | [Responsibility](https://meta.linked.archi/zachman/tax#Responsibility){:target="_blank"} | The people and organizations — responsibility assignments, authority structures |
+| 5 | **When** | [Timing](https://meta.linked.archi/zachman/tax#Timing){:target="_blank"} | The events, cycles, and schedules — timing cycles, temporal ordering |
+| 6 | **Why** | [Motivation](https://meta.linked.archi/zachman/tax#Motivation){:target="_blank"} | The goals, strategies, and rules — motivation intentions, ends and means |
 
 #### Reification Transformations (Rows)
 
@@ -57,12 +57,12 @@ The six levels of progressive concretization from abstract identification to phy
 
 | Row | Transformation | Common Perspective | What it produces |
 |-----|---------------|-------------------|------------------|
-| 1 | **Identification** | Executive / Planner | Scope contexts — naming and bounding the enterprise |
-| 2 | **Definition** | Business Management / Owner | Business concepts — defining in business terms |
-| 3 | **Representation** | Architect / Designer | System logic — logical models independent of technology |
-| 4 | **Specification** | Engineer / Builder | Technology physics — technology-constrained physical models |
-| 5 | **Configuration** | Technician / Implementer | Tool components — tool-specific implementation details |
-| 6 | **Instantiation** | Enterprise / Worker | Operations instances — the functioning enterprise |
+| 1 | **Identification** | [Executive](https://meta.linked.archi/zachman/tax#Executive){:target="_blank"} / Planner | Scope contexts — naming and bounding the enterprise |
+| 2 | **Definition** | [Business Management](https://meta.linked.archi/zachman/tax#BusinessManagement){:target="_blank"} / Owner | Business concepts — defining in business terms |
+| 3 | **Representation** | [Architect](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"} / Designer | System logic — logical models independent of technology |
+| 4 | **Specification** | [Engineer](https://meta.linked.archi/zachman/tax#Engineer){:target="_blank"} / Builder | Technology physics — technology-constrained physical models |
+| 5 | **Configuration** | [Technician](https://meta.linked.archi/zachman/tax#Technician){:target="_blank"} / Implementer | Tool components — tool-specific implementation details |
+| 6 | **Instantiation** | [Enterprise](https://meta.linked.archi/zachman/tax#Enterprise){:target="_blank"} / Worker | Operations instances — the functioning enterprise |
 
 ### The 36 Cells
 
@@ -140,7 +140,7 @@ Linked.Archi provides this property for Zachman classification:
 
 | Property | Purpose | Level |
 |----------|---------|-------|
-| `zach:classifiedByCell` | Links an artifact directly to a Zachman Cell | Cell-level |
+| [`zach:classifiedByCell`](https://meta.linked.archi/zachman/onto#classifiedByCell){:target="_blank"} | Links an artifact directly to a Zachman Cell | Cell-level |
 
 The same property is used on deliverables that aggregate multiple artifacts, where it expresses the deliverable's derived coverage summary (see Example 2).
 
@@ -148,12 +148,12 @@ And for navigating the framework structure:
 
 | Property | Purpose | Direction |
 |----------|---------|-----------|
-| `zach:hasAspect` | Links a Cell to its column | Cell → Aspect |
-| `zach:hasPerspective` | Links a Cell to its row | Cell → Perspective |
-| `zach:relatedEnterpriseType` | Links an Aspect to its enterprise description category | Aspect → Enterprise Type |
-| `zach:relatedModelType` | Links a Perspective to its model category | Perspective → Model Type |
-| `zach:rowOrder` | Display ordering for rows (1-6) | on Perspective (denormalized on each Cell) |
-| `zach:columnOrder` | Display ordering for columns (1-6) | on Aspect (denormalized on each Cell) |
+| [`zach:hasAspect`](https://meta.linked.archi/zachman/onto#hasAspect){:target="_blank"} | Links a Cell to its column | Cell → Aspect |
+| [`zach:hasPerspective`](https://meta.linked.archi/zachman/onto#hasPerspective){:target="_blank"} | Links a Cell to its row | Cell → Perspective |
+| [`zach:relatedEnterpriseType`](https://meta.linked.archi/zachman/onto#relatedEnterpriseType){:target="_blank"} | Links an Aspect to its enterprise description category | Aspect → Enterprise Type |
+| [`zach:relatedModelType`](https://meta.linked.archi/zachman/onto#relatedModelType){:target="_blank"} | Links a Perspective to its model category | Perspective → Model Type |
+| [`zach:rowOrder`](https://meta.linked.archi/zachman/onto#rowOrder){:target="_blank"} | Display ordering for rows (1-6) | on Perspective (denormalized on each Cell) |
+| [`zach:columnOrder`](https://meta.linked.archi/zachman/onto#columnOrder){:target="_blank"} | Display ordering for columns (1-6) | on Aspect (denormalized on each Cell) |
 
 ### Cell Properties
 
@@ -359,20 +359,20 @@ This mapping is **heuristic** — artifacts may legitimately span multiple cells
 
 | Artifact | Primary Cell(s) | Rationale |
 |---|---|---|
-| Business Capability Map | Inventory Definition | Defines the things the business does, in business terms |
-| Business Process Model (BPMN) | Process Definition | Defines how the business works, in business terms |
-| Logical Data Model | Inventory Representation | Represents data entities as a logical model |
-| Application Architecture | Process Representation | Represents system functions as a logical model |
-| Network Topology Diagram | Distribution Specification | Specifies network in technology terms |
-| Organization Chart | Responsibility Definition | Defines who is responsible, in business terms |
-| Roadmap | Timing Identification | Identifies key events and milestones at scope level |
-| Strategy Map | Motivation Identification | Identifies goals and strategies at scope level |
-| Physical Data Model | Inventory Specification | Specifies data in technology-specific terms |
-| Deployment Diagram | Distribution Specification | Specifies deployment in technology terms |
-| Security Model | Responsibility Representation | Represents access and authority as a logical model |
-| Business Rules | Motivation Representation | Represents constraints as a logical model |
-| DDL / Schema | Inventory Configuration | Configures data in tool-specific terms |
-| Source Code | Process Configuration | Configures processes in tool-specific terms |
+| Business Capability Map | [Inventory Definition](https://meta.linked.archi/zachman/tax#R2C1_InventoryDefinition){:target="_blank"} | Defines the things the business does, in business terms |
+| Business Process Model (BPMN) | [Process Definition](https://meta.linked.archi/zachman/tax#R2C2_ProcessDefinition){:target="_blank"} | Defines how the business works, in business terms |
+| Logical Data Model | [Inventory Representation](https://meta.linked.archi/zachman/tax#R3C1_InventoryRepresentation){:target="_blank"} | Represents data entities as a logical model |
+| Application Architecture | [Process Representation](https://meta.linked.archi/zachman/tax#R3C2_ProcessRepresentation){:target="_blank"} | Represents system functions as a logical model |
+| Network Topology Diagram | [Distribution Specification](https://meta.linked.archi/zachman/tax#R4C3_DistributionSpecification){:target="_blank"} | Specifies network in technology terms |
+| Organization Chart | [Responsibility Definition](https://meta.linked.archi/zachman/tax#R2C4_ResponsibilityDefinition){:target="_blank"} | Defines who is responsible, in business terms |
+| Roadmap | [Timing Identification](https://meta.linked.archi/zachman/tax#R1C5_TimingIdentification){:target="_blank"} | Identifies key events and milestones at scope level |
+| Strategy Map | [Motivation Identification](https://meta.linked.archi/zachman/tax#R1C6_MotivationIdentification){:target="_blank"} | Identifies goals and strategies at scope level |
+| Physical Data Model | [Inventory Specification](https://meta.linked.archi/zachman/tax#R4C1_InventorySpecification){:target="_blank"} | Specifies data in technology-specific terms |
+| Deployment Diagram | [Distribution Specification](https://meta.linked.archi/zachman/tax#R4C3_DistributionSpecification){:target="_blank"} | Specifies deployment in technology terms |
+| Security Model | [Responsibility Representation](https://meta.linked.archi/zachman/tax#R3C4_ResponsibilityRepresentation){:target="_blank"} | Represents access and authority as a logical model |
+| Business Rules | [Motivation Representation](https://meta.linked.archi/zachman/tax#R3C6_MotivationRepresentation){:target="_blank"} | Represents constraints as a logical model |
+| DDL / Schema | [Inventory Configuration](https://meta.linked.archi/zachman/tax#R5C1_InventoryConfiguration){:target="_blank"} | Configures data in tool-specific terms |
+| Source Code | [Process Configuration](https://meta.linked.archi/zachman/tax#R5C2_ProcessConfiguration){:target="_blank"} | Configures processes in tool-specific terms |
 
 ---
 

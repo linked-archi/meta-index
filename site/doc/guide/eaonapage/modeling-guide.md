@@ -45,12 +45,12 @@ EA on a Page classifies all EA artifacts into six general types, forming the acr
 
 | Type | Nature | Focus | Scope | Lifecycle | What it provides |
 |------|--------|-------|-------|-----------|-----------------|
-| **C**onsiderations | Rules | Business | Organization-wide | Permanent | Governance rules — principles, policies, guidelines |
-| **S**tandards | Rules | IT | Organization-wide | Permanent | Proven solutions — technology reference models, patterns |
-| **V**isions | Structures | Business | Organization-wide | Long-lived | Future state — capability models, target architectures, roadmaps |
-| **L**andscapes | Structures | IT | Organization-wide | Long-lived | Current state — landscape diagrams, inventories, portfolios |
-| **O**utlines | Changes | Business | Initiative-scoped | Short-lived | Initiative architecture — solution overviews, options assessments |
-| **D**esigns | Changes | IT | Project-scoped | Short-lived | Detailed specs — solution designs, preliminary solution designs |
+| [**C**onsiderations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} | [Rules](https://meta.linked.archi/eaonapage/tax#Rules){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | [Organization-wide](https://meta.linked.archi/eaonapage/tax#OrganizationWide){:target="_blank"} | [Permanent](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"} | Governance rules — principles, policies, guidelines |
+| [**S**tandards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} | [Rules](https://meta.linked.archi/eaonapage/tax#Rules){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | [Organization-wide](https://meta.linked.archi/eaonapage/tax#OrganizationWide){:target="_blank"} | [Permanent](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"} | Proven solutions — technology reference models, patterns |
+| [**V**isions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | [Organization-wide](https://meta.linked.archi/eaonapage/tax#OrganizationWide){:target="_blank"} | [Long-lived](https://meta.linked.archi/eaonapage/tax#LongLived){:target="_blank"} | Future state — capability models, target architectures, roadmaps |
+| [**L**andscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | [Organization-wide](https://meta.linked.archi/eaonapage/tax#OrganizationWide){:target="_blank"} | [Long-lived](https://meta.linked.archi/eaonapage/tax#LongLived){:target="_blank"} | Current state — landscape diagrams, inventories, portfolios |
+| [**O**utlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} | [Changes](https://meta.linked.archi/eaonapage/tax#Changes){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | [Initiative-scoped](https://meta.linked.archi/eaonapage/tax#InitiativeScoped){:target="_blank"} | [Short-lived](https://meta.linked.archi/eaonapage/tax#ShortLived){:target="_blank"} | Initiative architecture — solution overviews, options assessments |
+| [**D**esigns](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | [Changes](https://meta.linked.archi/eaonapage/tax#Changes){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | [Project-scoped](https://meta.linked.archi/eaonapage/tax#ProjectScoped){:target="_blank"} | [Short-lived](https://meta.linked.archi/eaonapage/tax#ShortLived){:target="_blank"} | Detailed specs — solution designs, preliminary solution designs |
 
 The CSVLOD taxonomy has two orthogonal dimensions for classifying EA artifacts:
 
@@ -58,16 +58,16 @@ The CSVLOD taxonomy has two orthogonal dimensions for classifying EA artifacts:
 
 | Nature | Describes | Question answered | Lifecycle | Purpose |
 |--------|-----------|-------------------|-----------|---------|
-| **Rules** | General global rules defining an organization | How do we work or want to work? | Permanent, periodically updated | Consistency and homogeneity of planning decisions |
-| **Structures** | High-level structures of an organization | What approximately do we have or want to have? | Permanent, continuously updated | Understand what changes are desirable |
-| **Changes** | Specific proposed incremental changes | What exactly are we going to change right now? | Temporary, then discarded | Plan separate changes in detail |
+| [**Rules**](https://meta.linked.archi/eaonapage/tax#Rules){:target="_blank"} | General global rules defining an organization | How do we work or want to work? | [Permanent](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"}, periodically updated | Consistency and homogeneity of planning decisions |
+| [**Structures**](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | High-level structures of an organization | What approximately do we have or want to have? | [Permanent](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"}, continuously updated | Understand what changes are desirable |
+| [**Changes**](https://meta.linked.archi/eaonapage/tax#Changes){:target="_blank"} | Specific proposed incremental changes | What exactly are we going to change right now? | Temporary, then discarded | Plan separate changes in detail |
 
 **Dimension 2 — Focus (how do artifacts describe objects?):**
 
 | Focus | Language | Stakeholders | Role |
 |-------|----------|-------------|------|
-| **Business-Focused** | Technology-neutral, plain business language | Business leaders and architects | Communication interfaces between business and IT |
-| **IT-Focused** | Technical, IT-specific language | Architects and IT specialists | Internal IT tools invisible to business |
+| [**Business-Focused**](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | Technology-neutral, plain business language | Business leaders and architects | Communication interfaces between business and IT |
+| [**IT-Focused**](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | Technical, IT-specific language | Architects and IT specialists | Internal IT tools invisible to business |
 
 Business-focused artifacts are always *dual* — they convey one meaning to business executives and another to architects. IT-focused artifacts are developed by architects alone and are largely invisible to business.
 
@@ -88,12 +88,12 @@ The 24 specific artifacts are distributed across the six CSVLOD types, classifie
 
 | Type | Essential | Common | Uncommon |
 |------|-----------|--------|----------|
-| **Considerations** | Principles | Policies | Conceptual Data Models, Analytical Reports, Direction Statements |
-| **Standards** | Technology Reference Models, Guidelines | Patterns, IT Principles | Logical Data Models |
-| **Visions** | Business Capability Models, Roadmaps | Target States | Value Chains, Context Diagrams |
-| **Landscapes** | Landscape Diagrams | Inventories, Enterprise System Portfolios, IT Roadmaps | — |
-| **Outlines** | Solution Overviews | Options Assessments | Initiative Proposals |
-| **Designs** | Solution Designs | — | Preliminary Solution Designs |
+| [**Considerations**](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} | Principles | Policies | Conceptual Data Models, Analytical Reports, Direction Statements |
+| [**Standards**](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} | Technology Reference Models, Guidelines | Patterns, IT Principles | Logical Data Models |
+| [**Visions**](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | Business Capability Models, Roadmaps | Target States | Value Chains, Context Diagrams |
+| [**Landscapes**](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | Landscape Diagrams | Inventories, Enterprise System Portfolios, IT Roadmaps | — |
+| [**Outlines**](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} | Solution Overviews | Options Assessments | Initiative Proposals |
+| [**Designs**](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | Solution Designs | — | Preliminary Solution Designs |
 
 Usage frequency is based on empirical observation: **Essential** artifacts are used by the majority of organizations, **Common** by 25-50%, and **Uncommon** by 10-25%.
 
@@ -106,9 +106,9 @@ EA practices revolve around three distinct but interrelated processes:
 
 | Process | Input Artifacts | Output Artifacts | Participants | Key Questions |
 |---------|----------------|-----------------|--------------|---------------|
-| **Strategic Planning** | Business strategy, existing Considerations | Considerations, Visions | Enterprise Architects, Business Leaders, IT Leaders | Where should we invest? What does the target state look like? |
-| **Technology Optimization** | Considerations, Visions | Standards, Landscapes | Enterprise Architects, IT Leaders | What technologies do we have? Which are redundant? What should be standard? |
-| **Initiative Delivery** | All of the above | Outlines, Designs | Solution Architects, Enterprise Architects | What is the best approach? How should the solution be designed? |
+| [**Strategic Planning**](https://meta.linked.archi/eaonapage/onto#StrategicPlanning){:target="_blank"} | Business strategy, existing Considerations | [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"}, [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | Enterprise Architects, Business Leaders, IT Leaders | Where should we invest? What does the target state look like? |
+| [**Technology Optimization**](https://meta.linked.archi/eaonapage/onto#TechnologyOptimization){:target="_blank"} | [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"}, [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"}, [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | Enterprise Architects, IT Leaders | What technologies do we have? Which are redundant? What should be standard? |
+| [**Initiative Delivery**](https://meta.linked.archi/eaonapage/onto#InitiativeDelivery){:target="_blank"} | All of the above | [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"}, [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | Solution Architects, Enterprise Architects | What is the best approach? How should the solution be designed? |
 
 ### Maturity Stages
 
@@ -117,9 +117,9 @@ EA on a Page describes four maturity stages based on empirical observation:
 | Stage | Name | Processes Established | Artifact Types Mastered |
 |-------|------|----------------------|------------------------|
 | 0 | No Architecture | None | None |
-| 1 | IT Optimization | Technology Optimization | Standards, Landscapes |
-| 2 | Solution Delivery | + Initiative Delivery | + Outlines, Designs |
-| 3 | Enterprise Architecture | + Strategic Planning | + Considerations, Visions |
+| 1 | IT Optimization | [Technology Optimization](https://meta.linked.archi/eaonapage/onto#TechnologyOptimization){:target="_blank"} | [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"}, [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} |
+| 2 | Solution Delivery | + [Initiative Delivery](https://meta.linked.archi/eaonapage/onto#InitiativeDelivery){:target="_blank"} | + [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"}, [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} |
+| 3 | Enterprise Architecture | + [Strategic Planning](https://meta.linked.archi/eaonapage/onto#StrategicPlanning){:target="_blank"} | + [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"}, [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} |
 
 The maturity model is **descriptive, not prescriptive** — it describes what is typically observed, not what should be achieved in a linear progression.
 
@@ -169,12 +169,12 @@ The SKOS taxonomy concept [`eaoptax:Standards`](https://meta.linked.archi/eaonap
 
 | Class | Nature | Focus | Role |
 |-------|--------|-------|------|
-| [`eaop:Consideration`](https://meta.linked.archi/eaonapage/onto#Consideration){:target="_blank"} | Rules | Business | Overarching governance imperatives |
-| [`eaop:Standard`](https://meta.linked.archi/eaonapage/onto#Standard){:target="_blank"} | Rules | IT | Technical guidelines and reference models |
-| [`eaop:Vision`](https://meta.linked.archi/eaonapage/onto#Vision){:target="_blank"} | Structures | Business | Future-state descriptions |
-| [`eaop:Landscape`](https://meta.linked.archi/eaonapage/onto#Landscape){:target="_blank"} | Structures | IT | Current-state descriptions |
-| [`eaop:Outline`](https://meta.linked.archi/eaonapage/onto#Outline){:target="_blank"} | Changes | Business | Initiative-level architecture |
-| [`eaop:Design`](https://meta.linked.archi/eaonapage/onto#Design){:target="_blank"} | Changes | IT | Project-level specifications |
+| [`eaop:Consideration`](https://meta.linked.archi/eaonapage/onto#Consideration){:target="_blank"} | [Rules](https://meta.linked.archi/eaonapage/tax#Rules){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | Overarching governance imperatives |
+| [`eaop:Standard`](https://meta.linked.archi/eaonapage/onto#Standard){:target="_blank"} | [Rules](https://meta.linked.archi/eaonapage/tax#Rules){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | Technical guidelines and reference models |
+| [`eaop:Vision`](https://meta.linked.archi/eaonapage/onto#Vision){:target="_blank"} | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | Future-state descriptions |
+| [`eaop:Landscape`](https://meta.linked.archi/eaonapage/onto#Landscape){:target="_blank"} | [Structures](https://meta.linked.archi/eaonapage/tax#Structures){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | Current-state descriptions |
+| [`eaop:Outline`](https://meta.linked.archi/eaonapage/onto#Outline){:target="_blank"} | [Changes](https://meta.linked.archi/eaonapage/tax#Changes){:target="_blank"} | [Business](https://meta.linked.archi/eaonapage/tax#BusinessFocused){:target="_blank"} | Initiative-level architecture |
+| [`eaop:Design`](https://meta.linked.archi/eaonapage/onto#Design){:target="_blank"} | [Changes](https://meta.linked.archi/eaonapage/tax#Changes){:target="_blank"} | [IT](https://meta.linked.archi/eaonapage/tax#ITFocused){:target="_blank"} | Project-level specifications |
 
 **Processes:**
 
@@ -218,27 +218,27 @@ The EA on a Page viewpoints are organized by the process they support:
 
 | Category | Viewpoint | Purpose | Key Artifact Types |
 |----------|-----------|---------|-------------------|
-| Strategic | Business Capability VP | Deciding, Informing | Visions, Considerations |
-| Strategic | Roadmap VP | Deciding, Informing | Visions, Landscapes |
-| Optimization | Landscape VP | Informing, Deciding | Landscapes |
-| Optimization | Standards Compliance VP | Governing, Deciding | Standards, Landscapes |
-| Delivery | Solution Design VP | Designing | Designs |
-| Delivery | Options Assessment VP | Deciding | Outlines, Considerations, Standards |
-| Governance | Governance Overview VP | Governing, Informing | Governance Bodies, Tiers |
-| Governance | Maturity Assessment VP | Governing, Deciding | Maturity Stages, Processes |
+| Strategic | [Business Capability VP](https://meta.linked.archi/eaonapage/viewpoints#BusinessCapabilityVP){:target="_blank"} | Deciding, Informing | [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"}, [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} |
+| Strategic | [Roadmap VP](https://meta.linked.archi/eaonapage/viewpoints#RoadmapVP){:target="_blank"} | Deciding, Informing | [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"}, [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} |
+| Optimization | [Landscape VP](https://meta.linked.archi/eaonapage/viewpoints#LandscapeVP){:target="_blank"} | Informing, Deciding | [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} |
+| Optimization | [Standards Compliance VP](https://meta.linked.archi/eaonapage/viewpoints#StandardsComplianceVP){:target="_blank"} | Governing, Deciding | [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"}, [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} |
+| Delivery | [Solution Design VP](https://meta.linked.archi/eaonapage/viewpoints#SolutionDesignVP){:target="_blank"} | Designing | [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} |
+| Delivery | [Options Assessment VP](https://meta.linked.archi/eaonapage/viewpoints#OptionsAssessmentVP){:target="_blank"} | Deciding | [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"}, [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"}, [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} |
+| Governance | [Governance Overview VP](https://meta.linked.archi/eaonapage/viewpoints#GovernanceOverviewVP){:target="_blank"} | Governing, Informing | [Governance Bodies](https://meta.linked.archi/eaonapage/tax#GovernanceBodiesGroup){:target="_blank"}, Tiers |
+| Governance | [Maturity Assessment VP](https://meta.linked.archi/eaonapage/viewpoints#MaturityAssessmentVP){:target="_blank"} | Governing, Deciding | [Maturity Stages](https://meta.linked.archi/eaonapage/tax#MaturityStages){:target="_blank"}, Processes |
 
 ### Deliverable Templates
 
 | Template | Process | Viewpoints Required | Sections |
 |----------|---------|--------------------|---------:|
-| Architecture Strategy | Strategic Planning | Business Capability, Roadmap | 4 |
-| Technology Strategy | Technology Optimization | Standards Compliance, Landscape | 4 |
-| Technology Reference Model | Technology Optimization | Standards Compliance | 3 |
-| Solution Brief | Initiative Delivery (Initiation) | Options Assessment | 3 |
-| Solution Overview | Initiative Delivery (Initiation) | Options Assessment, Standards Compliance | 5 |
-| Solution Design | Initiative Delivery (Realization) | Solution Design, Standards Compliance | 6 |
-| Architecture Principles Document | Governance | Business Capability | 3 |
-| Roadmap | Strategic Planning | Roadmap, Landscape | 4 |
+| [Architecture Strategy](https://meta.linked.archi/eaonapage/deliverable-templates#ArchitectureStrategy){:target="_blank"} | [Strategic Planning](https://meta.linked.archi/eaonapage/onto#StrategicPlanning){:target="_blank"} | [Business Capability](https://meta.linked.archi/eaonapage/viewpoints#BusinessCapabilityVP){:target="_blank"}, [Roadmap](https://meta.linked.archi/eaonapage/viewpoints#RoadmapVP){:target="_blank"} | 4 |
+| [Technology Strategy](https://meta.linked.archi/eaonapage/deliverable-templates#TechnologyStrategy){:target="_blank"} | [Technology Optimization](https://meta.linked.archi/eaonapage/onto#TechnologyOptimization){:target="_blank"} | [Standards Compliance](https://meta.linked.archi/eaonapage/viewpoints#StandardsComplianceVP){:target="_blank"}, [Landscape](https://meta.linked.archi/eaonapage/viewpoints#LandscapeVP){:target="_blank"} | 4 |
+| [Technology Reference Model](https://meta.linked.archi/eaonapage/deliverable-templates#TechnologyReferenceModelDocument){:target="_blank"} | [Technology Optimization](https://meta.linked.archi/eaonapage/onto#TechnologyOptimization){:target="_blank"} | [Standards Compliance](https://meta.linked.archi/eaonapage/viewpoints#StandardsComplianceVP){:target="_blank"} | 3 |
+| [Solution Brief](https://meta.linked.archi/eaonapage/deliverable-templates#SolutionBrief){:target="_blank"} | [Initiative Delivery](https://meta.linked.archi/eaonapage/onto#InitiativeDelivery){:target="_blank"} ([Initiation](https://meta.linked.archi/eaonapage/onto#Initiation){:target="_blank"}) | [Options Assessment](https://meta.linked.archi/eaonapage/viewpoints#OptionsAssessmentVP){:target="_blank"} | 3 |
+| [Solution Overview](https://meta.linked.archi/eaonapage/deliverable-templates#SolutionOverviewDocument){:target="_blank"} | [Initiative Delivery](https://meta.linked.archi/eaonapage/onto#InitiativeDelivery){:target="_blank"} ([Initiation](https://meta.linked.archi/eaonapage/onto#Initiation){:target="_blank"}) | [Options Assessment](https://meta.linked.archi/eaonapage/viewpoints#OptionsAssessmentVP){:target="_blank"}, [Standards Compliance](https://meta.linked.archi/eaonapage/viewpoints#StandardsComplianceVP){:target="_blank"} | 5 |
+| [Solution Design](https://meta.linked.archi/eaonapage/deliverable-templates#SolutionDesignDocument){:target="_blank"} | [Initiative Delivery](https://meta.linked.archi/eaonapage/onto#InitiativeDelivery){:target="_blank"} ([Realization](https://meta.linked.archi/eaonapage/onto#Realization){:target="_blank"}) | [Solution Design](https://meta.linked.archi/eaonapage/viewpoints#SolutionDesignVP){:target="_blank"}, [Standards Compliance](https://meta.linked.archi/eaonapage/viewpoints#StandardsComplianceVP){:target="_blank"} | 6 |
+| [Architecture Principles Document](https://meta.linked.archi/eaonapage/deliverable-templates#ArchitecturePrinciplesDocument){:target="_blank"} | Governance | [Business Capability](https://meta.linked.archi/eaonapage/viewpoints#BusinessCapabilityVP){:target="_blank"} | 3 |
+| [Roadmap](https://meta.linked.archi/eaonapage/deliverable-templates#RoadmapDocument){:target="_blank"} | [Strategic Planning](https://meta.linked.archi/eaonapage/onto#StrategicPlanning){:target="_blank"} | [Roadmap](https://meta.linked.archi/eaonapage/viewpoints#RoadmapVP){:target="_blank"}, [Landscape](https://meta.linked.archi/eaonapage/viewpoints#LandscapeVP){:target="_blank"} | 4 |
 
 ---
 
@@ -522,12 +522,12 @@ with the core shapes (`core/core-shapes.ttl`), in a SHACL engine.
 
 | CSVLOD Type | Typical Deliverables | Lifecycle | Audience |
 |-------------|---------------------|-----------|----------|
-| Considerations | Architecture Principles Document, Governance Charter | Permanent | Business + IT Leaders |
-| Standards | Technology Reference Model, Pattern Catalog, Security Standards | Permanent | Enterprise + Solution Architects |
-| Visions | Architecture Strategy, Capability Map, IT Roadmap | Long-lived (updated annually) | Business + IT Leaders |
-| Landscapes | Application Portfolio, Integration Map, Technology Inventory | Long-lived (continuously maintained) | Enterprise Architects, IT Leaders |
-| Outlines | Solution Overview, Options Assessment, Architecture Brief | Short-lived (initiative duration) | Solution Architects, Business Sponsors |
-| Designs | Solution Design, Interface Contract, Deployment Architecture | Short-lived (project duration) | Solution Architects, Delivery Teams |
+| [Considerations](https://meta.linked.archi/eaonapage/tax#Considerations){:target="_blank"} | [Architecture Principles Document](https://meta.linked.archi/eaonapage/deliverable-templates#ArchitecturePrinciplesDocument){:target="_blank"}, Governance Charter | [Permanent](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"} | Business + IT Leaders |
+| [Standards](https://meta.linked.archi/eaonapage/tax#Standards){:target="_blank"} | [Technology Reference Model](https://meta.linked.archi/eaonapage/deliverable-templates#TechnologyReferenceModelDocument){:target="_blank"}, Pattern Catalog, Security Standards | [Permanent](https://meta.linked.archi/eaonapage/tax#Permanent){:target="_blank"} | Enterprise + Solution Architects |
+| [Visions](https://meta.linked.archi/eaonapage/tax#Visions){:target="_blank"} | [Architecture Strategy](https://meta.linked.archi/eaonapage/deliverable-templates#ArchitectureStrategy){:target="_blank"}, Capability Map, [IT Roadmap](https://meta.linked.archi/eaonapage/tax#ITRoadmap){:target="_blank"} | [Long-lived](https://meta.linked.archi/eaonapage/tax#LongLived){:target="_blank"} (updated annually) | Business + IT Leaders |
+| [Landscapes](https://meta.linked.archi/eaonapage/tax#Landscapes){:target="_blank"} | Application Portfolio, Integration Map, Technology Inventory | [Long-lived](https://meta.linked.archi/eaonapage/tax#LongLived){:target="_blank"} (continuously maintained) | Enterprise Architects, IT Leaders |
+| [Outlines](https://meta.linked.archi/eaonapage/tax#Outlines){:target="_blank"} | [Solution Overview](https://meta.linked.archi/eaonapage/deliverable-templates#SolutionOverviewDocument){:target="_blank"}, [Options Assessment](https://meta.linked.archi/eaonapage/tax#OptionsAssessment){:target="_blank"}, Architecture Brief | [Short-lived](https://meta.linked.archi/eaonapage/tax#ShortLived){:target="_blank"} (initiative duration) | Solution Architects, Business Sponsors |
+| [Designs](https://meta.linked.archi/eaonapage/tax#Designs){:target="_blank"} | [Solution Design](https://meta.linked.archi/eaonapage/deliverable-templates#SolutionDesignDocument){:target="_blank"}, Interface Contract, Deployment Architecture | [Short-lived](https://meta.linked.archi/eaonapage/tax#ShortLived){:target="_blank"} (project duration) | Solution Architects, Delivery Teams |
 
 ---
 

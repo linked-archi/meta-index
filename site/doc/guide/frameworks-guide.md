@@ -526,12 +526,12 @@ The CSVLOD types map to existing Linked.Archi concepts, but from a different ang
 
 | CSVLOD Type | Linked.Archi Equivalent | Mapping Rationale |
 |---|---|---|
-| Considerations | `ad:Principle`, `ad:Policy`, `ad:Constraint` | Governance rules that constrain decisions |
-| Standards | `refa:ReferenceArchitecture`, `refa:Pattern`, `refa:Standard` | Reusable approved solutions |
-| Visions | `arch:Model` (purpose: Designing) + `togaf:Capability` | Future-state models |
-| Landscapes | `arch:Model` (purpose: Informing) + TIME assessments | Current-state inventories |
-| Outlines | `ad:Decision` + `ad:Option` | Initiative-level decision records |
-| Designs | `arch:Model` (purpose: Designing) | Project-level specifications |
+| Considerations | [`ad:Principle`](https://meta.linked.archi/arch-decision#Principle){:target="_blank"}, [`ad:Policy`](https://meta.linked.archi/arch-decision#Policy){:target="_blank"}, [`ad:Constraint`](https://meta.linked.archi/arch-decision#Constraint){:target="_blank"} | Governance rules that constrain decisions |
+| Standards | [`refa:ReferenceArchitecture`](https://meta.linked.archi/ref-arch#ReferenceArchitecture){:target="_blank"}, [`refa:Pattern`](https://meta.linked.archi/ref-arch#Pattern){:target="_blank"}, [`refa:Standard`](https://meta.linked.archi/ref-arch#Standard){:target="_blank"} | Reusable approved solutions |
+| Visions | [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"} (purpose: Designing) + [`togaf:Capability`](https://meta.linked.archi/togaf/onto#Capability){:target="_blank"} | Future-state models |
+| Landscapes | [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"} (purpose: Informing) + TIME assessments | Current-state inventories |
+| Outlines | [`ad:Decision`](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} + [`ad:Option`](https://meta.linked.archi/arch-decision#Option){:target="_blank"} | Initiative-level decision records |
+| Designs | [`arch:Model`](https://meta.linked.archi/core#Model){:target="_blank"} (purpose: Designing) | Project-level specifications |
 
 ### How to Use EA on a Page in Linked.Archi
 
@@ -619,7 +619,7 @@ The Architecture Tradeoff Analysis Method (ATAM) is the industry standard for ev
 
 | File | Namespace | Content |
 |------|-----------|---------|
-| `atam-onto.ttl` | `atam/onto#` | A relationship type for each link whose two ends can be placed on a view (`atam:AffectsElement` over `atam:affectsElement`, so drawing one writes the same triple); 7 classes (UtilityTree, QABranch, SensitivityPoint, TradeoffPoint, ArchitecturalRisk, NonRisk, RiskTheme, ATAMEvaluation), 15+ properties |
+| `atam-onto.ttl` | `atam/onto#` | A relationship type for each link whose two ends can be placed on a view ([`atam:AffectsElement`](https://meta.linked.archi/atam/onto#AffectsElement){:target="_blank"} over [`atam:affectsElement`](https://meta.linked.archi/atam/onto#affectsElement){:target="_blank"}, so drawing one writes the same triple); 7 classes (UtilityTree, QABranch, SensitivityPoint, TradeoffPoint, ArchitecturalRisk, NonRisk, RiskTheme, ATAMEvaluation), 15+ properties |
 | `atam-metamodel.ttl` | `atam/metamodel#` | Metamodel manifest |
 | `atam-tax.ttl` | `atam/tax#` | The element types in three groups — the evaluation, the utility tree, the findings — and the relationship types in three |
 
@@ -629,13 +629,13 @@ ATAM's QA scenarios are already modelled as `ad:QualityAttributeRequirement` wit
 
 | ATAM Concept | What it captures | Linked.Archi Class |
 |---|---|---|
-| **Utility Tree** | Hierarchical decomposition of quality attributes into prioritized scenarios | `atam:UtilityTree` + `atam:QualityAttributeBranch` |
-| **Sensitivity Point** | An element where a small change has a large QA impact | `atam:SensitivityPoint` |
-| **Tradeoff Point** | An element that's a sensitivity point for *multiple* competing QAs | `atam:TradeoffPoint` (subclass of SensitivityPoint) |
-| **Architectural Risk** | A decision that may not achieve its QA response | `atam:ArchitecturalRisk` |
-| **Non-Risk** | A decision confirmed safe upon analysis | `atam:NonRisk` |
-| **Risk Theme** | A systemic pattern of risks across the architecture | `atam:RiskTheme` |
-| **ATAM Evaluation** | A complete evaluation session linking all findings | `atam:ATAMEvaluation` |
+| **Utility Tree** | Hierarchical decomposition of quality attributes into prioritized scenarios | [`atam:UtilityTree`](https://meta.linked.archi/atam/onto#UtilityTree){:target="_blank"} + [`atam:QualityAttributeBranch`](https://meta.linked.archi/atam/onto#QualityAttributeBranch){:target="_blank"} |
+| **Sensitivity Point** | An element where a small change has a large QA impact | [`atam:SensitivityPoint`](https://meta.linked.archi/atam/onto#SensitivityPoint){:target="_blank"} |
+| **Tradeoff Point** | An element that's a sensitivity point for *multiple* competing QAs | [`atam:TradeoffPoint`](https://meta.linked.archi/atam/onto#TradeoffPoint){:target="_blank"} (subclass of SensitivityPoint) |
+| **Architectural Risk** | A decision that may not achieve its QA response | [`atam:ArchitecturalRisk`](https://meta.linked.archi/atam/onto#ArchitecturalRisk){:target="_blank"} |
+| **Non-Risk** | A decision confirmed safe upon analysis | [`atam:NonRisk`](https://meta.linked.archi/atam/onto#NonRisk){:target="_blank"} |
+| **Risk Theme** | A systemic pattern of risks across the architecture | [`atam:RiskTheme`](https://meta.linked.archi/atam/onto#RiskTheme){:target="_blank"} |
+| **ATAM Evaluation** | A complete evaluation session linking all findings | [`atam:ATAMEvaluation`](https://meta.linked.archi/atam/onto#ATAMEvaluation){:target="_blank"} |
 
 ### How ATAM Connects to Other Extensions
 
@@ -747,17 +747,17 @@ The `ad:arch-decision` extension was explicitly designed around ADD concepts. Ev
 
 | ADD Concept | Linked.Archi Class | Notes |
 |---|---|---|
-| **Iteration** | `ad:Iteration` | Groups decisions and goals for one ADD cycle |
-| **Design Goal** | `ad:hasDecisionGoal` → `skos:Concept` | What the iteration aims to achieve (select ref-arch, choose tactic, etc.) |
-| **ASR (Architecturally Significant Requirement)** | `ad:QualityAttributeRequirement`, `ad:FunctionalRequirement`, `ad:Constraint` | The forces driving the iteration |
-| **Quality Attribute Scenario** | `ad:QualityAttributeRequirement` with QAS properties | Full stimulus → response → measure structure |
-| **Candidate Design Concept** | `ad:Option` | Each option addresses forces and impacts elements |
-| **Selected Design Concept** | `ad:hasSelectedOption` | The chosen option |
-| **Architectural Pattern** | `refa:Pattern`, `refa:ArchitecturalPattern` | Reusable solutions applied in options |
-| **Tactic** | `refa:Tactic` with `addressedQA`/`impactedQA` | Primitive design techniques |
-| **Design Decision** | `ad:Decision` | Records the choice, rationale, and affected elements |
-| **Element Decomposition** | `arch:hasPart` / `arch:partOf` | Recursive decomposition of the system |
-| **Design Concept Catalog** (ADD 3.0) | `refa:ReferenceArchitecture`, `refa:ReferenceModel` | Catalogues of approved patterns and technologies |
+| **Iteration** | [`ad:Iteration`](https://meta.linked.archi/arch-decision#Iteration){:target="_blank"} | Groups decisions and goals for one ADD cycle |
+| **Design Goal** | [`ad:hasDecisionGoal`](https://meta.linked.archi/arch-decision#hasDecisionGoal){:target="_blank"} → `skos:Concept` | What the iteration aims to achieve (select ref-arch, choose tactic, etc.) |
+| **ASR (Architecturally Significant Requirement)** | [`ad:QualityAttributeRequirement`](https://meta.linked.archi/arch-decision#QualityAttributeRequirement){:target="_blank"}, [`ad:FunctionalRequirement`](https://meta.linked.archi/arch-decision#FunctionalRequirement){:target="_blank"}, [`ad:Constraint`](https://meta.linked.archi/arch-decision#Constraint){:target="_blank"} | The forces driving the iteration |
+| **Quality Attribute Scenario** | [`ad:QualityAttributeRequirement`](https://meta.linked.archi/arch-decision#QualityAttributeRequirement){:target="_blank"} with QAS properties | Full stimulus → response → measure structure |
+| **Candidate Design Concept** | [`ad:Option`](https://meta.linked.archi/arch-decision#Option){:target="_blank"} | Each option addresses forces and impacts elements |
+| **Selected Design Concept** | [`ad:hasSelectedOption`](https://meta.linked.archi/arch-decision#hasSelectedOption){:target="_blank"} | The chosen option |
+| **Architectural Pattern** | [`refa:Pattern`](https://meta.linked.archi/ref-arch#Pattern){:target="_blank"}, [`refa:ArchitecturalPattern`](https://meta.linked.archi/ref-arch#ArchitecturalPattern){:target="_blank"} | Reusable solutions applied in options |
+| **Tactic** | [`refa:Tactic`](https://meta.linked.archi/ref-arch#Tactic){:target="_blank"} with `addressedQA`/`impactedQA` | Primitive design techniques |
+| **Design Decision** | [`ad:Decision`](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} | Records the choice, rationale, and affected elements |
+| **Element Decomposition** | [`arch:hasPart`](https://meta.linked.archi/core#hasPart){:target="_blank"} / [`arch:partOf`](https://meta.linked.archi/core#partOf){:target="_blank"} | Recursive decomposition of the system |
+| **Design Concept Catalog** (ADD 3.0) | [`refa:ReferenceArchitecture`](https://meta.linked.archi/ref-arch#ReferenceArchitecture){:target="_blank"}, [`refa:ReferenceModel`](https://meta.linked.archi/ref-arch#ReferenceModel){:target="_blank"} | Catalogues of approved patterns and technologies |
 
 ### The ADD Process in Linked.Archi
 
@@ -875,19 +875,19 @@ BTABoK is a **people and practice framework** — it describes how architects wo
 
 | BTABoK Concept | Linked.Archi Asset | BTABoK Page |
 |---|---|---|
-| Decisions | `ad:Decision` | [Decisions](https://iasa-global.github.io/btabok/decisions.html) |
-| Options | `ad:Option` | [Decisions](https://iasa-global.github.io/btabok/decisions.html) |
-| Quality Attributes | `arch:QualityAttribute`, `iso25010:*` | [Quality Attributes](https://iasa-global.github.io/btabok/quality_attributes.html) |
-| QA Scenarios (ATAM) | `ad:QualityAttributeRequirement` (QAS properties) | [QA Card](https://iasa-global.github.io/btabok/qatt_card.html) |
-| Balancing QAs | `refa:Tactic` (addressedQA / impactedQA) | [Balancing and Optimizing QAs](https://iasa-global.github.io/btabok/boqa.html) |
-| Requirements (ASRs) | `ad:Requirement`, `ad:Force` | [Requirements](https://iasa-global.github.io/btabok/requirements.html) |
-| Principles | `ad:Principle` | [Principles](https://iasa-global.github.io/btabok/principles.html) |
-| Views & Viewpoints | `arch:View`, `arch:Viewpoint` | [Views](https://iasa-global.github.io/btabok/views.html) |
-| Stakeholders | `arch:Stakeholder` | [Stakeholders](https://iasa-global.github.io/btabok/stakeholders.html) |
-| Architecture Lifecycle (ADLC) | `ap:ArchitectureProcess` | [Architecture Lifecycle](https://iasa-global.github.io/btabok/architecture_lifecycle.html) |
-| Value Streams | `togaf:ValueStream` | [Value Streams](https://iasa-global.github.io/btabok/value_streams.html) |
+| Decisions | [`ad:Decision`](https://meta.linked.archi/arch-decision#Decision){:target="_blank"} | [Decisions](https://iasa-global.github.io/btabok/decisions.html) |
+| Options | [`ad:Option`](https://meta.linked.archi/arch-decision#Option){:target="_blank"} | [Decisions](https://iasa-global.github.io/btabok/decisions.html) |
+| Quality Attributes | [`arch:QualityAttribute`](https://meta.linked.archi/core#QualityAttribute){:target="_blank"}, `iso25010:*` | [Quality Attributes](https://iasa-global.github.io/btabok/quality_attributes.html) |
+| QA Scenarios (ATAM) | [`ad:QualityAttributeRequirement`](https://meta.linked.archi/arch-decision#QualityAttributeRequirement){:target="_blank"} (QAS properties) | [QA Card](https://iasa-global.github.io/btabok/qatt_card.html) |
+| Balancing QAs | [`refa:Tactic`](https://meta.linked.archi/ref-arch#Tactic){:target="_blank"} (addressedQA / impactedQA) | [Balancing and Optimizing QAs](https://iasa-global.github.io/btabok/boqa.html) |
+| Requirements (ASRs) | [`ad:Requirement`](https://meta.linked.archi/arch-decision#Requirement){:target="_blank"}, [`ad:Force`](https://meta.linked.archi/arch-decision#Force){:target="_blank"} | [Requirements](https://iasa-global.github.io/btabok/requirements.html) |
+| Principles | [`ad:Principle`](https://meta.linked.archi/arch-decision#Principle){:target="_blank"} | [Principles](https://iasa-global.github.io/btabok/principles.html) |
+| Views & Viewpoints | [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"}, [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} | [Views](https://iasa-global.github.io/btabok/views.html) |
+| Stakeholders | [`arch:Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"} | [Stakeholders](https://iasa-global.github.io/btabok/stakeholders.html) |
+| Architecture Lifecycle (ADLC) | [`ap:ArchitectureProcess`](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} | [Architecture Lifecycle](https://iasa-global.github.io/btabok/architecture_lifecycle.html) |
+| Value Streams | [`togaf:ValueStream`](https://meta.linked.archi/togaf/onto#ValueStream){:target="_blank"} | [Value Streams](https://iasa-global.github.io/btabok/value_streams.html) |
 | Business Model Canvas | `modelingLanguages/bmc/` | [Business Model Canvas](https://iasa-global.github.io/btabok/business_model_canvas.html) |
-| Engagement Model | `ap:ArchitectureProcess` (governance workflows) | [Engagement Models](https://iasa-global.github.io/btabok/engagement_models_m.html) |
+| Engagement Model | [`ap:ArchitectureProcess`](https://meta.linked.archi/arch-processes#ArchitectureProcess){:target="_blank"} (governance workflows) | [Engagement Models](https://iasa-global.github.io/btabok/engagement_models_m.html) |
 | Competency Model (5 Pillars) | — (not modelled, practice/HR concern) | [Competency](https://iasa-global.github.io/btabok/competency.html) |
 
 ### How BTABoK References Are Used
@@ -976,38 +976,38 @@ BizBOK defines four **core mapping domains** and five **extended mapping domains
 
 | BizBOK Domain | What it maps | Linked.Archi Asset |
 |---|---|---|
-| **Capability Mapping** | What the organization does (abilities, not how) | `togaf:Capability`, `am:Capability` |
-| **Value Stream Mapping** | How value flows from trigger to outcome | `am:ValueStream` |
-| **Organization Mapping** | Who does the work (units, roles, partners) | `togaf:OrganizationUnit`, `togaf:Actor`, `togaf:Role` |
-| **Information Mapping** | What information the business uses | `togaf:DataEntity`, `togaf:LogicalDataComponent` |
+| **Capability Mapping** | What the organization does (abilities, not how) | [`togaf:Capability`](https://meta.linked.archi/togaf/onto#Capability){:target="_blank"}, [`am:Capability`](https://meta.linked.archi/archimate3/onto#Capability){:target="_blank"} |
+| **Value Stream Mapping** | How value flows from trigger to outcome | [`am:ValueStream`](https://meta.linked.archi/archimate3/onto#ValueStream){:target="_blank"} |
+| **Organization Mapping** | Who does the work (units, roles, partners) | [`togaf:OrganizationUnit`](https://meta.linked.archi/togaf/onto#OrganizationUnit){:target="_blank"}, [`togaf:Actor`](https://meta.linked.archi/togaf/onto#Actor){:target="_blank"}, [`togaf:Role`](https://meta.linked.archi/togaf/onto#Role){:target="_blank"} |
+| **Information Mapping** | What information the business uses | [`togaf:DataEntity`](https://meta.linked.archi/togaf/onto#DataEntity){:target="_blank"}, [`togaf:LogicalDataComponent`](https://meta.linked.archi/togaf/onto#LogicalDataComponent){:target="_blank"} |
 
 **Extended domains:**
 
 | BizBOK Domain | What it maps | Linked.Archi Asset |
 |---|---|---|
-| **Strategy Mapping** | Goals, objectives, courses of action | `togaf:Goal`, `togaf:Objective`, `am:Goal`, `am:CourseOfAction` |
-| **Stakeholder Mapping** | Who cares and what they care about | `arch:Stakeholder`, `arch:Concern` |
-| **Initiative Mapping** | Projects and programs that realize change | `togaf:WorkPackage`, `am:WorkPackage` |
-| **Product Mapping** | Products and services offered | `togaf:Product`, `am:Product`, `togaf:BusinessService` |
-| **Policy Mapping** | Rules and regulations that constrain | `ad:Policy`, `ad:Constraint` |
+| **Strategy Mapping** | Goals, objectives, courses of action | [`togaf:Goal`](https://meta.linked.archi/togaf/onto#Goal){:target="_blank"}, [`togaf:Objective`](https://meta.linked.archi/togaf/onto#Objective){:target="_blank"}, [`am:Goal`](https://meta.linked.archi/archimate3/onto#Goal){:target="_blank"}, [`am:CourseOfAction`](https://meta.linked.archi/archimate3/onto#CourseOfAction){:target="_blank"} |
+| **Stakeholder Mapping** | Who cares and what they care about | [`arch:Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"}, [`arch:Concern`](https://meta.linked.archi/core#Concern){:target="_blank"} |
+| **Initiative Mapping** | Projects and programs that realize change | [`togaf:WorkPackage`](https://meta.linked.archi/togaf/onto#WorkPackage){:target="_blank"}, [`am:WorkPackage`](https://meta.linked.archi/archimate3/onto#WorkPackage){:target="_blank"} |
+| **Product Mapping** | Products and services offered | [`togaf:Product`](https://meta.linked.archi/togaf/onto#Product){:target="_blank"}, [`am:Product`](https://meta.linked.archi/archimate3/onto#Product){:target="_blank"}, [`togaf:BusinessService`](https://meta.linked.archi/togaf/onto#BusinessService){:target="_blank"} |
+| **Policy Mapping** | Rules and regulations that constrain | [`ad:Policy`](https://meta.linked.archi/arch-decision#Policy){:target="_blank"}, [`ad:Constraint`](https://meta.linked.archi/arch-decision#Constraint){:target="_blank"} |
 
 ### Concept Mapping
 
 | BizBOK Concept | Linked.Archi Class | Source |
 |---|---|---|
-| Capability | `togaf:Capability`, `am:Capability` | [TOGAF Business Capabilities Guide](https://pubs.opengroup.org/togaf-standard/business-architecture/business-capabilities.html) |
-| Value Stream | `am:ValueStream` | [TOGAF Value Streams Guide](https://pubs.opengroup.org/togaf-standard/business-architecture/value-streams.html) |
-| Value Stream Stage | `am:ValueStream` (composed via `am:composedOf`) | — |
-| Organization Unit | `togaf:OrganizationUnit` | — |
-| Information Concept | `togaf:DataEntity` | — |
-| Stakeholder | `arch:Stakeholder` | — |
-| Strategy / Goal | `togaf:Goal`, `am:Goal` | — |
-| Initiative | `togaf:WorkPackage`, `am:WorkPackage` | — |
-| Product | `togaf:Product`, `am:Product` | — |
-| Policy | `ad:Policy`, `ad:Constraint` | — |
-| Business Process | `togaf:Process`, `am:BusinessProcess` | — |
-| Business Service | `togaf:BusinessService`, `am:BusinessService` | — |
-| Metric / KPI | `togaf:Measure`, `arch:QualityMeasure` | — |
+| Capability | [`togaf:Capability`](https://meta.linked.archi/togaf/onto#Capability){:target="_blank"}, [`am:Capability`](https://meta.linked.archi/archimate3/onto#Capability){:target="_blank"} | [TOGAF Business Capabilities Guide](https://pubs.opengroup.org/togaf-standard/business-architecture/business-capabilities.html) |
+| Value Stream | [`am:ValueStream`](https://meta.linked.archi/archimate3/onto#ValueStream){:target="_blank"} | [TOGAF Value Streams Guide](https://pubs.opengroup.org/togaf-standard/business-architecture/value-streams.html) |
+| Value Stream Stage | [`am:ValueStream`](https://meta.linked.archi/archimate3/onto#ValueStream){:target="_blank"} (composed via [`am:composedOf`](https://meta.linked.archi/archimate3/onto#composedOf){:target="_blank"}) | — |
+| Organization Unit | [`togaf:OrganizationUnit`](https://meta.linked.archi/togaf/onto#OrganizationUnit){:target="_blank"} | — |
+| Information Concept | [`togaf:DataEntity`](https://meta.linked.archi/togaf/onto#DataEntity){:target="_blank"} | — |
+| Stakeholder | [`arch:Stakeholder`](https://meta.linked.archi/core#Stakeholder){:target="_blank"} | — |
+| Strategy / Goal | [`togaf:Goal`](https://meta.linked.archi/togaf/onto#Goal){:target="_blank"}, [`am:Goal`](https://meta.linked.archi/archimate3/onto#Goal){:target="_blank"} | — |
+| Initiative | [`togaf:WorkPackage`](https://meta.linked.archi/togaf/onto#WorkPackage){:target="_blank"}, [`am:WorkPackage`](https://meta.linked.archi/archimate3/onto#WorkPackage){:target="_blank"} | — |
+| Product | [`togaf:Product`](https://meta.linked.archi/togaf/onto#Product){:target="_blank"}, [`am:Product`](https://meta.linked.archi/archimate3/onto#Product){:target="_blank"} | — |
+| Policy | [`ad:Policy`](https://meta.linked.archi/arch-decision#Policy){:target="_blank"}, [`ad:Constraint`](https://meta.linked.archi/arch-decision#Constraint){:target="_blank"} | — |
+| Business Process | [`togaf:Process`](https://meta.linked.archi/togaf/onto#Process){:target="_blank"}, [`am:BusinessProcess`](https://meta.linked.archi/archimate3/onto#BusinessProcess){:target="_blank"} | — |
+| Business Service | [`togaf:BusinessService`](https://meta.linked.archi/togaf/onto#BusinessService){:target="_blank"}, [`am:BusinessService`](https://meta.linked.archi/archimate3/onto#BusinessService){:target="_blank"} | — |
+| Metric / KPI | [`togaf:Measure`](https://meta.linked.archi/togaf/onto#Measure){:target="_blank"}, [`arch:QualityMeasure`](https://meta.linked.archi/core#QualityMeasure){:target="_blank"} | — |
 
 ### Why Not a Separate Semantic Asset Set?
 
