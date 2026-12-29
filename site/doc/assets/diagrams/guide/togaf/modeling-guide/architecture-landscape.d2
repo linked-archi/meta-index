@@ -1,0 +1,186 @@
+# title: Atlas Global Bank Architecture Landscape
+# desc: Fifteen elements of the Atlas Global Bank example with their entity types and relationships, in the seven groups of the TOGAF 10 Enterprise Metamodel. TOGAF is a registered trademark of The Open Group.
+
+# The elements, their types and their relationships are those of examples/atlas-bank/atlas-model.ttl. The panels are the
+# seven groups of the TOGAF 10 ontology, with the names and colours that the groups have there and in its notation.
+#
+# - The id of a panel is the name of the group's class.
+# - The id of a white box is the name of the element in the model. Its label is the element's type. The box "name" inside
+#   it has the element's name.
+# - A solid arrow is a TOGAF relationship, a dashed one a relationship of the core ontology.
+#
+# D2 draws an arrow between two boxes of a grid as a straight line from centre to centre and does not lead it around other
+# boxes. So related elements stand next to each other, and the sizes are chosen so that every arrow is horizontal or
+# vertical. The model also relates the Cloud-First Principle to AWS EU (Frankfurt). That arrow is left out because it
+# would cross the box of Temenos Transact.
+
+classes: {
+  # One of the seven groups.
+  panel: {
+    grid-gap: 12
+    style: {font-size: 16; bold: true; border-radius: 8}
+  }
+  # An element of the model.
+  element: {
+    width: 124
+    height: 82
+    grid-rows: 1
+    grid-gap: 0
+    label.near: bottom-center
+    style: {fill: "#FFFFFF"; stroke: "#FFFFFF"; font-color: "#4B6178"; font-size: 13; bold: false; border-radius: 5}
+  }
+  # The name of an element.
+  name: {
+    width: 124
+    height: 44
+    style: {fill: transparent; stroke: transparent; font-color: "#101F2E"; font-size: 14; bold: false}
+  }
+  # A row or a column of panels. It is not drawn itself.
+  frame: {
+    label: ""
+    grid-gap: 0
+    style: {fill: transparent; stroke: transparent; stroke-width: 0}
+  }
+  # An empty box that makes room for an arrow and its label.
+  room: {
+    label: ""
+    width: 10
+    height: 10
+    style: {opacity: 0}
+  }
+  # A relationship.
+  arrow: {
+    style: {stroke: "#101F2E"; stroke-width: 2; font-color: "#101F2E"; font-size: 13; italic: false}
+  }
+  # A relationship inside a dark panel.
+  light-arrow: {
+    style: {stroke: "#FFFFFF"; stroke-width: 2; font-color: "#FFFFFF"; font-size: 13; italic: false}
+  }
+  # A white line under an arrow that leaves its panel. Without it the arrow could not be seen on a dark panel.
+  lane: {
+    style: {stroke: "#FFFFFF"; stroke-width: 10}
+  }
+}
+
+grid-columns: 1
+grid-gap: 0
+
+upper: {
+  class: frame
+  grid-rows: 1
+
+  BusinessArchitectureElement: "Business Architecture" {
+    class: panel
+    grid-rows: 1
+    style: {fill: "#003366"; stroke: "#003366"; font-color: "#FFFFFF"}
+
+    PaymentProcessing: "Business\nCapability" {class: element; width: 104; name: "Payment\nProcessing" {class: name; width: 104}}
+    delivers: {class: room; width: 48}
+    RetailBanking: "Organization Unit" {class: element; width: 104; name: "Retail Banking\nDivision" {class: name; width: 104}}
+    owned: {class: room; width: 80}
+    AccountManagementService: "Business Service" {class: element; name: "Account\nManagement\nService" {class: name}}
+
+    AccountManagementService -> RetailBanking: "is owned and\ngoverned by" {class: light-arrow}
+    RetailBanking -> PaymentProcessing: delivers {class: light-arrow}
+  }
+  accessed: {class: room; width: 80}
+  DataArchitectureElement: "Data Architecture" {
+    class: panel
+    grid-rows: 1
+    style: {fill: "#00CC00"; stroke: "#006600"; font-color: "#101F2E"}
+
+    AccountEntity: "Data Entity" {class: element; name: "Account" {class: name}}
+  }
+
+  DataArchitectureElement.AccountEntity -- BusinessArchitectureElement.AccountManagementService: {class: lane}
+  DataArchitectureElement.AccountEntity -> BusinessArchitectureElement.AccountManagementService: "is accessed\nand updated\nthrough" {class: arrow}
+}
+
+automates: {class: room; height: 40}
+
+lower: {
+  class: frame
+  grid-rows: 1
+
+  aims: {
+    class: frame
+    grid-columns: 1
+
+    MotivationElement: "Motivation" {
+      class: panel
+      grid-columns: 1
+      style: {fill: "#A5A5A5"; stroke: "#A5A5A5"; font-color: "#101F2E"}
+
+      DigitalDisruption: "Driver" {class: element; name: "Digital Disruption\nfrom Neobanks" {class: name}}
+      creates: {class: room; height: 24}
+      ReduceTimeToMarket: "Goal" {class: element; name: "Reduce\nTime-to-Market" {class: name}}
+
+      DigitalDisruption -> ReduceTimeToMarket: creates {class: arrow}
+    }
+    depends: {class: room; height: 34}
+    ArchitectureRealizationElement: "Architecture\nRealization" {
+      class: panel
+      grid-columns: 1
+      label.near: bottom-center
+      style: {fill: "#CC0000"; stroke: "#800000"; font-color: "#FFFFFF"}
+
+      CoreBankingMigration: "Work Package" {class: element; name: "Core Banking\nMigration\nProgramme" {class: name}}
+    }
+
+    MotivationElement.ReduceTimeToMarket -- ArchitectureRealizationElement.CoreBankingMigration: {class: lane}
+    MotivationElement.ReduceTimeToMarket -> ArchitectureRealizationElement.CoreBankingMigration: depends on {class: arrow; style.stroke-dash: 3}
+  }
+  between: {class: room; width: 14}
+  PrinciplesVisionRequirementsElement: "Architecture\nPrinciples, Vision,\nand Requirements" {
+    class: panel
+    grid-columns: 1
+    label.near: bottom-center
+    style: {fill: "#FF9900"; stroke: "#FF6600"; font-color: "#101F2E"}
+
+    PSD2Compliance: "Requirement" {class: element; name: "PSD2 Open Banking\nCompliance" {class: name}}
+    middle: {class: room; height: 154}
+    CloudFirstPrinciple: "Principle" {class: element; name: "Cloud-First\nPrinciple" {class: name}}
+  }
+  associated: {class: room; width: 74}
+  ApplicationArchitectureElement: "Application\nArchitecture" {
+    class: panel
+    grid-columns: 1
+    label.near: bottom-center
+    style: {fill: "#00CC00"; stroke: "#006600"; font-color: "#101F2E"}
+
+    OpenBankingAPI: "Application Service" {class: element; name: "Open Banking\nAPI Gateway" {class: name}}
+    implements: {class: room; height: 24}
+    CoreBankingLogical: "Logical Application\nComponent" {class: element; name: "Core Banking\nSystem (Logical)" {class: name}}
+    realizes: {class: room; height: 24}
+    CoreBankingPhysical: "Physical Application\nComponent" {class: element; name: "Temenos\nTransact" {class: name}}
+
+    CoreBankingLogical -> OpenBankingAPI: implements {class: arrow}
+    CoreBankingPhysical -> CoreBankingLogical: realizes {class: arrow}
+  }
+  serves: {class: room; width: 80}
+  TechnologyArchitectureElement: "Technology\nArchitecture" {
+    class: panel
+    grid-columns: 1
+    label.near: bottom-center
+    style: {fill: "#4D4D4D"; stroke: "#4D4D4D"; font-color: "#FFFFFF"}
+
+    ContainerOrchestration: "Technology Service" {class: element; name: "Container\nOrchestration\nService" {class: name}}
+    supplies: {class: room; height: 24}
+    CloudPlatformLogical: "Logical Technology\nComponent" {class: element; name: "Cloud Platform\n(Logical)" {class: name}}
+    realizes: {class: room; height: 24}
+    AWSPlatform: "Physical Technology\nComponent" {class: element; name: "AWS EU\n(Frankfurt)" {class: name}}
+
+    CloudPlatformLogical -> ContainerOrchestration: supplies {class: light-arrow}
+    AWSPlatform -> CloudPlatformLogical: realizes {class: light-arrow}
+  }
+
+  PrinciplesVisionRequirementsElement.PSD2Compliance -- ApplicationArchitectureElement.OpenBankingAPI: {class: lane}
+  PrinciplesVisionRequirementsElement.CloudFirstPrinciple -- ApplicationArchitectureElement.CoreBankingPhysical: {class: lane}
+  TechnologyArchitectureElement.ContainerOrchestration -- ApplicationArchitectureElement.OpenBankingAPI: {class: lane}
+  PrinciplesVisionRequirementsElement.PSD2Compliance -> ApplicationArchitectureElement.OpenBankingAPI: "associated\nwith" {class: arrow; style.stroke-dash: 3}
+  PrinciplesVisionRequirementsElement.CloudFirstPrinciple -> ApplicationArchitectureElement.CoreBankingPhysical: "associated\nwith" {class: arrow; style.stroke-dash: 3}
+  TechnologyArchitectureElement.ContainerOrchestration -> ApplicationArchitectureElement.OpenBankingAPI: serves {class: arrow}
+}
+
+lower.ApplicationArchitectureElement.OpenBankingAPI -- upper.BusinessArchitectureElement.AccountManagementService: {class: lane}
+lower.ApplicationArchitectureElement.OpenBankingAPI -> upper.BusinessArchitectureElement.AccountManagementService: automates some or all of {class: arrow}

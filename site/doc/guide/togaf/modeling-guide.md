@@ -401,6 +401,9 @@ Wire the elements together with TOGAF relationships, each between two entity typ
 :LendingService togaf:isRealizedBy :LoanOrigination .
 :CustomerEntity togaf:isAccessedAndUpdatedThrough :LendingService .
 
+## A data entity is accessed and updated through a business service
+:AccountEntity togaf:isAccessedAndUpdatedThrough :AccountManagementService .
+
 ## A data entity realizes business information
 :CustomerEntity togaf:realizes :CustomerData .
 
@@ -428,69 +431,10 @@ Wire the elements together with TOGAF relationships, each between two entity typ
 
 ### Architecture Landscape
 
-```mermaid
-graph TD
-    subgraph Principles["Principles and Requirements"]
-        P["<span>Cloud-First Principle</span>"]
-        R["<span>PSD2 Compliance<br/>(Requirement)</span>"]
-    end
+The diagram draws most of the statements above: elements from each of the seven groups of the metamodel, and the relationships between them. The panels have the colours of the groups.
 
-    subgraph Motivation["Motivation"]
-        D["<span>Digital Disruption<br/>(Driver)</span>"]
-        G(["<span>Reduce Time-to-Market<br/>(Goal)</span>"])
-    end
-
-    subgraph Business["Business Architecture"]
-        RB["<span>Retail Banking<br/>(Org Unit)</span>"]
-        PP(["<span>Payment Processing<br/>(Capability)</span>"])
-        AMS{{"<span>Account Mgmt Service</span>"}}
-    end
-
-    subgraph Application["Application Architecture"]
-        CBL["<span>Core Banking<br/>(Logical)</span>"]
-        CBP["<span>Temenos Transact<br/>(Physical)</span>"]
-        API{{"<span>Open Banking API</span>"}}
-    end
-
-    subgraph Technology["Technology Architecture"]
-        CLP["<span>Cloud Platform<br/>(Logical)</span>"]
-        AWS["<span>AWS EU Frankfurt<br/>(Physical)</span>"]
-        K8S{{"<span>Container Orchestration</span>"}}
-    end
-
-    subgraph Realization["Architecture Realization"]
-        WP{{"<span>Core Banking Migration</span>"}}
-    end
-
-    D -->|"creates"| G
-    RB -->|"delivers"| PP
-    AMS -->|"is owned and governed by"| RB
-    API -->|"automates some or all of"| AMS
-    CBL -->|"implements"| API
-    CBP -->|"realizes"| CBL
-    AWS -->|"realizes"| CLP
-    CLP -->|"supplies"| K8S
-    K8S -->|"serves"| API
-    P -.->|"associated with"| CBP
-    R -.->|"associated with"| API
-    G -.->|"depends on"| WP
-
-    %% The span lets the text colour of the class win over that of the site's theme.
-    classDef principles fill:#FF9900,stroke:#FF6600,color:#101F2E
-    classDef motivation fill:#A5A5A5,stroke:#A5A5A5,color:#101F2E
-    classDef business fill:#003366,stroke:#003366,color:#FFFFFF
-    classDef application fill:#00CC00,stroke:#006600,color:#101F2E
-    classDef technology fill:#4D4D4D,stroke:#4D4D4D,color:#FFFFFF
-    classDef realization fill:#CC0000,stroke:#800000,color:#FFFFFF
-    class P,R principles
-    class D,G motivation
-    class RB,PP,AMS business
-    class CBL,CBP,API application
-    class CLP,AWS,K8S technology
-    class WP realization
-```
-
-A solid arrow is a TOGAF relationship, a dashed one a relationship of the core ontology.
+![Atlas Global Bank: elements of the example in the groups of the metamodel, with their relationships](../../assets/diagrams/guide/togaf/modeling-guide/architecture-landscape.svg)
+*A white box is an element with its entity type. A solid arrow is a TOGAF relationship, a dashed one a relationship of the core ontology.*
 
 ### Views and Viewpoints
 

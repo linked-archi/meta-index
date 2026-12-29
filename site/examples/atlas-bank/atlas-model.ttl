@@ -399,6 +399,7 @@
 .
 
 ## Data entities are accessed and updated through business services
+:AccountEntity togaf:isAccessedAndUpdatedThrough :AccountManagementService .
 :AccountEntity togaf:isAccessedAndUpdatedThrough :PaymentService .
 :TransactionEntity togaf:isAccessedAndUpdatedThrough :PaymentService .
 :CustomerEntity togaf:isAccessedAndUpdatedThrough :LendingService .
