@@ -20,6 +20,11 @@ public class ModelDocRenderer {
     private static final String OWL = "http://www.w3.org/2002/07/owl#";
     private static final String RDFS = "http://www.w3.org/2000/01/rdf-schema#";
 
+    /** The three kinds of view, for a SPARQL IN list. */
+    private static final String VIEW_KINDS = "<" + ARCH + "Catalog>, <" + ARCH + "Matrix>, <" + ARCH + "Diagram>";
+    /** Every class that a model may state for a view, for a SPARQL VALUES block. */
+    private static final String VIEW_CLASSES = "<" + ARCH + "View> " + VIEW_KINDS.replace(",", "");
+
     private final TemplateEngine engine;
 
     public ModelDocRenderer(TemplateEngine engine) {
@@ -98,6 +103,7 @@ public class ModelDocRenderer {
         data.put("hasRelationships", !relationshipGroups.isEmpty());
         data.put("views", views);
         data.put("hasViews", !views.isEmpty());
+        data.put("hasViewKinds", views.stream().anyMatch(view -> !view.get("kind").isEmpty()));
         data.put("statistics", statistics);
         data.put("ttlFile", ttlFileName);
 
@@ -109,7 +115,7 @@ public class ModelDocRenderer {
 
     /**
      * Build element inventory grouped by rdf:type.
-     * Excludes arch:Model, arch:View, owl:Ontology, and other infrastructure types.
+     * Excludes arch:Model, owl:Ontology, and other infrastructure types, and every view, which has its own section.
      */
     private List<Map<String, Object>> buildElementInventory(RepositoryConnection conn, String g, String modelUri) {
         // Query all individuals in the graph with their types and labels
@@ -121,7 +127,7 @@ public class ModelDocRenderer {
                 + "FILTER(?type != <" + OWL + "Ontology>) "
                 + "FILTER(?type != <" + OWL + "NamedIndividual>) "
                 + "FILTER(?type != <" + ARCH + "Model>) "
-                + "FILTER(?type != <" + ARCH + "View>) "
+                + "FILTER NOT EXISTS { ?individual a ?viewClass . VALUES ?viewClass { " + VIEW_CLASSES + " } } "
                 + "FILTER(?type != <" + RDFS + "Class>) "
                 + "FILTER(?type != <" + OWL + "Class>) "
                 + "FILTER(?individual != <" + modelUri + ">) "
@@ -232,13 +238,14 @@ public class ModelDocRenderer {
     }
 
     /**
-     * Build views list — arch:View instances with their conforming viewpoint.
+     * Build views list — arch:View instances with their kind (catalog, matrix or diagram) and their conforming viewpoint.
      * The viewpoint's label is looked up in any graph, like the metamodel's, but only
      * for a viewpoint the view states.
      */
     private List<Map<String, String>> buildViews(RepositoryConnection conn, String g) {
-        String query = "SELECT ?view ?viewLabel ?viewpoint ?vpLabel WHERE { GRAPH <" + g + "> { "
-                + "?view a <" + ARCH + "View> . "
+        String query = "SELECT DISTINCT ?view ?viewLabel ?kind ?viewpoint ?vpLabel WHERE { GRAPH <" + g + "> { "
+                + "?view a ?viewClass . VALUES ?viewClass { " + VIEW_CLASSES + " } "
+                + "OPTIONAL { ?view a ?kind . FILTER(?kind IN (" + VIEW_KINDS + ")) } "
                 + "OPTIONAL { ?view <" + SKOS + "prefLabel> ?viewLabel } "
                 + "} "
                 + "OPTIONAL { GRAPH <" + g + "> { ?view <" + ARCH + "viewConformsToViewpoint> ?viewpoint } "
@@ -251,8 +258,10 @@ public class ModelDocRenderer {
                 var bs = result.next();
                 String viewLabel = coalesce(str(bs, "viewLabel"), localName(str(bs, "view")));
                 String vpLabel = coalesce(str(bs, "vpLabel"), localName(str(bs, "viewpoint")));
+                String kind = str(bs, "kind");
                 views.add(Map.of(
                         "viewLabel", viewLabel != null ? viewLabel : "",
+                        "kind", kind != null && !kind.isEmpty() ? localName(kind) : "",
                         "viewpointLabel", vpLabel != null ? vpLabel : ""
                 ));
             }

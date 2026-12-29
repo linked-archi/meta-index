@@ -91,10 +91,11 @@
         <div class="section">
             <h2>Views</h2>
             <table class="constraints">
-                <tr><th>View</th><th>Viewpoint</th></tr>
+                <tr><th>View</th>{{#if hasViewKinds}}<th>Kind</th>{{/if}}<th>Viewpoint</th></tr>
                 {{#each views}}
                 <tr>
-                    <td>{{viewLabel}}</td>
+                    <td>{{viewLabel}}</td>{{#if ../hasViewKinds}}
+                    <td>{{kind}}</td>{{/if}}
                     <td>{{viewpointLabel}}</td>
                 </tr>
                 {{/each}}

@@ -1,10 +1,11 @@
+        <p style="margin-bottom:1rem;">Each entry is a viewpoint. It says how one kind of view is made: its form, the types of elements that it shows, and its purpose. The views themselves belong to a model, and each names its viewpoint with <code>arch:viewConformsToViewpoint</code>.</p>
         <div class="toc">
             <h2>Contents</h2>
             <ul>
                 {{#each groups}}
-                <li><a href="#{{anchor}}">{{concern}}</a>
-                    <ul>
-                        {{#each viewpoints}}
+                <li><a href="#{{anchor}}"><strong>{{heading}}</strong></a>
+                    <ul style="padding-left:1.2rem;">
+                        {{#each contents}}
                         <li><a href="#{{anchor}}">{{label}}</a></li>
                         {{/each}}
                     </ul>
@@ -14,7 +15,8 @@
         </div>
         {{#each groups}}
         <div class="section" id="{{anchor}}">
-            <h2>{{concern}}</h2>
+            <h2>{{heading}}</h2>
+            {{#if alsoHere}}<p style="margin-bottom:1rem;">Also here, and described above: {{#each alsoHere}}<a href="#{{anchor}}">{{label}}</a>{{#unless @last}}, {{/unless}}{{/each}}.</p>{{/if}}
             <div class="card-grid" style="grid-template-columns: 1fr;">
                 {{#each viewpoints}}
                 <div class="card" id="{{anchor}}">
@@ -28,6 +30,7 @@
                         {{#each conceptLinks}}<span class="tag">{{{this}}}</span> {{/each}}
                     </div>
                     {{/if}}
+                    {{#if sources}}<div style="margin-top:0.5rem;font-size:0.85rem;"><strong>Source:</strong> {{#each sources}}<a href="{{this}}" target="_blank" rel="noopener">{{this}}</a>{{#unless @last}}<br>{{/unless}}{{/each}}</div>{{/if}}
                 </div>
                 {{/each}}
             </div>
