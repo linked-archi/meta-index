@@ -288,13 +288,4 @@ function expandMatching(d, query) {
     }
     return match;
 }
-
-// ── View toggle ──────────────────────────────────────────
-// Switch between interactive D3 tree and static list fallback
-function showView(view) {
-    document.getElementById('tree-container').style.display = view === 'tree' ? 'block' : 'none';
-    document.getElementById('static-list').style.display = view === 'list' ? 'block' : 'none';
-    document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
-}
 </script>

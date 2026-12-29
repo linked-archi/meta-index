@@ -1,5 +1,5 @@
         {{#each templates}}
-        <div class="section">
+        <div class="section"{{#if anchor}} id="{{anchor}}"{{/if}}>
             <h2>{{label}}</h2>
             {{#if definition}}<p>{{definition}}</p>{{/if}}
 
@@ -29,7 +29,7 @@
             {{#if sections}}
             <h3 style="margin-top:1.2rem;color:#0d47a1;">Sections</h3>
             {{#each sections}}
-            <div class="card" style="margin-bottom:0.8rem;">
+            <div class="card"{{#if anchor}} id="{{anchor}}"{{/if}} style="margin-bottom:0.8rem;">
                 <div style="display:flex;align-items:baseline;gap:0.5rem;">
                     <span class="header-badge" style="background:#e3f2fd;color:#0d47a1;">{{order}}</span>
                     <strong>{{label}}</strong>

@@ -118,14 +118,25 @@ public class SkosDocRenderer {
         sb.append("<div style=\"margin-bottom:0.8rem;\"><button onclick=\"expandAll()\" class=\"view-toggle\" style=\"padding:0.3rem 0.8rem;border:1px solid #1565c0;background:white;color:#1565c0;border-radius:4px;cursor:pointer;font-size:0.82rem;margin-right:0.4rem;\">Expand All</button>");
         sb.append("<button onclick=\"collapseAll()\" class=\"view-toggle\" style=\"padding:0.3rem 0.8rem;border:1px solid #1565c0;background:white;color:#1565c0;border-radius:4px;cursor:pointer;font-size:0.82rem;\">Collapse All</button></div>\n");
 
+        Set<String> anchors = new HashSet<>();
         for (var st : schemes) {
-            sb.append("<h3>").append(esc(st.label.isEmpty() ? localName(st.uri) : st.label)).append("</h3>\n");
+            sb.append("<h3").append(anchorAttribute(st.uri, anchors)).append(">").append(esc(st.label.isEmpty() ? localName(st.uri) : st.label)).append("</h3>\n");
             if (!st.definition.isEmpty()) sb.append("<p style=\"margin:0.4rem 0 0.8rem 0;color:#555;\">").append(esc(st.definition)).append("</p>\n");
             sb.append("<ul class=\"concept-tree\">\n");
-            for (var cn : st.children) buildConceptItem(sb, cn, 0, schemeNamespaces, xref);
+            for (var cn : st.children) buildConceptItem(sb, cn, 0, schemeNamespaces, anchors, xref);
             sb.append("</ul>\n");
         }
         return sb.toString();
+    }
+
+    /**
+     * Returns the id attribute that makes a link to a term land on its entry. A concept with two broader
+     * concepts is listed twice, and an id may occur only once in a page, so the second entry gets none.
+     * An IRI without a local name, such as that of a scheme that is the ontology itself, gets none either.
+     */
+    private String anchorAttribute(String uri, Set<String> anchors) {
+        String name = localName(uri);
+        return name.isEmpty() || !anchors.add(name) ? "" : " id=\"" + esc(name) + "\"";
     }
 
     /**
@@ -188,13 +199,14 @@ public class SkosDocRenderer {
         }
     }
 
-    private void buildConceptItem(StringBuilder sb, ConceptNode cn, int depth, Set<String> schemeNamespaces, CrossReferenceResolver xref) {
+    private void buildConceptItem(StringBuilder sb, ConceptNode cn, int depth, Set<String> schemeNamespaces, Set<String> anchors, CrossReferenceResolver xref) {
         String label = cn.label.isEmpty() ? localName(cn.uri) : cn.label;
         boolean hasChildren = !cn.children.isEmpty();
         boolean expanded = depth < 3; // match the D3 tree: 3 levels expanded
         boolean isExternal = isExternalConcept(cn.uri, schemeNamespaces);
 
-        sb.append("<li class=\"concept-item\">\n");
+        // A concept of another namespace is described on that namespace's own page.
+        sb.append("<li class=\"concept-item\"").append(isExternal ? "" : anchorAttribute(cn.uri, anchors)).append(">\n");
 
         // Clickable header with arrow
         sb.append("  <div class=\"concept-header\" onclick=\"toggleConcept(this)\" style=\"cursor:pointer;padding:0.3rem 0;\">");
@@ -261,7 +273,7 @@ public class SkosDocRenderer {
         // Children (collapsible)
         if (hasChildren) {
             sb.append("  <ul class=\"concept-children\" style=\"display:").append(expanded ? "block" : "none").append(";\">\n");
-            for (var child : cn.children) buildConceptItem(sb, child, depth + 1, schemeNamespaces, xref);
+            for (var child : cn.children) buildConceptItem(sb, child, depth + 1, schemeNamespaces, anchors, xref);
             sb.append("  </ul>\n");
         }
 

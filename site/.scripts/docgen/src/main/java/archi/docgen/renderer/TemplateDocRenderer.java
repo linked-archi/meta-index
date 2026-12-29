@@ -24,6 +24,7 @@ public class TemplateDocRenderer {
         this.currentTtlPath = ttlFilePath;
         String g = graphIRI.stringValue();
         List<Map<String, Object>> templates = new ArrayList<>();
+        Set<String> anchors = new HashSet<>();
 
         String query = "SELECT ?tmpl ?label ?def WHERE { GRAPH <" + g + "> { "
                 + "?tmpl a <" + ARCH + "DeliverableTemplate> . "
@@ -36,6 +37,7 @@ public class TemplateDocRenderer {
                 var bs = result.next();
                 String uri = str(bs, "tmpl");
                 Map<String, Object> tmpl = new HashMap<>();
+                tmpl.put("anchor", anchorOf(uri, anchors));
                 tmpl.put("label", str(bs, "label"));
                 tmpl.put("definition", str(bs, "def"));
 
@@ -64,7 +66,7 @@ public class TemplateDocRenderer {
                 tmpl.put("parameters", queryParameters(conn, g, uri));
 
                 // Sections
-                List<Map<String, Object>> sections = querySections(conn, g, uri, xref);
+                List<Map<String, Object>> sections = querySections(conn, g, uri, anchors, xref);
                 tmpl.put("sections", sections);
                 templates.add(tmpl);
             }
@@ -86,7 +88,7 @@ public class TemplateDocRenderer {
         return engine.renderPage("templates", data);
     }
 
-    private List<Map<String, Object>> querySections(RepositoryConnection conn, String g, String tmplUri, CrossReferenceResolver xref) {
+    private List<Map<String, Object>> querySections(RepositoryConnection conn, String g, String tmplUri, Set<String> anchors, CrossReferenceResolver xref) {
         List<Map<String, Object>> sections = new ArrayList<>();
         String query = "SELECT ?sec ?order ?label ?def ?vp ?resultKey ?sparqlQuery WHERE { GRAPH <" + g + "> { "
                 + "<" + tmplUri + "> <" + ARCH + "templateHasSection> ?sec . "
@@ -110,6 +112,7 @@ public class TemplateDocRenderer {
                 sec.put("resultKey", str(bs, "resultKey"));
                 sec.put("sparqlQuery", str(bs, "sparqlQuery"));
                 String secUri = str(bs, "sec");
+                sec.put("anchor", anchorOf(secUri, anchors));
                 List<String> concernLinks = new ArrayList<>();
                 for (String c : queryUris(conn, g, secUri, ARCH + "sectionAddressesConcern")) concernLinks.add(xref.resolve(c, localName(c)));
                 Collections.sort(concernLinks);
@@ -120,6 +123,14 @@ public class TemplateDocRenderer {
         }
         sections.sort(Comparator.comparingInt(s -> (int) s.get("order")));
         return sections;
+    }
+
+    /**
+     * Returns the id that makes a link to a template or a section land on it, or an empty string where the page
+     * already has that id: a section with two viewpoints is listed twice. A blank node has no address to link to.
+     */
+    private String anchorOf(String uri, Set<String> anchors) {
+        return uri.contains(":") && anchors.add(localName(uri)) ? localName(uri) : "";
     }
 
     /**

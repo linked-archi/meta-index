@@ -2,11 +2,37 @@
             <input type="text" id="tree-search" placeholder="Search concepts..." oninput="filterTree(this.value)">
         </div>
         <div class="view-toggle">
-            <button class="active" onclick="showView('tree')">Interactive Tree</button>
-            <button onclick="showView('list')">Static List</button>
+            <button class="active" data-view="tree" onclick="showView('tree')">Interactive Tree</button>
+            <button data-view="list" onclick="showView('list')">Static List</button>
         </div>
         <div id="tree-container"></div>
         <div class="static-list" id="static-list">
             {{{staticListHtml}}}
         </div>
         <div class="tooltip" id="tooltip" style="display:none;"></div>
+        <script>
+        // Switches between the interactive tree and the static list.
+        function showView(view) {
+            document.getElementById('tree-container').style.display = view === 'tree' ? 'block' : 'none';
+            document.getElementById('static-list').style.display = view === 'list' ? 'block' : 'none';
+            document.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+        }
+
+        // The address of a concept ends in its name. The tree has no place to link to, so open the list at the concept.
+        function showLinkedConcept() {
+            const list = document.getElementById('static-list');
+            const entry = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (!entry || !list.contains(entry)) return;
+            showView('list');
+            for (let e = entry.parentElement; e !== list; e = e.parentElement) {
+                if (!e.classList.contains('concept-children')) continue;
+                e.style.display = 'block';
+                const arrow = e.parentElement.querySelector('.arrow');
+                if (arrow) arrow.textContent = '▼';
+            }
+            entry.scrollIntoView();
+        }
+        window.addEventListener('hashchange', showLinkedConcept);
+        // The tree measures the page when it is drawn, so wait until it is.
+        document.addEventListener('DOMContentLoaded', showLinkedConcept);
+        </script>

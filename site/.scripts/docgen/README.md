@@ -86,6 +86,12 @@ Documentation is generated into `.onto-docs/` mirroring the namespace IRI struct
 └── ...
 ```
 
+The pages of ontologies, shapes, viewpoints, questions, taxonomies and deliverable templates have a
+place for each entry, with the term's local name as its id, so that the IRI of the term opens the page
+at the entry. On the page of a taxonomy these places are in the static
+list: a link to a concept opens the list in place of the tree, and unfolds what is above the concept.
+A concept from another namespace has its place on the page of that namespace.
+
 No generated file carries the path it was generated at: after a run, the generator replaces the
 output directory's absolute path with `https://meta.linked.archi/` wherever it appears — WIDOCO
 titles the provenance page of an ontology without `owl:versionIRI` with the folder it wrote to.
