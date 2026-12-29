@@ -39,10 +39,10 @@ mapping alone. Sources: ArchiMate 3.2 vs 4 guide, sections 5 and 6.
 
 Editorial, not normative: The Open Group publishes no machine-readable mapping.'''@en ;
     dcterms:created               "2026-12-03"^^xsd:date ;
-    dcterms:modified              "2026-12-10"^^xsd:date ;
+    dcterms:modified              "2026-12-15"^^xsd:date ;
     dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
     bibo:status                   "draft" ;
-    owl:versionInfo               "0.1.0"@en ;
+    owl:versionInfo               "0.2.0"@en ;
     dcterms:replaces              <https://meta.linked.archi/archimate/crossmappings-3.2-4.0#> ;
     dcterms:source                <https://pubs.opengroup.org/architecture/archimate3-doc/>,
                                   <https://pubs.opengroup.org/architecture/archimate4-doc/> ;
@@ -144,6 +144,8 @@ am:qualifiedRealization skos:exactMatch am4:qualifiedRealization .
 am:qualifiedServing skos:exactMatch am4:qualifiedServing .
 am:qualifiedSpecialization skos:exactMatch am4:qualifiedSpecialization .
 am:qualifiedTriggering skos:exactMatch am4:qualifiedTriggering .
+am:accessType skos:exactMatch am4:accessType .
+am:influenceStrength skos:exactMatch am4:influenceStrength .
 am:Junction_And skos:exactMatch am4:AndJunction .   # renamed
 am:Junction_Or skos:exactMatch am4:OrJunction .   # renamed
 
