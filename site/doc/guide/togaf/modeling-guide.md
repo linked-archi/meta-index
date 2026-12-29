@@ -39,50 +39,42 @@ TOGAF consists of:
 
 ### The Architecture Development Method (ADM)
 
-The ADM is TOGAF's core — an iterative cycle of phases for developing and managing architecture:
+The ADM is TOGAF's core: an iterative cycle of phases for developing and managing architecture. The Preliminary Phase prepares the organization for it. Phases A to H then follow each other, and Phase H leads back to Phase A. Requirements Management runs the whole time: it gives each phase the requirements that it needs, and takes in the ones that the phase adds or changes.
 
-```mermaid
-graph TD
-    P["Preliminary<br/>Framework & Principles"] --> A
-    A["Phase A<br/>Architecture Vision"] --> B
-    B["<span>Phase B<br/>Business Architecture</span>"] --> C
-    C["<span>Phase C<br/>Information Systems<br/>(Data + Application)</span>"] --> D
-    D["<span>Phase D<br/>Technology Architecture</span>"] --> E
-    E["Phase E<br/>Opportunities & Solutions"] --> F
-    F["Phase F<br/>Migration Planning"] --> G
-    G["Phase G<br/>Implementation Governance"] --> H
-    H["Phase H<br/>Architecture Change Management"] --> A
-    RM["Requirements<br/>Management"] --- A
-    RM --- B
-    RM --- C
-    RM --- D
+Solid arrows lead from one phase to the next. Dashed arrows are requirements, which go both ways. The tabs show the same cycle in different colours.
 
-    %% The span lets the text colour of the class win over that of the site's theme.
-    classDef business fill:#003366,stroke:#003366,color:#FFFFFF
-    classDef application fill:#00CC00,stroke:#006600,color:#101F2E
-    classDef technology fill:#4D4D4D,stroke:#4D4D4D,color:#FFFFFF
-    class B business
-    class C application
-    class D technology
-```
+=== "One colour"
+
+    ![TOGAF 10 Architecture Development Cycle: the Preliminary Phase, Phases A to H in a cycle, and Requirements Management in the middle, all in one colour](../../assets/diagrams/guide/togaf/modeling-guide/architecture-development-cycle-one-colour.svg)
+
+=== "TOGAF metamodel colours"
+
+    ![TOGAF 10 Architecture Development Cycle: the Preliminary Phase, Phases A to H in a cycle, and Requirements Management in the middle, in the colours of the TOGAF metamodel](../../assets/diagrams/guide/togaf/modeling-guide/architecture-development-cycle-metamodel-colours.svg)
+    *Each phase has the colour of the part of the [Enterprise Metamodel](#the-enterprise-metamodel) with its name.*
+
+=== "ArchiMate colours"
+
+    ![TOGAF 10 Architecture Development Cycle: the Preliminary Phase, Phases A to H in a cycle, and Requirements Management in the middle, in the colours of the ArchiMate layers](../../assets/diagrams/guide/togaf/modeling-guide/architecture-development-cycle-archimate-colours.svg)
+    *Each phase has the colour of the ArchiMate elements that describe it. The Preliminary Phase, Phase A and Phase H have two colours, for Motivation and Strategy elements. Requirements are Motivation elements.*
 
 | Phase | Focus | Key Outputs |
 |-------|-------|-------------|
-| Preliminary | Framework setup, principles | Architecture principles, governance framework |
-| A — Vision | Scope, stakeholders, vision | Architecture Vision, Statement of Work |
-| B — Business | Business architecture | Business capability map, process models |
-| C — Information Systems | Data + Application architecture | Data models, application portfolio |
-| D — Technology | Technology architecture | Technology standards, deployment models |
-| E — Opportunities | Solution alternatives | Transition architectures, work packages |
-| F — Migration | Implementation roadmap | Migration plan, architecture roadmap |
-| G — Governance | Implementation oversight | Compliance assessments, change requests |
-| H — Change Management | Architecture evolution | Change impact assessments |
+| [Preliminary Phase](https://meta.linked.archi/togaf/viewpoints#PreliminaryPhaseVPs){:target="_blank"} | Framework setup, [principles](https://meta.linked.archi/togaf/onto#Principle){:target="_blank"} | [Architecture principles](https://meta.linked.archi/togaf/onto#Principle){:target="_blank"}, governance framework |
+| [A — Architecture Vision](https://meta.linked.archi/togaf/viewpoints#PhaseAVPs){:target="_blank"} | Scope, [stakeholders](https://meta.linked.archi/togaf/tax#Stakeholders){:target="_blank"}, vision | [Architecture Vision](https://meta.linked.archi/togaf/deliverable-templates#ArchitectureVisionDocument){:target="_blank"}, Statement of Architecture Work |
+| [B — Business Architecture](https://meta.linked.archi/togaf/viewpoints#PhaseBVPs){:target="_blank"} | [Business architecture](https://meta.linked.archi/togaf/tax#BusinessDomain){:target="_blank"} | [Business capability map](https://meta.linked.archi/togaf/viewpoints#BusinessCapabilityMap){:target="_blank"}, process models |
+| [C — Information Systems Architectures](https://meta.linked.archi/togaf/viewpoints#PhaseCDataVPs){:target="_blank"} | [Data](https://meta.linked.archi/togaf/tax#DataDomain){:target="_blank"} and [application architecture](https://meta.linked.archi/togaf/tax#ApplicationDomain){:target="_blank"} | Data models, [application portfolio](https://meta.linked.archi/togaf/viewpoints#ApplicationPortfolioCatalog){:target="_blank"} |
+| [D — Technology Architecture](https://meta.linked.archi/togaf/viewpoints#PhaseDVPs){:target="_blank"} | [Technology architecture](https://meta.linked.archi/togaf/tax#TechnologyDomain){:target="_blank"} | [Technology standards](https://meta.linked.archi/togaf/viewpoints#TechnologyStandardsCatalog){:target="_blank"}, deployment models |
+| [E — Opportunities & Solutions](https://meta.linked.archi/togaf/viewpoints#PhaseEVPs){:target="_blank"} | Solution alternatives | Transition architectures, [work packages](https://meta.linked.archi/togaf/onto#WorkPackage){:target="_blank"} |
+| [F — Migration Planning](https://meta.linked.archi/togaf/viewpoints#PhaseFVPs){:target="_blank"} | Implementation roadmap | Implementation and Migration Plan, [Architecture Roadmap](https://meta.linked.archi/togaf/deliverable-templates#ArchitectureRoadmap){:target="_blank"} |
+| G — Implementation Governance | Implementation oversight | Compliance assessments, change requests |
+| H — Architecture Change Management | Architecture evolution | Architecture updates, new Request for Architecture Work |
+| [Requirements Management](https://meta.linked.archi/togaf/viewpoints#RequirementsManagementVPs){:target="_blank"} | [Requirements](https://meta.linked.archi/togaf/onto#Requirement){:target="_blank"} throughout the cycle | Requirements impact assessments, updated [Architecture Requirements Specification](https://meta.linked.archi/togaf/deliverable-templates#ArchitectureRequirementsSpecification){:target="_blank"} |
 
 TOGAF lists the catalogs, matrices and diagrams of an architecture by phase, and calls them artifacts. The [viewpoint catalogue](https://meta.linked.archi/togaf/viewpoints){:target="_blank"} follows that list: under each phase, one viewpoint for each artifact, with the entity types that the artifact shows. [Views and Viewpoints](#views-and-viewpoints) says what the difference is.
 
 ### The Enterprise Metamodel
 
-The TOGAF Enterprise Metamodel defines the entity types that constitute architecture content. The ontology arranges them in seven groups, after Figure 2-1 of Architecture Content. The diagram shows the whole of that figure, in its order and colours. Phases B, C and D above have the colours of the groups that they are named after.
+The TOGAF Enterprise Metamodel defines the entity types that constitute architecture content. The ontology arranges them in seven groups, after Figure 2-1 of Architecture Content. The diagram shows the whole of that figure, in its order and colours. The tab with the TOGAF metamodel colours in the diagram above gives each phase the colour of the part with its name.
 
 ![TOGAF 10 Enterprise Metamodel: the entity types and the other items of Figure 2-1](../../assets/diagrams/guide/togaf/modeling-guide/enterprise-metamodel.svg)
 *White boxes are the 36 entity types of TOGAF 10, each a class of the [ontology](https://meta.linked.archi/togaf/onto){:target="_blank"}. Dashed boxes are the nine other items of the figure.*
@@ -97,21 +89,21 @@ The ontology takes its relationships from the table of relationships of the Ente
 
 | Relationship | Property | From | To |
 |--------------|----------|------|----|
-| Creates | `togaf:creates` | Driver | Goal |
-| Delivers | `togaf:delivers` | Organization Unit | Business Capability |
-| Is owned and governed by | `togaf:isOwnedAndGovernedBy` | Business Service | Organization Unit |
-| Is realized by | `togaf:isRealizedBy` | Business Service | Process |
-| Operationalizes | `togaf:operationalizes` | Process | Business Capability |
-| Enables | `togaf:enables` | Business Capability | Value Stream |
-| Is accessed and updated through | `togaf:isAccessedAndUpdatedThrough` | Data Entity | Business Service |
-| Realizes | `togaf:realizes` | Data Entity | Business Information |
-| Automates some or all of | `togaf:automatesSomeOrAllOf` | Application Service | Business Service |
-| Implements | `togaf:implements` | Logical Application Component | Application Service |
-| Realizes | `togaf:realizes` | Physical Application Component | Logical Application Component |
-| Realizes | `togaf:realizes` | Physical Technology Component | Logical Technology Component |
-| Communicates with | `togaf:communicatesWith` | Physical Application Component | Physical Application Component |
-| Supplies | `togaf:supplies` | Logical Technology Component | Technology Service |
-| Serves | `togaf:serves` | Technology Service | Application Service |
+| Creates | [`togaf:creates`](https://meta.linked.archi/togaf/onto#creates){:target="_blank"} | [Driver](https://meta.linked.archi/togaf/onto#Driver){:target="_blank"} | [Goal](https://meta.linked.archi/togaf/onto#Goal){:target="_blank"} |
+| Delivers | [`togaf:delivers`](https://meta.linked.archi/togaf/onto#delivers){:target="_blank"} | [Organization Unit](https://meta.linked.archi/togaf/onto#OrganizationUnit){:target="_blank"} | [Business Capability](https://meta.linked.archi/togaf/onto#BusinessCapability){:target="_blank"} |
+| Is owned and governed by | [`togaf:isOwnedAndGovernedBy`](https://meta.linked.archi/togaf/onto#isOwnedAndGovernedBy){:target="_blank"} | [Business Service](https://meta.linked.archi/togaf/onto#BusinessService){:target="_blank"} | [Organization Unit](https://meta.linked.archi/togaf/onto#OrganizationUnit){:target="_blank"} |
+| Is realized by | [`togaf:isRealizedBy`](https://meta.linked.archi/togaf/onto#isRealizedBy){:target="_blank"} | [Business Service](https://meta.linked.archi/togaf/onto#BusinessService){:target="_blank"} | [Process](https://meta.linked.archi/togaf/onto#Process){:target="_blank"} |
+| Operationalizes | [`togaf:operationalizes`](https://meta.linked.archi/togaf/onto#operationalizes){:target="_blank"} | [Process](https://meta.linked.archi/togaf/onto#Process){:target="_blank"} | [Business Capability](https://meta.linked.archi/togaf/onto#BusinessCapability){:target="_blank"} |
+| Enables | [`togaf:enables`](https://meta.linked.archi/togaf/onto#enables){:target="_blank"} | [Business Capability](https://meta.linked.archi/togaf/onto#BusinessCapability){:target="_blank"} | [Value Stream](https://meta.linked.archi/togaf/onto#ValueStream){:target="_blank"} |
+| Is accessed and updated through | [`togaf:isAccessedAndUpdatedThrough`](https://meta.linked.archi/togaf/onto#isAccessedAndUpdatedThrough){:target="_blank"} | [Data Entity](https://meta.linked.archi/togaf/onto#DataEntity){:target="_blank"} | [Business Service](https://meta.linked.archi/togaf/onto#BusinessService){:target="_blank"} |
+| Realizes | [`togaf:realizes`](https://meta.linked.archi/togaf/onto#realizes){:target="_blank"} | [Data Entity](https://meta.linked.archi/togaf/onto#DataEntity){:target="_blank"} | [Business Information](https://meta.linked.archi/togaf/onto#BusinessInformation){:target="_blank"} |
+| Automates some or all of | [`togaf:automatesSomeOrAllOf`](https://meta.linked.archi/togaf/onto#automatesSomeOrAllOf){:target="_blank"} | [Application Service](https://meta.linked.archi/togaf/onto#ApplicationService){:target="_blank"} | [Business Service](https://meta.linked.archi/togaf/onto#BusinessService){:target="_blank"} |
+| Implements | [`togaf:implements`](https://meta.linked.archi/togaf/onto#implements){:target="_blank"} | [Logical Application Component](https://meta.linked.archi/togaf/onto#LogicalApplicationComponent){:target="_blank"} | [Application Service](https://meta.linked.archi/togaf/onto#ApplicationService){:target="_blank"} |
+| Realizes | [`togaf:realizes`](https://meta.linked.archi/togaf/onto#realizes){:target="_blank"} | [Physical Application Component](https://meta.linked.archi/togaf/onto#PhysicalApplicationComponent){:target="_blank"} | [Logical Application Component](https://meta.linked.archi/togaf/onto#LogicalApplicationComponent){:target="_blank"} |
+| Realizes | [`togaf:realizes`](https://meta.linked.archi/togaf/onto#realizes){:target="_blank"} | [Physical Technology Component](https://meta.linked.archi/togaf/onto#PhysicalTechnologyComponent){:target="_blank"} | [Logical Technology Component](https://meta.linked.archi/togaf/onto#LogicalTechnologyComponent){:target="_blank"} |
+| Communicates with | [`togaf:communicatesWith`](https://meta.linked.archi/togaf/onto#communicatesWith){:target="_blank"} | [Physical Application Component](https://meta.linked.archi/togaf/onto#PhysicalApplicationComponent){:target="_blank"} | [Physical Application Component](https://meta.linked.archi/togaf/onto#PhysicalApplicationComponent){:target="_blank"} |
+| Supplies | [`togaf:supplies`](https://meta.linked.archi/togaf/onto#supplies){:target="_blank"} | [Logical Technology Component](https://meta.linked.archi/togaf/onto#LogicalTechnologyComponent){:target="_blank"} | [Technology Service](https://meta.linked.archi/togaf/onto#TechnologyService){:target="_blank"} |
+| Serves | [`togaf:serves`](https://meta.linked.archi/togaf/onto#serves){:target="_blank"} | [Technology Service](https://meta.linked.archi/togaf/onto#TechnologyService){:target="_blank"} | [Application Service](https://meta.linked.archi/togaf/onto#ApplicationService){:target="_blank"} |
 
 A relationship may relate more than one pair of entity types, and most pairs are related in both directions, as by Realizes and Is realized by. The ontology declares every relationship with the entity types it relates, and `togaf-shapes.ttl` holds the exact pairs.
 
@@ -144,30 +136,30 @@ crossmappings/
 
 | TOGAF Concept | Semantic Representation | File |
 |--------------|------------------------|------|
-| Entity types (Organization Unit, Process, etc.) | `owl:Class rdfs:subClassOf arch:Element` | `togaf10-onto.ttl` |
-| Domain groupings (BusinessArchitectureElement, etc.) | `owl:Class` with `arch:isAbstractClass true` | `togaf10-onto.ttl` |
-| Relationships (supports, realizes, serves) | `owl:ObjectProperty` with `arch:domainIncludes`/`arch:rangeIncludes`, each with a qualified relationship class (`togaf:Supports`) and a qualified property (`togaf:qualifiedSupports`) | `togaf10-onto.ttl` |
-| Entity types each relationship relates | `sh:NodeShape` for each relationship class and each entity class | `togaf-shapes.ttl` |
-| How each entity type and relationship is drawn | `arch-vis:VisualNotation` for each, in one `arch-vis:NotationSet` | `togaf-notation.ttl` |
-| Groups of the entity types, with the other items of Figure 2-1 | `skos:Concept` in a `skos:ConceptScheme` | `togaf10-tax.ttl` |
-| ADM phases, as the classification of the viewpoints | `skos:Concept` in a `skos:ConceptScheme` | `togaf-vp.ttl` |
-| Artifacts (catalogs, matrices, diagrams) | `arch:Catalog`, `arch:Matrix` or `arch:Diagram`, each a kind of `arch:View` | your model |
-| Viewpoints, one for each artifact in the standard's list | `arch:Viewpoint` with `arch:includesConcept` | `togaf-vp.ttl` |
-| Deliverable templates | `arch:DeliverableTemplate` | `togaf-deliverable-templates.ttl` |
-| ArchiMate alignment | `skos:exactMatch` / `skos:closeMatch` | `crossmappings/togaf-archimate.ttl` |
-| Entry point | `arch:Metamodel` instance | `togaf-metamodel.ttl` |
+| Entity types ([Organization Unit](https://meta.linked.archi/togaf/onto#OrganizationUnit){:target="_blank"}, [Process](https://meta.linked.archi/togaf/onto#Process){:target="_blank"}, etc.) | `owl:Class` `rdfs:subClassOf` [`arch:Element`](https://meta.linked.archi/core#Element){:target="_blank"} | [`togaf10-onto.ttl`](https://meta.linked.archi/togaf/onto){:target="_blank"} |
+| Domain groupings ([BusinessArchitectureElement](https://meta.linked.archi/togaf/onto#BusinessArchitectureElement){:target="_blank"}, etc.) | `owl:Class` with [`arch:isAbstractClass`](https://meta.linked.archi/core#isAbstractClass){:target="_blank"} `true` | [`togaf10-onto.ttl`](https://meta.linked.archi/togaf/onto){:target="_blank"} |
+| Relationships ([supports](https://meta.linked.archi/togaf/onto#supports){:target="_blank"}, [realizes](https://meta.linked.archi/togaf/onto#realizes){:target="_blank"}, [serves](https://meta.linked.archi/togaf/onto#serves){:target="_blank"}) | `owl:ObjectProperty` with [`arch:domainIncludes`](https://meta.linked.archi/core#domainIncludes){:target="_blank"}/[`arch:rangeIncludes`](https://meta.linked.archi/core#rangeIncludes){:target="_blank"}, each with a qualified relationship class ([`togaf:Supports`](https://meta.linked.archi/togaf/onto#Supports){:target="_blank"}) and a qualified property ([`togaf:qualifiedSupports`](https://meta.linked.archi/togaf/onto#qualifiedSupports){:target="_blank"}) | [`togaf10-onto.ttl`](https://meta.linked.archi/togaf/onto){:target="_blank"} |
+| Entity types each relationship relates | `sh:NodeShape` for each relationship class and each entity class | [`togaf-shapes.ttl`](https://meta.linked.archi/togaf/shapes){:target="_blank"} |
+| How each entity type and relationship is drawn | [`arch-vis:VisualNotation`](https://meta.linked.archi/core-vis#VisualNotation){:target="_blank"} for each, in one [`arch-vis:NotationSet`](https://meta.linked.archi/core-vis#NotationSet){:target="_blank"} | [`togaf-notation.ttl`](https://meta.linked.archi/togaf/notation){:target="_blank"} |
+| Groups of the entity types, with the other items of Figure 2-1 | `skos:Concept` in a `skos:ConceptScheme` | [`togaf10-tax.ttl`](https://meta.linked.archi/togaf/tax){:target="_blank"} |
+| ADM phases, as the classification of the viewpoints | `skos:Concept` in a `skos:ConceptScheme` | [`togaf-vp.ttl`](https://meta.linked.archi/togaf/viewpoints){:target="_blank"} |
+| Artifacts (catalogs, matrices, diagrams) | [`arch:Catalog`](https://meta.linked.archi/core#Catalog){:target="_blank"}, [`arch:Matrix`](https://meta.linked.archi/core#Matrix){:target="_blank"} or [`arch:Diagram`](https://meta.linked.archi/core#Diagram){:target="_blank"}, each a kind of [`arch:View`](https://meta.linked.archi/core#View){:target="_blank"} | your model |
+| Viewpoints, one for each artifact in the standard's list | [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} with [`arch:includesConcept`](https://meta.linked.archi/core#includesConcept){:target="_blank"} | [`togaf-vp.ttl`](https://meta.linked.archi/togaf/viewpoints){:target="_blank"} |
+| Deliverable templates | [`arch:DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"} | [`togaf-deliverable-templates.ttl`](https://meta.linked.archi/togaf/deliverable-templates){:target="_blank"} |
+| ArchiMate alignment | `skos:exactMatch` / `skos:closeMatch` | [`crossmappings/togaf-archimate.ttl`](https://meta.linked.archi/crossmappings/togaf-archimate){:target="_blank"} |
+| Entry point | [`arch:Metamodel`](https://meta.linked.archi/core#Metamodel){:target="_blank"} instance | [`togaf-metamodel.ttl`](https://meta.linked.archi/togaf/metamodel){:target="_blank"} |
 
 ### Abstract vs Concrete Classes
 
 | Abstract (not instantiable) | Concrete (palette items) |
 |----------------------------|------------------------|
-| `togaf:PrinciplesVisionRequirementsElement` | Principle, Requirement, Constraint, Assumption, Gap, Location |
-| `togaf:MotivationElement` | Driver, Goal, Objective, Measure |
-| `togaf:BusinessArchitectureElement` | Organization Unit, Actor, Role, Function, Process, Event, Business Service, Business Capability, Business Information, Product, Contract, Service Quality, Control, Course of Action, Value Stream |
-| `togaf:DataArchitectureElement` | Data Entity, Logical Data Component, Physical Data Component |
-| `togaf:ApplicationArchitectureElement` | Logical Application Component, Physical Application Component, Application Service |
-| `togaf:TechnologyArchitectureElement` | Logical Technology Component, Physical Technology Component, Technology Service |
-| `togaf:ArchitectureRealizationElement` | Work Package, Capability |
+| [`togaf:PrinciplesVisionRequirementsElement`](https://meta.linked.archi/togaf/onto#PrinciplesVisionRequirementsElement){:target="_blank"} | [Principle](https://meta.linked.archi/togaf/onto#Principle){:target="_blank"}, [Requirement](https://meta.linked.archi/togaf/onto#Requirement){:target="_blank"}, [Constraint](https://meta.linked.archi/togaf/onto#Constraint){:target="_blank"}, [Assumption](https://meta.linked.archi/togaf/onto#Assumption){:target="_blank"}, [Gap](https://meta.linked.archi/togaf/onto#Gap){:target="_blank"}, [Location](https://meta.linked.archi/togaf/onto#Location){:target="_blank"} |
+| [`togaf:MotivationElement`](https://meta.linked.archi/togaf/onto#MotivationElement){:target="_blank"} | [Driver](https://meta.linked.archi/togaf/onto#Driver){:target="_blank"}, [Goal](https://meta.linked.archi/togaf/onto#Goal){:target="_blank"}, [Objective](https://meta.linked.archi/togaf/onto#Objective){:target="_blank"}, [Measure](https://meta.linked.archi/togaf/onto#Measure){:target="_blank"} |
+| [`togaf:BusinessArchitectureElement`](https://meta.linked.archi/togaf/onto#BusinessArchitectureElement){:target="_blank"} | [Organization Unit](https://meta.linked.archi/togaf/onto#OrganizationUnit){:target="_blank"}, [Actor](https://meta.linked.archi/togaf/onto#Actor){:target="_blank"}, [Role](https://meta.linked.archi/togaf/onto#Role){:target="_blank"}, [Function](https://meta.linked.archi/togaf/onto#Function){:target="_blank"}, [Process](https://meta.linked.archi/togaf/onto#Process){:target="_blank"}, [Event](https://meta.linked.archi/togaf/onto#Event){:target="_blank"}, [Business Service](https://meta.linked.archi/togaf/onto#BusinessService){:target="_blank"}, [Business Capability](https://meta.linked.archi/togaf/onto#BusinessCapability){:target="_blank"}, [Business Information](https://meta.linked.archi/togaf/onto#BusinessInformation){:target="_blank"}, [Product](https://meta.linked.archi/togaf/onto#Product){:target="_blank"}, [Contract](https://meta.linked.archi/togaf/onto#Contract){:target="_blank"}, [Service Quality](https://meta.linked.archi/togaf/onto#ServiceQuality){:target="_blank"}, [Control](https://meta.linked.archi/togaf/onto#Control){:target="_blank"}, [Course of Action](https://meta.linked.archi/togaf/onto#CourseOfAction){:target="_blank"}, [Value Stream](https://meta.linked.archi/togaf/onto#ValueStream){:target="_blank"} |
+| [`togaf:DataArchitectureElement`](https://meta.linked.archi/togaf/onto#DataArchitectureElement){:target="_blank"} | [Data Entity](https://meta.linked.archi/togaf/onto#DataEntity){:target="_blank"}, [Logical Data Component](https://meta.linked.archi/togaf/onto#LogicalDataComponent){:target="_blank"}, [Physical Data Component](https://meta.linked.archi/togaf/onto#PhysicalDataComponent){:target="_blank"} |
+| [`togaf:ApplicationArchitectureElement`](https://meta.linked.archi/togaf/onto#ApplicationArchitectureElement){:target="_blank"} | [Logical Application Component](https://meta.linked.archi/togaf/onto#LogicalApplicationComponent){:target="_blank"}, [Physical Application Component](https://meta.linked.archi/togaf/onto#PhysicalApplicationComponent){:target="_blank"}, [Application Service](https://meta.linked.archi/togaf/onto#ApplicationService){:target="_blank"} |
+| [`togaf:TechnologyArchitectureElement`](https://meta.linked.archi/togaf/onto#TechnologyArchitectureElement){:target="_blank"} | [Logical Technology Component](https://meta.linked.archi/togaf/onto#LogicalTechnologyComponent){:target="_blank"}, [Physical Technology Component](https://meta.linked.archi/togaf/onto#PhysicalTechnologyComponent){:target="_blank"}, [Technology Service](https://meta.linked.archi/togaf/onto#TechnologyService){:target="_blank"} |
+| [`togaf:ArchitectureRealizationElement`](https://meta.linked.archi/togaf/onto#ArchitectureRealizationElement){:target="_blank"} | [Work Package](https://meta.linked.archi/togaf/onto#WorkPackage){:target="_blank"}, [Capability](https://meta.linked.archi/togaf/onto#Capability){:target="_blank"} |
 
 ### Cross-Language Mapping (TOGAF ↔ ArchiMate)
 
@@ -442,9 +434,9 @@ TOGAF has three things that are easily taken for one another, because they often
 
 | TOGAF | What it is | In Linked.Archi | Atlas Global Bank |
 |-------|------------|-----------------|-------------------|
-| Artifact | A catalog, matrix or diagram of your architecture | A view in your model: `arch:Catalog`, `arch:Matrix` or `arch:Diagram` | Atlas Application Portfolio |
-| Viewpoint | How artifacts of one kind are made: their form, the entity types that they show, and whom and what they are for | An `arch:Viewpoint` of the [catalogue](https://meta.linked.archi/togaf/viewpoints){:target="_blank"}, the same for every model | Application Portfolio Catalog Viewpoint |
-| Deliverable | A document that is handed over, with artifacts in it | An `arch:DeliverableTemplate`, whose sections name the viewpoints that they need | Architecture Definition Document |
+| Artifact | A catalog, matrix or diagram of your architecture | A view in your model: [`arch:Catalog`](https://meta.linked.archi/core#Catalog){:target="_blank"}, [`arch:Matrix`](https://meta.linked.archi/core#Matrix){:target="_blank"} or [`arch:Diagram`](https://meta.linked.archi/core#Diagram){:target="_blank"} | [Atlas Application Portfolio](https://meta.linked.archi/examples/atlas-bank/){:target="_blank"} |
+| Viewpoint | How artifacts of one kind are made: their form, the entity types that they show, and whom and what they are for | An [`arch:Viewpoint`](https://meta.linked.archi/core#Viewpoint){:target="_blank"} of the [catalogue](https://meta.linked.archi/togaf/viewpoints){:target="_blank"}, the same for every model | [Application Portfolio Catalog Viewpoint](https://meta.linked.archi/togaf/viewpoints#ApplicationPortfolioCatalog){:target="_blank"} |
+| Deliverable | A document that is handed over, with artifacts in it | An [`arch:DeliverableTemplate`](https://meta.linked.archi/core#DeliverableTemplate){:target="_blank"}, whose sections name the viewpoints that they need | [Architecture Definition Document](https://meta.linked.archi/togaf/deliverable-templates#ArchitectureDefinitionDocument){:target="_blank"} |
 
 A view states its kind and the viewpoint that it follows:
 
