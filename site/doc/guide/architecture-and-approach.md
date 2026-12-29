@@ -382,8 +382,8 @@ The corresponding properties on `arch:Viewpoint`:
 | Property                             | Range                | Purpose                     | Example                                      |
 |--------------------------------------|----------------------|-----------------------------|----------------------------------------------|
 | [`arch:viewpointFramesConcern`](https://meta.linked.archi/core#viewpointFramesConcern){:target="_blank"}        | [`arch:Consideration`](https://meta.linked.archi/core#Consideration){:target="_blank"} | Generic — any consideration | [`fourplus1:LogicalView`](https://meta.linked.archi/4plus1#LogicalView){:target="_blank"}                      |
-| [`arch:viewpointCoversAspect`](https://meta.linked.archi/core#viewpointCoversAspect){:target="_blank"}         | [`arch:Aspect`](https://meta.linked.archi/core#Aspect){:target="_blank"}        | Which structural dimension  | `zach:Inventory`, [`amtax:ActiveStructureAspect`](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} |
-| [`arch:viewpointAddressesPerspective`](https://meta.linked.archi/core#viewpointAddressesPerspective){:target="_blank"} | [`arch:Perspective`](https://meta.linked.archi/core#Perspective){:target="_blank"}   | Which stakeholder level     | `zach:Architect`, `am:StrategicPerspective`  |
+| [`arch:viewpointCoversAspect`](https://meta.linked.archi/core#viewpointCoversAspect){:target="_blank"}         | [`arch:Aspect`](https://meta.linked.archi/core#Aspect){:target="_blank"}        | Which structural dimension  | [`zachtax:Inventory`](https://meta.linked.archi/zachman/tax#Inventory){:target="_blank"}, [`amtax:ActiveStructureAspect`](https://meta.linked.archi/archimate3/tax#ActiveStructureAspect){:target="_blank"} |
+| [`arch:viewpointAddressesPerspective`](https://meta.linked.archi/core#viewpointAddressesPerspective){:target="_blank"} | [`arch:Perspective`](https://meta.linked.archi/core#Perspective){:target="_blank"}   | Which stakeholder level     | [`zachtax:Architect`](https://meta.linked.archi/zachman/tax#Architect){:target="_blank"}  |
 
 Example — an ArchiMate viewpoint classified across frameworks:
 
