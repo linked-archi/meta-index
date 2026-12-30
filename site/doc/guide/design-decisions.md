@@ -2,7 +2,7 @@
 title: "Design Decisions — Why Linked.Archi Models Architecture the Way It Does"
 description: "Architecture decision records for the Linked.Archi core ontology — rationale for representing metamodels in OWL, the minimal OWL profile, qualified relationships, no punning, SKOS taxonomies, the metamodel-as-manifest pattern, and the provenance and named-graph architecture for converted models."
 date: 2025-05-07
-date_modified: 2026-12-19
+date_modified: 2026-12-30
 tags: [design-decisions, architecture-decisions, ontology-design, provenance, named-graphs, linked-archi]
 mainEntity: "https://meta.linked.archi/core#"
 about:
@@ -2647,7 +2647,7 @@ identifiers unique only within a file, as BPMN does, a view's shapes all come fr
 unique in it. An element or relationship keeps its id, and the same id in two files of one model names one
 resource, which the converter checks the files agree on. An identifier is one path segment, except where the source
 identifies a resource by several parts: a Backstage entity is `{kind}/{namespace}/{name}`. The source identifier is
-kept as `skos:notation`.
+kept beside the IRI, as `dcterms:identifier`. Up to the converters' release 1.3.0 it was a `skos:notation`.
 
 Two rules hold for every tool:
 
