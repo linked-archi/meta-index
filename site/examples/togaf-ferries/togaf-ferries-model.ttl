@@ -106,7 +106,7 @@ Open Group. NordFreight Ferries and the people in this model are invented.'''@en
 :FuelPerSailing
     a               togaf:Objective ;
     arch:inModel    :FerriesModel ;
-    skos:prefLabel  "10% less fuel per sailing by Q3 2026"@en ;
+    skos:prefLabel  "10% less fuel per sailing by Q3 2028"@en ;
     skos:definition "Against the 2025 average per sailing."@en ;
 .
 
@@ -247,10 +247,10 @@ Open Group. NordFreight Ferries and the people in this model are invented.'''@en
 
 ## Actor
 
-:ErikHolm
+:NilsHolm
     a               togaf:Actor ;
     arch:inModel    :FerriesModel ;
-    skos:prefLabel  "Erik Holm"@en ;
+    skos:prefLabel  "Nils Holm"@en ;
     skos:definition "Head of fleet operations."@en ;
 .
 
@@ -887,11 +887,11 @@ Open Group. NordFreight Ferries and the people in this model are invented.'''@en
 :qr-DigitalIT-contains-MayaLind a togaf:Contains ; arch:inModel :FerriesModel ;
     arch:source :DigitalIT ; arch:target :MayaLind ;
     rdf:reifies <<( :DigitalIT togaf:contains :MayaLind )>> .
-:FleetOperations togaf:contains :ErikHolm .
-:FleetOperations togaf:qualifiedContains :qr-FleetOperations-contains-ErikHolm .
-:qr-FleetOperations-contains-ErikHolm a togaf:Contains ; arch:inModel :FerriesModel ;
-    arch:source :FleetOperations ; arch:target :ErikHolm ;
-    rdf:reifies <<( :FleetOperations togaf:contains :ErikHolm )>> .
+:FleetOperations togaf:contains :NilsHolm .
+:FleetOperations togaf:qualifiedContains :qr-FleetOperations-contains-NilsHolm .
+:qr-FleetOperations-contains-NilsHolm a togaf:Contains ; arch:inModel :FerriesModel ;
+    arch:source :FleetOperations ; arch:target :NilsHolm ;
+    rdf:reifies <<( :FleetOperations togaf:contains :NilsHolm )>> .
 
 
 ## Functions and their processes
@@ -1370,7 +1370,7 @@ Open Group. NordFreight Ferries and the people in this model are invented.'''@en
 :Finance arch:inView :OrganizationActorCatalogView .
 :FleetOperations arch:inView :OrganizationActorCatalogView .
 :PassengerServices arch:inView :OrganizationActorCatalogView .
-:ErikHolm arch:inView :OrganizationActorCatalogView .
+:NilsHolm arch:inView :OrganizationActorCatalogView .
 :MayaLind arch:inView :OrganizationActorCatalogView .
 :PortTeam arch:inView :OrganizationActorCatalogView .
 :SofiaReyes arch:inView :OrganizationActorCatalogView .
