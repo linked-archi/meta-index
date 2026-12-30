@@ -2,7 +2,7 @@
 title: "Ontology Reference — Complete OWL Class and Property Catalogue"
 description: "Complete reference catalogue of all Linked.Archi ontology modules — namespaces, OWL class hierarchies, properties, SHACL shapes, and inter-module dependencies for enterprise architecture knowledge graphs."
 date: 2025-05-07
-date_modified: 2026-12-17
+date_modified: 2026-12-30
 tags: [ontology-reference, OWL, namespaces, linked-archi, catalog]
 mainEntity: "https://meta.linked.archi/core#"
 about:
@@ -1311,7 +1311,7 @@ consumers the tree for free.
 
 | LeanIX | Term | Value |
 |---|---|---|
-| `id` | `skos:notation` | the workspace's own identifier |
+| `id` | `dcterms:identifier` | the workspace's own identifier |
 | `displayName` | `skos:prefLabel` | language-tagged (DD-24) |
 | `name` | `skos:altLabel` | |
 | `description` | `skos:definition` | |
@@ -1329,7 +1329,7 @@ consumers the tree for free.
 ex:app-1
     a                     lmm:Application ;
     skos:prefLabel        "Payments Platform"@en ;
-    skos:notation         "0a1b2c3d" ;
+    dcterms:identifier    "0a1b2c3d" ;
     lmm:factSheetStatus   lmm:StatusActive ;
     lmm:completion        0.8 ;
     ap:atLifecycleStage   ap:Active ;
