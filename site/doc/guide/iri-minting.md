@@ -2,7 +2,7 @@
 title: "IRI Minting — How Linked.Archi Tools Name Model Resources"
 description: "The IRI layout every Linked.Archi tool mints for model data: the model namespace, {ns}{kind}/{id} for resources with an identity of their own, {view}#{node|link}-{id} for the shapes drawn in a view, parts under their owner, how an identifier is chosen, derived relationships, the provenance of a modeller's edits, how Turtle writes them, static publishing, namespace changes, legacy names and the conformance check."
 date: 2026-11-18
-date_modified: 2026-12-19
+date_modified: 2026-12-30
 tags: [iri, identity, converters, la-gram, modeling-tools, git, static-site]
 mainEntity: "https://meta.linked.archi/core#Model"
 about:
@@ -161,8 +161,10 @@ Rules for the identifier:
 - An id holds no `/`, except between the parts of a compound source identity, and no `#`. A source identifier
   that is not a plain path segment, such as a Structurizr view key with a space, is percent-encoded.
 - An identifier longer than the segment budget is bounded with `IriSegment.bounded`.
-- The source identifier of an element, relationship or view is written as `skos:notation`, so a digest can be
-  traced back to the source.
+- The identifier that a source gives an element, a relationship or a view is written beside its IRI, so a digest
+  can be traced back to the source. It is a `dcterms:identifier`, or a `bpmn:id` for BPMN. A name that a converter
+  composes, because the source gives no identifier, is a `skos:notation`
+  ([Output Conventions](../tools/converters.md#output-conventions)).
 
 ## Parts: `{shape}-{part}` and `{owner}/{part}`
 

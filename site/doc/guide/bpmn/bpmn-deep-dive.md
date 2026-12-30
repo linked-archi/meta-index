@@ -3,6 +3,7 @@ title: "BPMN Deep Dive — From Execution Notation to Architecture Knowledge"
 description: "Introduction to BPMN in the context of enterprise architecture ontologies. Explains why BPMN is fundamentally different from ArchiMate, presents two ontology profiles (full and lite), and shows practical examples of modelling, validation, and cross-model querying."
 author: "Linked.Archi"
 date: 2026-05-06
+date_modified: 2026-12-30
 tags: [linked-archi, bpmn, ontology, guide, sparql, shacl, enterprise-architecture]
 mainEntity: "https://meta.linked.archi/bpmn/onto#"
 about:
@@ -269,10 +270,10 @@ like any reference into another graph: validated on its own, the shapes report i
 replaces each link with the element whose file declares that namespace and whose id it carries:
 
 ```sparql
-PREFIX arch:  <https://meta.linked.archi/core#>
-PREFIX bpmn:  <https://meta.linked.archi/bpmn/onto#>
-PREFIX infra: <https://meta.linked.archi/bpmn/infra#>
-PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+PREFIX arch:    <https://meta.linked.archi/core#>
+PREFIX bpmn:    <https://meta.linked.archi/bpmn/onto#>
+PREFIX infra:   <https://meta.linked.archi/bpmn/infra#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
 
 DELETE { GRAPH ?g { ?s ?p ?link } }
 INSERT { GRAPH ?g { ?s ?p ?element } }
@@ -280,7 +281,7 @@ WHERE {
   GRAPH ?file {
     ?definitions infra:targetNamespace ?ns .
     ?element a arch:ModelConcept ;
-             bpmn:id|skos:notation ?id .
+             bpmn:id|dcterms:identifier ?id .
   }
   BIND(IRI(CONCAT(STR(?ns), IF(REGEX(STR(?ns), "[#/]$"), "", "#"), STR(?id))) AS ?link)
   GRAPH ?g { ?s ?p ?link }
