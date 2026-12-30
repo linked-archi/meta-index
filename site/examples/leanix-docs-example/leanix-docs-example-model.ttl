@@ -28,7 +28,7 @@
     dcterms:rights                '''This document is not the official LeanIX documentation and is not endorsed by SAP; the cc:license above covers the Linked.Archi modelling work only.'''@en ;
     arch:modelConformsToMetamodel <https://meta.linked.archi/leanix/metamodel#LeanIXv4> ;
     dcterms:created               "2026-08-16"^^xsd:date ;
-    dcterms:modified              "2026-11-16"^^xsd:date ;
+    dcterms:modified              "2026-12-30"^^xsd:date ;
     dcterms:creator               "Kalin Maldzhanski"^^xsd:string ;
     dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
     owl:versionInfo               "0.2.0"@en ;
@@ -107,7 +107,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :ReduceRunCost
     a                   lmm:Objective ;
     skos:prefLabel      "Reduce IT run cost by 20% by 2027"@en ;
-    skos:notation       "lxdoc-obj-1" ;
+    dcterms:identifier  "lxdoc-obj-1" ;
     dcterms:type        "Objective" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/objective-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -117,7 +117,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :ErpConsolidation
     a                     lmm:Initiative ;
     skos:prefLabel        "ERP Consolidation Program 2026–2028"@en ;
-    skos:notation         "lxdoc-ini-1" ;
+    dcterms:identifier    "lxdoc-ini-1" ;
     dcterms:type          "Initiative" ;
     dcterms:source        <https://help.sap.com/docs/leanix/ea/initiative-modeling-guidelines> ;
     lmm:factSheetStatus   lmm:StatusActive ;
@@ -157,7 +157,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :CustomerManagement
     a                   lmm:BusinessCapability ;
     skos:prefLabel      "Customer Management"@en ;
-    skos:notation       "lxdoc-bc-1" ;
+    dcterms:identifier  "lxdoc-bc-1" ;
     dcterms:type        "BusinessCapability" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/business-capability-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -167,7 +167,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :OrderProcessing
     a                   lmm:BusinessCapability ;
     skos:prefLabel      "Order Processing"@en ;
-    skos:notation       "lxdoc-bc-2" ;
+    dcterms:identifier  "lxdoc-bc-2" ;
     dcterms:type        "BusinessCapability" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/business-capability-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -177,7 +177,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :Finance
     a                   lmm:Organization ;
     skos:prefLabel      "Finance"@en ;
-    skos:notation       "lxdoc-org-1" ;
+    dcterms:identifier  "lxdoc-org-1" ;
     dcterms:type        "Organization" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/organization-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -186,7 +186,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :SalesEmea
     a                   lmm:Organization ;
     skos:prefLabel      "Sales EMEA"@en ;
-    skos:notation       "lxdoc-org-2" ;
+    dcterms:identifier  "lxdoc-org-2" ;
     dcterms:type        "Organization" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/organization-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -197,7 +197,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :AccountingSharedServices
     a                   lmm:Team ;
     skos:prefLabel      "Accounting Shared Services"@en ;
-    skos:notation       "lxdoc-org-3" ;
+    dcterms:identifier  "lxdoc-org-3" ;
     dcterms:type        "Team" ;
     skos:editorialNote  "Illustrative team name and placement; the Team subtype is documented by SAP."@en ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/organization-modeling-guidelines> ;
@@ -207,7 +207,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :LeadToCash
     a                   lmm:ValueStream ;
     skos:prefLabel      "Lead to Cash"@en ;
-    skos:notation       "lxdoc-vs-1" ;
+    dcterms:identifier  "lxdoc-vs-1" ;
     dcterms:type        "ValueStream" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/business-context-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -216,7 +216,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :CreateCustomerInvoice
     a                   lmm:Process ;
     skos:prefLabel      "Create Customer Invoice"@en ;
-    skos:notation       "lxdoc-proc-1" ;
+    dcterms:identifier  "lxdoc-proc-1" ;
     dcterms:type        "Process" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/business-context-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -225,7 +225,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :GoldCreditCard
     a                   lmm:Product ;
     skos:prefLabel      "Gold Credit Card"@en ;
-    skos:notation       "lxdoc-prod-1" ;
+    dcterms:identifier  "lxdoc-prod-1" ;
     dcterms:type        "Product" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/business-context-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -244,7 +244,7 @@ to exercise the common relationships. The companion conformance fixture covers e
     a                     lmm:Application ;
     skos:prefLabel        "SAP S/4HANA Finance"@en ;
     skos:altLabel         "S/4HANA Finance" ;
-    skos:notation         "lxdoc-app-1" ;
+    dcterms:identifier    "lxdoc-app-1" ;
     dcterms:type          "Application" ;
     dcterms:source        <https://help.sap.com/docs/leanix/ea/application-modeling-guidelines> ;
     dcterms:created       "2024-02-01T09:00:00Z"^^xsd:dateTime ;    ## illustrative
@@ -272,7 +272,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :SalesforceSalesCloud
     a                     lmm:BusinessApplication ;
     skos:prefLabel        "Salesforce Sales Cloud"@en ;
-    skos:notation         "lxdoc-app-2" ;
+    dcterms:identifier    "lxdoc-app-2" ;
     dcterms:type          "BusinessApplication" ;
     dcterms:source        <https://help.sap.com/docs/leanix/ea/application-modeling-guidelines> ;
     lmm:factSheetStatus   lmm:StatusActive ;
@@ -289,7 +289,7 @@ to exercise the common relationships. The companion conformance fixture covers e
 :LegacyBillingSystem
     a                   lmm:Application ;
     skos:prefLabel      "Legacy Billing System"@en ;
-    skos:notation       "lxdoc-app-3" ;
+    dcterms:identifier  "lxdoc-app-3" ;
     dcterms:type        "Application" ;
     lmm:factSheetStatus lmm:StatusArchived ;
     ap:atLifecycleStage ap:Retired ;
@@ -302,7 +302,7 @@ archived record is not a retired application.'''@en ;
 :OrderExportApi
     a                     lmm:Interface ;
     skos:prefLabel        "Order export API"@en ;
-    skos:notation         "lxdoc-itf-1" ;
+    dcterms:identifier    "lxdoc-itf-1" ;
     dcterms:type          "Interface" ;
     dcterms:source        <https://help.sap.com/docs/leanix/ea/interface-modeling-guidelines> ;
     lmm:factSheetStatus   lmm:StatusActive ;
@@ -312,7 +312,7 @@ archived record is not a retired application.'''@en ;
 :CustomerProfile
     a                   lmm:DataObject ;
     skos:prefLabel      "Customer Profile"@en ;
-    skos:notation       "lxdoc-do-1" ;
+    dcterms:identifier  "lxdoc-do-1" ;
     dcterms:type        "DataObject" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/data-object-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -321,7 +321,7 @@ archived record is not a retired application.'''@en ;
 :InvoiceData
     a                   lmm:DataObject ;
     skos:prefLabel      "Invoice Data"@en ;
-    skos:notation       "lxdoc-do-2" ;
+    dcterms:identifier  "lxdoc-do-2" ;
     dcterms:type        "DataObject" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/data-object-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -340,7 +340,7 @@ archived record is not a retired application.'''@en ;
 :Postgresql15
     a                   lmm:ITComponent ;
     skos:prefLabel      "PostgreSQL 15"@en ;
-    skos:notation       "lxdoc-itc-1" ;
+    dcterms:identifier  "lxdoc-itc-1" ;
     dcterms:type        "ITComponent" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/it-component-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -350,7 +350,7 @@ archived record is not a retired application.'''@en ;
 :KubernetesCluster
     a                   lmm:ITComponent ;
     skos:prefLabel      "Kubernetes cluster"@en ;
-    skos:notation       "lxdoc-itc-2" ;
+    dcterms:identifier  "lxdoc-itc-2" ;
     dcterms:type        "ITComponent" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/it-component-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -360,7 +360,7 @@ archived record is not a retired application.'''@en ;
 :DatabaseCategory
     a                   lmm:TechCategory ;
     skos:prefLabel      "Database"@en ;
-    skos:notation       "lxdoc-tc-1" ;
+    dcterms:identifier  "lxdoc-tc-1" ;
     dcterms:type        "TechCategory" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/tech-category-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -369,7 +369,7 @@ archived record is not a retired application.'''@en ;
 :CloudPlatformCategory
     a                   lmm:TechCategory ;
     skos:prefLabel      "Cloud Platform"@en ;
-    skos:notation       "lxdoc-tc-2" ;
+    dcterms:identifier  "lxdoc-tc-2" ;
     dcterms:type        "TechCategory" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/tech-category-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -378,7 +378,7 @@ archived record is not a retired application.'''@en ;
 :CustomerDataPlatform
     a                   lmm:Platform ;
     skos:prefLabel      "Customer Data Platform"@en ;
-    skos:notation       "lxdoc-plat-1" ;
+    dcterms:identifier  "lxdoc-plat-1" ;
     dcterms:type        "Platform" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/platform-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -390,7 +390,7 @@ archived record is not a retired application.'''@en ;
 :EccProdSystem
     a                   lmm:System ;
     skos:prefLabel      "SAP ERP Central System (ECC PROD)"@en ;
-    skos:notation       "lxdoc-sys-1" ;
+    dcterms:identifier  "lxdoc-sys-1" ;
     dcterms:type        "System" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/system-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -400,7 +400,7 @@ archived record is not a retired application.'''@en ;
 :SapProvider
     a                   lmm:Provider ;
     skos:prefLabel      "SAP"@en ;
-    skos:notation       "lxdoc-prov-1" ;
+    dcterms:identifier  "lxdoc-prov-1" ;
     dcterms:type        "Provider" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/provider-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -409,7 +409,7 @@ archived record is not a retired application.'''@en ;
 :MicrosoftAzureProvider
     a                   lmm:Provider ;
     skos:prefLabel      "Microsoft Azure"@en ;
-    skos:notation       "lxdoc-prov-2" ;
+    dcterms:identifier  "lxdoc-prov-2" ;
     dcterms:type        "Provider" ;
     dcterms:source      <https://help.sap.com/docs/leanix/ea/provider-modeling-guidelines> ;
     lmm:factSheetStatus lmm:StatusActive ;
@@ -428,7 +428,7 @@ archived record is not a retired application.'''@en ;
 
 :OnPremHostingTag
     a              lmm:Tag ;
-    skos:notation  "lxdoc-tag-1" ;
+    dcterms:identifier "lxdoc-tag-1" ;
     lmm:tagName    "On-Prem" ;
     lmm:tagGroup   "Application Hosting" ;
     dcterms:source <https://help.sap.com/docs/leanix/ea/it-components-hosting-modeling-v3> ;
@@ -436,7 +436,7 @@ archived record is not a retired application.'''@en ;
 
 :SaasHostingTag
     a              lmm:Tag ;
-    skos:notation  "lxdoc-tag-2" ;
+    dcterms:identifier "lxdoc-tag-2" ;
     lmm:tagName    "SaaS" ;
     lmm:tagGroup   "Application Hosting" ;
     dcterms:source <https://help.sap.com/docs/leanix/ea/it-components-hosting-modeling-v3> ;
