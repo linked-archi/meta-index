@@ -1,0 +1,1008 @@
+# Holiday quote: an ArchiMate 4 model for the guides of the Linked.Archi Learning Centre.
+#
+# Adapted from the fictional VIO Group by Linked.Archi, https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+# Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+# VIO's own model is in ArchiMate 3.2. Its application services are plain services here, as in ArchiMate 4.
+# What was added for the lessons has a note that says so.
+# ArchiMate is a registered trademark of The Open Group.
+#
+# Written by a script from its tables.
+@prefix arch: <https://meta.linked.archi/core#> .
+@prefix vis: <https://meta.linked.archi/core-vis#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix cc: <http://creativecommons.org/ns#> .
+@prefix am: <https://meta.linked.archi/archimate4/onto#> .
+@prefix mm: <https://meta.linked.archi/archimate4/metamodel#> .
+@prefix vp: <https://meta.linked.archi/archimate4/viewpoints#> .
+@prefix m: <https://meta.linked.archi/examples/holiday-quote/> .
+
+m:model a arch:Model ;
+    skos:prefLabel "Holiday quote"@en ;
+    dcterms:title "Holiday quote"@en ;
+    dcterms:description "How the fictional VIO Group quotes a holiday, in ArchiMate 4. Adapted from the VIO sample by Linked.Archi."@en ;
+    vann:preferredNamespaceUri "https://meta.linked.archi/examples/holiday-quote/" ;
+    vann:preferredNamespacePrefix "holiday-quote" ;
+    dcterms:source <https://github.com/linked-archi/sample-models/tree/main/integrated/vio> ;
+    cc:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:rights "ArchiMate is a registered trademark of The Open Group. This model is not endorsed by The Open Group. VIO Group is invented."@en ;
+    arch:modelConformsToMetamodel mm:ArchiMate4 .
+
+m:view-booking-to-server a arch:View, arch:Diagram ;
+    skos:prefLabel "From the booking to the server"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint vp:LayeredViewpoint .
+
+m:view-why a arch:View, arch:Diagram ;
+    skos:prefLabel "Why change the price?"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint vp:RequirementsRealizationViewpoint .
+
+m:view-abilities a arch:View, arch:Diagram ;
+    skos:prefLabel "Which abilities does the price change touch?"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint vp:CapabilityMapViewpoint .
+
+m:view-price-users a arch:View, arch:Diagram ;
+    skos:prefLabel "Who uses the price?"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint vp:ApplicationCooperationViewpoint .
+
+m:view-runs-on a arch:View, arch:Diagram ;
+    skos:prefLabel "What does the pricing software run on?"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint vp:TechnologyUsageViewpoint .
+
+m:view-quote a arch:View, arch:Diagram ;
+    skos:prefLabel "Who supplies the quote?"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint vp:ServiceRealizationViewpoint .
+
+m:view-seven a arch:View, arch:Diagram ;
+    skos:prefLabel "Seven relationships"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint vp:LayeredViewpoint .
+
+m:view-retired a arch:View, arch:Diagram ;
+    skos:prefLabel "What is being retired?"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint vp:ImplementationAndMigrationViewpoint .
+
+m:compare a am:Goal ;
+    skos:prefLabel "Customers can compare prices"@en ;
+    skos:definition "What the price change is for."@en ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-why ;
+    arch:inModel m:model .
+
+m:both-prices a am:Requirement ;
+    skos:prefLabel "Show the price per traveller and the total"@en ;
+    skos:definition "What has to be true after the change."@en ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-why ;
+    arch:inModel m:model .
+
+m:commercial a am:Capability ;
+    skos:prefLabel "Commercial Management"@en ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:pricing-yield a am:Capability ;
+    skos:prefLabel "Pricing and Yield"@en ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:package-assembly a am:Capability ;
+    skos:prefLabel "Package Assembly"@en ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:sales a am:Capability ;
+    skos:prefLabel "Sales and Distribution"@en ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:booking-management a am:Capability ;
+    skos:prefLabel "Booking Management"@en ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:distribution a am:Capability ;
+    skos:prefLabel "Travel Distribution"@en ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:vio a am:BusinessActor ;
+    skos:prefLabel "VIO Group"@en ;
+    skos:definition "A fictional tour operator."@en ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:operations a am:BusinessActor ;
+    skos:prefLabel "Customer Operations"@en ;
+    skos:definition "The department that takes bookings."@en ;
+    arch:inView m:view-booking-to-server, m:view-seven ;
+    arch:inModel m:model .
+
+m:agent a am:Role ;
+    skos:prefLabel "Travel agent"@en ;
+    skos:definition "Advises a customer and makes the booking."@en ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:book a am:Process ;
+    skos:prefLabel "Book Holiday Package"@en ;
+    arch:inView m:view-booking-to-server, m:view-seven ;
+    arch:inModel m:model .
+
+m:amend a am:Process ;
+    skos:prefLabel "Amend Booking"@en ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:change-asked a am:Event ;
+    skos:prefLabel "Customer asks for a change"@en ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:quote-object a am:BusinessObject ;
+    skos:prefLabel "Holiday quote"@en ;
+    skos:definition "The offer a customer receives."@en ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-booking-to-server, m:view-seven ;
+    arch:inModel m:model .
+
+m:price-service a am:Service ;
+    skos:prefLabel "Pricing Service"@en ;
+    skos:definition "Gives the price of a holiday."@en ;
+    arch:inView m:view-booking-to-server, m:view-price-users, m:view-quote, m:view-seven ;
+    arch:inModel m:model .
+
+m:flight-service a am:Service ;
+    skos:prefLabel "Flight Availability Service"@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:hotel-service a am:Service ;
+    skos:prefLabel "Availability Service"@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:price a am:ApplicationComponent ;
+    skos:prefLabel "Pricing Engine"@en ;
+    skos:definition "Dynamic pricing and yield rules."@en ;
+    arch:inView m:view-booking-to-server, m:view-why, m:view-price-users, m:view-runs-on, m:view-quote, m:view-seven ;
+    arch:inModel m:model .
+
+m:flight a am:ApplicationComponent ;
+    skos:prefLabel "Flight Inventory Connector"@en ;
+    skos:definition "Seat availability from the group airline and third-party carriers."@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:hotel a am:ApplicationComponent ;
+    skos:prefLabel "Inventory Hub"@en ;
+    skos:definition "Hotel allotments and availability across all source markets."@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:packaging a am:ApplicationComponent ;
+    skos:prefLabel "Dynamic Packaging Engine"@en ;
+    skos:definition "Assembles flight, hotel and transfer components into bookable packages."@en ;
+    arch:inView m:view-price-users, m:view-runs-on, m:view-quote ;
+    arch:inModel m:model .
+
+m:shop a am:ApplicationComponent ;
+    skos:prefLabel "Web Shop"@en ;
+    skos:definition "B2C web and app shop for all source markets."@en ;
+    arch:inView m:view-price-users, m:view-seven ;
+    arch:inModel m:model .
+
+m:reservation a am:ApplicationComponent ;
+    skos:prefLabel "Reservation Platform"@en ;
+    skos:definition "Core reservation system of record for package holidays since 2004."@en ;
+    arch:inView m:view-price-users, m:view-retired ;
+    arch:inModel m:model .
+
+m:orchestrator a am:ApplicationComponent ;
+    skos:prefLabel "Booking Orchestrator"@en ;
+    skos:definition "Event-driven booking orchestration replacing the Reservation Platform."@en ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:lakehouse a am:ApplicationComponent ;
+    skos:prefLabel "Data Lakehouse"@en ;
+    skos:definition "Group analytics platform fed by booking and customer events."@en ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:rules a am:DataObject ;
+    skos:prefLabel "Price rules"@en ;
+    skos:definition "The rules the engine calculates with."@en ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-booking-to-server ;
+    arch:inModel m:model .
+
+m:cluster a am:Node ;
+    skos:prefLabel "Application cluster"@en ;
+    skos:definition "Runs the group's own applications."@en ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-booking-to-server, m:view-runs-on ;
+    arch:inModel m:model .
+
+m:database a am:SystemSoftware ;
+    skos:prefLabel "Relational database"@en ;
+    skos:definition "Keeps the price rules."@en ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-runs-on ;
+    arch:inModel m:model .
+
+m:retire a am:WorkPackage ;
+    skos:prefLabel "Retire Reservation Platform"@en ;
+    skos:definition "Decommission the Reservation Platform once every consumer uses the Booking Orchestration Service."@en ;
+    arch:inView m:view-retired ;
+    arch:inModel m:model .
+
+m:both-prices am:realizes m:compare .
+m:rel-requirement-goal a am:Realization ;
+    arch:source m:both-prices ;
+    arch:target m:compare ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-why ;
+    arch:inModel m:model .
+
+m:price am:realizes m:both-prices .
+m:rel-price-requirement a am:Realization ;
+    arch:source m:price ;
+    arch:target m:both-prices ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-why ;
+    arch:inModel m:model .
+
+m:commercial am:composedOf m:pricing-yield .
+m:rel-commercial-pricing a am:Composition ;
+    arch:source m:commercial ;
+    arch:target m:pricing-yield ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:commercial am:composedOf m:package-assembly .
+m:rel-commercial-package a am:Composition ;
+    arch:source m:commercial ;
+    arch:target m:package-assembly ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:sales am:composedOf m:booking-management .
+m:rel-sales-booking a am:Composition ;
+    arch:source m:sales ;
+    arch:target m:booking-management ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:sales am:composedOf m:distribution .
+m:rel-sales-distribution a am:Composition ;
+    arch:source m:sales ;
+    arch:target m:distribution ;
+    arch:inView m:view-abilities ;
+    arch:inModel m:model .
+
+m:vio am:composedOf m:operations .
+m:rel-vio-operations a am:Composition ;
+    arch:source m:vio ;
+    arch:target m:operations ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:operations am:assignedTo m:agent .
+m:rel-operations-agent a am:Assignment ;
+    arch:source m:operations ;
+    arch:target m:agent ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inModel m:model .
+
+m:operations am:assignedTo m:book .
+m:rel-operations-book a am:Assignment ;
+    arch:source m:operations ;
+    arch:target m:book ;
+    arch:inView m:view-booking-to-server ;
+    arch:inModel m:model .
+
+m:agent am:assignedTo m:book .
+m:rel-agent-book a am:Assignment ;
+    arch:source m:agent ;
+    arch:target m:book ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:change-asked am:triggers m:amend .
+m:rel-change-amend a am:Triggering ;
+    arch:source m:change-asked ;
+    arch:target m:amend ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:book am:accesses m:quote-object .
+m:rel-book-quote a am:WriteAccess ;
+    arch:source m:book ;
+    arch:target m:quote-object ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-booking-to-server, m:view-seven ;
+    arch:inModel m:model .
+
+m:price-service am:serves m:book .
+m:rel-price-serves-book a am:Serving ;
+    arch:source m:price-service ;
+    arch:target m:book ;
+    arch:inView m:view-booking-to-server ;
+    arch:inModel m:model .
+
+m:price am:realizes m:price-service .
+m:rel-price-realizes a am:Realization ;
+    arch:source m:price ;
+    arch:target m:price-service ;
+    arch:inView m:view-booking-to-server, m:view-price-users, m:view-quote, m:view-seven ;
+    arch:inModel m:model .
+
+m:price am:realizes m:pricing-yield .
+m:rel-price-capability a am:Realization ;
+    arch:source m:price ;
+    arch:target m:pricing-yield ;
+    arch:inModel m:model .
+
+m:price am:accesses m:rules .
+m:rel-price-rules a am:ReadAccess ;
+    arch:source m:price ;
+    arch:target m:rules ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-booking-to-server ;
+    arch:inModel m:model .
+
+m:price-service am:serves m:packaging .
+m:rel-price-packaging a am:Serving ;
+    arch:source m:price-service ;
+    arch:target m:packaging ;
+    arch:inView m:view-price-users, m:view-quote ;
+    arch:inModel m:model .
+
+m:price-service am:serves m:shop .
+m:rel-price-shop a am:Serving ;
+    arch:source m:price-service ;
+    arch:target m:shop ;
+    arch:inView m:view-price-users, m:view-seven ;
+    arch:inModel m:model .
+
+m:price-service am:serves m:reservation .
+m:rel-price-reservation a am:Serving ;
+    arch:source m:price-service ;
+    arch:target m:reservation ;
+    arch:inView m:view-price-users ;
+    arch:inModel m:model .
+
+m:flight am:realizes m:flight-service .
+m:rel-flight-realizes a am:Realization ;
+    arch:source m:flight ;
+    arch:target m:flight-service ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:flight-service am:serves m:packaging .
+m:rel-flight-packaging a am:Serving ;
+    arch:source m:flight-service ;
+    arch:target m:packaging ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:hotel am:realizes m:hotel-service .
+m:rel-hotel-realizes a am:Realization ;
+    arch:source m:hotel ;
+    arch:target m:hotel-service ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:hotel-service am:serves m:packaging .
+m:rel-hotel-packaging a am:Serving ;
+    arch:source m:hotel-service ;
+    arch:target m:packaging ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:orchestrator am:flowsTo m:lakehouse .
+m:rel-bookings-lakehouse a am:Flow ;
+    arch:source m:orchestrator ;
+    arch:target m:lakehouse ;
+    arch:inView m:view-seven ;
+    arch:inModel m:model .
+
+m:cluster am:serves m:price .
+m:rel-cluster-price a am:Serving ;
+    arch:source m:cluster ;
+    arch:target m:price ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-booking-to-server, m:view-runs-on ;
+    arch:inModel m:model .
+
+m:cluster am:serves m:packaging .
+m:rel-cluster-packaging a am:Serving ;
+    arch:source m:cluster ;
+    arch:target m:packaging ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-runs-on ;
+    arch:inModel m:model .
+
+m:cluster am:composedOf m:database .
+m:rel-cluster-database a am:Composition ;
+    arch:source m:cluster ;
+    arch:target m:database ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-runs-on ;
+    arch:inModel m:model .
+
+m:database am:serves m:price .
+m:rel-database-price a am:Serving ;
+    arch:source m:database ;
+    arch:target m:price ;
+    skos:editorialNote "Added for the lesson. Not in the VIO sample."@en ;
+    arch:inView m:view-runs-on ;
+    arch:inModel m:model .
+
+m:retire am:associatedWith m:reservation .
+m:rel-retire-reservation a am:Association ;
+    arch:source m:retire ;
+    arch:target m:reservation ;
+    arch:inView m:view-retired ;
+    arch:inModel m:model .
+
+m:booking-to-server-operations a vis:ArchNode ;
+    vis:view m:view-booking-to-server ;
+    vis:archElement m:operations ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:booking-to-server-book a vis:ArchNode ;
+    vis:view m:view-booking-to-server ;
+    vis:archElement m:book ;
+    vis:bounds-x "268"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:booking-to-server-quote-object a vis:ArchNode ;
+    vis:view m:view-booking-to-server ;
+    vis:archElement m:quote-object ;
+    vis:bounds-x "516"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:booking-to-server-price-service a vis:ArchNode ;
+    vis:view m:view-booking-to-server ;
+    vis:archElement m:price-service ;
+    vis:bounds-x "268"^^xsd:double ;
+    vis:bounds-y "136"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:booking-to-server-price a vis:ArchNode ;
+    vis:view m:view-booking-to-server ;
+    vis:archElement m:price ;
+    vis:bounds-x "268"^^xsd:double ;
+    vis:bounds-y "252"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:booking-to-server-rules a vis:ArchNode ;
+    vis:view m:view-booking-to-server ;
+    vis:archElement m:rules ;
+    vis:bounds-x "516"^^xsd:double ;
+    vis:bounds-y "252"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:booking-to-server-cluster a vis:ArchNode ;
+    vis:view m:view-booking-to-server ;
+    vis:archElement m:cluster ;
+    vis:bounds-x "268"^^xsd:double ;
+    vis:bounds-y "368"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:booking-to-server-line-operations-book a vis:Link ;
+    vis:view m:view-booking-to-server ;
+    vis:archRelationship m:rel-operations-book ;
+    vis:source m:booking-to-server-operations ;
+    vis:target m:booking-to-server-book .
+
+m:booking-to-server-line-book-quote a vis:Link ;
+    vis:view m:view-booking-to-server ;
+    vis:archRelationship m:rel-book-quote ;
+    vis:source m:booking-to-server-book ;
+    vis:target m:booking-to-server-quote-object .
+
+m:booking-to-server-line-price-serves-book a vis:Link ;
+    vis:view m:view-booking-to-server ;
+    vis:archRelationship m:rel-price-serves-book ;
+    vis:source m:booking-to-server-price-service ;
+    vis:target m:booking-to-server-book .
+
+m:booking-to-server-line-price-realizes a vis:Link ;
+    vis:view m:view-booking-to-server ;
+    vis:archRelationship m:rel-price-realizes ;
+    vis:source m:booking-to-server-price ;
+    vis:target m:booking-to-server-price-service .
+
+m:booking-to-server-line-price-rules a vis:Link ;
+    vis:view m:view-booking-to-server ;
+    vis:archRelationship m:rel-price-rules ;
+    vis:source m:booking-to-server-price ;
+    vis:target m:booking-to-server-rules .
+
+m:booking-to-server-line-cluster-price a vis:Link ;
+    vis:view m:view-booking-to-server ;
+    vis:archRelationship m:rel-cluster-price ;
+    vis:source m:booking-to-server-cluster ;
+    vis:target m:booking-to-server-price .
+
+m:why-compare a vis:ArchNode ;
+    vis:view m:view-why ;
+    vis:archElement m:compare ;
+    vis:bounds-x "516"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:why-both-prices a vis:ArchNode ;
+    vis:view m:view-why ;
+    vis:archElement m:both-prices ;
+    vis:bounds-x "260"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "180"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:why-price a vis:ArchNode ;
+    vis:view m:view-why ;
+    vis:archElement m:price ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:why-line-requirement-goal a vis:Link ;
+    vis:view m:view-why ;
+    vis:archRelationship m:rel-requirement-goal ;
+    vis:source m:why-both-prices ;
+    vis:target m:why-compare .
+
+m:why-line-price-requirement a vis:Link ;
+    vis:view m:view-why ;
+    vis:archRelationship m:rel-price-requirement ;
+    vis:source m:why-price ;
+    vis:target m:why-both-prices .
+
+m:abilities-commercial a vis:ArchNode ;
+    vis:view m:view-abilities ;
+    vis:archElement m:commercial ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "324"^^xsd:double ;
+    vis:bounds-h "140"^^xsd:double .
+
+m:abilities-pricing-yield a vis:ArchNode ;
+    vis:view m:view-abilities ;
+    vis:archElement m:pricing-yield ;
+    vis:inNode m:abilities-commercial ;
+    vis:bounds-x "36"^^xsd:double ;
+    vis:bounds-y "74"^^xsd:double ;
+    vis:bounds-w "138"^^xsd:double ;
+    vis:bounds-h "66"^^xsd:double .
+
+m:abilities-package-assembly a vis:ArchNode ;
+    vis:view m:view-abilities ;
+    vis:archElement m:package-assembly ;
+    vis:inNode m:abilities-commercial ;
+    vis:bounds-x "190"^^xsd:double ;
+    vis:bounds-y "74"^^xsd:double ;
+    vis:bounds-w "138"^^xsd:double ;
+    vis:bounds-h "66"^^xsd:double .
+
+m:abilities-sales a vis:ArchNode ;
+    vis:view m:view-abilities ;
+    vis:archElement m:sales ;
+    vis:bounds-x "366"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "324"^^xsd:double ;
+    vis:bounds-h "140"^^xsd:double .
+
+m:abilities-booking-management a vis:ArchNode ;
+    vis:view m:view-abilities ;
+    vis:archElement m:booking-management ;
+    vis:inNode m:abilities-sales ;
+    vis:bounds-x "382"^^xsd:double ;
+    vis:bounds-y "74"^^xsd:double ;
+    vis:bounds-w "138"^^xsd:double ;
+    vis:bounds-h "66"^^xsd:double .
+
+m:abilities-distribution a vis:ArchNode ;
+    vis:view m:view-abilities ;
+    vis:archElement m:distribution ;
+    vis:inNode m:abilities-sales ;
+    vis:bounds-x "536"^^xsd:double ;
+    vis:bounds-y "74"^^xsd:double ;
+    vis:bounds-w "138"^^xsd:double ;
+    vis:bounds-h "66"^^xsd:double .
+
+m:price-users-price a vis:ArchNode ;
+    vis:view m:view-price-users ;
+    vis:archElement m:price ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "126"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:price-users-price-service a vis:ArchNode ;
+    vis:view m:view-price-users ;
+    vis:archElement m:price-service ;
+    vis:bounds-x "268"^^xsd:double ;
+    vis:bounds-y "126"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:price-users-shop a vis:ArchNode ;
+    vis:view m:view-price-users ;
+    vis:archElement m:shop ;
+    vis:bounds-x "516"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:price-users-packaging a vis:ArchNode ;
+    vis:view m:view-price-users ;
+    vis:archElement m:packaging ;
+    vis:bounds-x "516"^^xsd:double ;
+    vis:bounds-y "126"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:price-users-reservation a vis:ArchNode ;
+    vis:view m:view-price-users ;
+    vis:archElement m:reservation ;
+    vis:bounds-x "516"^^xsd:double ;
+    vis:bounds-y "232"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:price-users-line-price-realizes a vis:Link ;
+    vis:view m:view-price-users ;
+    vis:archRelationship m:rel-price-realizes ;
+    vis:source m:price-users-price ;
+    vis:target m:price-users-price-service .
+
+m:price-users-line-price-shop a vis:Link ;
+    vis:view m:view-price-users ;
+    vis:archRelationship m:rel-price-shop ;
+    vis:source m:price-users-price-service ;
+    vis:target m:price-users-shop .
+
+m:price-users-line-price-packaging a vis:Link ;
+    vis:view m:view-price-users ;
+    vis:archRelationship m:rel-price-packaging ;
+    vis:source m:price-users-price-service ;
+    vis:target m:price-users-packaging .
+
+m:price-users-line-price-reservation a vis:Link ;
+    vis:view m:view-price-users ;
+    vis:archRelationship m:rel-price-reservation ;
+    vis:source m:price-users-price-service ;
+    vis:target m:price-users-reservation .
+
+m:runs-on-price a vis:ArchNode ;
+    vis:view m:view-runs-on ;
+    vis:archElement m:price ;
+    vis:bounds-x "96"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:runs-on-packaging a vis:ArchNode ;
+    vis:view m:view-runs-on ;
+    vis:archElement m:packaging ;
+    vis:bounds-x "440"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:runs-on-cluster a vis:ArchNode ;
+    vis:view m:view-runs-on ;
+    vis:archElement m:cluster ;
+    vis:bounds-x "40"^^xsd:double ;
+    vis:bounds-y "160"^^xsd:double ;
+    vis:bounds-w "620"^^xsd:double ;
+    vis:bounds-h "128"^^xsd:double .
+
+m:runs-on-database a vis:ArchNode ;
+    vis:view m:view-runs-on ;
+    vis:archElement m:database ;
+    vis:inNode m:runs-on-cluster ;
+    vis:bounds-x "72"^^xsd:double ;
+    vis:bounds-y "208"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:runs-on-line-cluster-price a vis:Link ;
+    vis:view m:view-runs-on ;
+    vis:archRelationship m:rel-cluster-price ;
+    vis:source m:runs-on-cluster ;
+    vis:target m:runs-on-price .
+
+m:runs-on-line-cluster-packaging a vis:Link ;
+    vis:view m:view-runs-on ;
+    vis:archRelationship m:rel-cluster-packaging ;
+    vis:source m:runs-on-cluster ;
+    vis:target m:runs-on-packaging .
+
+m:runs-on-line-database-price a vis:Link ;
+    vis:view m:view-runs-on ;
+    vis:archRelationship m:rel-database-price ;
+    vis:source m:runs-on-database ;
+    vis:target m:runs-on-price .
+
+m:quote-flight a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:flight ;
+    vis:bounds-x "24"^^xsd:double ;
+    vis:bounds-y "36"^^xsd:double ;
+    vis:bounds-w "165"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-flight-service a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:flight-service ;
+    vis:bounds-x "267"^^xsd:double ;
+    vis:bounds-y "36"^^xsd:double ;
+    vis:bounds-w "162"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-hotel a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:hotel ;
+    vis:bounds-x "24"^^xsd:double ;
+    vis:bounds-y "150"^^xsd:double ;
+    vis:bounds-w "165"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-hotel-service a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:hotel-service ;
+    vis:bounds-x "267"^^xsd:double ;
+    vis:bounds-y "150"^^xsd:double ;
+    vis:bounds-w "162"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-price a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:price ;
+    vis:bounds-x "24"^^xsd:double ;
+    vis:bounds-y "264"^^xsd:double ;
+    vis:bounds-w "165"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-price-service a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:price-service ;
+    vis:bounds-x "267"^^xsd:double ;
+    vis:bounds-y "264"^^xsd:double ;
+    vis:bounds-w "162"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-packaging a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:packaging ;
+    vis:bounds-x "512"^^xsd:double ;
+    vis:bounds-y "139"^^xsd:double ;
+    vis:bounds-w "166"^^xsd:double ;
+    vis:bounds-h "96"^^xsd:double .
+
+m:quote-line-flight-realizes a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-flight-realizes ;
+    vis:source m:quote-flight ;
+    vis:target m:quote-flight-service .
+
+m:quote-line-flight-packaging a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-flight-packaging ;
+    vis:source m:quote-flight-service ;
+    vis:target m:quote-packaging .
+
+m:quote-line-hotel-realizes a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-hotel-realizes ;
+    vis:source m:quote-hotel ;
+    vis:target m:quote-hotel-service .
+
+m:quote-line-hotel-packaging a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-hotel-packaging ;
+    vis:source m:quote-hotel-service ;
+    vis:target m:quote-packaging .
+
+m:quote-line-price-realizes a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-price-realizes ;
+    vis:source m:quote-price ;
+    vis:target m:quote-price-service .
+
+m:quote-line-price-packaging a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-price-packaging ;
+    vis:source m:quote-price-service ;
+    vis:target m:quote-packaging .
+
+m:seven-vio a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:vio ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-operations a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:operations ;
+    vis:bounds-x "230"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-agent a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:agent ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "90"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-book a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:book ;
+    vis:bounds-x "230"^^xsd:double ;
+    vis:bounds-y "90"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-quote-object a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:quote-object ;
+    vis:bounds-x "440"^^xsd:double ;
+    vis:bounds-y "90"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-price a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:price ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "160"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-price-service a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:price-service ;
+    vis:bounds-x "230"^^xsd:double ;
+    vis:bounds-y "160"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-shop a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:shop ;
+    vis:bounds-x "440"^^xsd:double ;
+    vis:bounds-y "160"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-change-asked a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:change-asked ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "230"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-amend a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:amend ;
+    vis:bounds-x "230"^^xsd:double ;
+    vis:bounds-y "230"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-orchestrator a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:orchestrator ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "300"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-lakehouse a vis:ArchNode ;
+    vis:view m:view-seven ;
+    vis:archElement m:lakehouse ;
+    vis:bounds-x "230"^^xsd:double ;
+    vis:bounds-y "300"^^xsd:double ;
+    vis:bounds-w "136"^^xsd:double ;
+    vis:bounds-h "50"^^xsd:double .
+
+m:seven-line-vio-operations a vis:Link ;
+    vis:view m:view-seven ;
+    vis:archRelationship m:rel-vio-operations ;
+    vis:source m:seven-vio ;
+    vis:target m:seven-operations .
+
+m:seven-line-agent-book a vis:Link ;
+    vis:view m:view-seven ;
+    vis:archRelationship m:rel-agent-book ;
+    vis:source m:seven-agent ;
+    vis:target m:seven-book .
+
+m:seven-line-book-quote a vis:Link ;
+    vis:view m:view-seven ;
+    vis:archRelationship m:rel-book-quote ;
+    vis:source m:seven-book ;
+    vis:target m:seven-quote-object .
+
+m:seven-line-price-realizes a vis:Link ;
+    vis:view m:view-seven ;
+    vis:archRelationship m:rel-price-realizes ;
+    vis:source m:seven-price ;
+    vis:target m:seven-price-service .
+
+m:seven-line-price-shop a vis:Link ;
+    vis:view m:view-seven ;
+    vis:archRelationship m:rel-price-shop ;
+    vis:source m:seven-price-service ;
+    vis:target m:seven-shop .
+
+m:seven-line-change-amend a vis:Link ;
+    vis:view m:view-seven ;
+    vis:archRelationship m:rel-change-amend ;
+    vis:source m:seven-change-asked ;
+    vis:target m:seven-amend .
+
+m:seven-line-bookings-lakehouse a vis:Link ;
+    vis:view m:view-seven ;
+    vis:archRelationship m:rel-bookings-lakehouse ;
+    vis:source m:seven-orchestrator ;
+    vis:target m:seven-lakehouse .
+
+m:retired-retire a vis:ArchNode ;
+    vis:view m:view-retired ;
+    vis:archElement m:retire ;
+    vis:bounds-x "20"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:retired-reservation a vis:ArchNode ;
+    vis:view m:view-retired ;
+    vis:archElement m:reservation ;
+    vis:bounds-x "268"^^xsd:double ;
+    vis:bounds-y "20"^^xsd:double ;
+    vis:bounds-w "164"^^xsd:double ;
+    vis:bounds-h "62"^^xsd:double .
+
+m:retired-line-retire-reservation a vis:Link ;
+    vis:view m:view-retired ;
+    vis:archRelationship m:rel-retire-reservation ;
+    vis:source m:retired-retire ;
+    vis:target m:retired-reservation .

@@ -434,6 +434,12 @@ sections:
         description: "NordFreight Logistics — ArchiMate 4.0 model (Scandinavian freight company)"
       - namespace: https://meta.linked.archi/examples/atlas-bank/
         description: "Atlas Global Bank — TOGAF 10 model (multinational financial services group)"
+      - namespace: https://meta.linked.archi/examples/togaf-ferries/
+        description: "NordFreight Ferries — TOGAF 10 model with catalogs, matrices and diagrams (coastal ferry operator)"
+      - namespace: https://meta.linked.archi/examples/holiday-quote/
+        description: "Holiday quote — ArchiMate 4.0 model for lessons, in eight views (tour operator VIO Group)"
+      - namespace: https://meta.linked.archi/examples/holiday-quote-start/
+        description: "Holiday quote, to complete — the starting model of an exercise on dependency diagrams"
       - namespace: https://meta.linked.archi/examples/payflow/
         description: "PayFlow — Backstage catalog model (fintech payment platform)"
       - namespace: https://meta.linked.archi/examples/leanix-docs-example/

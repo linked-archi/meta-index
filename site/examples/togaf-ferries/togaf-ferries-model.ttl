@@ -1,0 +1,1738 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix arch:    <https://meta.linked.archi/core#> .
+@prefix vis:     <https://meta.linked.archi/core-vis#> .
+@prefix togaf:   <https://meta.linked.archi/togaf/onto#> .
+@prefix togafvp: <https://meta.linked.archi/togaf/viewpoints#> .
+@prefix :        <https://meta.linked.archi/examples/togaf-ferries/> .
+
+#################################################################
+# NordFreight Ferries: TOGAF example model
+#
+# A fictional coastal ferry operator, recorded with the element
+# types, relationships and viewpoints of Linked.Archi's TOGAF
+# module: 86 elements, 106 relationships and 20 views
+# (12 catalogs, 6 matrices, 2 diagrams).
+#
+# 61 of the relationships are the module's own (togaf:). The other
+# 45 are of the Linked.Archi core ontology (arch:), between two
+# elements of types that the module does not relate.
+#
+# It leaves deliberate gaps, so that every question that looks for
+# one has something to report.
+#
+# Written by a script from its tables.
+#################################################################
+
+:FerriesModel
+    a                             arch:Model ;
+    skos:prefLabel                "NordFreight Ferries — TOGAF Model"@en ;
+    dcterms:title                 "NordFreight Ferries — TOGAF Model"@en ;
+    dcterms:description           "An invented coastal ferry operator, recorded with Linked.Archi's TOGAF module."@en ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/examples/togaf-ferries/" ;
+    vann:preferredNamespacePrefix "ferries" ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    dcterms:rights                '''This document is not the official TOGAF documentation and is not endorsed by The Open Group; the
+cc:license above covers the Linked.Archi modelling work only. TOGAF is a registered trademark of The
+Open Group. NordFreight Ferries and the people in this model are invented.'''@en ;
+    dcterms:created               "2026-12-25"^^xsd:date ;
+    dcterms:modified              "2026-12-30"^^xsd:date ;
+    arch:modelConformsToMetamodel <https://meta.linked.archi/togaf/metamodel#TOGAF10> ;
+.
+
+
+## Driver
+
+:MaritimeEmissionRules
+    a               togaf:Driver ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Maritime emission rules"@en ;
+    skos:definition "Emission limits for coastal shipping are tightening."@en ;
+.
+
+:DigitalSelfService
+    a               togaf:Driver ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Passengers expect digital self-service"@en ;
+    skos:definition "Passengers expect to book, change and check in on their phone."@en ;
+.
+
+:RisingFuelCosts
+    a               togaf:Driver ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Rising fuel costs"@en ;
+    skos:definition "Fuel is the largest and fastest-growing operating cost."@en ;
+.
+
+
+## Goal
+
+:CutEmissions
+    a               togaf:Goal ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Cut emissions"@en ;
+    skos:definition "Sail with lower emissions per crossing."@en ;
+.
+
+:GrowDigitalSales
+    a               togaf:Goal ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Grow digital sales"@en ;
+    skos:definition "Sell more crossings through digital channels."@en ;
+.
+
+:LowerOperatingCost
+    a               togaf:Goal ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Lower operating cost"@en ;
+    skos:definition "Bring down the cost of running the fleet."@en ;
+.
+
+:StrengthenLoyalty
+    a               togaf:Goal ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Strengthen passenger loyalty"@en ;
+    skos:definition "Have more passengers come back."@en ;
+.
+
+
+## Objective
+
+:FuelPerSailing
+    a               togaf:Objective ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "10% less fuel per sailing by Q3 2026"@en ;
+    skos:definition "Against the 2025 average per sailing."@en ;
+.
+
+:VesselDowntime
+    a               togaf:Objective ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "15% less unplanned vessel downtime by end 2027"@en ;
+    skos:definition "Against the 2025 total of unplanned days out of service."@en ;
+.
+
+:OnlineBookingShare
+    a               togaf:Objective ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "70% of bookings online by end 2027"@en ;
+    skos:definition "Share of all bookings made on the website or the app."@en ;
+.
+
+:FastCheckIn
+    a               togaf:Objective ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Check-in under 5 minutes by mid 2027"@en ;
+    skos:definition "Median time from arrival at the terminal to boarding pass."@en ;
+.
+
+
+## Measure
+
+:FuelUsedPerSailing
+    a               togaf:Measure ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Fuel used per sailing"@en ;
+    skos:definition "Tonnes of fuel per sailing, reported monthly."@en ;
+.
+
+:OnlineShareOfBookings
+    a               togaf:Measure ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Share of bookings made online"@en ;
+    skos:definition "Online bookings as a share of all bookings, reported monthly."@en ;
+.
+
+:MedianCheckInTime
+    a               togaf:Measure ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Median check-in time"@en ;
+    skos:definition "Minutes from arrival to boarding pass, sampled weekly."@en ;
+.
+
+
+## Principle
+
+:BuyBeforeBuild
+    a               togaf:Principle ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Buy before build"@en ;
+    skos:definition "A standard product is preferred to a system of our own."@en ;
+.
+
+:CloudFirst
+    a               togaf:Principle ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Cloud first"@en ;
+    skos:definition "New systems run on managed cloud services."@en ;
+.
+
+:OneBookingRecord
+    a               togaf:Principle ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "One booking record"@en ;
+    skos:definition "A booking is held once and used everywhere."@en ;
+.
+
+
+## Requirement
+
+:Booking247
+    a               togaf:Requirement ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Book and change 24/7 on mobile"@en ;
+    skos:definition "A passenger can book and change a crossing at any hour from a phone."@en ;
+.
+
+:CheckInFromBooking
+    a               togaf:Requirement ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Check in from the booking"@en ;
+    skos:definition "Check-in starts from the booking, without entering it again."@en ;
+.
+
+
+## Constraint
+
+:RelationalDataOnManagedPostgres
+    a               togaf:Constraint ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Relational data runs on Managed PostgreSQL"@en ;
+    skos:definition "No other relational database is introduced."@en ;
+.
+
+
+## OrganizationUnit
+
+:FerryCompany
+    a               togaf:OrganizationUnit ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "NordFreight Ferries"@en ;
+    skos:definition "The company as a whole."@en ;
+.
+
+:DigitalIT
+    a               togaf:OrganizationUnit ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Digital & IT"@en ;
+    skos:definition "Runs and changes the company's systems."@en ;
+.
+
+:Finance
+    a               togaf:OrganizationUnit ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Finance"@en ;
+    skos:definition "Accounting, reporting and control."@en ;
+.
+
+:FleetOperations
+    a               togaf:OrganizationUnit ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Fleet Operations"@en ;
+    skos:definition "Sails and maintains the vessels."@en ;
+.
+
+:PassengerServices
+    a               togaf:OrganizationUnit ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Passenger Services"@en ;
+    skos:definition "Sells crossings and serves passengers at the terminals."@en ;
+.
+
+
+## Actor
+
+:ErikHolm
+    a               togaf:Actor ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Erik Holm"@en ;
+    skos:definition "Head of fleet operations."@en ;
+.
+
+:MayaLind
+    a               togaf:Actor ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Maya Lind"@en ;
+    skos:definition "Head of Digital & IT."@en ;
+.
+
+:PortTeam
+    a               togaf:Actor ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Port check-in team"@en ;
+    skos:definition "The staff at the two terminals."@en ;
+.
+
+:SofiaReyes
+    a               togaf:Actor ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Sofia Reyes"@en ;
+    skos:definition "Enterprise architect."@en ;
+.
+
+:TomVarga
+    a               togaf:Actor ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Tom Varga"@en ;
+    skos:definition "Head of passenger services."@en ;
+.
+
+
+## Role
+
+:BookingAgent
+    a               togaf:Role ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Booking agent"@en ;
+    skos:definition "Sells and changes bookings for passengers."@en ;
+.
+
+:CheckInOfficer
+    a               togaf:Role ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Check-in officer"@en ;
+    skos:definition "Checks passengers and vehicles in at the terminal."@en ;
+.
+
+:MaintenancePlanner
+    a               togaf:Role ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Maintenance planner"@en ;
+    skos:definition "Plans the maintenance of the vessels."@en ;
+.
+
+:VesselPlanner
+    a               togaf:Role ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Vessel planner"@en ;
+    skos:definition "Plans which vessel sails when."@en ;
+.
+
+
+## Function
+
+:CustomerCare
+    a               togaf:Function ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Customer care"@en ;
+    skos:definition "Refunds, claims and complaints."@en ;
+.
+
+:FinancialReporting
+    a               togaf:Function ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Financial reporting"@en ;
+    skos:definition "Books and reports the company's revenue and cost."@en ;
+.
+
+:FleetManagement
+    a               togaf:Function ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Fleet management"@en ;
+    skos:definition "Keeps the vessels fit to sail."@en ;
+.
+
+:PassengerSales
+    a               togaf:Function ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Passenger sales"@en ;
+    skos:definition "Sells crossings and checks passengers in."@en ;
+.
+
+:SailingOperations
+    a               togaf:Function ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Sailing operations"@en ;
+    skos:definition "Plans and runs the sailings."@en ;
+.
+
+
+## Process
+
+:CheckInPassenger
+    a               togaf:Process ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Check in passenger"@en ;
+    skos:definition "From arrival at the terminal to boarding pass."@en ;
+.
+
+:HandleRefund
+    a               togaf:Process ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Handle refund"@en ;
+    skos:definition "From a refund request to the payment back."@en ;
+.
+
+:MaintainVessel
+    a               togaf:Process ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Maintain vessel"@en ;
+    skos:definition "From a maintenance need to the vessel back in service."@en ;
+.
+
+:PlanSailings
+    a               togaf:Process ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Plan sailing schedule"@en ;
+    skos:definition "From the season's demand to a published schedule."@en ;
+.
+
+:ReconcileRevenue
+    a               togaf:Process ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Reconcile revenue"@en ;
+    skos:definition "Matches payments received to tickets sold."@en ;
+.
+
+:SellTicket
+    a               togaf:Process ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Sell ticket"@en ;
+    skos:definition "From a passenger's choice of crossing to a paid booking."@en ;
+.
+
+
+## BusinessService
+
+:TicketSales
+    a               togaf:BusinessService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Ticket sales"@en ;
+    skos:definition "A passenger buys or changes a crossing."@en ;
+.
+
+:PassengerCheckIn
+    a               togaf:BusinessService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Passenger check-in"@en ;
+    skos:definition "A passenger with a booking is admitted to the sailing."@en ;
+.
+
+:SailingInformation
+    a               togaf:BusinessService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Sailing information"@en ;
+    skos:definition "Passengers and ports are told what sails when."@en ;
+.
+
+:RefundsAndClaims
+    a               togaf:BusinessService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Refunds and claims"@en ;
+    skos:definition "A passenger gets money back or a claim settled."@en ;
+.
+
+
+## Contract
+
+:ERPHostingAgreement
+    a               togaf:Contract ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "ERP hosting agreement"@en ;
+    skos:definition "The vendor hosts and operates the finance system."@en ;
+.
+
+
+## DataEntity
+
+:Booking
+    a               togaf:DataEntity ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Booking"@en ;
+    skos:definition "A passenger's reserved place on a sailing."@en ;
+.
+
+:LoyaltyMember
+    a               togaf:DataEntity ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Loyalty member"@en ;
+    skos:definition "A passenger enrolled in a loyalty scheme."@en ;
+.
+
+:Passenger
+    a               togaf:DataEntity ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Passenger"@en ;
+    skos:definition "A person who travels or has travelled."@en ;
+.
+
+:Payment
+    a               togaf:DataEntity ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Payment"@en ;
+    skos:definition "Money received or returned for a booking."@en ;
+.
+
+:Sailing
+    a               togaf:DataEntity ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Sailing"@en ;
+    skos:definition "One crossing of one vessel at a set time."@en ;
+.
+
+:Vessel
+    a               togaf:DataEntity ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Vessel"@en ;
+    skos:definition "A ferry of the fleet."@en ;
+.
+
+
+## LogicalApplicationComponent
+
+:BookingAndTicketing
+    a               togaf:LogicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Booking and ticketing"@en ;
+    skos:definition "Takes and changes bookings and issues tickets."@en ;
+.
+
+:CheckInManagement
+    a               togaf:LogicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Check-in management"@en ;
+    skos:definition "Admits booked passengers to a sailing."@en ;
+.
+
+:FleetAndSchedulePlanning
+    a               togaf:LogicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Fleet and schedule planning"@en ;
+    skos:definition "Assigns vessels to sailings."@en ;
+.
+
+:MaintenanceManagement
+    a               togaf:LogicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Maintenance management"@en ;
+    skos:definition "Plans and records maintenance work."@en ;
+.
+
+:FinancialManagement
+    a               togaf:LogicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Financial management"@en ;
+    skos:definition "Ledgers, invoices and reports."@en ;
+.
+
+:CustomerLoyalty
+    a               togaf:LogicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Customer loyalty"@en ;
+    skos:definition "Enrols members and rewards repeat travel."@en ;
+.
+
+
+## PhysicalApplicationComponent
+
+:BookingEngine
+    a               togaf:PhysicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "NordFreight Booking Engine"@en ;
+    skos:definition "Web booking system, built in-house."@en ;
+.
+
+:CheckInApp
+    a               togaf:PhysicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Port Check-in App"@en ;
+    skos:definition "Tablet application used at the terminals."@en ;
+.
+
+:FleetPlanner
+    a               togaf:PhysicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Fleet Planner"@en ;
+    skos:definition "Planning tool for vessels and schedules."@en ;
+.
+
+:LegacyMaintenance
+    a               togaf:PhysicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Maintenance System (legacy)"@en ;
+    skos:definition "Maintenance records, on a system of 2009."@en ;
+.
+
+:FinanceERP
+    a               togaf:PhysicalApplicationComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Finance ERP"@en ;
+    skos:definition "Accounting system."@en ;
+.
+
+
+## ApplicationService
+
+:OnlineBooking
+    a               togaf:ApplicationService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Online booking"@en ;
+    skos:definition "Search, book and change a crossing."@en ;
+.
+
+:CheckInHandling
+    a               togaf:ApplicationService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Check-in handling"@en ;
+    skos:definition "Find a booking and issue a boarding pass."@en ;
+.
+
+:SchedulePlanning
+    a               togaf:ApplicationService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Schedule planning"@en ;
+    skos:definition "Build and publish the sailing schedule."@en ;
+.
+
+:MaintenancePlanning
+    a               togaf:ApplicationService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Maintenance planning"@en ;
+    skos:definition "Plan work orders against vessel availability."@en ;
+.
+
+:RevenueAccounting
+    a               togaf:ApplicationService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Revenue accounting"@en ;
+    skos:definition "Post and reconcile ticket revenue."@en ;
+.
+
+
+## TechnologyService
+
+:ContainerHosting
+    a               togaf:TechnologyService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Container hosting"@en ;
+    skos:definition "Runs application containers."@en ;
+.
+
+:DatabaseService
+    a               togaf:TechnologyService ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Database service"@en ;
+    skos:definition "Provides relational databases."@en ;
+.
+
+
+## LogicalTechnologyComponent
+
+:ContainerPlatform
+    a               togaf:LogicalTechnologyComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Container platform"@en ;
+    skos:definition "A platform that schedules and runs containers."@en ;
+.
+
+:RelationalDatabase
+    a               togaf:LogicalTechnologyComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Relational database"@en ;
+    skos:definition "A database queried with SQL."@en ;
+.
+
+
+## PhysicalTechnologyComponent
+
+:ManagedContainerPlatform
+    a               togaf:PhysicalTechnologyComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Managed container platform"@en ;
+    skos:definition "The cloud provider's managed container service."@en ;
+.
+
+:ManagedPostgreSQL
+    a               togaf:PhysicalTechnologyComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Managed PostgreSQL"@en ;
+    skos:definition "The cloud provider's managed PostgreSQL service."@en ;
+.
+
+:ERPVendorHosting
+    a               togaf:PhysicalTechnologyComponent ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "ERP vendor hosting"@en ;
+    skos:definition "The finance system's hosting at its vendor."@en ;
+.
+
+
+## WorkPackage
+
+:FuelMonitoring
+    a               togaf:WorkPackage ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Fuel monitoring programme"@en ;
+    skos:definition "Meters on every vessel and a monthly fuel report."@en ;
+.
+
+:MaintenanceReplacement
+    a               togaf:WorkPackage ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Maintenance system replacement"@en ;
+    skos:definition "Replace the maintenance system of 2009."@en ;
+.
+
+:MobileBookingApp
+    a               togaf:WorkPackage ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Mobile booking app"@en ;
+    skos:definition "Booking and changes on a phone."@en ;
+.
+
+:SelfServiceCheckIn
+    a               togaf:WorkPackage ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Self-service check-in"@en ;
+    skos:definition "Passengers check in themselves from the booking."@en ;
+.
+
+
+## Capability
+
+:DigitalSelfServiceCapability
+    a               togaf:Capability ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Digital self-service"@en ;
+    skos:definition "Passengers serve themselves on their own devices."@en ;
+.
+
+:FuelEfficientSailing
+    a               togaf:Capability ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Fuel-efficient sailing"@en ;
+    skos:definition "Sailings are planned and run for low fuel use."@en ;
+.
+
+:ConditionBasedMaintenance
+    a               togaf:Capability ;
+    arch:inModel    :FerriesModel ;
+    skos:prefLabel  "Condition-based maintenance"@en ;
+    skos:definition "Maintenance follows the measured state of a vessel."@en ;
+.
+
+
+#################################################################
+# Relationships
+#
+# Each relationship is written as its direct triple, its qualified
+# predicate and its resource (arch:source, arch:target, rdf:reifies).
+#################################################################
+
+
+## Objectives realize goals
+
+:VesselDowntime togaf:realizes :LowerOperatingCost .
+:VesselDowntime togaf:qualifiedRealizes :qr-VesselDowntime-realizes-LowerOperatingCost .
+:qr-VesselDowntime-realizes-LowerOperatingCost a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :VesselDowntime ; arch:target :LowerOperatingCost ;
+    rdf:reifies <<( :VesselDowntime togaf:realizes :LowerOperatingCost )>> .
+:FuelPerSailing togaf:realizes :CutEmissions .
+:FuelPerSailing togaf:qualifiedRealizes :qr-FuelPerSailing-realizes-CutEmissions .
+:qr-FuelPerSailing-realizes-CutEmissions a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :FuelPerSailing ; arch:target :CutEmissions ;
+    rdf:reifies <<( :FuelPerSailing togaf:realizes :CutEmissions )>> .
+:FuelPerSailing togaf:realizes :LowerOperatingCost .
+:FuelPerSailing togaf:qualifiedRealizes :qr-FuelPerSailing-realizes-LowerOperatingCost .
+:qr-FuelPerSailing-realizes-LowerOperatingCost a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :FuelPerSailing ; arch:target :LowerOperatingCost ;
+    rdf:reifies <<( :FuelPerSailing togaf:realizes :LowerOperatingCost )>> .
+:FastCheckIn togaf:realizes :GrowDigitalSales .
+:FastCheckIn togaf:qualifiedRealizes :qr-FastCheckIn-realizes-GrowDigitalSales .
+:qr-FastCheckIn-realizes-GrowDigitalSales a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :FastCheckIn ; arch:target :GrowDigitalSales ;
+    rdf:reifies <<( :FastCheckIn togaf:realizes :GrowDigitalSales )>> .
+:OnlineBookingShare togaf:realizes :GrowDigitalSales .
+:OnlineBookingShare togaf:qualifiedRealizes :qr-OnlineBookingShare-realizes-GrowDigitalSales .
+:qr-OnlineBookingShare-realizes-GrowDigitalSales a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :OnlineBookingShare ; arch:target :GrowDigitalSales ;
+    rdf:reifies <<( :OnlineBookingShare togaf:realizes :GrowDigitalSales )>> .
+
+
+## Measures set performance criteria for objectives
+
+:FuelUsedPerSailing togaf:setsPerformanceCriteriaFor :FuelPerSailing .
+:FuelUsedPerSailing togaf:qualifiedSetsPerformanceCriteriaFor :qr-FuelUsedPerSailing-setsPerformanceCriteriaFor-FuelPerSailing .
+:qr-FuelUsedPerSailing-setsPerformanceCriteriaFor-FuelPerSailing a togaf:SetsPerformanceCriteriaFor ; arch:inModel :FerriesModel ;
+    arch:source :FuelUsedPerSailing ; arch:target :FuelPerSailing ;
+    rdf:reifies <<( :FuelUsedPerSailing togaf:setsPerformanceCriteriaFor :FuelPerSailing )>> .
+:MedianCheckInTime togaf:setsPerformanceCriteriaFor :FastCheckIn .
+:MedianCheckInTime togaf:qualifiedSetsPerformanceCriteriaFor :qr-MedianCheckInTime-setsPerformanceCriteriaFor-FastCheckIn .
+:qr-MedianCheckInTime-setsPerformanceCriteriaFor-FastCheckIn a togaf:SetsPerformanceCriteriaFor ; arch:inModel :FerriesModel ;
+    arch:source :MedianCheckInTime ; arch:target :FastCheckIn ;
+    rdf:reifies <<( :MedianCheckInTime togaf:setsPerformanceCriteriaFor :FastCheckIn )>> .
+:OnlineShareOfBookings togaf:setsPerformanceCriteriaFor :OnlineBookingShare .
+:OnlineShareOfBookings togaf:qualifiedSetsPerformanceCriteriaFor :qr-OnlineShareOfBookings-setsPerformanceCriteriaFor-OnlineBookingShare .
+:qr-OnlineShareOfBookings-setsPerformanceCriteriaFor-OnlineBookingShare a togaf:SetsPerformanceCriteriaFor ; arch:inModel :FerriesModel ;
+    arch:source :OnlineShareOfBookings ; arch:target :OnlineBookingShare ;
+    rdf:reifies <<( :OnlineShareOfBookings togaf:setsPerformanceCriteriaFor :OnlineBookingShare )>> .
+
+
+## Objectives and requirements depend on the work packages behind them
+
+:FuelPerSailing arch:dependsOn :FuelMonitoring .
+:FuelPerSailing arch:qualifiedDependsOn :qr-FuelPerSailing-dependsOn-FuelMonitoring .
+:qr-FuelPerSailing-dependsOn-FuelMonitoring a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FuelPerSailing ; arch:target :FuelMonitoring ;
+    rdf:reifies <<( :FuelPerSailing arch:dependsOn :FuelMonitoring )>> .
+:FastCheckIn arch:dependsOn :SelfServiceCheckIn .
+:FastCheckIn arch:qualifiedDependsOn :qr-FastCheckIn-dependsOn-SelfServiceCheckIn .
+:qr-FastCheckIn-dependsOn-SelfServiceCheckIn a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FastCheckIn ; arch:target :SelfServiceCheckIn ;
+    rdf:reifies <<( :FastCheckIn arch:dependsOn :SelfServiceCheckIn )>> .
+:OnlineBookingShare arch:dependsOn :MobileBookingApp .
+:OnlineBookingShare arch:qualifiedDependsOn :qr-OnlineBookingShare-dependsOn-MobileBookingApp .
+:qr-OnlineBookingShare-dependsOn-MobileBookingApp a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :OnlineBookingShare ; arch:target :MobileBookingApp ;
+    rdf:reifies <<( :OnlineBookingShare arch:dependsOn :MobileBookingApp )>> .
+:CheckInFromBooking arch:dependsOn :SelfServiceCheckIn .
+:CheckInFromBooking arch:qualifiedDependsOn :qr-CheckInFromBooking-dependsOn-SelfServiceCheckIn .
+:qr-CheckInFromBooking-dependsOn-SelfServiceCheckIn a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :CheckInFromBooking ; arch:target :SelfServiceCheckIn ;
+    rdf:reifies <<( :CheckInFromBooking arch:dependsOn :SelfServiceCheckIn )>> .
+:Booking247 arch:dependsOn :MobileBookingApp .
+:Booking247 arch:qualifiedDependsOn :qr-Booking247-dependsOn-MobileBookingApp .
+:qr-Booking247-dependsOn-MobileBookingApp a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :Booking247 ; arch:target :MobileBookingApp ;
+    rdf:reifies <<( :Booking247 arch:dependsOn :MobileBookingApp )>> .
+
+
+## Principles, requirements and the constraint, with what they apply to
+
+:CloudFirst arch:associatedWith :BookingEngine .
+:CloudFirst arch:qualifiedAssociation :qr-CloudFirst-associatedWith-BookingEngine .
+:qr-CloudFirst-associatedWith-BookingEngine a arch:Association ; arch:inModel :FerriesModel ;
+    arch:source :CloudFirst ; arch:target :BookingEngine ;
+    rdf:reifies <<( :CloudFirst arch:associatedWith :BookingEngine )>> .
+:CloudFirst arch:associatedWith :CheckInApp .
+:CloudFirst arch:qualifiedAssociation :qr-CloudFirst-associatedWith-CheckInApp .
+:qr-CloudFirst-associatedWith-CheckInApp a arch:Association ; arch:inModel :FerriesModel ;
+    arch:source :CloudFirst ; arch:target :CheckInApp ;
+    rdf:reifies <<( :CloudFirst arch:associatedWith :CheckInApp )>> .
+:CloudFirst arch:associatedWith :FleetPlanner .
+:CloudFirst arch:qualifiedAssociation :qr-CloudFirst-associatedWith-FleetPlanner .
+:qr-CloudFirst-associatedWith-FleetPlanner a arch:Association ; arch:inModel :FerriesModel ;
+    arch:source :CloudFirst ; arch:target :FleetPlanner ;
+    rdf:reifies <<( :CloudFirst arch:associatedWith :FleetPlanner )>> .
+:OneBookingRecord arch:associatedWith :Booking .
+:OneBookingRecord arch:qualifiedAssociation :qr-OneBookingRecord-associatedWith-Booking .
+:qr-OneBookingRecord-associatedWith-Booking a arch:Association ; arch:inModel :FerriesModel ;
+    arch:source :OneBookingRecord ; arch:target :Booking ;
+    rdf:reifies <<( :OneBookingRecord arch:associatedWith :Booking )>> .
+:Booking247 arch:associatedWith :OnlineBooking .
+:Booking247 arch:qualifiedAssociation :qr-Booking247-associatedWith-OnlineBooking .
+:qr-Booking247-associatedWith-OnlineBooking a arch:Association ; arch:inModel :FerriesModel ;
+    arch:source :Booking247 ; arch:target :OnlineBooking ;
+    rdf:reifies <<( :Booking247 arch:associatedWith :OnlineBooking )>> .
+:CheckInFromBooking arch:associatedWith :CheckInHandling .
+:CheckInFromBooking arch:qualifiedAssociation :qr-CheckInFromBooking-associatedWith-CheckInHandling .
+:qr-CheckInFromBooking-associatedWith-CheckInHandling a arch:Association ; arch:inModel :FerriesModel ;
+    arch:source :CheckInFromBooking ; arch:target :CheckInHandling ;
+    rdf:reifies <<( :CheckInFromBooking arch:associatedWith :CheckInHandling )>> .
+:RelationalDataOnManagedPostgres arch:associatedWith :RelationalDatabase .
+:RelationalDataOnManagedPostgres arch:qualifiedAssociation :qr-RelationalDataOnManagedPostgres-associatedWith-RelationalDatabase .
+:qr-RelationalDataOnManagedPostgres-associatedWith-RelationalDatabase a arch:Association ; arch:inModel :FerriesModel ;
+    arch:source :RelationalDataOnManagedPostgres ; arch:target :RelationalDatabase ;
+    rdf:reifies <<( :RelationalDataOnManagedPostgres arch:associatedWith :RelationalDatabase )>> .
+
+
+## The company and its organization units
+
+:FerryCompany togaf:decomposes :DigitalIT .
+:FerryCompany togaf:qualifiedDecomposes :qr-FerryCompany-decomposes-DigitalIT .
+:qr-FerryCompany-decomposes-DigitalIT a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :FerryCompany ; arch:target :DigitalIT ;
+    rdf:reifies <<( :FerryCompany togaf:decomposes :DigitalIT )>> .
+:FerryCompany togaf:decomposes :Finance .
+:FerryCompany togaf:qualifiedDecomposes :qr-FerryCompany-decomposes-Finance .
+:qr-FerryCompany-decomposes-Finance a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :FerryCompany ; arch:target :Finance ;
+    rdf:reifies <<( :FerryCompany togaf:decomposes :Finance )>> .
+:FerryCompany togaf:decomposes :FleetOperations .
+:FerryCompany togaf:qualifiedDecomposes :qr-FerryCompany-decomposes-FleetOperations .
+:qr-FerryCompany-decomposes-FleetOperations a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :FerryCompany ; arch:target :FleetOperations ;
+    rdf:reifies <<( :FerryCompany togaf:decomposes :FleetOperations )>> .
+:FerryCompany togaf:decomposes :PassengerServices .
+:FerryCompany togaf:qualifiedDecomposes :qr-FerryCompany-decomposes-PassengerServices .
+:qr-FerryCompany-decomposes-PassengerServices a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :FerryCompany ; arch:target :PassengerServices ;
+    rdf:reifies <<( :FerryCompany togaf:decomposes :PassengerServices )>> .
+
+
+## Organization units contain actors
+
+:PassengerServices togaf:contains :PortTeam .
+:PassengerServices togaf:qualifiedContains :qr-PassengerServices-contains-PortTeam .
+:qr-PassengerServices-contains-PortTeam a togaf:Contains ; arch:inModel :FerriesModel ;
+    arch:source :PassengerServices ; arch:target :PortTeam ;
+    rdf:reifies <<( :PassengerServices togaf:contains :PortTeam )>> .
+:PassengerServices togaf:contains :TomVarga .
+:PassengerServices togaf:qualifiedContains :qr-PassengerServices-contains-TomVarga .
+:qr-PassengerServices-contains-TomVarga a togaf:Contains ; arch:inModel :FerriesModel ;
+    arch:source :PassengerServices ; arch:target :TomVarga ;
+    rdf:reifies <<( :PassengerServices togaf:contains :TomVarga )>> .
+:DigitalIT togaf:contains :SofiaReyes .
+:DigitalIT togaf:qualifiedContains :qr-DigitalIT-contains-SofiaReyes .
+:qr-DigitalIT-contains-SofiaReyes a togaf:Contains ; arch:inModel :FerriesModel ;
+    arch:source :DigitalIT ; arch:target :SofiaReyes ;
+    rdf:reifies <<( :DigitalIT togaf:contains :SofiaReyes )>> .
+:DigitalIT togaf:contains :MayaLind .
+:DigitalIT togaf:qualifiedContains :qr-DigitalIT-contains-MayaLind .
+:qr-DigitalIT-contains-MayaLind a togaf:Contains ; arch:inModel :FerriesModel ;
+    arch:source :DigitalIT ; arch:target :MayaLind ;
+    rdf:reifies <<( :DigitalIT togaf:contains :MayaLind )>> .
+:FleetOperations togaf:contains :ErikHolm .
+:FleetOperations togaf:qualifiedContains :qr-FleetOperations-contains-ErikHolm .
+:qr-FleetOperations-contains-ErikHolm a togaf:Contains ; arch:inModel :FerriesModel ;
+    arch:source :FleetOperations ; arch:target :ErikHolm ;
+    rdf:reifies <<( :FleetOperations togaf:contains :ErikHolm )>> .
+
+
+## Functions and their processes
+
+:PassengerSales togaf:decomposes :SellTicket .
+:PassengerSales togaf:qualifiedDecomposes :qr-PassengerSales-decomposes-SellTicket .
+:qr-PassengerSales-decomposes-SellTicket a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :PassengerSales ; arch:target :SellTicket ;
+    rdf:reifies <<( :PassengerSales togaf:decomposes :SellTicket )>> .
+:PassengerSales togaf:decomposes :CheckInPassenger .
+:PassengerSales togaf:qualifiedDecomposes :qr-PassengerSales-decomposes-CheckInPassenger .
+:qr-PassengerSales-decomposes-CheckInPassenger a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :PassengerSales ; arch:target :CheckInPassenger ;
+    rdf:reifies <<( :PassengerSales togaf:decomposes :CheckInPassenger )>> .
+:CustomerCare togaf:decomposes :HandleRefund .
+:CustomerCare togaf:qualifiedDecomposes :qr-CustomerCare-decomposes-HandleRefund .
+:qr-CustomerCare-decomposes-HandleRefund a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :CustomerCare ; arch:target :HandleRefund ;
+    rdf:reifies <<( :CustomerCare togaf:decomposes :HandleRefund )>> .
+:FleetManagement togaf:decomposes :MaintainVessel .
+:FleetManagement togaf:qualifiedDecomposes :qr-FleetManagement-decomposes-MaintainVessel .
+:qr-FleetManagement-decomposes-MaintainVessel a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :FleetManagement ; arch:target :MaintainVessel ;
+    rdf:reifies <<( :FleetManagement togaf:decomposes :MaintainVessel )>> .
+:SailingOperations togaf:decomposes :PlanSailings .
+:SailingOperations togaf:qualifiedDecomposes :qr-SailingOperations-decomposes-PlanSailings .
+:qr-SailingOperations-decomposes-PlanSailings a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :SailingOperations ; arch:target :PlanSailings ;
+    rdf:reifies <<( :SailingOperations togaf:decomposes :PlanSailings )>> .
+:FinancialReporting togaf:decomposes :ReconcileRevenue .
+:FinancialReporting togaf:qualifiedDecomposes :qr-FinancialReporting-decomposes-ReconcileRevenue .
+:qr-FinancialReporting-decomposes-ReconcileRevenue a togaf:Decomposes ; arch:inModel :FerriesModel ;
+    arch:source :FinancialReporting ; arch:target :ReconcileRevenue ;
+    rdf:reifies <<( :FinancialReporting togaf:decomposes :ReconcileRevenue )>> .
+
+
+## Functions are bounded by business services
+
+:PassengerSales togaf:isBoundedBy :TicketSales .
+:PassengerSales togaf:qualifiedIsBoundedBy :qr-PassengerSales-isBoundedBy-TicketSales .
+:qr-PassengerSales-isBoundedBy-TicketSales a togaf:IsBoundedBy ; arch:inModel :FerriesModel ;
+    arch:source :PassengerSales ; arch:target :TicketSales ;
+    rdf:reifies <<( :PassengerSales togaf:isBoundedBy :TicketSales )>> .
+:PassengerSales togaf:isBoundedBy :PassengerCheckIn .
+:PassengerSales togaf:qualifiedIsBoundedBy :qr-PassengerSales-isBoundedBy-PassengerCheckIn .
+:qr-PassengerSales-isBoundedBy-PassengerCheckIn a togaf:IsBoundedBy ; arch:inModel :FerriesModel ;
+    arch:source :PassengerSales ; arch:target :PassengerCheckIn ;
+    rdf:reifies <<( :PassengerSales togaf:isBoundedBy :PassengerCheckIn )>> .
+:SailingOperations togaf:isBoundedBy :SailingInformation .
+:SailingOperations togaf:qualifiedIsBoundedBy :qr-SailingOperations-isBoundedBy-SailingInformation .
+:qr-SailingOperations-isBoundedBy-SailingInformation a togaf:IsBoundedBy ; arch:inModel :FerriesModel ;
+    arch:source :SailingOperations ; arch:target :SailingInformation ;
+    rdf:reifies <<( :SailingOperations togaf:isBoundedBy :SailingInformation )>> .
+:CustomerCare togaf:isBoundedBy :RefundsAndClaims .
+:CustomerCare togaf:qualifiedIsBoundedBy :qr-CustomerCare-isBoundedBy-RefundsAndClaims .
+:qr-CustomerCare-isBoundedBy-RefundsAndClaims a togaf:IsBoundedBy ; arch:inModel :FerriesModel ;
+    arch:source :CustomerCare ; arch:target :RefundsAndClaims ;
+    rdf:reifies <<( :CustomerCare togaf:isBoundedBy :RefundsAndClaims )>> .
+
+
+## Functions depend on the data entities they work with
+
+:PassengerSales arch:dependsOn :Booking .
+:PassengerSales arch:qualifiedDependsOn :qr-PassengerSales-dependsOn-Booking .
+:qr-PassengerSales-dependsOn-Booking a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :PassengerSales ; arch:target :Booking ;
+    rdf:reifies <<( :PassengerSales arch:dependsOn :Booking )>> .
+:PassengerSales arch:dependsOn :Passenger .
+:PassengerSales arch:qualifiedDependsOn :qr-PassengerSales-dependsOn-Passenger .
+:qr-PassengerSales-dependsOn-Passenger a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :PassengerSales ; arch:target :Passenger ;
+    rdf:reifies <<( :PassengerSales arch:dependsOn :Passenger )>> .
+:PassengerSales arch:dependsOn :Payment .
+:PassengerSales arch:qualifiedDependsOn :qr-PassengerSales-dependsOn-Payment .
+:qr-PassengerSales-dependsOn-Payment a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :PassengerSales ; arch:target :Payment ;
+    rdf:reifies <<( :PassengerSales arch:dependsOn :Payment )>> .
+:SailingOperations arch:dependsOn :Sailing .
+:SailingOperations arch:qualifiedDependsOn :qr-SailingOperations-dependsOn-Sailing .
+:qr-SailingOperations-dependsOn-Sailing a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :SailingOperations ; arch:target :Sailing ;
+    rdf:reifies <<( :SailingOperations arch:dependsOn :Sailing )>> .
+:SailingOperations arch:dependsOn :Vessel .
+:SailingOperations arch:qualifiedDependsOn :qr-SailingOperations-dependsOn-Vessel .
+:qr-SailingOperations-dependsOn-Vessel a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :SailingOperations ; arch:target :Vessel ;
+    rdf:reifies <<( :SailingOperations arch:dependsOn :Vessel )>> .
+:FleetManagement arch:dependsOn :Vessel .
+:FleetManagement arch:qualifiedDependsOn :qr-FleetManagement-dependsOn-Vessel .
+:qr-FleetManagement-dependsOn-Vessel a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FleetManagement ; arch:target :Vessel ;
+    rdf:reifies <<( :FleetManagement arch:dependsOn :Vessel )>> .
+:FinancialReporting arch:dependsOn :Payment .
+:FinancialReporting arch:qualifiedDependsOn :qr-FinancialReporting-dependsOn-Payment .
+:qr-FinancialReporting-dependsOn-Payment a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FinancialReporting ; arch:target :Payment ;
+    rdf:reifies <<( :FinancialReporting arch:dependsOn :Payment )>> .
+:CustomerCare arch:dependsOn :Payment .
+:CustomerCare arch:qualifiedDependsOn :qr-CustomerCare-dependsOn-Payment .
+:qr-CustomerCare-dependsOn-Payment a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :CustomerCare ; arch:target :Payment ;
+    rdf:reifies <<( :CustomerCare arch:dependsOn :Payment )>> .
+:CustomerCare arch:dependsOn :Booking .
+:CustomerCare arch:qualifiedDependsOn :qr-CustomerCare-dependsOn-Booking .
+:qr-CustomerCare-dependsOn-Booking a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :CustomerCare ; arch:target :Booking ;
+    rdf:reifies <<( :CustomerCare arch:dependsOn :Booking )>> .
+
+
+## Applications depend on the data entities they use
+
+:FinanceERP arch:dependsOn :Payment .
+:FinanceERP arch:qualifiedDependsOn :qr-FinanceERP-dependsOn-Payment .
+:qr-FinanceERP-dependsOn-Payment a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FinanceERP ; arch:target :Payment ;
+    rdf:reifies <<( :FinanceERP arch:dependsOn :Payment )>> .
+:LegacyMaintenance arch:dependsOn :Vessel .
+:LegacyMaintenance arch:qualifiedDependsOn :qr-LegacyMaintenance-dependsOn-Vessel .
+:qr-LegacyMaintenance-dependsOn-Vessel a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :LegacyMaintenance ; arch:target :Vessel ;
+    rdf:reifies <<( :LegacyMaintenance arch:dependsOn :Vessel )>> .
+:FleetPlanner arch:dependsOn :Vessel .
+:FleetPlanner arch:qualifiedDependsOn :qr-FleetPlanner-dependsOn-Vessel .
+:qr-FleetPlanner-dependsOn-Vessel a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FleetPlanner ; arch:target :Vessel ;
+    rdf:reifies <<( :FleetPlanner arch:dependsOn :Vessel )>> .
+:FleetPlanner arch:dependsOn :Sailing .
+:FleetPlanner arch:qualifiedDependsOn :qr-FleetPlanner-dependsOn-Sailing .
+:qr-FleetPlanner-dependsOn-Sailing a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FleetPlanner ; arch:target :Sailing ;
+    rdf:reifies <<( :FleetPlanner arch:dependsOn :Sailing )>> .
+:CheckInApp arch:dependsOn :Booking .
+:CheckInApp arch:qualifiedDependsOn :qr-CheckInApp-dependsOn-Booking .
+:qr-CheckInApp-dependsOn-Booking a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :CheckInApp ; arch:target :Booking ;
+    rdf:reifies <<( :CheckInApp arch:dependsOn :Booking )>> .
+:BookingEngine arch:dependsOn :Payment .
+:BookingEngine arch:qualifiedDependsOn :qr-BookingEngine-dependsOn-Payment .
+:qr-BookingEngine-dependsOn-Payment a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :BookingEngine ; arch:target :Payment ;
+    rdf:reifies <<( :BookingEngine arch:dependsOn :Payment )>> .
+:BookingEngine arch:dependsOn :Passenger .
+:BookingEngine arch:qualifiedDependsOn :qr-BookingEngine-dependsOn-Passenger .
+:qr-BookingEngine-dependsOn-Passenger a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :BookingEngine ; arch:target :Passenger ;
+    rdf:reifies <<( :BookingEngine arch:dependsOn :Passenger )>> .
+:BookingEngine arch:dependsOn :Booking .
+:BookingEngine arch:qualifiedDependsOn :qr-BookingEngine-dependsOn-Booking .
+:qr-BookingEngine-dependsOn-Booking a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :BookingEngine ; arch:target :Booking ;
+    rdf:reifies <<( :BookingEngine arch:dependsOn :Booking )>> .
+
+
+## Functions, organization units and roles depend on applications
+
+:PassengerSales arch:dependsOn :BookingEngine .
+:PassengerSales arch:qualifiedDependsOn :qr-PassengerSales-dependsOn-BookingEngine .
+:qr-PassengerSales-dependsOn-BookingEngine a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :PassengerSales ; arch:target :BookingEngine ;
+    rdf:reifies <<( :PassengerSales arch:dependsOn :BookingEngine )>> .
+:PassengerSales arch:dependsOn :CheckInApp .
+:PassengerSales arch:qualifiedDependsOn :qr-PassengerSales-dependsOn-CheckInApp .
+:qr-PassengerSales-dependsOn-CheckInApp a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :PassengerSales ; arch:target :CheckInApp ;
+    rdf:reifies <<( :PassengerSales arch:dependsOn :CheckInApp )>> .
+:SailingOperations arch:dependsOn :FleetPlanner .
+:SailingOperations arch:qualifiedDependsOn :qr-SailingOperations-dependsOn-FleetPlanner .
+:qr-SailingOperations-dependsOn-FleetPlanner a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :SailingOperations ; arch:target :FleetPlanner ;
+    rdf:reifies <<( :SailingOperations arch:dependsOn :FleetPlanner )>> .
+:FleetManagement arch:dependsOn :LegacyMaintenance .
+:FleetManagement arch:qualifiedDependsOn :qr-FleetManagement-dependsOn-LegacyMaintenance .
+:qr-FleetManagement-dependsOn-LegacyMaintenance a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FleetManagement ; arch:target :LegacyMaintenance ;
+    rdf:reifies <<( :FleetManagement arch:dependsOn :LegacyMaintenance )>> .
+:FinancialReporting arch:dependsOn :FinanceERP .
+:FinancialReporting arch:qualifiedDependsOn :qr-FinancialReporting-dependsOn-FinanceERP .
+:qr-FinancialReporting-dependsOn-FinanceERP a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FinancialReporting ; arch:target :FinanceERP ;
+    rdf:reifies <<( :FinancialReporting arch:dependsOn :FinanceERP )>> .
+:PassengerServices arch:dependsOn :BookingEngine .
+:PassengerServices arch:qualifiedDependsOn :qr-PassengerServices-dependsOn-BookingEngine .
+:qr-PassengerServices-dependsOn-BookingEngine a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :PassengerServices ; arch:target :BookingEngine ;
+    rdf:reifies <<( :PassengerServices arch:dependsOn :BookingEngine )>> .
+:PassengerServices arch:dependsOn :CheckInApp .
+:PassengerServices arch:qualifiedDependsOn :qr-PassengerServices-dependsOn-CheckInApp .
+:qr-PassengerServices-dependsOn-CheckInApp a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :PassengerServices ; arch:target :CheckInApp ;
+    rdf:reifies <<( :PassengerServices arch:dependsOn :CheckInApp )>> .
+:FleetOperations arch:dependsOn :FleetPlanner .
+:FleetOperations arch:qualifiedDependsOn :qr-FleetOperations-dependsOn-FleetPlanner .
+:qr-FleetOperations-dependsOn-FleetPlanner a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FleetOperations ; arch:target :FleetPlanner ;
+    rdf:reifies <<( :FleetOperations arch:dependsOn :FleetPlanner )>> .
+:FleetOperations arch:dependsOn :LegacyMaintenance .
+:FleetOperations arch:qualifiedDependsOn :qr-FleetOperations-dependsOn-LegacyMaintenance .
+:qr-FleetOperations-dependsOn-LegacyMaintenance a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :FleetOperations ; arch:target :LegacyMaintenance ;
+    rdf:reifies <<( :FleetOperations arch:dependsOn :LegacyMaintenance )>> .
+:Finance arch:dependsOn :FinanceERP .
+:Finance arch:qualifiedDependsOn :qr-Finance-dependsOn-FinanceERP .
+:qr-Finance-dependsOn-FinanceERP a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :Finance ; arch:target :FinanceERP ;
+    rdf:reifies <<( :Finance arch:dependsOn :FinanceERP )>> .
+:CheckInOfficer arch:dependsOn :CheckInApp .
+:CheckInOfficer arch:qualifiedDependsOn :qr-CheckInOfficer-dependsOn-CheckInApp .
+:qr-CheckInOfficer-dependsOn-CheckInApp a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :CheckInOfficer ; arch:target :CheckInApp ;
+    rdf:reifies <<( :CheckInOfficer arch:dependsOn :CheckInApp )>> .
+:BookingAgent arch:dependsOn :BookingEngine .
+:BookingAgent arch:qualifiedDependsOn :qr-BookingAgent-dependsOn-BookingEngine .
+:qr-BookingAgent-dependsOn-BookingEngine a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :BookingAgent ; arch:target :BookingEngine ;
+    rdf:reifies <<( :BookingAgent arch:dependsOn :BookingEngine )>> .
+:VesselPlanner arch:dependsOn :FleetPlanner .
+:VesselPlanner arch:qualifiedDependsOn :qr-VesselPlanner-dependsOn-FleetPlanner .
+:qr-VesselPlanner-dependsOn-FleetPlanner a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :VesselPlanner ; arch:target :FleetPlanner ;
+    rdf:reifies <<( :VesselPlanner arch:dependsOn :FleetPlanner )>> .
+:MaintenancePlanner arch:dependsOn :LegacyMaintenance .
+:MaintenancePlanner arch:qualifiedDependsOn :qr-MaintenancePlanner-dependsOn-LegacyMaintenance .
+:qr-MaintenancePlanner-dependsOn-LegacyMaintenance a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :MaintenancePlanner ; arch:target :LegacyMaintenance ;
+    rdf:reifies <<( :MaintenancePlanner arch:dependsOn :LegacyMaintenance )>> .
+
+
+## Application services automate some or all of business services
+
+:OnlineBooking togaf:automatesSomeOrAllOf :TicketSales .
+:OnlineBooking togaf:qualifiedAutomatesSomeOrAllOf :qr-OnlineBooking-automatesSomeOrAllOf-TicketSales .
+:qr-OnlineBooking-automatesSomeOrAllOf-TicketSales a togaf:AutomatesSomeOrAllOf ; arch:inModel :FerriesModel ;
+    arch:source :OnlineBooking ; arch:target :TicketSales ;
+    rdf:reifies <<( :OnlineBooking togaf:automatesSomeOrAllOf :TicketSales )>> .
+:CheckInHandling togaf:automatesSomeOrAllOf :PassengerCheckIn .
+:CheckInHandling togaf:qualifiedAutomatesSomeOrAllOf :qr-CheckInHandling-automatesSomeOrAllOf-PassengerCheckIn .
+:qr-CheckInHandling-automatesSomeOrAllOf-PassengerCheckIn a togaf:AutomatesSomeOrAllOf ; arch:inModel :FerriesModel ;
+    arch:source :CheckInHandling ; arch:target :PassengerCheckIn ;
+    rdf:reifies <<( :CheckInHandling togaf:automatesSomeOrAllOf :PassengerCheckIn )>> .
+:SchedulePlanning togaf:automatesSomeOrAllOf :SailingInformation .
+:SchedulePlanning togaf:qualifiedAutomatesSomeOrAllOf :qr-SchedulePlanning-automatesSomeOrAllOf-SailingInformation .
+:qr-SchedulePlanning-automatesSomeOrAllOf-SailingInformation a togaf:AutomatesSomeOrAllOf ; arch:inModel :FerriesModel ;
+    arch:source :SchedulePlanning ; arch:target :SailingInformation ;
+    rdf:reifies <<( :SchedulePlanning togaf:automatesSomeOrAllOf :SailingInformation )>> .
+
+
+## Logical application components implement application services
+
+:BookingAndTicketing togaf:implements :OnlineBooking .
+:BookingAndTicketing togaf:qualifiedImplements :qr-BookingAndTicketing-implements-OnlineBooking .
+:qr-BookingAndTicketing-implements-OnlineBooking a togaf:Implements ; arch:inModel :FerriesModel ;
+    arch:source :BookingAndTicketing ; arch:target :OnlineBooking ;
+    rdf:reifies <<( :BookingAndTicketing togaf:implements :OnlineBooking )>> .
+:CheckInManagement togaf:implements :CheckInHandling .
+:CheckInManagement togaf:qualifiedImplements :qr-CheckInManagement-implements-CheckInHandling .
+:qr-CheckInManagement-implements-CheckInHandling a togaf:Implements ; arch:inModel :FerriesModel ;
+    arch:source :CheckInManagement ; arch:target :CheckInHandling ;
+    rdf:reifies <<( :CheckInManagement togaf:implements :CheckInHandling )>> .
+:FleetAndSchedulePlanning togaf:implements :SchedulePlanning .
+:FleetAndSchedulePlanning togaf:qualifiedImplements :qr-FleetAndSchedulePlanning-implements-SchedulePlanning .
+:qr-FleetAndSchedulePlanning-implements-SchedulePlanning a togaf:Implements ; arch:inModel :FerriesModel ;
+    arch:source :FleetAndSchedulePlanning ; arch:target :SchedulePlanning ;
+    rdf:reifies <<( :FleetAndSchedulePlanning togaf:implements :SchedulePlanning )>> .
+:MaintenanceManagement togaf:implements :MaintenancePlanning .
+:MaintenanceManagement togaf:qualifiedImplements :qr-MaintenanceManagement-implements-MaintenancePlanning .
+:qr-MaintenanceManagement-implements-MaintenancePlanning a togaf:Implements ; arch:inModel :FerriesModel ;
+    arch:source :MaintenanceManagement ; arch:target :MaintenancePlanning ;
+    rdf:reifies <<( :MaintenanceManagement togaf:implements :MaintenancePlanning )>> .
+:FinancialManagement togaf:implements :RevenueAccounting .
+:FinancialManagement togaf:qualifiedImplements :qr-FinancialManagement-implements-RevenueAccounting .
+:qr-FinancialManagement-implements-RevenueAccounting a togaf:Implements ; arch:inModel :FerriesModel ;
+    arch:source :FinancialManagement ; arch:target :RevenueAccounting ;
+    rdf:reifies <<( :FinancialManagement togaf:implements :RevenueAccounting )>> .
+
+
+## Physical application components realize logical ones
+
+:BookingEngine togaf:realizes :BookingAndTicketing .
+:BookingEngine togaf:qualifiedRealizes :qr-BookingEngine-realizes-BookingAndTicketing .
+:qr-BookingEngine-realizes-BookingAndTicketing a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :BookingEngine ; arch:target :BookingAndTicketing ;
+    rdf:reifies <<( :BookingEngine togaf:realizes :BookingAndTicketing )>> .
+:CheckInApp togaf:realizes :CheckInManagement .
+:CheckInApp togaf:qualifiedRealizes :qr-CheckInApp-realizes-CheckInManagement .
+:qr-CheckInApp-realizes-CheckInManagement a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :CheckInApp ; arch:target :CheckInManagement ;
+    rdf:reifies <<( :CheckInApp togaf:realizes :CheckInManagement )>> .
+:FleetPlanner togaf:realizes :FleetAndSchedulePlanning .
+:FleetPlanner togaf:qualifiedRealizes :qr-FleetPlanner-realizes-FleetAndSchedulePlanning .
+:qr-FleetPlanner-realizes-FleetAndSchedulePlanning a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :FleetPlanner ; arch:target :FleetAndSchedulePlanning ;
+    rdf:reifies <<( :FleetPlanner togaf:realizes :FleetAndSchedulePlanning )>> .
+:LegacyMaintenance togaf:realizes :MaintenanceManagement .
+:LegacyMaintenance togaf:qualifiedRealizes :qr-LegacyMaintenance-realizes-MaintenanceManagement .
+:qr-LegacyMaintenance-realizes-MaintenanceManagement a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :LegacyMaintenance ; arch:target :MaintenanceManagement ;
+    rdf:reifies <<( :LegacyMaintenance togaf:realizes :MaintenanceManagement )>> .
+:FinanceERP togaf:realizes :FinancialManagement .
+:FinanceERP togaf:qualifiedRealizes :qr-FinanceERP-realizes-FinancialManagement .
+:qr-FinanceERP-realizes-FinancialManagement a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :FinanceERP ; arch:target :FinancialManagement ;
+    rdf:reifies <<( :FinanceERP togaf:realizes :FinancialManagement )>> .
+
+
+## Physical application components communicate with each other
+
+:BookingEngine togaf:communicatesWith :CheckInApp .
+:BookingEngine togaf:qualifiedCommunicatesWith :qr-BookingEngine-communicatesWith-CheckInApp .
+:qr-BookingEngine-communicatesWith-CheckInApp a togaf:CommunicatesWith ; arch:inModel :FerriesModel ;
+    arch:source :BookingEngine ; arch:target :CheckInApp ;
+    rdf:reifies <<( :BookingEngine togaf:communicatesWith :CheckInApp )>> .
+:BookingEngine togaf:communicatesWith :FinanceERP .
+:BookingEngine togaf:qualifiedCommunicatesWith :qr-BookingEngine-communicatesWith-FinanceERP .
+:qr-BookingEngine-communicatesWith-FinanceERP a togaf:CommunicatesWith ; arch:inModel :FerriesModel ;
+    arch:source :BookingEngine ; arch:target :FinanceERP ;
+    rdf:reifies <<( :BookingEngine togaf:communicatesWith :FinanceERP )>> .
+:FleetPlanner togaf:communicatesWith :BookingEngine .
+:FleetPlanner togaf:qualifiedCommunicatesWith :qr-FleetPlanner-communicatesWith-BookingEngine .
+:qr-FleetPlanner-communicatesWith-BookingEngine a togaf:CommunicatesWith ; arch:inModel :FerriesModel ;
+    arch:source :FleetPlanner ; arch:target :BookingEngine ;
+    rdf:reifies <<( :FleetPlanner togaf:communicatesWith :BookingEngine )>> .
+:LegacyMaintenance togaf:communicatesWith :FleetPlanner .
+:LegacyMaintenance togaf:qualifiedCommunicatesWith :qr-LegacyMaintenance-communicatesWith-FleetPlanner .
+:qr-LegacyMaintenance-communicatesWith-FleetPlanner a togaf:CommunicatesWith ; arch:inModel :FerriesModel ;
+    arch:source :LegacyMaintenance ; arch:target :FleetPlanner ;
+    rdf:reifies <<( :LegacyMaintenance togaf:communicatesWith :FleetPlanner )>> .
+
+
+## Physical application components are served by physical technology components
+
+:BookingEngine togaf:isServedBy :ManagedContainerPlatform .
+:BookingEngine togaf:qualifiedIsServedBy :qr-BookingEngine-isServedBy-ManagedContainerPlatform .
+:qr-BookingEngine-isServedBy-ManagedContainerPlatform a togaf:IsServedBy ; arch:inModel :FerriesModel ;
+    arch:source :BookingEngine ; arch:target :ManagedContainerPlatform ;
+    rdf:reifies <<( :BookingEngine togaf:isServedBy :ManagedContainerPlatform )>> .
+:BookingEngine togaf:isServedBy :ManagedPostgreSQL .
+:BookingEngine togaf:qualifiedIsServedBy :qr-BookingEngine-isServedBy-ManagedPostgreSQL .
+:qr-BookingEngine-isServedBy-ManagedPostgreSQL a togaf:IsServedBy ; arch:inModel :FerriesModel ;
+    arch:source :BookingEngine ; arch:target :ManagedPostgreSQL ;
+    rdf:reifies <<( :BookingEngine togaf:isServedBy :ManagedPostgreSQL )>> .
+:CheckInApp togaf:isServedBy :ManagedContainerPlatform .
+:CheckInApp togaf:qualifiedIsServedBy :qr-CheckInApp-isServedBy-ManagedContainerPlatform .
+:qr-CheckInApp-isServedBy-ManagedContainerPlatform a togaf:IsServedBy ; arch:inModel :FerriesModel ;
+    arch:source :CheckInApp ; arch:target :ManagedContainerPlatform ;
+    rdf:reifies <<( :CheckInApp togaf:isServedBy :ManagedContainerPlatform )>> .
+:FleetPlanner togaf:isServedBy :ManagedContainerPlatform .
+:FleetPlanner togaf:qualifiedIsServedBy :qr-FleetPlanner-isServedBy-ManagedContainerPlatform .
+:qr-FleetPlanner-isServedBy-ManagedContainerPlatform a togaf:IsServedBy ; arch:inModel :FerriesModel ;
+    arch:source :FleetPlanner ; arch:target :ManagedContainerPlatform ;
+    rdf:reifies <<( :FleetPlanner togaf:isServedBy :ManagedContainerPlatform )>> .
+:FinanceERP togaf:isServedBy :ERPVendorHosting .
+:FinanceERP togaf:qualifiedIsServedBy :qr-FinanceERP-isServedBy-ERPVendorHosting .
+:qr-FinanceERP-isServedBy-ERPVendorHosting a togaf:IsServedBy ; arch:inModel :FerriesModel ;
+    arch:source :FinanceERP ; arch:target :ERPVendorHosting ;
+    rdf:reifies <<( :FinanceERP togaf:isServedBy :ERPVendorHosting )>> .
+
+
+## Technology services serve application services
+
+:ContainerHosting togaf:serves :SchedulePlanning .
+:ContainerHosting togaf:qualifiedServes :qr-ContainerHosting-serves-SchedulePlanning .
+:qr-ContainerHosting-serves-SchedulePlanning a togaf:Serves ; arch:inModel :FerriesModel ;
+    arch:source :ContainerHosting ; arch:target :SchedulePlanning ;
+    rdf:reifies <<( :ContainerHosting togaf:serves :SchedulePlanning )>> .
+:ContainerHosting togaf:serves :CheckInHandling .
+:ContainerHosting togaf:qualifiedServes :qr-ContainerHosting-serves-CheckInHandling .
+:qr-ContainerHosting-serves-CheckInHandling a togaf:Serves ; arch:inModel :FerriesModel ;
+    arch:source :ContainerHosting ; arch:target :CheckInHandling ;
+    rdf:reifies <<( :ContainerHosting togaf:serves :CheckInHandling )>> .
+:ContainerHosting togaf:serves :OnlineBooking .
+:ContainerHosting togaf:qualifiedServes :qr-ContainerHosting-serves-OnlineBooking .
+:qr-ContainerHosting-serves-OnlineBooking a togaf:Serves ; arch:inModel :FerriesModel ;
+    arch:source :ContainerHosting ; arch:target :OnlineBooking ;
+    rdf:reifies <<( :ContainerHosting togaf:serves :OnlineBooking )>> .
+:DatabaseService togaf:serves :OnlineBooking .
+:DatabaseService togaf:qualifiedServes :qr-DatabaseService-serves-OnlineBooking .
+:qr-DatabaseService-serves-OnlineBooking a togaf:Serves ; arch:inModel :FerriesModel ;
+    arch:source :DatabaseService ; arch:target :OnlineBooking ;
+    rdf:reifies <<( :DatabaseService togaf:serves :OnlineBooking )>> .
+
+
+## Logical technology components supply technology services
+
+:ContainerPlatform togaf:supplies :ContainerHosting .
+:ContainerPlatform togaf:qualifiedSupplies :qr-ContainerPlatform-supplies-ContainerHosting .
+:qr-ContainerPlatform-supplies-ContainerHosting a togaf:Supplies ; arch:inModel :FerriesModel ;
+    arch:source :ContainerPlatform ; arch:target :ContainerHosting ;
+    rdf:reifies <<( :ContainerPlatform togaf:supplies :ContainerHosting )>> .
+:RelationalDatabase togaf:supplies :DatabaseService .
+:RelationalDatabase togaf:qualifiedSupplies :qr-RelationalDatabase-supplies-DatabaseService .
+:qr-RelationalDatabase-supplies-DatabaseService a togaf:Supplies ; arch:inModel :FerriesModel ;
+    arch:source :RelationalDatabase ; arch:target :DatabaseService ;
+    rdf:reifies <<( :RelationalDatabase togaf:supplies :DatabaseService )>> .
+
+
+## Physical technology components realize logical ones
+
+:ManagedContainerPlatform togaf:realizes :ContainerPlatform .
+:ManagedContainerPlatform togaf:qualifiedRealizes :qr-ManagedContainerPlatform-realizes-ContainerPlatform .
+:qr-ManagedContainerPlatform-realizes-ContainerPlatform a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :ManagedContainerPlatform ; arch:target :ContainerPlatform ;
+    rdf:reifies <<( :ManagedContainerPlatform togaf:realizes :ContainerPlatform )>> .
+:ManagedPostgreSQL togaf:realizes :RelationalDatabase .
+:ManagedPostgreSQL togaf:qualifiedRealizes :qr-ManagedPostgreSQL-realizes-RelationalDatabase .
+:qr-ManagedPostgreSQL-realizes-RelationalDatabase a togaf:Realizes ; arch:inModel :FerriesModel ;
+    arch:source :ManagedPostgreSQL ; arch:target :RelationalDatabase ;
+    rdf:reifies <<( :ManagedPostgreSQL togaf:realizes :RelationalDatabase )>> .
+
+
+## The finance system's hosting depends on its contract
+
+:ERPVendorHosting arch:dependsOn :ERPHostingAgreement .
+:ERPVendorHosting arch:qualifiedDependsOn :qr-ERPVendorHosting-dependsOn-ERPHostingAgreement .
+:qr-ERPVendorHosting-dependsOn-ERPHostingAgreement a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :ERPVendorHosting ; arch:target :ERPHostingAgreement ;
+    rdf:reifies <<( :ERPVendorHosting arch:dependsOn :ERPHostingAgreement )>> .
+
+
+## Work packages deliver capabilities
+
+:MobileBookingApp togaf:delivers :DigitalSelfServiceCapability .
+:MobileBookingApp togaf:qualifiedDelivers :qr-MobileBookingApp-delivers-DigitalSelfServiceCapability .
+:qr-MobileBookingApp-delivers-DigitalSelfServiceCapability a togaf:Delivers ; arch:inModel :FerriesModel ;
+    arch:source :MobileBookingApp ; arch:target :DigitalSelfServiceCapability ;
+    rdf:reifies <<( :MobileBookingApp togaf:delivers :DigitalSelfServiceCapability )>> .
+:SelfServiceCheckIn togaf:delivers :DigitalSelfServiceCapability .
+:SelfServiceCheckIn togaf:qualifiedDelivers :qr-SelfServiceCheckIn-delivers-DigitalSelfServiceCapability .
+:qr-SelfServiceCheckIn-delivers-DigitalSelfServiceCapability a togaf:Delivers ; arch:inModel :FerriesModel ;
+    arch:source :SelfServiceCheckIn ; arch:target :DigitalSelfServiceCapability ;
+    rdf:reifies <<( :SelfServiceCheckIn togaf:delivers :DigitalSelfServiceCapability )>> .
+:FuelMonitoring togaf:delivers :FuelEfficientSailing .
+:FuelMonitoring togaf:qualifiedDelivers :qr-FuelMonitoring-delivers-FuelEfficientSailing .
+:qr-FuelMonitoring-delivers-FuelEfficientSailing a togaf:Delivers ; arch:inModel :FerriesModel ;
+    arch:source :FuelMonitoring ; arch:target :FuelEfficientSailing ;
+    rdf:reifies <<( :FuelMonitoring togaf:delivers :FuelEfficientSailing )>> .
+:MaintenanceReplacement togaf:delivers :ConditionBasedMaintenance .
+:MaintenanceReplacement togaf:qualifiedDelivers :qr-MaintenanceReplacement-delivers-ConditionBasedMaintenance .
+:qr-MaintenanceReplacement-delivers-ConditionBasedMaintenance a togaf:Delivers ; arch:inModel :FerriesModel ;
+    arch:source :MaintenanceReplacement ; arch:target :ConditionBasedMaintenance ;
+    rdf:reifies <<( :MaintenanceReplacement togaf:delivers :ConditionBasedMaintenance )>> .
+
+
+## A work package depends on another
+
+:SelfServiceCheckIn arch:dependsOn :MobileBookingApp .
+:SelfServiceCheckIn arch:qualifiedDependsOn :qr-SelfServiceCheckIn-dependsOn-MobileBookingApp .
+:qr-SelfServiceCheckIn-dependsOn-MobileBookingApp a arch:DependsOn ; arch:inModel :FerriesModel ;
+    arch:source :SelfServiceCheckIn ; arch:target :MobileBookingApp ;
+    rdf:reifies <<( :SelfServiceCheckIn arch:dependsOn :MobileBookingApp )>> .
+
+
+#################################################################
+# Views: one for each catalog, matrix and diagram the example fills
+#################################################################
+
+:PrinciplesCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Principles Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:PrinciplesCatalog ;
+.
+
+:BuyBeforeBuild arch:inView :PrinciplesCatalogView .
+:CloudFirst arch:inView :PrinciplesCatalogView .
+:OneBookingRecord arch:inView :PrinciplesCatalogView .
+
+:OrganizationActorCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Organization/Actor Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:OrganizationActorCatalog ;
+.
+
+:FerryCompany arch:inView :OrganizationActorCatalogView .
+:DigitalIT arch:inView :OrganizationActorCatalogView .
+:Finance arch:inView :OrganizationActorCatalogView .
+:FleetOperations arch:inView :OrganizationActorCatalogView .
+:PassengerServices arch:inView :OrganizationActorCatalogView .
+:ErikHolm arch:inView :OrganizationActorCatalogView .
+:MayaLind arch:inView :OrganizationActorCatalogView .
+:PortTeam arch:inView :OrganizationActorCatalogView .
+:SofiaReyes arch:inView :OrganizationActorCatalogView .
+:TomVarga arch:inView :OrganizationActorCatalogView .
+
+:RoleCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Role Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:RoleCatalog ;
+.
+
+:BookingAgent arch:inView :RoleCatalogView .
+:CheckInOfficer arch:inView :RoleCatalogView .
+:MaintenancePlanner arch:inView :RoleCatalogView .
+:VesselPlanner arch:inView :RoleCatalogView .
+
+:DriverGoalObjectiveCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Driver/Goal/Objective Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:DriverGoalObjectiveCatalog ;
+.
+
+:MaritimeEmissionRules arch:inView :DriverGoalObjectiveCatalogView .
+:DigitalSelfService arch:inView :DriverGoalObjectiveCatalogView .
+:RisingFuelCosts arch:inView :DriverGoalObjectiveCatalogView .
+:CutEmissions arch:inView :DriverGoalObjectiveCatalogView .
+:GrowDigitalSales arch:inView :DriverGoalObjectiveCatalogView .
+:LowerOperatingCost arch:inView :DriverGoalObjectiveCatalogView .
+:StrengthenLoyalty arch:inView :DriverGoalObjectiveCatalogView .
+:FuelPerSailing arch:inView :DriverGoalObjectiveCatalogView .
+:VesselDowntime arch:inView :DriverGoalObjectiveCatalogView .
+:OnlineBookingShare arch:inView :DriverGoalObjectiveCatalogView .
+:FastCheckIn arch:inView :DriverGoalObjectiveCatalogView .
+
+:BusinessServiceFunctionCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Business Service/Function Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:BusinessServiceFunctionCatalog ;
+.
+
+:CustomerCare arch:inView :BusinessServiceFunctionCatalogView .
+:FinancialReporting arch:inView :BusinessServiceFunctionCatalogView .
+:FleetManagement arch:inView :BusinessServiceFunctionCatalogView .
+:PassengerSales arch:inView :BusinessServiceFunctionCatalogView .
+:SailingOperations arch:inView :BusinessServiceFunctionCatalogView .
+:TicketSales arch:inView :BusinessServiceFunctionCatalogView .
+:PassengerCheckIn arch:inView :BusinessServiceFunctionCatalogView .
+:SailingInformation arch:inView :BusinessServiceFunctionCatalogView .
+:RefundsAndClaims arch:inView :BusinessServiceFunctionCatalogView .
+
+:ProcessCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Process/Event/Control/Product Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:ProcessEventControlProductCatalog ;
+.
+
+:CheckInPassenger arch:inView :ProcessCatalogView .
+:HandleRefund arch:inView :ProcessCatalogView .
+:MaintainVessel arch:inView :ProcessCatalogView .
+:PlanSailings arch:inView :ProcessCatalogView .
+:ReconcileRevenue arch:inView :ProcessCatalogView .
+:SellTicket arch:inView :ProcessCatalogView .
+
+:ContractMeasureCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Contract/Measure Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:ContractMeasureCatalog ;
+.
+
+:ERPHostingAgreement arch:inView :ContractMeasureCatalogView .
+:FuelUsedPerSailing arch:inView :ContractMeasureCatalogView .
+:OnlineShareOfBookings arch:inView :ContractMeasureCatalogView .
+:MedianCheckInTime arch:inView :ContractMeasureCatalogView .
+
+:DataEntityCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Data Entity/Data Component Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:DataEntityComponentCatalog ;
+.
+
+:Booking arch:inView :DataEntityCatalogView .
+:LoyaltyMember arch:inView :DataEntityCatalogView .
+:Passenger arch:inView :DataEntityCatalogView .
+:Payment arch:inView :DataEntityCatalogView .
+:Sailing arch:inView :DataEntityCatalogView .
+:Vessel arch:inView :DataEntityCatalogView .
+
+:ApplicationPortfolioCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Application Portfolio Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:ApplicationPortfolioCatalog ;
+.
+
+:BookingAndTicketing arch:inView :ApplicationPortfolioCatalogView .
+:CheckInManagement arch:inView :ApplicationPortfolioCatalogView .
+:FleetAndSchedulePlanning arch:inView :ApplicationPortfolioCatalogView .
+:MaintenanceManagement arch:inView :ApplicationPortfolioCatalogView .
+:FinancialManagement arch:inView :ApplicationPortfolioCatalogView .
+:CustomerLoyalty arch:inView :ApplicationPortfolioCatalogView .
+:BookingEngine arch:inView :ApplicationPortfolioCatalogView .
+:CheckInApp arch:inView :ApplicationPortfolioCatalogView .
+:FleetPlanner arch:inView :ApplicationPortfolioCatalogView .
+:LegacyMaintenance arch:inView :ApplicationPortfolioCatalogView .
+:FinanceERP arch:inView :ApplicationPortfolioCatalogView .
+
+:TechnologyPortfolioCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Technology Portfolio Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:TechnologyPortfolioCatalog ;
+.
+
+:ContainerPlatform arch:inView :TechnologyPortfolioCatalogView .
+:RelationalDatabase arch:inView :TechnologyPortfolioCatalogView .
+:ManagedContainerPlatform arch:inView :TechnologyPortfolioCatalogView .
+:ManagedPostgreSQL arch:inView :TechnologyPortfolioCatalogView .
+:ERPVendorHosting arch:inView :TechnologyPortfolioCatalogView .
+
+:RequirementsCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Requirements Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:RequirementsCatalog ;
+.
+
+:Booking247 arch:inView :RequirementsCatalogView .
+:CheckInFromBooking arch:inView :RequirementsCatalogView .
+:RelationalDataOnManagedPostgres arch:inView :RequirementsCatalogView .
+
+:ImplementationFactorCatalogView
+    a                            arch:Catalog, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Implementation Factor Catalog (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:ImplementationFactorCatalog ;
+.
+
+:FuelMonitoring arch:inView :ImplementationFactorCatalogView .
+:MaintenanceReplacement arch:inView :ImplementationFactorCatalogView .
+:MobileBookingApp arch:inView :ImplementationFactorCatalogView .
+:SelfServiceCheckIn arch:inView :ImplementationFactorCatalogView .
+:DigitalSelfServiceCapability arch:inView :ImplementationFactorCatalogView .
+:FuelEfficientSailing arch:inView :ImplementationFactorCatalogView .
+:ConditionBasedMaintenance arch:inView :ImplementationFactorCatalogView .
+
+:ApplicationFunctionMatrixView
+    a                            arch:Matrix, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Application/Function Matrix (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:ApplicationFunctionMatrix ;
+.
+
+:BookingEngine arch:inView :ApplicationFunctionMatrixView .
+:CheckInApp arch:inView :ApplicationFunctionMatrixView .
+:FleetPlanner arch:inView :ApplicationFunctionMatrixView .
+:LegacyMaintenance arch:inView :ApplicationFunctionMatrixView .
+:FinanceERP arch:inView :ApplicationFunctionMatrixView .
+:CustomerCare arch:inView :ApplicationFunctionMatrixView .
+:FinancialReporting arch:inView :ApplicationFunctionMatrixView .
+:FleetManagement arch:inView :ApplicationFunctionMatrixView .
+:PassengerSales arch:inView :ApplicationFunctionMatrixView .
+:SailingOperations arch:inView :ApplicationFunctionMatrixView .
+
+:ApplicationOrganizationMatrixView
+    a                            arch:Matrix, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Application/Organization Matrix (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:ApplicationOrganizationMatrix ;
+.
+
+:BookingEngine arch:inView :ApplicationOrganizationMatrixView .
+:CheckInApp arch:inView :ApplicationOrganizationMatrixView .
+:FleetPlanner arch:inView :ApplicationOrganizationMatrixView .
+:LegacyMaintenance arch:inView :ApplicationOrganizationMatrixView .
+:FinanceERP arch:inView :ApplicationOrganizationMatrixView .
+:FerryCompany arch:inView :ApplicationOrganizationMatrixView .
+:DigitalIT arch:inView :ApplicationOrganizationMatrixView .
+:Finance arch:inView :ApplicationOrganizationMatrixView .
+:FleetOperations arch:inView :ApplicationOrganizationMatrixView .
+:PassengerServices arch:inView :ApplicationOrganizationMatrixView .
+
+:RoleApplicationMatrixView
+    a                            arch:Matrix, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Role/Application Matrix (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:RoleApplicationMatrix ;
+.
+
+:BookingEngine arch:inView :RoleApplicationMatrixView .
+:CheckInApp arch:inView :RoleApplicationMatrixView .
+:FleetPlanner arch:inView :RoleApplicationMatrixView .
+:LegacyMaintenance arch:inView :RoleApplicationMatrixView .
+:FinanceERP arch:inView :RoleApplicationMatrixView .
+:BookingAgent arch:inView :RoleApplicationMatrixView .
+:CheckInOfficer arch:inView :RoleApplicationMatrixView .
+:MaintenancePlanner arch:inView :RoleApplicationMatrixView .
+:VesselPlanner arch:inView :RoleApplicationMatrixView .
+
+:ApplicationDataMatrixView
+    a                            arch:Matrix, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Application/Data Matrix (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:ApplicationDataMatrix ;
+.
+
+:Booking arch:inView :ApplicationDataMatrixView .
+:LoyaltyMember arch:inView :ApplicationDataMatrixView .
+:Passenger arch:inView :ApplicationDataMatrixView .
+:Payment arch:inView :ApplicationDataMatrixView .
+:Sailing arch:inView :ApplicationDataMatrixView .
+:Vessel arch:inView :ApplicationDataMatrixView .
+:BookingEngine arch:inView :ApplicationDataMatrixView .
+:CheckInApp arch:inView :ApplicationDataMatrixView .
+:FleetPlanner arch:inView :ApplicationDataMatrixView .
+:LegacyMaintenance arch:inView :ApplicationDataMatrixView .
+:FinanceERP arch:inView :ApplicationDataMatrixView .
+
+:DataEntityBusinessFunctionMatrixView
+    a                            arch:Matrix, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Data Entity/Business Function Matrix (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:DataEntityBusinessFunctionMatrix ;
+.
+
+:CustomerCare arch:inView :DataEntityBusinessFunctionMatrixView .
+:FinancialReporting arch:inView :DataEntityBusinessFunctionMatrixView .
+:FleetManagement arch:inView :DataEntityBusinessFunctionMatrixView .
+:PassengerSales arch:inView :DataEntityBusinessFunctionMatrixView .
+:SailingOperations arch:inView :DataEntityBusinessFunctionMatrixView .
+:Booking arch:inView :DataEntityBusinessFunctionMatrixView .
+:LoyaltyMember arch:inView :DataEntityBusinessFunctionMatrixView .
+:Passenger arch:inView :DataEntityBusinessFunctionMatrixView .
+:Payment arch:inView :DataEntityBusinessFunctionMatrixView .
+:Sailing arch:inView :DataEntityBusinessFunctionMatrixView .
+:Vessel arch:inView :DataEntityBusinessFunctionMatrixView .
+
+:ApplicationTechnologyMatrixView
+    a                            arch:Matrix, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Application/Technology Matrix (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:ApplicationTechnologyMatrix ;
+.
+
+:BookingEngine arch:inView :ApplicationTechnologyMatrixView .
+:CheckInApp arch:inView :ApplicationTechnologyMatrixView .
+:FleetPlanner arch:inView :ApplicationTechnologyMatrixView .
+:LegacyMaintenance arch:inView :ApplicationTechnologyMatrixView .
+:FinanceERP arch:inView :ApplicationTechnologyMatrixView .
+:ManagedContainerPlatform arch:inView :ApplicationTechnologyMatrixView .
+:ManagedPostgreSQL arch:inView :ApplicationTechnologyMatrixView .
+:ERPVendorHosting arch:inView :ApplicationTechnologyMatrixView .
+
+:BenefitsDiagramView
+    a                            arch:Diagram, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Benefits Diagram (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:BenefitsDiagram ;
+.
+
+:CutEmissions arch:inView :BenefitsDiagramView .
+:GrowDigitalSales arch:inView :BenefitsDiagramView .
+:LowerOperatingCost arch:inView :BenefitsDiagramView .
+:StrengthenLoyalty arch:inView :BenefitsDiagramView .
+:FuelPerSailing arch:inView :BenefitsDiagramView .
+:VesselDowntime arch:inView :BenefitsDiagramView .
+:OnlineBookingShare arch:inView :BenefitsDiagramView .
+:FastCheckIn arch:inView :BenefitsDiagramView .
+:FuelMonitoring arch:inView :BenefitsDiagramView .
+:MaintenanceReplacement arch:inView :BenefitsDiagramView .
+:MobileBookingApp arch:inView :BenefitsDiagramView .
+:SelfServiceCheckIn arch:inView :BenefitsDiagramView .
+
+:BenefitsDiagramView-GrowDigitalSales a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :GrowDigitalSales ;
+    vis:bounds-x "20"^^xsd:double ; vis:bounds-y "20"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-StrengthenLoyalty a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :StrengthenLoyalty ;
+    vis:bounds-x "206"^^xsd:double ; vis:bounds-y "20"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-CutEmissions a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :CutEmissions ;
+    vis:bounds-x "392"^^xsd:double ; vis:bounds-y "20"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-LowerOperatingCost a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :LowerOperatingCost ;
+    vis:bounds-x "578"^^xsd:double ; vis:bounds-y "20"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-OnlineBookingShare a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :OnlineBookingShare ;
+    vis:bounds-x "20"^^xsd:double ; vis:bounds-y "154"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-FastCheckIn a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :FastCheckIn ;
+    vis:bounds-x "206"^^xsd:double ; vis:bounds-y "154"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-FuelPerSailing a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :FuelPerSailing ;
+    vis:bounds-x "392"^^xsd:double ; vis:bounds-y "154"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-VesselDowntime a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :VesselDowntime ;
+    vis:bounds-x "578"^^xsd:double ; vis:bounds-y "154"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-MobileBookingApp a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :MobileBookingApp ;
+    vis:bounds-x "20"^^xsd:double ; vis:bounds-y "288"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-SelfServiceCheckIn a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :SelfServiceCheckIn ;
+    vis:bounds-x "206"^^xsd:double ; vis:bounds-y "288"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-FuelMonitoring a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :FuelMonitoring ;
+    vis:bounds-x "392"^^xsd:double ; vis:bounds-y "288"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-MaintenanceReplacement a vis:ArchNode ; vis:view :BenefitsDiagramView ; vis:archElement :MaintenanceReplacement ;
+    vis:bounds-x "578"^^xsd:double ; vis:bounds-y "288"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:BenefitsDiagramView-line-VesselDowntime-realizes-LowerOperatingCost a vis:Link ; vis:view :BenefitsDiagramView ; vis:archRelationship :qr-VesselDowntime-realizes-LowerOperatingCost ;
+    vis:source :BenefitsDiagramView-VesselDowntime ; vis:target :BenefitsDiagramView-LowerOperatingCost .
+:qr-VesselDowntime-realizes-LowerOperatingCost arch:inView :BenefitsDiagramView .
+:BenefitsDiagramView-line-FuelPerSailing-realizes-CutEmissions a vis:Link ; vis:view :BenefitsDiagramView ; vis:archRelationship :qr-FuelPerSailing-realizes-CutEmissions ;
+    vis:source :BenefitsDiagramView-FuelPerSailing ; vis:target :BenefitsDiagramView-CutEmissions .
+:qr-FuelPerSailing-realizes-CutEmissions arch:inView :BenefitsDiagramView .
+:BenefitsDiagramView-line-FuelPerSailing-realizes-LowerOperatingCost a vis:Link ; vis:view :BenefitsDiagramView ; vis:archRelationship :qr-FuelPerSailing-realizes-LowerOperatingCost ;
+    vis:source :BenefitsDiagramView-FuelPerSailing ; vis:target :BenefitsDiagramView-LowerOperatingCost .
+:qr-FuelPerSailing-realizes-LowerOperatingCost arch:inView :BenefitsDiagramView .
+:BenefitsDiagramView-line-FastCheckIn-realizes-GrowDigitalSales a vis:Link ; vis:view :BenefitsDiagramView ; vis:archRelationship :qr-FastCheckIn-realizes-GrowDigitalSales ;
+    vis:source :BenefitsDiagramView-FastCheckIn ; vis:target :BenefitsDiagramView-GrowDigitalSales .
+:qr-FastCheckIn-realizes-GrowDigitalSales arch:inView :BenefitsDiagramView .
+:BenefitsDiagramView-line-OnlineBookingShare-realizes-GrowDigitalSales a vis:Link ; vis:view :BenefitsDiagramView ; vis:archRelationship :qr-OnlineBookingShare-realizes-GrowDigitalSales ;
+    vis:source :BenefitsDiagramView-OnlineBookingShare ; vis:target :BenefitsDiagramView-GrowDigitalSales .
+:qr-OnlineBookingShare-realizes-GrowDigitalSales arch:inView :BenefitsDiagramView .
+:BenefitsDiagramView-line-FuelPerSailing-dependsOn-FuelMonitoring a vis:Link ; vis:view :BenefitsDiagramView ; vis:archRelationship :qr-FuelPerSailing-dependsOn-FuelMonitoring ;
+    vis:source :BenefitsDiagramView-FuelPerSailing ; vis:target :BenefitsDiagramView-FuelMonitoring .
+:qr-FuelPerSailing-dependsOn-FuelMonitoring arch:inView :BenefitsDiagramView .
+:BenefitsDiagramView-line-FastCheckIn-dependsOn-SelfServiceCheckIn a vis:Link ; vis:view :BenefitsDiagramView ; vis:archRelationship :qr-FastCheckIn-dependsOn-SelfServiceCheckIn ;
+    vis:source :BenefitsDiagramView-FastCheckIn ; vis:target :BenefitsDiagramView-SelfServiceCheckIn .
+:qr-FastCheckIn-dependsOn-SelfServiceCheckIn arch:inView :BenefitsDiagramView .
+:BenefitsDiagramView-line-OnlineBookingShare-dependsOn-MobileBookingApp a vis:Link ; vis:view :BenefitsDiagramView ; vis:archRelationship :qr-OnlineBookingShare-dependsOn-MobileBookingApp ;
+    vis:source :BenefitsDiagramView-OnlineBookingShare ; vis:target :BenefitsDiagramView-MobileBookingApp .
+:qr-OnlineBookingShare-dependsOn-MobileBookingApp arch:inView :BenefitsDiagramView .
+:BenefitsDiagramView-line-SelfServiceCheckIn-dependsOn-MobileBookingApp a vis:Link ; vis:view :BenefitsDiagramView ; vis:archRelationship :qr-SelfServiceCheckIn-dependsOn-MobileBookingApp ;
+    vis:source :BenefitsDiagramView-SelfServiceCheckIn ; vis:target :BenefitsDiagramView-MobileBookingApp .
+:qr-SelfServiceCheckIn-dependsOn-MobileBookingApp arch:inView :BenefitsDiagramView .
+
+:ApplicationCommunicationDiagramView
+    a                            arch:Diagram, arch:View ;
+    arch:inModel                 :FerriesModel ;
+    skos:prefLabel               "Application Communication Diagram (NordFreight Ferries)"@en ;
+    arch:viewConformsToViewpoint togafvp:ApplicationCommunicationDiagram ;
+.
+
+:BookingEngine arch:inView :ApplicationCommunicationDiagramView .
+:CheckInApp arch:inView :ApplicationCommunicationDiagramView .
+:FleetPlanner arch:inView :ApplicationCommunicationDiagramView .
+:LegacyMaintenance arch:inView :ApplicationCommunicationDiagramView .
+:FinanceERP arch:inView :ApplicationCommunicationDiagramView .
+
+:ApplicationCommunicationDiagramView-LegacyMaintenance a vis:ArchNode ; vis:view :ApplicationCommunicationDiagramView ; vis:archElement :LegacyMaintenance ;
+    vis:bounds-x "20"^^xsd:double ; vis:bounds-y "20"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:ApplicationCommunicationDiagramView-FleetPlanner a vis:ArchNode ; vis:view :ApplicationCommunicationDiagramView ; vis:archElement :FleetPlanner ;
+    vis:bounds-x "206"^^xsd:double ; vis:bounds-y "20"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:ApplicationCommunicationDiagramView-BookingEngine a vis:ArchNode ; vis:view :ApplicationCommunicationDiagramView ; vis:archElement :BookingEngine ;
+    vis:bounds-x "392"^^xsd:double ; vis:bounds-y "20"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:ApplicationCommunicationDiagramView-FinanceERP a vis:ArchNode ; vis:view :ApplicationCommunicationDiagramView ; vis:archElement :FinanceERP ;
+    vis:bounds-x "578"^^xsd:double ; vis:bounds-y "20"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:ApplicationCommunicationDiagramView-CheckInApp a vis:ArchNode ; vis:view :ApplicationCommunicationDiagramView ; vis:archElement :CheckInApp ;
+    vis:bounds-x "392"^^xsd:double ; vis:bounds-y "154"^^xsd:double ; vis:bounds-w "160"^^xsd:double ; vis:bounds-h "72"^^xsd:double .
+:ApplicationCommunicationDiagramView-line-BookingEngine-communicatesWith-CheckInApp a vis:Link ; vis:view :ApplicationCommunicationDiagramView ; vis:archRelationship :qr-BookingEngine-communicatesWith-CheckInApp ;
+    vis:source :ApplicationCommunicationDiagramView-BookingEngine ; vis:target :ApplicationCommunicationDiagramView-CheckInApp .
+:qr-BookingEngine-communicatesWith-CheckInApp arch:inView :ApplicationCommunicationDiagramView .
+:ApplicationCommunicationDiagramView-line-BookingEngine-communicatesWith-FinanceERP a vis:Link ; vis:view :ApplicationCommunicationDiagramView ; vis:archRelationship :qr-BookingEngine-communicatesWith-FinanceERP ;
+    vis:source :ApplicationCommunicationDiagramView-BookingEngine ; vis:target :ApplicationCommunicationDiagramView-FinanceERP .
+:qr-BookingEngine-communicatesWith-FinanceERP arch:inView :ApplicationCommunicationDiagramView .
+:ApplicationCommunicationDiagramView-line-FleetPlanner-communicatesWith-BookingEngine a vis:Link ; vis:view :ApplicationCommunicationDiagramView ; vis:archRelationship :qr-FleetPlanner-communicatesWith-BookingEngine ;
+    vis:source :ApplicationCommunicationDiagramView-FleetPlanner ; vis:target :ApplicationCommunicationDiagramView-BookingEngine .
+:qr-FleetPlanner-communicatesWith-BookingEngine arch:inView :ApplicationCommunicationDiagramView .
+:ApplicationCommunicationDiagramView-line-LegacyMaintenance-communicatesWith-FleetPlanner a vis:Link ; vis:view :ApplicationCommunicationDiagramView ; vis:archRelationship :qr-LegacyMaintenance-communicatesWith-FleetPlanner ;
+    vis:source :ApplicationCommunicationDiagramView-LegacyMaintenance ; vis:target :ApplicationCommunicationDiagramView-FleetPlanner .
+:qr-LegacyMaintenance-communicatesWith-FleetPlanner arch:inView :ApplicationCommunicationDiagramView .

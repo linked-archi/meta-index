@@ -1,0 +1,185 @@
+# Holiday quote: an ArchiMate 4 model for the guides of the Linked.Archi Learning Centre.
+#
+# Adapted from the fictional VIO Group by Linked.Archi, https://github.com/linked-archi/sample-models/tree/main/integrated/vio
+# Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+# VIO's own model is in ArchiMate 3.2. Its application services are plain services here, as in ArchiMate 4.
+# What was added for the lessons has a note that says so.
+# ArchiMate is a registered trademark of The Open Group.
+#
+# Written by a script from its tables.
+@prefix arch: <https://meta.linked.archi/core#> .
+@prefix vis: <https://meta.linked.archi/core-vis#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix cc: <http://creativecommons.org/ns#> .
+@prefix am: <https://meta.linked.archi/archimate4/onto#> .
+@prefix mm: <https://meta.linked.archi/archimate4/metamodel#> .
+@prefix vp: <https://meta.linked.archi/archimate4/viewpoints#> .
+@prefix m: <https://meta.linked.archi/examples/holiday-quote-start/> .
+
+m:model a arch:Model ;
+    skos:prefLabel "Holiday quote, to complete"@en ;
+    dcterms:title "Holiday quote, to complete"@en ;
+    dcterms:description "Who supplies the holiday quote of the fictional VIO Group, in ArchiMate 4. Two relationships are left out for the reader to draw. Adapted from the VIO sample by Linked.Archi."@en ;
+    vann:preferredNamespaceUri "https://meta.linked.archi/examples/holiday-quote-start/" ;
+    vann:preferredNamespacePrefix "holiday-quote-start" ;
+    dcterms:source <https://github.com/linked-archi/sample-models/tree/main/integrated/vio> ;
+    cc:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:rights "ArchiMate is a registered trademark of The Open Group. This model is not endorsed by The Open Group. VIO Group is invented."@en ;
+    arch:modelConformsToMetamodel mm:ArchiMate4 .
+
+m:view-quote a arch:View, arch:Diagram ;
+    skos:prefLabel "Who supplies the quote?"@en ;
+    arch:inModel m:model ;
+    arch:viewConformsToViewpoint vp:ServiceRealizationViewpoint .
+
+m:price-service a am:Service ;
+    skos:prefLabel "Pricing Service"@en ;
+    skos:definition "Gives the price of a holiday."@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:flight-service a am:Service ;
+    skos:prefLabel "Flight Availability Service"@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:hotel-service a am:Service ;
+    skos:prefLabel "Availability Service"@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:price a am:ApplicationComponent ;
+    skos:prefLabel "Pricing Engine"@en ;
+    skos:definition "Dynamic pricing and yield rules."@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:flight a am:ApplicationComponent ;
+    skos:prefLabel "Flight Inventory Connector"@en ;
+    skos:definition "Seat availability from the group airline and third-party carriers."@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:hotel a am:ApplicationComponent ;
+    skos:prefLabel "Inventory Hub"@en ;
+    skos:definition "Hotel allotments and availability across all source markets."@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:packaging a am:ApplicationComponent ;
+    skos:prefLabel "Dynamic Packaging Engine"@en ;
+    skos:definition "Assembles flight, hotel and transfer components into bookable packages."@en ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:flight am:realizes m:flight-service .
+m:rel-flight-realizes a am:Realization ;
+    arch:source m:flight ;
+    arch:target m:flight-service ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:flight-service am:serves m:packaging .
+m:rel-flight-packaging a am:Serving ;
+    arch:source m:flight-service ;
+    arch:target m:packaging ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:hotel am:realizes m:hotel-service .
+m:rel-hotel-realizes a am:Realization ;
+    arch:source m:hotel ;
+    arch:target m:hotel-service ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:hotel-service am:serves m:packaging .
+m:rel-hotel-packaging a am:Serving ;
+    arch:source m:hotel-service ;
+    arch:target m:packaging ;
+    arch:inView m:view-quote ;
+    arch:inModel m:model .
+
+m:quote-flight a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:flight ;
+    vis:bounds-x "24"^^xsd:double ;
+    vis:bounds-y "36"^^xsd:double ;
+    vis:bounds-w "165"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-flight-service a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:flight-service ;
+    vis:bounds-x "267"^^xsd:double ;
+    vis:bounds-y "36"^^xsd:double ;
+    vis:bounds-w "162"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-hotel a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:hotel ;
+    vis:bounds-x "24"^^xsd:double ;
+    vis:bounds-y "150"^^xsd:double ;
+    vis:bounds-w "165"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-hotel-service a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:hotel-service ;
+    vis:bounds-x "267"^^xsd:double ;
+    vis:bounds-y "150"^^xsd:double ;
+    vis:bounds-w "162"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-price a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:price ;
+    vis:bounds-x "24"^^xsd:double ;
+    vis:bounds-y "264"^^xsd:double ;
+    vis:bounds-w "165"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-price-service a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:price-service ;
+    vis:bounds-x "267"^^xsd:double ;
+    vis:bounds-y "264"^^xsd:double ;
+    vis:bounds-w "162"^^xsd:double ;
+    vis:bounds-h "74"^^xsd:double .
+
+m:quote-packaging a vis:ArchNode ;
+    vis:view m:view-quote ;
+    vis:archElement m:packaging ;
+    vis:bounds-x "512"^^xsd:double ;
+    vis:bounds-y "139"^^xsd:double ;
+    vis:bounds-w "166"^^xsd:double ;
+    vis:bounds-h "96"^^xsd:double .
+
+m:quote-line-flight-realizes a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-flight-realizes ;
+    vis:source m:quote-flight ;
+    vis:target m:quote-flight-service .
+
+m:quote-line-flight-packaging a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-flight-packaging ;
+    vis:source m:quote-flight-service ;
+    vis:target m:quote-packaging .
+
+m:quote-line-hotel-realizes a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-hotel-realizes ;
+    vis:source m:quote-hotel ;
+    vis:target m:quote-hotel-service .
+
+m:quote-line-hotel-packaging a vis:Link ;
+    vis:view m:view-quote ;
+    vis:archRelationship m:rel-hotel-packaging ;
+    vis:source m:quote-hotel-service ;
+    vis:target m:quote-packaging .

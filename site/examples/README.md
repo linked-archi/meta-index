@@ -11,6 +11,9 @@ Sample metamodels and models demonstrating Linked.Archi patterns.
 | `meridian/` | EDGY 23 enterprise design model for Meridian Insurance Group — multinational P&C insurer across 12 European markets | **Current** |
 | `nordfreight/` | ArchiMate 4.0 architecture model for NordFreight Logistics — Scandinavian freight company modernising its tracking platform | **Current** |
 | `atlas-bank/` | TOGAF 10 enterprise architecture model for Atlas Global Bank — multinational financial services group with cloud-first transformation | **Current** |
+| `togaf-ferries/` | TOGAF 10 model for NordFreight Ferries, an invented coastal ferry operator: 86 elements, 106 relationships, and 20 views as catalogs, matrices and diagrams. It leaves deliberate gaps, so that a question that looks for one has something to report. TOGAF is a registered trademark of The Open Group | **Current** |
+| `holiday-quote/` | ArchiMate 4.0 model for lessons: how the fictional tour operator VIO Group quotes a holiday, in eight views. Adapted from the VIO model of [linked-archi/sample-models](https://github.com/linked-archi/sample-models/tree/main/integrated/vio) and licensed as it is, CC BY-SA 4.0. ArchiMate is a registered trademark of The Open Group | **Current** |
+| `holiday-quote-start/` | The starting point of an exercise on the same subject: one view, with two relationships left out for the reader to draw. Same source, licence and trademark as `holiday-quote/` | **Current** |
 | `payflow/` | Backstage catalog model for PayFlow — fintech platform with payment processing, merchant onboarding, and API dependencies | **Current** |
 | `leanix-docs-example/` | SAP LeanIX Meta Model v4 landscape assembled from the examples SAP's own documentation gives for each fact sheet type — the fixture that exercises `leanIX-shapes.ttl` | **Current** |
 | `extensions/` | Extension examples — decisions, processes, ref-arch, and combined | **Current** |
